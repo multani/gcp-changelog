@@ -1,16 +1,24 @@
+import sys
 import os
 from typing import Iterator
 from typing import cast
 
 from langchain.chat_models import init_chat_model
+from langchain_google_genai.chat_models import ChatGoogleGenerativeAIError
 
 from .models import ChangelogEntry
 from .models import Index
 from .models import Summary
 
 
+# Authentication, billing, permission and quota errors: later entries would fail too.
+FATAL_STATUS_CODES = {401, 402, 403, 429}
+
+
 class Summarizer:
     def __init__(self) -> None:
+        self.available = True
+
         if "GOOGLE_API_KEY" not in os.environ:
             raise ValueError(
                 "GOOGLE_API_KEY environment variable is not set. "
@@ -32,7 +40,22 @@ class Summarizer:
                         yield None
                         continue
 
-                    summary = self.summarize_entry(entry)
+                    if not self.available:
+                        yield None
+                        continue
+
+                    try:
+                        summary = self.summarize_entry(entry)
+                    except ChatGoogleGenerativeAIError as e:
+                        code = getattr(e.__cause__, "code", None)
+                        if code in FATAL_STATUS_CODES:
+                            print(f"Summary API unavailable, disabling summaries: {e}", file=sys.stderr)
+                            self.available = False
+                        else:
+                            print(f"Could not summarize entry, skipping: {e}")
+                        yield None
+                        continue
+
                     entry.summary = summary
 
                     yield summary

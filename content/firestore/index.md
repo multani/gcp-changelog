@@ -1,5 +1,16 @@
 # Firestore
 
+## 2026-12-09
+
+### Feature
+
+You can search for and manage your Firestore resources by using
+Knowledge Catalog. This feature is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)). For more
+information, see [View Knowledge Catalog
+insights](https://docs.cloud.google.com/firestore/native/docs/knowledge-catalog).
+
+---
 ## 2026-10-22
 
 ### Feature

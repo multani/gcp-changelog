@@ -1,5 +1,63 @@
 # Dataform
 
+## 2026-12-07
+
+### Security
+
+A Path Traversal vulnerability in Git branch handling was discovered and fixed
+in BigQuery Studio, Colab Enterprise, and Dataform. For more information, see
+the [GCP-2026-092](https://docs.cloud.google.com/dataform/docs/security-bulletins#gcp-2026-092) security
+bulletin.
+
+---
+## 2026-12-04
+
+### Feature
+
+You can attach custom BigQuery job labels to queries run by Dataform in
+Dataform core versions `3.1.3` or later.
+For more information, see
+[Label BigQuery jobs](https://docs.cloud.google.com/dataform/docs/label-bigquery-jobs).
+This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+---
+## 2026-11-19
+
+### Security
+
+A path traversal vulnerability in workspace directory handling and Git
+integration was discovered in Dataform, BigQuery Studio, and Colab Enterprise.
+For more information, see the
+[GCP-2026-084](https://docs.cloud.google.com/dataform/docs/security-bulletins#gcp-2026-084)
+security bulletin.
+
+---
+## 2026-11-12
+
+### Feature
+
+You can track table-level data lineage in Knowledge Catalog for Dataform
+workflows and BigQuery pipelines. For more information, see
+[Track data lineage in Knowledge Catalog](https://docs.cloud.google.com/dataform/docs/use-dataplex#data-lineage).
+This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+---
+## 2026-11-09
+
+### Feature
+
+You can limit how many actions run concurrently within a single [workflow
+execution](https://docs.cloud.google.com/dataform/docs/trigger-execution#limit-concurrent-actions) or
+[workflow configuration schedule](https://docs.cloud.google.com/dataform/docs/schedule-runs#create-workflow-configuration).
+This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+---
 ## 2026-10-14
 
 ### Feature

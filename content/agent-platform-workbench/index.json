@@ -1,6 +1,447 @@
 {
   "name": "Agent Platform Workbench",
   "entries": {
+    "2026-12-03": [
+      {
+        "kind": "Deprecated",
+        "content": "**Gemini CLI removed from Agent Platform Workbench images**\n\nThe legacy Gemini CLI and its JupyterLab launcher extension have been removed\nfrom new Agent Platform Workbench VM and custom container images. Use the\nAntigravity CLI instead on Debian 12 (`workbench-instances-2603`) or later\nimages. For more information, see [Use the Antigravity\nCLI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/antigravity-cli).",
+        "summary": null
+      }
+    ],
+    "2026-12-02": [
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "20261130.00_p0 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "Removed the legacy Gemini CLI and its JupyterLab launcher extension.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Addressed reported security vulnerabilities in bundled packages. The slim images no longer install the mupdf-tools package (mutool).",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "20261201.00_p0 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated the Antigravity CLI to version 1.5.14 (and Antigravity Hub on Debian 12 VMs).",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Updated the pre-installed Antigravity CLI to v1.5.21.",
+        "summary": null
+      },
+      {
+        "kind": "Breaking",
+        "content": "To address reported security vulnerabilities, the image no longer includes Emacs, the operating system's pip, wheel, and setuptools packages for Python, or Ray's Java and cross-language worker support. pip in the preinstalled environments is unchanged. virtualenv no longer creates environments for Python 3.9 unless --no-seed is passed.",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "Removed the legacy Gemini CLI and its JupyterLab launcher extension.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Removed the HAProxy binary bundled by the ray-haproxy wheel from the base environment to clear HAProxy CVE findings. Ray Serve's default Python proxy is unaffected; the opt-in HAProxy proxy (RAY\\_SERVE\\_ENABLE\\_HA\\_PROXY=1) now needs a user-provided haproxy binary on PATH or via RAY\\_SERVE\\_HAPROXY\\_BINARY\\_PATH.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "The system Python 3 is installed using the latest upstream pip release. The `pip` command on the default path is unchanged.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Addressed reported security vulnerabilities in bundled packages.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated the Agent Platform Workbench JupyterLab extension.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.",
+        "summary": null
+      }
+    ],
+    "2026-12-01": [
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "20261201-2230-rc0 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "20261201-2230-rc0 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated the Vertex AI Workbench JupyterLab extension.",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "Removed the legacy Gemini CLI and its JupyterLab launcher extension.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Removed the HAProxy binary bundled by the ray-haproxy wheel from the base environment to clear HAProxy CVE findings. Ray Serve's default Python proxy is unaffected; the opt-in HAProxy proxy (RAY\\_SERVE\\_ENABLE\\_HA\\_PROXY=1) now needs a user-provided haproxy binary on PATH or via RAY\\_SERVE\\_HAPROXY\\_BINARY\\_PATH.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Addressed reported security vulnerabilities in bundled packages.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "Removed the legacy Gemini CLI and its JupyterLab launcher extension.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Addressed reported security vulnerabilities in bundled packages. The slim images no longer install the mupdf-tools package (mutool).",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "M158 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated the Agent Platform Workbench JupyterLab extension.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Removed an unused uv.lock file from the\nGemini CLI Vertex AI extension.",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "Removed the legacy Gemini CLI and its JupyterLab launcher extension.",
+        "summary": null
+      }
+    ],
+    "2026-11-30": [
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "20261130-2130-rc0 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated the Antigravity CLI to version 1.5.14 (and Antigravity Hub on Debian 12 VMs).",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Idle shutdown no longer stops an instance while an Antigravity Hub agent task runs, for up to 24 hours.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Removed the HAProxy binary bundled by the ray-haproxy wheel from the base environment to clear HAProxy CVE findings. Ray Serve's default Python proxy is unaffected; the opt-in HAProxy proxy (RAY\\_SERVE\\_ENABLE\\_HA\\_PROXY=1) now needs a user-provided haproxy binary on PATH or via RAY\\_SERVE\\_HAPROXY\\_BINARY\\_PATH.",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "Removed OpenCode from Workbench instances. After an upgrade, instances remove the OpenCode launcher tiles at the next start. Your OpenCode data in your home directory is not deleted.",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "Removed the legacy Gemini CLI and its JupyterLab launcher extension.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Removed an unused uv.lock file from the\nGemini CLI Vertex AI extension.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated the Agent Platform Workbench JupyterLab extension.",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "**End of support for Python 3.10 (legacy) Agent Platform Workbench images**\n\nPython 3.10 (legacy) Agent Platform Workbench images will reach end of support on\nDecember 15, 2026. After this date, the following image families stop receiving\nnew versions, security updates (CVEs), and bug fixes:\n\n* `workbench-instances` (Debian 11, Python 3.10) VM image\n* `workbench-container` (Python 3.10) custom container base image\n* `workbench-container-slim` (Python 3.10) custom container base image\n\nExisting instances continue to run, and you can still create an instance from a\nspecific image name in these families, but this isn't recommended. To continue\nreceiving security and bug fixes, upgrade to an actively supported image family,\nsuch as `workbench-instances-2603` (Debian 12, Python 3.12) for VM images or\n`workbench-container-2606` (Python 3.12) for custom containers. For more\ninformation, see [Image versioning and\nlifecycle](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning)\nand [Manage image\nversions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-image-versions).",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "**Antigravity CLI in Agent Platform Workbench instances is generally available**\n\nThe Antigravity CLI is now generally available\n([GA](https://cloud.google.com/products#product-launch-stages)) in Agent\nPlatform Workbench instances that use a Debian 12 (`workbench-instances-2603`)\nor later image. New instances have it turned on by default. In a JupyterLab\nterminal, you can use it to create, explain, edit, check, and run notebooks.\nYou can also create Jupyter kernels and run shell or Google Cloud commands.\nTo turn it off for an instance, set the `enable-antigravity` metadata key to\n`false`. For more information, see [Use the Antigravity\nCLI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/antigravity-cli).",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "End of support: December 15, 2026",
+        "content": "The `workbench-instances` (Debian 11, Python 3.10) image family\nwill reach end of support on December 15, 2026. After this date,\nit will stop receiving new image versions, security updates\n(CVEs), and bug fixes.\n\nExisting instances will continue to run, and previously published\n`workbench-instances` images will remain available. You can still\ncreate instances from a specific image version in this family,\nthough doing so isn't recommended because those images won't\nreceive future security or bug fixes.\n\nTo continue receiving security updates and bug fixes, create new\ninstances using an actively supported image family—such as\n`workbench-instances-2603` (Debian 12, Python 3.12). For more\ninformation, see [Image versioning and\nlifecycle](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning).",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "End of support: December 15, 2026",
+        "content": "The `workbench-container` (Python 3.10) custom container\nbase image family will reach end of support on December 15, 2026.\nAfter this date, it will stop receiving new image versions,\nsecurity updates (CVEs), and bug fixes.\n\nExisting instances will continue to run, and previously published\n`workbench-container` image tags will remain available in\nArtifact Registry. You can still build custom containers from\nan existing image tag, though doing so isn't recommended because\nthose images won't receive future security or bug fixes.\n\nTo continue receiving security updates and bug fixes, update your\nderivative container's `FROM` statement to an actively supported\nbase image family—such as `workbench-container-2606`\n(Python 3.12)—and rebuild your custom container. For more\ninformation, see [Image versioning and\nlifecycle](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning).",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "End of support: December 15, 2026",
+        "content": "The `workbench-container-slim` (Python 3.10) custom container\nbase image family will reach end of support on December 15, 2026.\nAfter this date, it will stop receiving new image versions,\nsecurity updates (CVEs), and bug fixes.\n\nExisting instances will continue to run, and previously published\n`workbench-container-slim` image tags will remain available in\nArtifact Registry. You can still build custom containers from\nan existing image tag, though doing so isn't recommended because\nthose images won't receive future security or bug fixes.\n\nTo continue receiving security updates and bug fixes, update your\nderivative container's `FROM` statement to an actively supported\nbase image family—such as `workbench-container-slim-2606`\n(Python 3.12)—and rebuild your custom container. For more\ninformation, see [Image versioning and\nlifecycle](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning).",
+        "summary": null
+      }
+    ],
+    "2026-11-16": [
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "20261115.00_p0 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "JupyterLab extension settings are now prepared when the image is built, so Workbench instances that use an unmodified container image with JupyterLab 4 (the default) restart faster.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "20261115.00_p0 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "JupyterLab extension settings are now prepared when the image is built, so Workbench instances that use an unmodified container image with JupyterLab 4 (the default) restart faster.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "**Upgrade and roll back Secure Boot instances that use Container-Optimized OS custom containers**\n\nYou can now upgrade and roll back Agent Platform Workbench instances that have\nSecure Boot enabled and use a custom container that runs on [Container-Optimized\nOS](https://docs.cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits) (COS). Agent\nPlatform Workbench replaces the VM during these operations. The instance keeps\nits name, data disk, and reserved IP addresses, and gets a new Compute Engine\nVM ID and new ephemeral IP addresses. If the replacement VM can't be created,\nthe instance enters the\n[`ORPHANED`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/rest/v2/projects.locations.instances#State)\nstate. To recover the instance, retry the upgrade or roll back. For\ninstructions, see [Upgrade the environment of an\ninstance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/upgrade).",
+        "summary": null
+      }
+    ],
+    "2026-11-15": [
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "20261115-2230-rc0 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "20261115-2230-rc0 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "JupyterLab extension settings are now prepared when the image is built, so Workbench instances that use an unmodified container image with JupyterLab 4 (the default) restart faster.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "JupyterLab extension settings are now prepared when the image is built, so Workbench instances that use an unmodified container image with JupyterLab 4 (the default) restart faster.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "M157 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "Removed the\ndeprecated open-source inverting proxy agent image\n(gcr.io/inverting-proxy/agent). Instances always run the current Agent Platform\nWorkbench proxy agent, and the new-proxy-agent-enabled metadata key no longer\nhas any effect.",
+        "summary": null
+      }
+    ],
+    "2026-11-14": [
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "20261114-2130-rc0 Release",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Installed latest packages from upstream dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Deprecated",
+        "content": "Removed the\ndeprecated open-source inverting proxy agent image\n(gcr.io/inverting-proxy/agent). Instances always run the current Agent Platform\nWorkbench proxy agent, and the new-proxy-agent-enabled metadata key no longer\nhas any effect.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Updated the Java CA certificate store.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Instances that change from a pre-Turing GPU, such as NVIDIA V100, to a Turing or newer GPU, such as NVIDIA T4, now switch back to CUDA 13 and the CUDA 13 builds of PyTorch, torchvision, and CuPy at boot. This boot takes longer and needs internet access.",
+        "summary": null
+      }
+    ],
+    "2026-11-10": [
+      {
+        "kind": "Feature",
+        "content": "**Antigravity CLI in Agent Platform Workbench instances**\n\n[Preview](https://cloud.google.com/products#product-launch-stages): The\nAntigravity CLI is available in Agent Platform Workbench instances that use a\nDebian 12 (`workbench-instances-2603`) or later image. The Antigravity CLI is\nthe terminal surface of Google Antigravity, an AI agent that works in a\nterminal. New instances have it turned on by default. You can use the\nAntigravity CLI to do tasks like the following:\n\n* Create, explain, edit, check, and run notebooks.\n* Create a Jupyter kernel with the packages that you need.\n* Run shell commands and Google Cloud commands, such as `gcloud` and `bq`.\n* Write the code for a notebook cell from a description, with the `%%agy` cell\n  magic.\n\nThe Antigravity CLI asks for your approval before it edits a file or runs a\ncommand. To turn it off for an instance, set the `enable-antigravity` metadata\nkey to `false`. To get started, see [Use the Antigravity\nCLI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/antigravity-cli).",
+        "summary": null
+      }
+    ],
     "2026-11-02": [
       {
         "kind": "Change",

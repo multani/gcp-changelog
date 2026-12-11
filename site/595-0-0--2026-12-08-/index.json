@@ -1,0 +1,207 @@
+{
+  "name": "595.0.0 (2026-12-08)",
+  "entries": {
+    "2026-12-08": [
+      {
+        "kind": "Breaking Changes",
+        "content": "* **(Google Cloud CLI)** Removed the deprecated `skaffold` and `minikube` components from the\n  `google-cloud-cli` Snap package. To keep using them, install Skaffold\n  (<https://skaffold.dev/docs/install/>) and minikube\n  (<https://minikube.sigs.k8s.io/docs/start/>) directly.\n* **(Cluster Director)** Updated `gcloud beta cluster-director clusters import` to reject, and\n  `gcloud beta cluster-director clusters export` to omit,\n  `bootDisk.storagePools` on Slurm login nodes and node sets, to match the\n  fields supported by `gcloud beta cluster-director clusters create` and\n  `gcloud beta cluster-director clusters update`. To import or export\n  `bootDisk.storagePools`, use `gcloud alpha cluster-director clusters import`\n  and `gcloud alpha cluster-director clusters export`.\n* **(Compute Engine)** Fixed issue where `gcloud compute disks update --replace-license` reported\n  success when the license to be replaced was not present on the disk, and\n  appended the replacement license instead. The command now returns an error\n  in this case. To add a license without replacing one, use\n  `--append-licenses`.\n* **(Notebooks)** Removed `gcloud notebooks runtimes`, `gcloud notebooks instances` and\n  `gcloud notebooks environments` command groups. User-managed and\n  Google-managed notebooks (Notebooks API v1) have reached end of life. Use\n  `gcloud workbench instances` instead. See\n  [Migrate to Vertex AI Workbench instances](https://cloud.google.com/vertex-ai/docs/workbench/migrate).",
+        "summary": null
+      },
+      {
+        "kind": "Google Cloud CLI",
+        "content": "* Added warning message to indicate Python 3.10 support will be deprecated on\n  2026-12-15.\n* Updated `cryptography` to 50.0.2, which bundles OpenSSL 4.0.3, in bundled\n  Python on Linux and 64-bit Windows and in `gcloud config virtualenv`.\n* Added an unbundling warning for the `gsutil` component in Google Cloud CLI.\n  After March 2027, `gsutil` will no longer be included in the default Google\n  Cloud CLI installation package. Migrate your workloads to `gcloud storage`\n  (<https://docs.cloud.google.com/storage/docs/gsutil-transition-to-gcloud>) or\n  install `gsutil` separately via PyPI\n  (<https://docs.cloud.google.com/storage/docs/gsutil_install>).\n* Updated bundled Python to 3.14.10 on Linux and Windows, updating Python's\n  OpenSSL to 3.5.10 on Linux.\n* Released the opt-in Google Cloud CLI (Go-based) Preview for Linux and Windows,\n  a new Go-based engine built to deliver faster startup times and improved CLI\n  performance. In this initial release, only basic commands (`help` and\n  `version`) run natively in Go for immediate speedups; all other commands\n  automatically route to the standard runtime and will be migrated incrementally\n  in upcoming releases. For installation and opt-in instructions, see\n  <https://docs.cloud.google.com/sdk/docs/gcloud-go-based-instructions>.",
+        "summary": null
+      },
+      {
+        "kind": "Agent Identity",
+        "content": "* Added Regional Endpoints (REP) support for `gcloud agent-identity` commands.",
+        "summary": null
+      },
+      {
+        "kind": "AlloyDB",
+        "content": "* Updated AlloyDB Auth Proxy installation instructions in\n  `gcloud alloydb connect` to download the latest release.",
+        "summary": null
+      },
+      {
+        "kind": "Anthos",
+        "content": "* Updated `anthoscli` to version 0.2.63 with Go 1.26.11 and updated library dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Apigee",
+        "content": "* Updated help text of `--from-template` flag of `gcloud apigee apis import`\n  to state that feature file paths in a template are resolved relative to the\n  directory that contains the template, so feature files can be in a\n  subdirectory such as `features/`. The previous help text said feature files\n  had to be in the same directory as the template.\n* Promoted `--service-account` flag of `gcloud apigee apis deploy` to GA. The\n  flag sets the service account a deployed proxy runs as, for proxy policies\n  that authenticate to other Google services.",
+        "summary": null
+      },
+      {
+        "kind": "App Engine",
+        "content": "* Updated the Java SDK to version 5.2.1 build from the open source project\n  <https://github.com/GoogleCloudPlatform/appengine-java-standard/releases/tag/v5.2.1>.\n* Upgraded Jetty 12.1 to 12.1.15.\n* Fixed the local development server classpath for the Jetty 12.1.15\n  directory layout.\n* Restricted Java exception deserialization in RemoteRpc to allowlisted\n  Throwable types.",
+        "summary": null
+      },
+      {
+        "kind": "Artifact Registry",
+        "content": "* Fixed an issue in `gcloud artifacts repositories list` where `--limit` was\n  not applied during API pagination, causing the command to fetch all pages\n  before limiting output.",
+        "summary": null
+      },
+      {
+        "kind": "Assured Workloads",
+        "content": "* Fixed `--workload-id` placeholder in `gcloud assured workloads create` help\n  text to display `WORKLOAD_ID` instead of `FLAG_WORKLOAD_ID`.",
+        "summary": null
+      },
+      {
+        "kind": "Audit Manager",
+        "content": "* Added `--report-export-formats` flag to `gcloud audit-manager audit-reports\n  generate` to also export the audit report in PDF format.\n* Added `--report-export-formats` flag to `gcloud audit-manager\n  audit-schedules create` to also export each scheduled audit report in PDF\n  format.",
+        "summary": null
+      },
+      {
+        "kind": "Auth Login",
+        "content": "* Updated `gcloud auth login` and `gcloud auth application-default login` to\n  pass the specified account as the `login_hint` OAuth query parameter during\n  browser-based sign-in to pre-select the account.",
+        "summary": null
+      },
+      {
+        "kind": "BigQuery",
+        "content": "* Updated `bq` to use Google Auth by default for impersonated and Compute Engine service accounts.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud Bigtable",
+        "content": "* Promoted `gcloud bigtable memory-layers describe`,\n  `gcloud bigtable memory-layers list`, and\n  `gcloud bigtable memory-layers update` commands to GA.\n* Promoted `--use-memory-layer` and `--no-use-memory-layer` flags to GA for\n  `gcloud bigtable app-profiles create` and\n  `gcloud bigtable app-profiles update`.\n* Added `USE_MEMORY_LAYER` column to the output of\n  `gcloud bigtable app-profiles list` and\n  `gcloud beta bigtable app-profiles list`.\n* Rebuilt `cbt` (1.25.10) with Go 1.26.11 to fix CVE-2026-97033,\n  CVE-2026-97034, CVE-2026-97035, CVE-2026-97036, CVE-2026-97037,\n  CVE-2026-97038, CVE-2026-97039, CVE-2026-97040, CVE-2026-97041,\n  CVE-2026-97042, CVE-2026-97043, CVE-2026-97054, and CVE-2026-111943.\n* Updated `cbt` (1.25.11) with `cloud.google.com/go/bigtable` v1.58.2 and\n  added `universe_domain` propagation from the `gcloud` CLI,\n  `-universe-domain`, `.cbtrc`, and `GOOGLE_CLOUD_UNIVERSE_DOMAIN`.\n* Updated `cbt` (1.25.12) with `google.golang.org/api` v0.317.0,\n  `cloud.google.com/go/auth` v0.24.5, and\n  `cloud.google.com/go/auth/oauth2adapt` v0.3.1 to fix\n  `GOOGLE_CLOUD_UNIVERSE_DOMAIN` endpoint resolution and DirectPath universe\n  domain checks, fail closed when `gcloud` CLI credential lookup fails without\n  explicit credentials, and propagate `cbt sql` query execution errors.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud Bigtable Emulator",
+        "content": "* Rebuilt Cloud Bigtable Emulator (`cbtemulator`) with Go 1.26.11 to fix\n  CVE-2026-97033, CVE-2026-97034, CVE-2026-97035, CVE-2026-97036,\n  CVE-2026-97037, CVE-2026-97038, CVE-2026-97039, CVE-2026-97040,\n  CVE-2026-97041, CVE-2026-97042, CVE-2026-97043, CVE-2026-97054, and\n  CVE-2026-111943.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud Composer",
+        "content": "* Updated `gcloud composer environments create` and\n  `gcloud composer environments update` to include the error message returned\n  by the Cloud Composer API in permission denied (HTTP 403) errors.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud Dataflow",
+        "content": "* Added `--cloud-build-worker-pool` flag to `gcloud beta dataflow\n  flex-template build` for specifying a private Cloud Build worker pool to\n  build the template image in. The build runs on the worker release configured\n  on the pool; set one with `gcloud builds worker-pools update\n  --worker-release=stable` to avoid the legacy release.\n* Added `--enable` and `--disable` flags to\n  `gcloud dataflow config-store-settings create` to support creating boolean\n  settings.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud Firestore",
+        "content": "* Promoted `--enable-firestore-data-access`,\n  `--enable-mongodb-compatible-data-access`, and `--enable-realtime-updates`\n  flags on `gcloud firestore databases update` to beta and GA.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud IAM",
+        "content": "* Updated `gcloud iam workforce-pools create-login-config` to include\n  `revoke_url` in the generated login configuration file.\n* Added `gcloud iam workforce-pools installed-apps` command group to create\n  and manage workforce pool installed apps.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud Infrastructure Manager",
+        "content": "* Fixed `gcloud infra-manager deployments apply` to populate `updateMask` when\n  updating an existing deployment so `--labels=\"\"`, `--annotations=\"\"`, and\n  `--input-values=\"\"` clear existing entries while unspecified labels,\n  annotations, and partial Git source fields are preserved.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud Run",
+        "content": "* Updated `gcloud beta run worker-pools update` to update worker pool scaling\n  mode from manual to automatic in place without creating a new revision.\n* Fixed an issue where `gcloud run worker-pools update --gpu=0` failed with an\n  HTTP 400 error.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud SQL",
+        "content": "* Updated 'cloud-sql-proxy' packaged component to use 2.28.2 of the Cloud SQL\n  Proxy.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud Spanner",
+        "content": "* Promoted `gcloud spanner databases wait-for-reencryption` command to beta.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud Storage",
+        "content": "* Rebuilt `gcloud-crc32c` (1.0.1) with Go 1.27.4 to fix Go standard library\n  and toolchain CVEs.\n* Added `--storage-class` flag to `gcloud storage rsync` to specify the\n  storage class of destination objects.\n* Fixed an issue in `gcloud storage cp` where a failed sliced download crashed\n  with a `TypeError` instead of reporting the underlying HTTP error.\n* Fixed an issue in `gcloud storage` where customer-supplied encryption key\n  and `accept-encoding: gzip` download headers persisted onto subsequent\n  requests on the same thread.",
+        "summary": null
+      },
+      {
+        "kind": "Cloud Workstations",
+        "content": "* Added `--push-oauth-credentials` flag to `gcloud beta workstations start`,\n  `gcloud beta workstations ssh`, and\n  `gcloud beta workstations start-tcp-tunnel` commands to push local OAuth\n  credentials to workstations.\n* Promoted `--boost-config` flag of `gcloud workstations configs create` and `gcloud workstations configs update` (including `enable-automatic-failover`, excluding `reservation-affinity`) to GA.\n* Promoted `--boost` flag of `gcloud workstations start` to GA.\n* Promoted `--console-base-url` flag of `gcloud workstations clusters create`\n  and `gcloud workstations clusters update` to GA.",
+        "summary": null
+      },
+      {
+        "kind": "Cluster Director",
+        "content": "* Removed `additionalDisks` key from `--update-managed-instance-groups` flag\n  of `gcloud beta cluster-director clusters update` because updating\n  additional disks on existing managed instance groups is not supported. Use\n  `--add-managed-instance-groups` and `--remove-managed-instance-groups` to\n  replace a managed instance group with updated additional disks instead.\n* Added `serviceAccount` to `--slurm-node-sets` and `--slurm-login-node`\n  flags of `gcloud beta cluster-director clusters create`, and to\n  `--add-slurm-node-sets` and `--update-slurm-login-node` flags of\n  `gcloud beta cluster-director clusters update`, to attach a custom service\n  account to Slurm login and compute nodes.\n* Added `serviceAccount` to `--slurm-node-sets` and `--slurm-login-node`\n  flags of `gcloud cluster-director clusters create`, and to\n  `--add-slurm-node-sets` and `--update-slurm-login-node` flags of\n  `gcloud cluster-director clusters update`, to attach a custom service\n  account to Slurm login and compute nodes.",
+        "summary": null
+      },
+      {
+        "kind": "Compliance Manager",
+        "content": "* Added `gcloud compliance-manager frameworks update` to update custom\n  frameworks across organization and project scopes.",
+        "summary": null
+      },
+      {
+        "kind": "Compute Engine",
+        "content": "* Promoted `--include-disks` and `--exclude-disks` flags of `gcloud compute\n  machine-images create` to GA.\n* Promoted `gcloud compute ssl-policies get-iam-policy`,\n  `gcloud compute ssl-policies set-iam-policy`,\n  `gcloud compute ssl-policies add-iam-policy-binding`, and\n  `gcloud compute ssl-policies remove-iam-policy-binding` to GA.\n* Promoted new allowed value: `CUSTOM_HARDWARE_LINK` for `--purpose` flag of\n  `gcloud compute networks subnets create` to beta.\n* Added `SYSTEM_MANAGED` as an allowed value for `--purpose` in\n  `gcloud beta compute addresses create` to reserve regional internal IP\n  addresses that are managed internally.\n* Added `gcloud preview compute ha-controllers` command group to manage High\n  Availability (HA) Controllers.\n* Added `gcloud compute interconnects groups test-iam-permissions` command to test IAM permissions on an interconnect group in beta, preview, and GA.\n* Added `gcloud preview compute hosts describe`, `gcloud preview compute\n  hosts list`, `gcloud preview compute reservations hosts describe`, and\n  `gcloud preview compute reservations hosts list` commands.\n* Fixed an issue where `gcloud compute routers upload-route-policy` and\n  `gcloud compute routers upload-named-set` failed with `Incorrect padding`\n  or sent an incorrect fingerprint when the input file contained a URL-safe\n  base64 `fingerprint`, such as one written by `download-route-policy` or\n  `download-named-set`.\n* Promoted `--ip-port-dynamic-forwarding`,\n  `--forward-proxy-direct-forwarding`, and `--forward-proxy-cloud-run` flags\n  of `gcloud compute backend-services create|update` to GA.\n* Added `dynamicForwarding` support to GA for\n  `gcloud compute backend-services import|export`.\n* Modified `gcloud compute disks update --remove-licenses` to log a warning\n  for each license that is not present on the disk.\n* Added `--resource-manager-tags` flag to `gcloud preview compute\n  target-pools create`, `gcloud preview compute target-instances create`,\n  `gcloud preview compute network-edge-security-services create`,\n  and `gcloud preview compute security-policies create` commands.\n* Added support for specifying Resource Manager tags via `--file-name` in\n  `gcloud preview compute security-policies create`.\n* Added `--pqc-phase1-mode`, `--pqc-phase1-key-exchanges`,\n  `--pqc-phase2-mode`, and `--pqc-phase2-key-exchanges` flags to\n  `gcloud preview compute vpn-tunnels create` to configure Post-Quantum\n  Cryptography (PQC) key exchanges for IKE Phase 1 and Phase 2.\n* Added `MANAGED_VPC_ENDPOINT` as an allowed value for `--purpose` flag of\n  `gcloud preview compute networks subnets create` to create subnetworks\n  reserved for Managed VPC Endpoints.\n* Promoted dynamic display of `HEALTH_STATE`, `ACTION`, `VERSION_NAME`, and\n  `LAST_ERROR` columns for `gcloud compute instance-groups managed\n  list-instances` to beta, and moved `LAST_ERROR` to the last column. Use\n  `--format` to keep fixed columns in scripts.\n* Promoted `--source-machine-image` and\n  `--source-machine-image-disk-device-name` flags of `gcloud compute disks\n  create` to GA.",
+        "summary": null
+      },
+      {
+        "kind": "Config Connector",
+        "content": "* Updated Google Cloud Config Connector to version 1.162.0.\n  See Config Connector Overview for more details <https://cloud.google.com/config-connector/docs/overview>.",
+        "summary": null
+      },
+      {
+        "kind": "Device Run",
+        "content": "* Updated `gcloud beta device-run devices describe` to display `lifecycle`\n  details.\n* Updated `gcloud beta device-run devices list` to display the `STATE` column\n  instead of `MODEL`.",
+        "summary": null
+      },
+      {
+        "kind": "Eventarc",
+        "content": "* Fixed an issue where no-op label updates (`--remove-labels`,\n  `--clear-labels`, or idempotent `--update-labels`) in\n  `gcloud eventarc message-buses update` failed with\n  `Must specify at least one field to update` instead of printing\n  `No update to perform`.\n* Fixed an issue where `--avro-message` in\n  `gcloud eventarc message-buses publish` failed validation for base64-encoded\n  Avro binary CloudEvent payloads.",
+        "summary": null
+      },
+      {
+        "kind": "GKE Hub",
+        "content": "* Deprecated `gcloud container fleet|hub policycontroller`. Policy Controller\n  reaches end of support on 2027-12-31. For migration steps, see\n  <https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller>.\n* Promoted\n  `gcloud container fleet|hub config-management enable` command to GA, including\n  the `MembershipSpec` API field schema for its `--fleet-default-member-config`\n  flag.",
+        "summary": null
+      },
+      {
+        "kind": "Kubernetes Engine",
+        "content": "* Fixed an issue where `gcloud beta container clusters create` with\n  `--stack-type=ipv6` required `--enable-ip-alias` for\n  `--default-max-pods-per-node` and `--max-pods-per-node`, although IP aliases\n  do not apply to IPv6-only clusters.\n* Added `--autopilot-cluster-policies` flag to `gcloud container clusters\n  create` and `gcloud container clusters update`, and\n  `--remove-autopilot-cluster-policies` flag to `gcloud container clusters\n  update`. These flags enforce or stop enforcing Autopilot cluster policies,\n  such as `no-system-mutation` and `no-system-impersonation`, in Standard\n  clusters.\n* Rebuilt default `kubectl` (`1.36.6`) and additional `kubectl` versions to\n  fix CVE-2026-128085:\n  + `1.32.13`\n  + `1.33.13`\n  + `1.34.13`\n  + `1.35.10`\n  + `1.36.6`\n  + `1.37.2`\n* Added `--enable-granular-nat` and `--network-suite` flags to\n  `gcloud container clusters create`, `gcloud container clusters create-auto`,\n  and `gcloud container clusters update` to configure Granular NAT and the\n  networking suite tier.\n* Added `net.ipv6.conf.default.forwarding` to the list of supported sysctls\n  in `--system-config-from-file` for `gcloud container clusters create`,\n  `gcloud container node-pools create`, and `gcloud container node-pools\n  update`.\n* Updated default `kubectl` from `1.36.6` to `1.36.7`.\n* Additional `kubectl` versions:\n  + `1.32.13`\n  + `1.33.13`\n  + `1.34.13`\n  + `1.35.11`\n  + `1.36.7`\n  + `1.37.3`",
+        "summary": null
+      },
+      {
+        "kind": "Model Armor",
+        "content": "* Added `--csam-filter-settings-enforcement` and\n  `--csam-filter-settings-confidence-level` flags to\n  `gcloud model-armor templates create` and\n  `gcloud model-armor templates update` to configure CSAM filter settings.\n* Added `--csam-filter-settings-enforcement` and\n  `--csam-filter-settings-confidence-level` flags to\n  `gcloud model-armor floorsettings update` to configure CSAM filter settings.",
+        "summary": null
+      },
+      {
+        "kind": "Network Management",
+        "content": "* Added `--cloud-deployment-type` flag to `gcloud network-management\n  network-monitoring-providers monitoring-points download-install-script` to\n  download Terraform packages for `aws-ec2` and `azure-vm` Monitoring Points.\n* Updated `gcloud network-management network-monitoring-providers\n  monitoring-points download-install-script` to validate that `--hostname`\n  contains only ASCII letters, digits, and hyphens, and that it follows\n  Compute Engine VM and Terraform naming rules for\n  `--monitoring-point-type=gce-vm`.",
+        "summary": null
+      },
+      {
+        "kind": "Oracle Database",
+        "content": "* Added `gcloud oracle-database odb-networks odb-dns-zones update` to update labels on an ODB DNS zone.\n* Added `gcloud oracle-database locations list` and `gcloud oracle-database locations describe` commands to list and describe available Oracle Database locations.\n* Added `--region` flag to `gcloud oracle-database odb-networks create` and\n  `gcloud oracle-database odb-networks update` to specify the region of a\n  Private Service Connect interface Network Attachment when providing a short\n  ID to `--psc-interface-config-network-attachment`.\n* Added `--clear-psc-interface-config-network-attachment` flag to\n  `gcloud oracle-database odb-networks update` to clear the Private Service\n  Connect interface Network Attachment.",
+        "summary": null
+      },
+      {
+        "kind": "Secure Source Manager",
+        "content": "* Promoted the following command groups to GA:\n  + `gcloud source-manager branch-rules`\n  + `gcloud source-manager hooks`\n  + `gcloud source-manager issues`\n  + `gcloud source-manager issues comments`\n  + `gcloud source-manager pull-requests`\n  + `gcloud source-manager pull-requests comments`",
+        "summary": null
+      },
+      {
+        "kind": "Sensitive Data Protection",
+        "content": "* Added Regional Endpoints (REP) support for `gcloud dlp` commands.",
+        "summary": null
+      },
+      {
+        "kind": "Service Extensions",
+        "content": "* Promoted `--kms-key-name` flag of\n  `gcloud service-extensions wasm-plugins create` and\n  `gcloud service-extensions wasm-plugins update` to GA to support Cloud KMS\n  customer-managed encryption keys (CMEK).\n* Added `gcloud beta service-extensions producer-extensions` command group to\n  manage Service Extensions producer extensions.",
+        "summary": null
+      },
+      {
+        "kind": "Vector Search",
+        "content": "* Added `--force` flag to `gcloud vector-search collections delete` to also\n  delete the collection's indexes and data objects.\n* Added `gcloud vector-search collections indexes update` command to update\n  Vector Search collection indexes.\n* Added `--included-fields` and `--excluded-fields` flags to\n  `gcloud vector-search collections export-data-objects` to select which data\n  object fields are exported.",
+        "summary": null
+      },
+      {
+        "kind": "Workload Manager",
+        "content": "* Promoted `gcloud workload-manager` command group to beta.\n\nSubscribe to these release notes at <https://groups.google.com/forum/#!forum/google-cloud-sdk-announce>.",
+        "summary": null
+      }
+    ]
+  }
+}

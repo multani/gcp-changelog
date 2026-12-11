@@ -1,5 +1,35 @@
 # Anthos Config Management
 
+## 2026-12-07
+
+### Feature
+
+The `nomos status` command now supports a `--poll-until` flag. This flag polls until `RootSync` and `RepoSync` objects reach a target state. Set `--poll-until=synced` to wait until they report `SYNCED` with no errors, or `--poll-until=current` to also wait until all reported managed resources reach `Current` status. For more information, see [Check Config Sync status](https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/how-to/nomos-command#status-install).
+
+### Change
+
+Upgraded bundled Kustomize version from v5.4.2 to [v5.8.2](https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv5.8.2) to pick up vulnerability fixes. To understand the changes in each release, review the [changelogs](https://github.com/kubernetes-sigs/kustomize/releases).
+
+### Change
+
+Addressed multiple Common Vulnerabilities and Exposures (CVEs) by updating dependencies.
+
+---
+## 2026-11-09
+
+### Change
+
+Addressed multiple Common Vulnerabilities and Exposures (CVEs) by updating dependencies.
+
+### Change
+
+Upgraded the `git-sync` dependency from v4.4.2 to v4.5.0 to pick up vulnerability fixes. For more details, see [git-sync releases](https://github.com/kubernetes/git-sync/releases).
+
+### Change
+
+Upgraded the Open Telemetry image from 0.152.0 to 0.159.0 to pick up vulnerability fixes. To understand the changes in each release, review the full changelog for [opentelemetry-collector-contrib](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/CHANGELOG.md).
+
+---
 ## 2026-09-21
 
 ### Change

@@ -1,5 +1,138 @@
 # Cluster Toolkit
 
+## 2026-12-02
+
+### Breaking
+
+Cluster Toolkit v1.110.0 introduces the following breaking changes:
+
+* Migrates default operating system (OS) images to
+  [Advanced Compute Images (ACI)](https://docs.cloud.google.com/compute/docs/images/workload/aci-images),
+  published in the `advanced-compute-images` project. If you redeploy an
+  existing cluster with v1.110.0, then Cluster Toolkit deletes and recreates
+  virtual machines (VMs) that use a default image, and you lose all data on
+  their boot disks. This migration introduces the following changes:
+
+  + The [`vm-instance`](https://docs.cloud.google.com/cluster-toolkit/docs/modules/vm-instances),
+    [`nfs-server`](https://github.com/GoogleCloudPlatform/cluster-toolkit/tree/main/community/modules/file-system/nfs-server),
+    [`batch-job-template`](https://docs.cloud.google.com/cluster-toolkit/docs/modules/batch-job-template),
+    [`novnc-desktop`](https://github.com/GoogleCloudPlatform/cluster-toolkit/tree/main/community/modules/remote-desktop/novnc-desktop),
+    and
+    [HTCondor](https://github.com/GoogleCloudPlatform/cluster-toolkit/tree/main/community/modules/scheduler)
+    modules default to ACI Rocky Linux 9.
+  + The
+    [`chrome-remote-desktop` module](https://github.com/GoogleCloudPlatform/cluster-toolkit/tree/main/community/modules/remote-desktop/chrome-remote-desktop)
+    defaults to public Ubuntu 24.04 instead of Debian 12.
+  + GPU image builds for Slurm on
+    [A3 Mega](https://docs.cloud.google.com/cluster-toolkit/docs/deploy/slurm/deploy-a3-mega-cluster),
+    [G4](https://github.com/GoogleCloudPlatform/cluster-toolkit/blob/main/examples/ml-slurm-g4.yaml),
+    and in the
+    [`build-service-images` directory](https://github.com/GoogleCloudPlatform/cluster-toolkit/tree/main/examples/machine-learning/build-service-images)
+    use ACI Ubuntu 24.04 with NVIDIA driver 595 and CUDA 13.2.
+  + Cluster Toolkit removes four example blueprints; `ml-slurm`,
+    `hpc-slurm-ubuntu2204`, `tutorial-starccm-slurm`, and
+    `a3mega-slurm-gcsfuse-lssd`. The `a3mega-slurm-gcsfuse-lssd` blueprint has
+    been merged into the
+    [`a3mega-slurm-blueprint.yaml` file](https://github.com/GoogleCloudPlatform/cluster-toolkit/blob/main/examples/machine-learning/a3-megagpu-8g/a3mega-slurm-blueprint.yaml).
+  + Debian 12 and Ubuntu 22.04 are no longer used as default images, except for
+    [A3 High](https://docs.cloud.google.com/cluster-toolkit/docs/deploy/slurm/create-a3-high-cluster), which
+    uses ACI Ubuntu 22.04.
+
+  For more information, see the
+  [ACI migration announcement for v1.110.0 on GitHub](https://github.com/GoogleCloudPlatform/cluster-toolkit/discussions/6806).
+* Removes the `schedmd-slurm-gcp-v6-nodeset-tpu` module for Cloud TPU v4 and
+  earlier (v2 through v4) on Slurm. Before you upgrade to v1.110.0 or later,
+  delete any Cloud TPU v4 or earlier VMs that use this module.
+* Aligns the `--build-context` flag for Crane to the `WORKDIR` directory.
+* Enforces public access prevention on Cloud Storage buckets that Cluster
+  Toolkit creates, including in the
+  [`cloud-storage-bucket` module](https://docs.cloud.google.com/cluster-toolkit/docs/modules/cloud-storage-bucket).
+* Sets the default value of the `release_channel` variable to `REGULAR` in the
+  [`gke-cluster` module](https://docs.cloud.google.com/cluster-toolkit/docs/modules/gke-cluster) for Google
+  Kubernetes Engine (GKE).
+* Routes eligible
+  [static compute nodes](https://docs.cloud.google.com/cluster-toolkit/docs/slurm/manage-static-nodes) in
+  Slurm to managed instance groups (MIGs) when the `provisioning_engine`
+  variable in the
+  [`schedmd-slurm-gcp-v6-nodeset` module](https://docs.cloud.google.com/cluster-toolkit/docs/modules/slurm-nodeset)
+  is set to `AUTO` (the default). To opt out, set `provisioning_engine` to
+  `BULK_INSERT` in the module's `settings` block in your blueprint.
+
+### Feature
+
+Cluster Toolkit v1.110.0 is available. This release adds opt-in support to
+export deployments to [Cluster Director](https://docs.cloud.google.com/cluster-director/docs/overview) and
+adds support for best-effort provisioning in the
+[`gke-node-pool` module](https://docs.cloud.google.com/cluster-toolkit/docs/modules/gke-node-pool).
+
+This release also updates the
+[`kubectl-apply` module](https://docs.cloud.google.com/cluster-toolkit/docs/modules/kubectl-apply) to support
+custom Helm values for Kueue through the `kueue.helm_values_path` variable and
+optional installation of `k8s-aibom`, which is disabled by default. The
+[Managed Lustre](https://docs.cloud.google.com/cluster-toolkit/docs/modules/managed-lustre-instance) client
+also supports Rocky Linux 9 and Ubuntu 24.04.
+
+This release improves how the
+[`gcluster job submit` command](https://docs.cloud.google.com/cluster-toolkit/docs/reference/gcluster-job-submit)
+handles `kubeconfig` contexts and prevents telemetry calls from the CLI in
+air-gapped environments. You can also dynamically provision Cloud TPU slices on
+Kubernetes and push container images to Open Container Initiative (OCI)
+registries outside of Artifact Registry. The command lets you submit jobs
+without Kueue, use `nfs://` mounts, set the `subPath` field for
+PersistentVolumeClaims (PVCs), and request fractional resources with the
+`--cpu` and `--memory` flags. Preflight checks validate the head node pool for
+[Pathways workloads](https://docs.cloud.google.com/cluster-toolkit/docs/deploy/gke/run-workloads-pathways)
+and expose unschedulable Pod events.
+
+This update also emits machine-readable input constraints in JSON and YAML
+output from the
+[`gcluster explain` command](https://docs.cloud.google.com/cluster-toolkit/docs/reference/gcluster-explain).
+Cluster Toolkit also keeps the `ghpc_creator` label stable when you re-render a
+deployment. This stability prevents unintended replacement of immutable
+resources, such as Slurm instance templates, during the
+[`gcluster create -w`](https://docs.cloud.google.com/cluster-toolkit/docs/reference/gcluster-create) and
+[`gcluster deploy`](https://docs.cloud.google.com/cluster-toolkit/docs/reference/gcluster-deploy) commands.
+
+For more information, see the [v1.110.0 release announcement on
+GitHub](https://github.com/GoogleCloudPlatform/cluster-toolkit/discussions/6800).
+
+---
+## 2026-11-16
+
+### Breaking
+
+Cluster Toolkit v1.109.0 disables the `hostNetwork` setting on Cloud TPU
+workloads and [Pathways
+workloads](https://docs.cloud.google.com/cluster-toolkit/docs/deploy/gke/run-workloads-pathways) when you
+pass the `--service-account` flag to the `gcluster job submit` command.
+
+### Feature
+
+Cluster Toolkit v1.109.0 is available. This release introduces browser-based
+noVNC desktops for
+[Slurm clusters](https://docs.cloud.google.com/cluster-toolkit/docs/quickstarts/slurm-cluster) and adds
+blueprint support for [A5X bare metal
+instances](https://docs.cloud.google.com/compute/docs/instances/bare-metal-instances#a5x-metal) on Google
+Kubernetes Engine (GKE).
+
+This release also adds sidecar containers for the ML Diagnostics collector,
+flags for telemetry ports, and the `--pathways-run-sps-workload` flag to the
+[`gcluster job submit`
+command](https://docs.cloud.google.com/cluster-toolkit/docs/reference/gcluster-job-submit). The
+`gcluster job submit` command also automatically discovers
+`kubernetes.io/dockerconfigjson` secrets in the target namespace to pull
+container images.
+
+This release lets you use custom service accounts with Compute Engine instance
+templates in the [`batch-job-template`
+module](https://docs.cloud.google.com/cluster-toolkit/docs/modules/batch-job-template), and validates
+partition names for Slurm in the `job_submit.lua` script to help prevent command
+injection.
+
+For more information, see the [v1.109.0 release announcement on
+GitHub](https://github.com/GoogleCloudPlatform/cluster-toolkit/discussions/6696).
+
+---
 ## 2026-10-13
 
 ### Feature

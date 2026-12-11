@@ -1,5 +1,28 @@
 # App Engine flexible environment Java
 
+## 2026-11-20
+
+### Security
+
+The following runtime language contains important security updates:
+
+* [Java 17 and later](https://docs.cloud.google.com/appengine/docs/flexible/lifecycle/support-schedule#java): `17.0.21.1+2`, `21.0.13.1+2`, `25.0.5.1+2`
+
+Take immediate action by rebuilding and redeploying your applications to pick up
+the patched Java runtime, and then remove any temporary `JDK_JAVA_OPTIONS`
+mitigation flags.
+
+For more information, see security bulletin
+[GCP-2026-082](https://docs.cloud.google.com/support/bulletins#gcp-2026-082).
+
+---
+## 2026-11-11
+
+### Feature
+
+The App Engine Migration hub lets you check compatibility and migrate services in the App Engine flexible environment to Cloud Run. For more information, see [Deploy an App Engine app in the flexible environment to Cloud Run](https://docs.cloud.google.com/appengine/migration-center/run/migrate-app-engine-flexible-to-run) ([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+---
 ## 2026-10-24
 
 ### Security

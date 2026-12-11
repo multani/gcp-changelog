@@ -1,6 +1,46 @@
 {
   "name": "Cloud SQL for MySQL",
   "entries": {
+    "2026-12-04": [
+      {
+        "kind": "Feature",
+        "content": "You can now migrate your external MySQL 8.4 databases into Cloud SQL for MySQL\nby using Percona XtraBackup physical files.\n\nFor more information, see [Migrate to Cloud SQL from an XtraBackup physical file](https://docs.cloud.google.com/sql/docs/mysql/migrate-xtrabackup-physical-file).",
+        "summary": null
+      }
+    ],
+    "2026-12-01": [
+      {
+        "kind": "Change",
+        "content": "Cloud SQL for MySQL 9.7.2 is upgraded to MySQL 9.7.4. For more information, see\nthe [MySQL 9.7.4 Release Notes](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-7-4.html)\nand [Cloud SQL database versions](https://docs.cloud.google.com/sql/docs/mysql/db-versions).",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Cloud SQL for MySQL 8.4.11 is upgraded to MySQL 8.4.13. For more information,\nsee the [MySQL 8.4.13 Release Notes](https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13.html)\nand [Cloud SQL database versions](https://docs.cloud.google.com/sql/docs/mysql/db-versions).",
+        "summary": null
+      }
+    ],
+    "2026-11-17": [
+      {
+        "kind": "Feature",
+        "content": "Blue-green deployments for Cloud SQL for MySQL are\n[generally available](https://cloud.google.com/products#product-launch-stages).\n\nBlue-green deployments let you update databases—such as performing major\nversion upgrades from MySQL 8.0 to 8.4 and staging hardware or configuration\nmodifications in a green staging environment—while minimizing downtime.\nYou can create and manage blue-green deployments using the Google Cloud console,\nthe gcloud CLI, the Cloud SQL Admin API, or Terraform.\n\nFor more information, see [About blue-green deployments in\nCloud SQL](https://docs.cloud.google.com/sql/docs/mysql/about-blue-green-deployments).",
+        "summary": null
+      }
+    ],
+    "2026-11-16": [
+      {
+        "kind": "Feature",
+        "content": "When you enable the [Knowledge Catalog (formerly Dataplex Universal Catalog)](https://docs.cloud.google.com/sql/docs/mysql/dataplex-catalog-integration)\nintegration on an eligible Cloud SQL for MySQL instance created before April 18,\n2026 where the integration is currently turned off, the instance now syncs schema\nand metadata updates to Knowledge Catalog in near real-time instead of once a day.\nInstances created on or after April 18, 2026 have near real-time sync enabled by\ndefault.\n\nThis feature is available for instances running MySQL version 8.0 or later on the\n[new network architecture](https://docs.cloud.google.com/sql/docs/mysql/upgrade-cloud-sql-instance-new-network-architecture#overview).\nIf Knowledge Catalog integration is already enabled on the instance with\nonce a day updates, you can [deactivate](https://docs.cloud.google.com/sql/docs/mysql/dataplex-catalog-integration#deactivate-dataplex-catalog)\nand re-enable the integration to switch to near real-time updates.\n\nFor more information, see\n[Enable the integration of Knowledge Catalog on an existing Cloud SQL instance](https://docs.cloud.google.com/sql/docs/mysql/dataplex-catalog-integration#enable-dataplex-catalog).",
+        "summary": null
+      }
+    ],
+    "2026-11-09": [
+      {
+        "kind": "Feature",
+        "content": "The [C4D machine series](https://docs.cloud.google.com/sql/docs/mysql/machine-series-overview#c4d) is\navailable for Cloud SQL for MySQL Enterprise Plus instances in the following\nregions:\n\n* `africa-south1` — Johannesburg\n* `asia-northeast1` — Tokyo\n* `europe-west1` — Belgium\n* `europe-west2` — London\n* `europe-west3` — Frankfurt\n* `europe-west4` — Netherlands\n* `europe-west9` — Paris\n* `us-east1` — South Carolina\n* `us-east4` — Northern Virginia\n\nThe C4D machine series provides the following benefits:\n\n* Runs on 5th Generation AMD EPYC processors (Turin) and Google Titanium.\n* Uses Hyperdisk Balanced storage with customizable IOPS and throughput.\n* Delivers consistent, predictable high performance for demanding workloads.",
+        "summary": null
+      }
+    ],
     "2026-10-30": [
       {
         "kind": "Announcement",

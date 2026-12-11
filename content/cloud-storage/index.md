@@ -1,5 +1,16 @@
 # Cloud Storage
 
+## 2026-11-20
+
+### Feature
+
+In buckets with hierarchical namespace enabled, you can now use the JSON API
+[`folders.deleteRecursive`](https://docs.cloud.google.com/storage/docs/json_api/v1/folders/deleteRecursive)
+method to delete a non-empty folder and all its contents in a single
+long-running operation. For more information, see
+[Delete a folder](https://docs.cloud.google.com/storage/docs/folders-overview#delete).
+
+---
 ## 2026-11-04
 
 ### Feature

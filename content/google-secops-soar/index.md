@@ -1,5 +1,62 @@
 # Google SecOps SOAR
 
+## 2026-11-24
+
+### Deprecated
+
+**These SOAR Release Notes are now deprecated. For future updates on new features, changes, and announcements, see [Google SecOps Release Notes](https://docs.cloud.google.com/chronicle/docs/secops/release-notes).**
+
+---
+## 2026-11-15
+
+### Announcement
+
+Release 6.3.107 is being rolled out to the first phase of regions as listed
+[here](https://docs.cloud.google.com/chronicle/docs/soar/overview-and-introduction/soar-gradual-release).
+
+This release contains internal and customer bug fixes.
+
+### Feature
+
+**Publisher Agent Version 2.7.2**
+
+Publisher Agent Version 2.7.2 is now available.
+
+This release includes the following updates and fixes for the Publisher and remote agent:
+
+* **Alert lazy loading for remote actions:** Remote action tasks now support loading case data on demand from the server when alert lazy loading is enabled, reducing task payload sizes.
+* **Integration dependency installation fix:** Fixed an issue where installing integrations with multiple interdependent dependency files could fail before all packages finished installing.
+* **Remote agent deletion fix:** Fixed directory permissions when running the self-destruction script during remote agent deletion.
+* **Publisher stability and security updates:** Improved Publisher resilience and addressed security vulnerabilities.
+
+---
+## 2026-11-14
+
+### Announcement
+
+[Release 6.3.106](https://docs.cloud.google.com/chronicle/docs/soar/release-notes#November_08_2026) is now
+available for all regions.
+
+---
+## 2026-11-08
+
+### Announcement
+
+Release 6.3.106 is being rolled out to the first phase of regions as listed
+[here](https://docs.cloud.google.com/chronicle/docs/soar/overview-and-introduction/soar-gradual-release).
+
+### Feature
+
+**Case activity tagging**
+
+You can now use custom tags for individual activities, comments, tasks, and
+actions on the Case Wall, and filter the wall view by those tags. This allows
+you to categorize specific observations and filter the timeline to view only the
+entries relevant to your investigation or team.
+
+For more information, see [Add a tag to a Case Wall activity](https://docs.cloud.google.com/chronicle/docs/soar/investigate/working-with-cases/define-tags-in-cases-admin#add-activity-tag).
+
+---
 ## 2026-11-01
 
 ### Announcement

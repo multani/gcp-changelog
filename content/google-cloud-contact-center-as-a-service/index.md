@@ -1,5 +1,296 @@
 # Google Cloud Contact Center as a Service
 
+## 2026-12-07
+
+### Announcement
+
+**Google Cloud CCaaS 6.40**
+
+We've released version 6.40 of Google Cloud CCaaS.
+
+The timing of the update to your instance depends on the deployment schedule
+that you have chosen. For more information, see [Deployment
+schedules](https://docs.cloud.google.com/contact-center/ccai-platform/docs/deployment-schedules).
+
+### Fixed
+
+This release addresses the following issues:
+
+* Fixed an issue where reading a voicemail from **Voicemail History** while a
+  mandatory call disposition was pending caused the agent to become stuck in
+  an **In-call** status and hid the disposition form.
+* Fixed an issue where recovered outbound calls transferred into auto-answer
+  queues incorrectly required manual pickup.
+* Fixed an issue where auto-answered chats were reported and counted twice in
+  agent activity reports.
+* Fixed an issue where messages from supervisors or previous agents, as well
+  as agent-sent forms on SMS, WhatsApp, and Apple Messages for Business
+  channels, were incorrectly credited to the assigned agent's statistics.
+* Fixed an issue where voice call transfers to a queue with the **Keep
+  Waiting** setting left callers stranded if the assigned agent didn't
+  connect.
+* Fixed an issue where calls linked to a queue contact didn't load on the
+  agent desktop, resulting in a 400 error and a continuous requeue loop.
+* Fixed an issue where HubSpot call recording links expired and became
+  unavailable after 24 hours.
+* Fixed an issue where the Alvaria integration basic WFM session data report
+  didn't capture average contact time and average after-contact work time for
+  queues using skills-based routing. As a result, exported reports for
+  skills-only queues can show new datagroup rows and changed NCH counts.
+* Applied general security updates.
+* Fixed an issue where the agent desktop incorrectly displayed a timeout error
+  and a spinning icon during hold or resume actions, even when the carrier had
+  successfully confirmed the state change.
+* Fixed an issue where force-ended chats were missing from reporting metrics
+  and handle-duration records.
+* Fixed an issue where agents using the agent desktop in Citrix alongside a
+  local call adapter were unexpectedly signed out because inactivity timers
+  didn't sync across separate sessions.
+* Fixed an issue where skills-based queues incorrectly reported no available
+  agents during transfers when all matched agents were busy or in auxiliary
+  statuses.
+* Fixed an issue where SIP callers from outside North America who called a
+  non-North American number were stored with a US country code, which caused
+  callbacks to them to fail.
+* Fixed an issue where calls waiting in a skills-based cascade group were
+  skipped when an agent transitioned from wrap-up to available on a mixed
+  team-based and skills-based queue.
+
+---
+## 2026-11-27
+
+### Announcement
+
+**Google Cloud CCaaS 6.38**
+
+We've released version 6.38 of Google Cloud CCaaS.
+
+The timing of the update to your instance depends on the deployment schedule
+that you have chosen. For more information, see [Deployment
+schedules](https://docs.cloud.google.com/contact-center/ccai-platform/docs/deployment-schedules).
+
+### Fixed
+
+This release addresses the following issues:
+
+* Fixed an issue where agents became stuck in an assigned chat state without
+  the ability to send or receive messages following a rapid reactivation of an
+  inactivity-dismissed session.
+* Fixed an issue where high call volumes in queues with no available agents
+  caused system instability and dropped calls.
+* Fixed an issue where high volumes of instance-wide queue updates caused
+  excessive network traffic and connection saturation in the agent desktop.
+* Fixed an issue where long-duration voice calls stopped transcribing for
+  silent participants after 60 minutes due to connection timeouts.
+* Fixed an issue where transferring a call to a queue with automatic
+  redirection to a virtual agent-only target incorrectly routed the caller to
+  a human-agent queue.
+* Fixed an issue where agents incorrectly received calls from team-based
+  queues if they possessed skills previously associated with those queues.
+* Fixed an issue where skills-based cascade queues failed with an error when
+  one level of the cascade had no active skill requirement while another level
+  did.
+* Fixed an issue where inbound IVR callers couldn't hear or speak with
+  external parties after being deflected to a phone number by agent-level
+  overcapacity settings following a transfer.
+* Fixed an issue where pre-queue virtual agent call recordings weren't
+  exported for overcapacity callbacks that waited more than 10 minutes in the
+  queue and disconnected before the end-user joined the conference.
+* Fixed an issue where supervisors with team-restricted permissions couldn't
+  view ongoing chats handled by virtual agents.
+* Fixed an issue where voice calls were unexpectedly disconnected with an
+  application error message during queuing.
+* Fixed an issue where switching back to a call in wrap-up placed a new
+  dialing call on call waiting and disconnected it.
+* Fixed an issue where the **Barge** action appeared on virtual agent-handled
+  chats in **Ongoing Chats** and chat details and failed when selected.
+* Fixed an issue where agents encountered an error when placing outbound
+  calls.
+* Fixed an issue where inbound SIP calls canceled before they were answered
+  were incorrectly categorized as end-user abandons instead of
+  platform-unanswered events.
+* Fixed an issue where virtual agent direct transfers to an agent extension
+  skipped the agent's overcapacity deflection settings when the **Enable call
+  transfers to all logged in agents** company setting was enabled.
+* Fixed an issue in the chat adapter where clicking **Try again** after a
+  canceled queue transfer briefly showed the queue list before replacing it
+  with "No available queues".
+* Fixed an issue where supervisor barge on a WhatsApp chat displayed
+  "undefined barged into a chat" instead of the supervisor's name.
+* Fixed an issue where an authentication error while loading the CCaaS portal
+  signed the user out without redirecting to the sign-in page.
+
+---
+## 2026-11-25
+
+### Announcement
+
+**Advanced reporting is available in all regions**
+
+[Advanced reporting
+dashboards](https://docs.cloud.google.com/contact-center/ccai-platform/docs/dashboards-overview) are now
+available in all Google Cloud CCaaS regions. For a full list of supported
+regions, see [Google Cloud
+regions](https://docs.cloud.google.com/contact-center/ccai-platform/docs/localities#regions).
+
+---
+## 2026-11-24
+
+### Announcement
+
+**Google Cloud CCaaS 6.36**
+
+We've released version 6.36 of Google Cloud CCaaS.
+
+The timing of the update to your instance depends on the deployment schedule
+that you have chosen. For more information, see [Deployment
+schedules](https://docs.cloud.google.com/contact-center/ccai-platform/docs/deployment-schedules).
+
+### Fixed
+
+This release addresses the following issues:
+
+* Fixed an issue where mobile app chats remained stuck in an **Ongoing**
+  status indefinitely if a system failover occurred at the moment the chat was
+  scheduled to time out.
+* Fixed an issue where outbound media attachments incorrectly remained in a
+  pending upload state even after a CRM upload failure.
+* Fixed an issue where voicemails were incorrectly attributed to the target
+  agent instead of the destination queue during nested overcapacity
+  deflections.
+* Fixed an issue where advanced call scheduling accepted bookings after a slot
+  reached its static capacity, particularly for requests made seconds before
+  the slot started.
+* Fixed an issue where agent-set availability hours were ignored during
+  virtual agent escalations and agent-to-agent transfers, causing calls to be
+  routed to agents outside of their scheduled hours.
+* Fixed an issue where virtual agent call connection timestamps and handle
+  durations were inaccurately reported.
+* Fixed an issue where agents couldn't transfer active SMS chats to other SMS
+  queues despite the queues appearing as available targets.
+* Fixed an issue where reported queue durations for transferred calls were
+  inaccurate because the wait time was reset after each in-queue announcement.
+* Fixed an issue where IVR virtual agent escalations became stuck in a
+  connected state if the redirection request timed out.
+* Fixed an issue where timeouts during agent availability checks caused newer
+  calls to bypass wait limits and jump ahead of older calls in the queue.
+* Fixed an issue where callers became stuck in the primary queue for an
+  extended period when in-queue announcements were enabled.
+* Fixed an issue where callers experienced a request timeout when hanging up
+  during a virtual agent escalation failure or during high server load.
+* Fixed an issue where virtual agent callback calls were incorrectly recorded
+  as system errors when a customer hung up before being transferred to a
+  human-agent queue.
+* Fixed an issue where DTMF digits weren't sent when the browser's
+  `localStorage` was full, causing silent failures during IVR navigation.
+* Fixed an issue where the call adapter displayed English text for the
+  self-participant suffix and call type values when the language was set to
+  French (Canada).
+* Fixed an issue where custom external storage path templates and filename
+  conventions weren't applied to session-summary exports.
+* Fixed an issue where per-agent and per-team greetings were incorrectly
+  included in global audible settings lookups.
+* Fixed an issue where smart disposition didn't return suggestions due to the
+  retirement of the underlying Vertex AI model.
+* Fixed an issue where callers were disconnected from post-session surveys
+  following a media stream error in the preceding virtual agent session.
+* Fixed an issue where agent transfers into queues configured with both
+  automatic redirection and agent priority overrides triggered unnecessary
+  outbound API calls.
+* Fixed an issue where callers were disconnected when an agent transferred
+  them to a parent queue that used automatic redirection to another queue.
+* Fixed an issue where returning SDK users weren't correctly identified in
+  Salesforce, leading to the creation of duplicate contact records.
+* Fixed an issue where auto-answered voice calls remained held in a cascade
+  group after the group timer had expired.
+* Fixed an issue where inbound Telnyx calls canceled by the caller before they
+  were answered were incorrectly recorded and displayed as **Agent canceled**
+  instead of end-user abandons.
+* Fixed an issue where high volumes of audible message lookups caused
+  performance delays when accessing call settings, after-hours messages, and
+  CCaaS portal listings.
+* Fixed an issue where agent adapters unnecessarily reloaded custom ringtones
+  after any instance setting change, causing platform instability and
+  connection failures during high-traffic periods.
+* Fixed an issue where simultaneous ringtone requests from multiple agent
+  windows led to significant performance degradation.
+* Fixed an issue where the inactive chat dismissal timer didn't reset after a
+  task virtual agent session ended or was canceled.
+* Fixed an issue where agents remained in a stuck reservation state and
+  stopped receiving new calls if a call was diverted for an announcement at
+  the exact moment of assignment.
+* Fixed an issue where missing display times or photo counts in pre-session
+  **SmartActions** caused all **SmartActions** reporting data for an agent's
+  chat session to be omitted.
+* Fixed an issue where administrators couldn't delete cascade groups from
+  queues, resulting in an "Internal server error" and the group reappearing
+  after a page refresh.
+* Fixed an issue where virtual agent conversations ended with a technical
+  error message due to undetected media stream disconnects.
+* Fixed an issue where virtual agent sessions terminated unexpectedly
+  mid-conversation, causing callers to be incorrectly routed to a default
+  entry queue.
+* Fixed an issue where saving custom agent desktop panels caused system
+  instability and connection timeouts for all active users.
+* Fixed an issue where the chat widget didn't launch for users with certain
+  Japanese characters in their names.
+
+---
+## 2026-11-19
+
+### Announcement
+
+**Google Cloud CCaaS 6.33**
+
+We've released version 6.33 of Google Cloud CCaaS.
+
+The timing of the update to your instance depends on the deployment schedule
+that you have chosen. For more information, see [Deployment
+schedules](https://docs.cloud.google.com/contact-center/ccai-platform/docs/deployment-schedules).
+
+### Fixed
+
+This release addresses the following issues:
+
+* Fixed an issue where numbers on the inbound blocklist weren't blocked when
+  calling a direct line.
+* Fixed an issue where Telnyx calls became stuck in a queue indefinitely if a
+  hang-up notification was lost during high-load periods.
+* Fixed an issue where callback calls that were abandoned while waiting in a
+  queue were incorrectly recorded as system failures instead of end-user
+  hang-ups, and didn't maintain their first-in, first-out priority order when
+  transitioning between queue groups.
+* Fixed an issue where the call adapter incorrectly redialed a call
+  immediately after hang-up, causing the participant status to fail and the
+  mandatory disposition panel to close prematurely.
+* Fixed an issue where auto-answer calls entered an infinite re-offer loop to
+  the same agent if a connection timeout occurred, preventing over-capacity
+  deflection from triggering.
+* Fixed an issue where scheduled callback redials were placed after their
+  maximum deferral deadline, causing calls to reach customers later than
+  promised.
+* Fixed an issue where an agent's next status prematurely cleared and didn't
+  appear in **Agent Monitoring** if a voice call's wrap-up ended while they
+  still had active chats.
+* Fixed an issue where the logout confirmation dialog on the **Agents** page
+  appeared in English when the CCaaS portal language was set to French
+  Canadian (`fr_CA`).
+* Fixed an issue where virtual-agent-to-virtual-agent chat transfers failed if
+  the transfer turn also ended the conversation.
+* Fixed an issue in the **Agents** view where the team filter incorrectly
+  displayed agents from unrelated teams due to stale data records.
+* Fixed an issue where the `{ACCOUNT_ID}` placeholder resolved to an empty
+  string during virtual agent chats, causing CRM API request failures.
+* Fixed an issue where large, unbounded date range queries on the Manager API
+  `calls` endpoint caused request timeouts. Requests to this endpoint now
+  require a bounded date range.
+* Fixed an issue where loading holiday settings or ending a call in the agent
+  desktop caused significant system slowness due to inefficient database
+  lookups.
+* Fixed an issue where retrieving agent call history caused significant
+  performance delays and system instability.
+
+---
 ## 2026-11-04
 
 ### Announcement

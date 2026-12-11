@@ -1,6 +1,34 @@
 {
   "name": "Vertex AI Search",
   "entries": {
+    "2026-12-08": [
+      {
+        "kind": "Feature",
+        "content": "**Agent Search: One-way synonyms serving controls**\n\nYou can configure one-way synonyms serving controls for search apps by using\nthe Discovery Engine API. A one-way synonyms control expands queries for\nspecified terms with synonyms in only one direction. It doesn't expand queries\nfor the synonyms with the original terms.\n\nFor more information, see [Create and attach one-way synonyms serving\ncontrols](https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-serving-controls#oneway-synonyms).\nThis feature is generally available (GA).",
+        "summary": null
+      }
+    ],
+    "2026-12-07": [
+      {
+        "kind": "Feature",
+        "content": "**Agent Search: Enhance queries with Google Knowledge Graph (Preview)**\n\nA custom search app can now use Google's Knowledge Graph to enrich a\nuser's search query so that Agent Search returns related documents from\nyour data store, even when the user searches for a movie or television\nshow that your data store doesn't contain. For example, a video\nstreaming data store that doesn't contain the movie *Inception* can\nstill return related films like *Interstellar* and *The Prestige* for a\nsearch on `inception`. Query knowledge enhancement is available for\ncustom search apps with structured data stores.\n\nFor more information, see [Enhance queries with Google Knowledge\nGraph](https://docs.cloud.google.com/generative-ai-app-builder/docs/enhance-queries-with-knowledge-graph).",
+        "summary": null
+      }
+    ],
+    "2026-11-24": [
+      {
+        "kind": "Deprecated",
+        "content": "**Agent Search: Stream answers using agentic retrieval is deprecated**\n\nStream answers using agentic retrieval (GA with allowlist) is deprecated and\nwon't be available after January 31, 2027.\n\nTo generate streamed answers, use the [streaming answer\nmethod](https://docs.cloud.google.com/generative-ai-app-builder/docs/stream-answer) without agentic\nretrieval.\n\nFor more information, see [Stream answers using agentic\nretrieval](https://docs.cloud.google.com/generative-ai-app-builder/docs/agentic-retrieval-stream-answer).",
+        "summary": null
+      }
+    ],
+    "2026-11-10": [
+      {
+        "kind": "Feature",
+        "content": "**Agent Search: Search-as-you-type for custom search apps (Preview)**\n\nYou can configure schema fields to support search-as-you-type in custom search\napps. Search-as-you-type returns a refreshed set of ranked documents on every\nkeystroke before a user finishes typing a full query. Unlike autocomplete,\nwhich suggests query strings, search-as-you-type returns matching documents so\nthat users can browse an updating result list and find the right result\nmid-query.\n\nThis feature is in Public Preview. For more information, see [Configure field\nsettings](https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-field-settings).",
+        "summary": null
+      }
+    ],
     "2026-10-16": [
       {
         "kind": "Change",

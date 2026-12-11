@@ -1,5 +1,27 @@
 # Firestore with MongoDB compatibility
 
+## 2026-12-09
+
+### Feature
+
+You can search for and manage your Firestore resources by using
+Knowledge Catalog. This feature is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)). For more
+information, see [View Knowledge Catalog
+insights](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/knowledge-catalog).
+
+---
+## 2026-11-09
+
+### Feature
+
+Firestore with MongoDB compatibility offers conversational analytics, which lets you query
+operational data using natural language. This feature is powered by the
+[Conversational Analytics API](https://docs.cloud.google.com/gemini/data-agents/conversational-analytics-api/overview).
+This feature is in [Preview](https://cloud.google.com/products#product-launch-stages).
+For more information, see [Conversational analytics for Firestore with MongoDB compatibility](https://docs.cloud.google.com/gemini/data-agents/conversational-analytics/firestore-mongodb-compatibility).
+
+---
 ## 2026-10-19
 
 ### Feature

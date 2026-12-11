@@ -2,9 +2,94 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Cloud Monitoring</title>
   <subtitle>Changelog for Google Cloud product: Cloud Monitoring</subtitle>
-  <updated>2026-10-23T00:00:00+00:00</updated>
+  <updated>2026-12-07T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:cloud-monitoring</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/cloud-monitoring/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-monitoring:2026-12-07:feature:0</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Google Cloud Observability documentation includes guidance for centralizing
+storage, access governance, and cross-project queries for your log, metric,
+and trace data.</p>
+<p>For more information, see the following guides:</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/best-practices-centralized-observability">Centralized observability best practices</a></li>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/centralize-log-data">Centralize log data</a></li>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/centralize-metric-data">Centralize metric data</a></li>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/centralize-trace-data">Centralize trace data</a></li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-monitoring:2026-12-04:feature:0</id>
+    <published>2026-12-04T00:00:00+00:00</published>
+    <updated>2026-12-04T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Cloud Monitoring automatically synchronizes a management project's metrics scope
+with its member projects, provided quota is available.
+This feature is in <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.
+For more information, see
+<a href="https://docs.cloud.google.com/monitoring/settings/metrics-scope-for-management-projects">Metrics scopes for management projects</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-monitoring:2026-11-17:change:0</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Ops Agent version 2.72.0 changed the processing of all supported logging
+pipelines from the Logging Agent service to the Metric Agent service.
+When you upgrade from an earlier version of the Ops Agent to version 2.72.0
+or later, you will see duplicated logs for a period, because each service
+maintains its own record of the logs it has processed. This is expected.
+If the duplicated logs are causing problems, then you can temporarily
+reconfigure the agent to continue using the Logging Agent service.
+For more information, see
+<a href="https://docs.cloud.google.com/monitoring/agent/ops-agent/troubleshoot-run-ingest#upgraded-logging">Upgraded logging pipelines</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-monitoring:2026-11-12:feature:0</id>
+    <published>2026-11-12T00:00:00+00:00</published>
+    <updated>2026-11-12T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Creating SQL-based alerting policies to monitor your Observability Analytics
+query results in Cloud Monitoring is
+<a href="https://docs.cloud.google.com/products#product-launch-stages">generally available (GA)</a>. You can create
+SQL-based alerting policies by using the Google Cloud console or the
+Cloud Monitoring API.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/logging/docs/analyze/sql-in-alerting">Cloud Logging: Monitor your SQL query results with an alerting
+policy</a> and
+<a href="https://docs.cloud.google.com/trace/docs/sql-in-alerting">Cloud Trace: Monitor your SQL query results with an alerting
+policy</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-monitoring:2026-11-10:feature:0</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>VM Extension Manager extension policies for the Ops Agent
+are now available at the folder and organization levels in
+<a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.
+Extension policies provide zonal and global Ops Agent installation,
+version upgrades, and configuration management. For more information, see
+<a href="https://docs.cloud.google.com/monitoring/agent/ops-agent/agent-vmem-policies">VM Extension Manager policies for the
+Ops Agent</a>.</p>
+<p>In addition, new read-only APIs are available in
+<a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a> for querying the details and
+status of installed VM extensions. For more information, see
+<a href="https://docs.cloud.google.com/monitoring/agent/ops-agent/view-agent-vmem-extension-state">View extension details and status</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

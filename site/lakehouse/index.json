@@ -1,0 +1,33 @@
+{
+  "name": "Lakehouse",
+  "entries": {
+    "2026-12-10": [
+      {
+        "kind": "Feature",
+        "content": "Apache Iceberg V3 tables managed by the Lakehouse runtime catalog support the\nbuilt-in `GEOGRAPHY` data type\n([Preview](https://cloud.google.com/products#product-launch-stages)).\n\nYou can create, insert, query, update, delete, and evolve schemas for Iceberg V3\ntables with `GEOGRAPHY` columns with full read and write interoperability across\nBigQuery and open source engines like Apache Spark. For more\ninformation, see\n[Use the geography data type in Iceberg V3 tables](https://docs.cloud.google.com/lakehouse/docs/use-iceberg-v3-geography-datatype).",
+        "summary": null
+      }
+    ],
+    "2026-12-02": [
+      {
+        "kind": "Feature",
+        "content": "You can view the data products that a Delta Sharing connection catalog has\npublished to SAP Business Data Cloud (BDC), and unpublish them, in the Google\nCloud console or with the `gcloud biglake data-product-sharing unpublish`\ncommand. Unpublishing deletes the share in SAP BDC and revokes SAP BDC's access\nto the shared Apache Iceberg tables. This feature is\n[generally available](https://cloud.google.com/products#product-launch-stages)\n(GA).\n\nFor more information, see [View and unpublish data\nproducts](https://docs.cloud.google.com/lakehouse/docs/publish-data-to-sap-bdc#unpublish).",
+        "summary": null
+      }
+    ],
+    "2026-11-18": [
+      {
+        "kind": "Feature",
+        "content": "Lakehouse supports BigQuery [row-level security and column-level security with\ndynamic data masking](https://docs.cloud.google.com/lakehouse/docs/fine-grained-access-control) on Apache\nIceberg tables in the Lakehouse runtime catalog\n([GA](https://cloud.google.com/products#product-launch-stages)). You can\nrestrict which rows principals can see and mask sensitive column values by\nmanaging these policies with GoogleSQL DDL statements in BigQuery. On catalogs that use\ncredential vending mode, the Apache Iceberg REST catalog endpoint vends storage\ncredentials only to principals that have unmasked access to every protected\ncolumn and, if the table has row-level access policies, unfiltered row access.",
+        "summary": null
+      }
+    ],
+    "2026-11-16": [
+      {
+        "kind": "Feature",
+        "content": "You can create, manage, and query\n[Apache Iceberg views](https://docs.cloud.google.com/lakehouse/docs/manage-views) in the Lakehouse runtime\ncatalog from Iceberg-compatible open source engines such as Apache Spark and\nTrino through the Apache Iceberg REST catalog endpoint\n([Preview](https://cloud.google.com/products#product-launch-stages)). Iceberg\nviews are open, non-materialized logical tables defined by SQL that you can use\nto build modular SQL pipelines and expose curated projections over Apache\nIceberg tables.",
+        "summary": null
+      }
+    ]
+  }
+}

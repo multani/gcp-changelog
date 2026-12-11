@@ -329,6 +329,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          595 0 0  2026 12 08  <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../595-0-0--2026-12-08-/" class="dropdown-item">595.0.0 (2026-12-08)</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Access approval <b class="caret"></b>
                         </a>
 
@@ -1913,6 +1925,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Elastic on google cloud <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../elastic-on-google-cloud/" class="dropdown-item">Elastic on Google Cloud</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Error reporting <b class="caret"></b>
                         </a>
 
@@ -2340,6 +2364,18 @@
                             
   <li>
     <a href="../knowledge-catalog/" class="dropdown-item">Knowledge Catalog</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Lakehouse <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../lakehouse/" class="dropdown-item">Lakehouse</a>
   </li>
                         </ul>
                       </li>
@@ -3036,8 +3072,51 @@
 
 
 <h1 id="application-integration">Application Integration</h1>
-<h2 id="2026-10-28">2026-10-28</h2>
+<h2 id="2026-12-07">2026-12-07</h2>
+<h3 id="announcement">Announcement</h3>
+<p><strong>Template share, unshare, and use permissions require an editor role</strong></p>
+<p>Starting December 7, 2026, the following roles no longer include the
+<code>integrations.templates.share</code>, <code>integrations.templates.unshare</code>, and
+<code>integrations.templates.use</code> permissions:</p>
+<ul>
+<li>Viewer (<code>roles/viewer</code>)</li>
+<li>Reader (<code>roles/reader</code>)</li>
+<li>Integrations Viewer (<code>roles/integrations.viewer</code>)</li>
+<li>Support User (<code>roles/iam.supportUser</code>)</li>
+</ul>
+<p>Principals with only these roles receive a <code>PERMISSION_DENIED</code> error when
+performing these actions.</p>
+<p>To share or unshare a template, create an integration from a template, or
+import a template into an existing integration, you need a role that includes
+these permissions, such as Application Integration Editor
+(<code>roles/integrations.integrationEditor</code>), Application Integration Admin
+(<code>roles/integrations.integrationAdmin</code>), Integrations Admin
+(<code>roles/integrations.admin</code>), Editor (<code>roles/editor</code>), or Owner
+(<code>roles/owner</code>).</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/application-integration/docs/share-templates">Share templates</a>,
+<a href="https://docs.cloud.google.com/application-integration/docs/create-integration-from-templates">Create an integration from a template</a>,
+and
+<a href="https://docs.cloud.google.com/application-integration/docs/reference/rest/v1/projects.locations.templates/import"><code>projects.locations.templates.import</code></a>.</p>
+<hr />
+<h2 id="2026-11-18">2026-11-18</h2>
+<h3 id="change">Change</h3>
+<p><strong>Mask config variables in logs</strong></p>
+<p>You can now mask config variables in integration execution logs. To mask a
+config variable, select <strong>Mask the variable in logs</strong> when you create or edit
+it, and enable masking for the integration and the region.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/application-integration/docs/mask-sensitive-data-logs">Mask sensitive data in logs</a>.</p>
 <h3 id="security">Security</h3>
+<p>A Deserialization of Untrusted Data vulnerability was discovered
+in integration execution parameter handling in Application Integration
+versions prior to September 22, 2026.
+For more information, see the
+<a href="https://docs.cloud.google.com/application-integration/docs/security-bulletins#gcp-2026-083">GCP-2026-083</a>
+security bulletin.</p>
+<hr />
+<h2 id="2026-10-28">2026-10-28</h2>
+<h3 id="security_1">Security</h3>
 <p>A Deserialization of Untrusted Data vulnerability was discovered
 in the <code>SubWorkflow</code> task in Application Integration
 versions prior to September 11, 2026.
@@ -3057,7 +3136,7 @@ information, see
 and <a href="https://docs.cloud.google.com/application-integration/docs/build-integration-ai-agent">Build an integration with an AI agent</a>.</p>
 <hr />
 <h2 id="2026-10-14">2026-10-14</h2>
-<h3 id="security_1">Security</h3>
+<h3 id="security_2">Security</h3>
 <p>An Incorrect Authorization vulnerability in the <code>AuthConfig</code>
 validation and integration execution runtime in Application Integration
 versions prior to August 27, 2026.
@@ -3066,7 +3145,7 @@ For more information, see the
 security bulletin.</p>
 <hr />
 <h2 id="2026-10-12">2026-10-12</h2>
-<h3 id="announcement">Announcement</h3>
+<h3 id="announcement_1">Announcement</h3>
 <p>Starting October 15, 2026, Application Integration enforces security fixes for
 IAM, run-as service accounts, and <code>iam.serviceAccounts.actAs</code> checks, requiring
 the correct permissions for the test feature and any new integrations. For more
@@ -3076,19 +3155,19 @@ security bulletin and
 <a href="https://docs.cloud.google.com/application-integration/docs/prepare-for-authorization-changes">Prepare for upcoming authorization changes</a>.</p>
 <hr />
 <h2 id="2026-09-28">2026-09-28</h2>
-<h3 id="security_2">Security</h3>
+<h3 id="security_3">Security</h3>
 <p>A Confused Deputy vulnerability was discovered in the Email Task component in
 Application Integration versions prior to June 30, 2026.
 For more information, see the
 <a href="https://docs.cloud.google.com/application-integration/docs/security-bulletins#gcp-2026-066">GCP-2026-066</a>
 security bulletin.</p>
-<h3 id="security_3">Security</h3>
+<h3 id="security_4">Security</h3>
 <p>A Deserialization of Untrusted Data vulnerability was discovered in
 the JavaScript Task in Application Integration versions prior
 to June 28, 2026. For more information, see the
 <a href="https://docs.cloud.google.com/application-integration/docs/security-bulletins#gcp-2026-065">GCP-2026-065</a>
 security bulletin.</p>
-<h3 id="security_4">Security</h3>
+<h3 id="security_5">Security</h3>
 <p>An Incorrect Authorization vulnerability was discovered in the task
 configuration in Application Integration versions prior to June 17, 2026.
 For more information, see the
@@ -3096,18 +3175,18 @@ For more information, see the
 security bulletin.</p>
 <hr />
 <h2 id="2026-08-28">2026-08-28</h2>
-<h3 id="announcement_1">Announcement</h3>
+<h3 id="announcement_2">Announcement</h3>
 <p><strong>Upcoming authorization changes for integration runs</strong></p>
 <p>Application Integration is updating how identities are handled for integration runs. Every run will act as either the person who triggered it or a run-as service account that you configure, and running an integration will require permission to act as that service account. Integrations that run without a person, such as those started by a schedule or an event, will need an explicitly configured run-as service account.</p>
 <p>Action might be required before the change takes effect. For guidance on identifying affected integrations and updating them, see <a href="https://docs.cloud.google.com/application-integration/docs/prepare-for-authorization-changes">Prepare for upcoming authorization changes</a>.</p>
 <hr />
 <h2 id="2026-08-21">2026-08-21</h2>
-<h3 id="security_5">Security</h3>
+<h3 id="security_6">Security</h3>
 <p><strong>Missing authorization in QueryEngineTask (CVE-2026-12710)</strong></p>
 <p>A missing authorization vulnerability (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-12710">CVE-2026-12710</a>) in <code>QueryEngineTask</code> in <a href="https://docs.cloud.google.com/application-integration/docs">Application Integration</a> was patched on April 4, 2026, and no customer action is needed.</p>
 <hr />
 <h2 id="2026-06-25">2026-06-25</h2>
-<h3 id="security_6">Security</h3>
+<h3 id="security_7">Security</h3>
 <p><strong>Security bulletins page</strong></p>
 <p>See the new security bulletins page for Application Integration. Use it to stay informed about related security updates, vulnerabilities, and remediations. For more information, see <a href="https://docs.cloud.google.com/application-integration/docs/security-bulletins">Security bulletins</a>.</p>
 <hr />
@@ -3154,6 +3233,12 @@ security bulletin.</p>
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#application-integration">Application Integration</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-07" class="nav-link">2026-12-07</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-18" class="nav-link">2026-11-18</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-10-28" class="nav-link">2026-10-28</a>
           </li>

@@ -1,5 +1,21 @@
 # Cloud Key Management Service
 
+## 2026-11-18
+
+### Feature
+
+**Preview:** Cloud HSM for Google Workspace supports the following self-service
+operations by using the Workspace Key Access API:
+
+* Create or update endpoint configs
+* Create endpoints
+* Update an endpoint to use a different config
+* Disable and re-enable endpoints
+
+For more information about the Workspace Key Access API , see [Onboard to Cloud
+HSM for Google Workspace](https://docs.cloud.google.com/kms/docs/onboard-hsm-workspace).
+
+---
 ## 2026-09-23
 
 ### Feature

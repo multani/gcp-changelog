@@ -1,5 +1,12 @@
 # App Engine flexible environment .NET
 
+## 2026-11-11
+
+### Feature
+
+The App Engine Migration hub lets you check compatibility and migrate services in the App Engine flexible environment to Cloud Run. For more information, see [Deploy an App Engine app in the flexible environment to Cloud Run](https://docs.cloud.google.com/appengine/migration-center/run/migrate-app-engine-flexible-to-run) ([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+---
 ## 2026-10-24
 
 ### Security

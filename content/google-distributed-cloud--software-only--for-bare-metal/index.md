@@ -1,5 +1,165 @@
 # Google Distributed Cloud (software only) for bare metal
 
+## 2026-12-10
+
+### Announcement
+
+Google Distributed Cloud (software only) for bare metal 1.34.1200-gke.219 is now available for
+download. To upgrade, see [Upgrade clusters](how-to/upgrade).
+Google Distributed Cloud for bare metal
+1.34.1200-gke.219 runs on Kubernetes v1.34.13-gke.900.
+
+After a release, it takes approximately 7 to 14 days for the version to become
+available for installations or upgrades with the GKE On-Prem API clients: the
+Google Cloud console, the gcloud CLI, and Terraform.
+
+If you use a third-party storage vendor, check the listing of our
+previously-qualified [storage partners](https://docs.cloud.google.com/kubernetes-engine/enterprise/docs/resources/partner-storage).
+
+### Feature
+
+The following changes were added in 1.34.1200-gke.219:
+
+* Updated the `etcd-defrag`, `csi-snapshot-controller`, and
+  `localpv-provisioner` components in the `kube-system` namespace to set CPU
+  and memory requests and memory limits in all cluster profiles.
+
+### Fixed
+
+The following issues were fixed in 1.34.1200-gke.219:
+
+* Fixed vulnerabilities listed in [Vulnerability fixes](https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/bare-metal/docs/vulnerabilities).
+* Fixed an issue where removing a node from a cluster left behind its local
+  `PersistentVolume` resources instead of garbage collecting them. This fix
+  applies to Google Distributed Cloud for bare metal local `PersistentVolume` resources
+  created after upgrading to 1.34.1200-gke.219; existing orphaned
+  `PersistentVolume` resources must be deleted manually.
+* Fixed an issue where deleting a user cluster left an orphaned
+  `k8s-health-check-reader-binding-<cluster-namespace>` `ClusterRoleBinding` on
+  the admin cluster. Health check permissions now use a namespaced
+  `RoleBinding`, and legacy `ClusterRoleBinding` objects are automatically
+  cleaned up.
+* Fixed an issue where `bmctl nodeagent rotate-credentials` failed for clusters
+  in custom namespaces even when the `--namespace` flag was specified, and
+  added `--namespace` support to `bmctl nodeagent deploy`.
+
+---
+## 2026-11-16
+
+### Announcement
+
+Google Distributed Cloud (software only) for bare metal 1.36.300-gke.150 is now available for
+download. To upgrade, see [Upgrade clusters](how-to/upgrade).
+Google Distributed Cloud for bare metal
+1.36.300-gke.150 runs on Kubernetes v1.36.5-gke.700.
+
+After a release, it takes approximately 7 to 14 days for the version to become
+available for installations or upgrades with the GKE On-Prem API clients: the
+Google Cloud console, the gcloud CLI, and Terraform.
+
+If you use a third-party storage vendor, check the listing of our
+previously-qualified [storage partners](https://docs.cloud.google.com/kubernetes-engine/enterprise/docs/resources/partner-storage).
+
+### Feature
+
+The following changes were added in 1.36.300-gke.150:
+
+* Updated system components and container base images to remove the distrusted
+  eMudhra (emSign) and AAA Certificate Services root CAs and reject compromised
+  eMudhra intermediate CAs.
+
+### Fixed
+
+The following issues were fixed in 1.36.300-gke.150:
+
+* Fixed vulnerabilities listed in [Vulnerability fixes](https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/bare-metal/docs/vulnerabilities).
+* Fixed an issue where deleting a user cluster left an orphaned
+  `k8s-health-check-reader-binding-<cluster-namespace>` `ClusterRoleBinding` on
+  the admin cluster. Health check permissions now use a namespaced
+  `RoleBinding`, and legacy `ClusterRoleBinding` objects are automatically
+  cleaned up.
+* Fixed a race condition where `bmctl check cluster --snapshot` could fail with
+  a `panic: send on closed channel` error when taking Node Agent snapshots.
+* Fixed an issue where removing a node from a cluster left behind its local
+  `PersistentVolume` resources instead of garbage collecting them. This fix
+  applies to Google Distributed Cloud for bare metal local `PersistentVolume` resources
+  created after upgrading to 1.36.300-gke.150; existing orphaned
+  `PersistentVolume` resources must be deleted manually.
+* Improved `containerd` resilience against state corruption if a node reboots
+  while unpacking container images.
+* Fixed an issue where resetting or removing a control plane node could remove
+  the wrong `etcd` or `etcd-events` member if another control plane node's IP
+  address shared the same prefix (for example, `10.201.0.2` and `10.201.0.26`),
+  causing the affected node to become `NotReady` and stalling cluster upgrades.
+* Fixed an issue where the periodic configuration drift health check failed with
+  a `version not supported` error while a cluster upgrade or rollback was in
+  progress.
+* Fixed an issue where `audit-proxy` retried audit log exports indefinitely on
+  permanent errors, generating excessive audit logging traffic.
+* Fixed an issue where the Kubernetes preflight health check scanned all
+  namespaces in the admin cluster instead of the target cluster's namespace,
+  causing cluster upgrades to fail if an unrelated cluster had stale
+  reconciling resources.
+
+---
+## 2026-11-11
+
+### Announcement
+
+Google Distributed Cloud (software only) for bare metal 1.34.1100-gke.125 is now available for
+download. To upgrade, see [Upgrade clusters](how-to/upgrade).
+Google Distributed Cloud for bare metal
+1.34.1100-gke.125 runs on Kubernetes v1.34.12-gke.500.
+
+After a release, it takes approximately 7 to 14 days for the version to become
+available for installations or upgrades with the GKE On-Prem API clients: the
+Google Cloud console, the gcloud CLI, and Terraform.
+
+If you use a third-party storage vendor, check the listing of our
+previously-qualified [storage partners](https://docs.cloud.google.com/kubernetes-engine/enterprise/docs/resources/partner-storage).
+
+### Feature
+
+The following changes were added in 1.34.1100-gke.125:
+
+* Updated system components and container base images to remove the distrusted
+  eMudhra (emSign) and AAA Certificate Services root CAs and reject compromised
+  eMudhra intermediate CAs.
+
+### Fixed
+
+The following issues were fixed in 1.34.1100-gke.125:
+
+* Fixed vulnerabilities listed in [Vulnerability fixes](https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/bare-metal/docs/vulnerabilities).
+* Fixed an issue where deleting a user cluster left an orphaned
+  `k8s-health-check-reader-binding-<cluster-namespace>` `ClusterRoleBinding` on
+  the admin cluster. Health check permissions now use a namespaced
+  `RoleBinding`, and legacy `ClusterRoleBinding` objects are automatically
+  cleaned up.
+* Fixed a race condition where `bmctl check cluster --snapshot` could fail with
+  a `panic: send on closed channel` error when taking Node Agent snapshots.
+* Fixed an issue where removing a node from a cluster left behind its local
+  `PersistentVolume` resources instead of garbage collecting them. This fix
+  applies to Google Distributed Cloud for bare metal local `PersistentVolume` resources
+  created after upgrading to 1.34.1100-gke.125; existing orphaned
+  `PersistentVolume` resources must be deleted manually.
+* Improved `containerd` resilience against state corruption if a node reboots
+  while unpacking container images.
+* Fixed an issue where resetting or removing a control plane node could remove
+  the wrong `etcd` or `etcd-events` member if another control plane node's IP
+  address shared the same prefix (for example, `10.201.0.2` and `10.201.0.26`),
+  causing the affected node to become `NotReady` and stalling cluster upgrades.
+* Fixed an issue where the periodic configuration drift health check failed with
+  a `version not supported` error while a cluster upgrade or rollback was in
+  progress.
+* Fixed an issue where `audit-proxy` retried audit log exports indefinitely on
+  permanent errors, generating excessive audit logging traffic.
+* Fixed an issue where the Kubernetes preflight health check scanned all
+  namespaces in the admin cluster instead of the target cluster's namespace,
+  causing cluster upgrades to fail if an unrelated cluster had stale
+  reconciling resources.
+
+---
 ## 2026-11-04
 
 ### Announcement

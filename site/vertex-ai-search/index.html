@@ -329,6 +329,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          595 0 0  2026 12 08  <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../595-0-0--2026-12-08-/" class="dropdown-item">595.0.0 (2026-12-08)</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Access approval <b class="caret"></b>
                         </a>
 
@@ -1913,6 +1925,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Elastic on google cloud <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../elastic-on-google-cloud/" class="dropdown-item">Elastic on Google Cloud</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Error reporting <b class="caret"></b>
                         </a>
 
@@ -2340,6 +2364,18 @@
                             
   <li>
     <a href="../knowledge-catalog/" class="dropdown-item">Knowledge Catalog</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Lakehouse <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../lakehouse/" class="dropdown-item">Lakehouse</a>
   </li>
                         </ul>
                       </li>
@@ -3036,6 +3072,54 @@
 
 
 <h1 id="vertex-ai-search">Vertex AI Search</h1>
+<h2 id="2026-12-08">2026-12-08</h2>
+<h3 id="feature">Feature</h3>
+<p><strong>Agent Search: One-way synonyms serving controls</strong></p>
+<p>You can configure one-way synonyms serving controls for search apps by using
+the Discovery Engine API. A one-way synonyms control expands queries for
+specified terms with synonyms in only one direction. It doesn't expand queries
+for the synonyms with the original terms.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-serving-controls#oneway-synonyms">Create and attach one-way synonyms serving
+controls</a>.
+This feature is generally available (GA).</p>
+<hr />
+<h2 id="2026-12-07">2026-12-07</h2>
+<h3 id="feature_1">Feature</h3>
+<p><strong>Agent Search: Enhance queries with Google Knowledge Graph (Preview)</strong></p>
+<p>A custom search app can now use Google's Knowledge Graph to enrich a
+user's search query so that Agent Search returns related documents from
+your data store, even when the user searches for a movie or television
+show that your data store doesn't contain. For example, a video
+streaming data store that doesn't contain the movie <em>Inception</em> can
+still return related films like <em>Interstellar</em> and <em>The Prestige</em> for a
+search on <code>inception</code>. Query knowledge enhancement is available for
+custom search apps with structured data stores.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/enhance-queries-with-knowledge-graph">Enhance queries with Google Knowledge
+Graph</a>.</p>
+<hr />
+<h2 id="2026-11-24">2026-11-24</h2>
+<h3 id="deprecated">Deprecated</h3>
+<p><strong>Agent Search: Stream answers using agentic retrieval is deprecated</strong></p>
+<p>Stream answers using agentic retrieval (GA with allowlist) is deprecated and
+won't be available after January 31, 2027.</p>
+<p>To generate streamed answers, use the <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/stream-answer">streaming answer
+method</a> without agentic
+retrieval.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/agentic-retrieval-stream-answer">Stream answers using agentic
+retrieval</a>.</p>
+<hr />
+<h2 id="2026-11-10">2026-11-10</h2>
+<h3 id="feature_2">Feature</h3>
+<p><strong>Agent Search: Search-as-you-type for custom search apps (Preview)</strong></p>
+<p>You can configure schema fields to support search-as-you-type in custom search
+apps. Search-as-you-type returns a refreshed set of ranked documents on every
+keystroke before a user finishes typing a full query. Unlike autocomplete,
+which suggests query strings, search-as-you-type returns matching documents so
+that users can browse an updating result list and find the right result
+mid-query.</p>
+<p>This feature is in Public Preview. For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-field-settings">Configure field
+settings</a>.</p>
+<hr />
 <h2 id="2026-10-16">2026-10-16</h2>
 <h3 id="change">Change</h3>
 <p><strong>Agent Search: Update to the stable model</strong></p>
@@ -3045,7 +3129,7 @@
 lifecycle</a>.</p>
 <hr />
 <h2 id="2026-09-14">2026-09-14</h2>
-<h3 id="feature">Feature</h3>
+<h3 id="feature_3">Feature</h3>
 <p><strong>Agent Search: Rotate CMEK keys (GA)</strong></p>
 <p>Rotating customer-managed encryption keys (CMEK) that protect your Agent
 Search apps and data connectors is generally available (GA). When you make
@@ -3054,7 +3138,7 @@ Management Service (Cloud KMS), Agent Search detects the change and
 re-encrypts your data with the new key version automatically.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/cmek#rotate-keys">Rotate Cloud KMS
 keys</a>.</p>
-<h3 id="feature_1">Feature</h3>
+<h3 id="feature_4">Feature</h3>
 <p><strong>Agent Search: Search query add-ons for configurable pricing (GA)</strong></p>
 <p>Search query add-on specifications (<code>searchAddonSpec</code>) for configurable
 pricing are generally available (GA) in the v1 API. You can use
@@ -3067,7 +3151,7 @@ request</a>
 in <em>Manage configurable pricing for search query add-ons</em>.</p>
 <hr />
 <h2 id="2026-08-13">2026-08-13</h2>
-<h3 id="feature_2">Feature</h3>
+<h3 id="feature_5">Feature</h3>
 <p><strong>Agent Search: Gemini 3.5 Flash answer generation</strong></p>
 <p>You can generate answers with the Gemini 3.5 Flash model.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/answer-generation-models">Answer generation model versions and
@@ -3075,7 +3159,7 @@ lifecycle</a> and
 <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash">Gemini 3.5 Flash</a>.</p>
 <hr />
 <h2 id="2026-07-23">2026-07-23</h2>
-<h3 id="feature_3">Feature</h3>
+<h3 id="feature_6">Feature</h3>
 <p><strong>Agent Search: Decrease thresholds for configurable pricing</strong></p>
 <p>You can decrease the storage size and queries per minute (QPM) subscription
 thresholds for configurable pricing. Previously, you could only increase these
@@ -3086,7 +3170,7 @@ thresholds</a>.
 This feature is generally available (GA).</p>
 <hr />
 <h2 id="2026-06-08">2026-06-08</h2>
-<h3 id="feature_4">Feature</h3>
+<h3 id="feature_7">Feature</h3>
 <p><strong>Agent Search: Prefix and partial matching for filtering search queries (Preview)</strong></p>
 <p>You can configure schema fields to support prefix matching and partial matching
 in filter expressions:</p>
@@ -3099,7 +3183,7 @@ in filter expressions:</p>
 </ul>
 <p>This feature is in Public Preview. For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-field-settings">Configure field
 settings</a>.</p>
-<h3 id="feature_5">Feature</h3>
+<h3 id="feature_8">Feature</h3>
 <p><strong>Agent Search: <code>EXISTS</code> filter for filtering search queries (Preview)</strong></p>
 <p>You can use the <code>EXISTS</code> filter to filter search results for documents.
 Specifying <code>EXISTS</code> for a field means that a document can only be returned in a
@@ -3115,7 +3199,7 @@ search</a>, and <a href="https://docs.cloud.google.com/generative-ai-app-builder
 media search</a>.</p>
 <hr />
 <h2 id="2026-05-27">2026-05-27</h2>
-<h3 id="feature_6">Feature</h3>
+<h3 id="feature_9">Feature</h3>
 <p><strong>Agent Search: Table and image annotation in layout parser</strong></p>
 <p>The table annotation and image annotation features of the layout parser are
 generally available (GA).</p>
@@ -3126,7 +3210,7 @@ For more information, see <a href="https://docs.cloud.google.com/generative-ai-a
 parser</a>.</p>
 <hr />
 <h2 id="2026-05-15">2026-05-15</h2>
-<h3 id="deprecated">Deprecated</h3>
+<h3 id="deprecated_1">Deprecated</h3>
 <p><strong>Agent Search: Agent Search for healthcare is deprecated</strong></p>
 <p>Agent Search for healthcare is deprecated.</p>
 <p>For a comprehensive, managed
@@ -3139,14 +3223,14 @@ use Agent Retrieval (formerly known as <a href="https://docs.cloud.google.com/ve
 2.0</a>).</p>
 <hr />
 <h2 id="2026-05-13">2026-05-13</h2>
-<h3 id="feature_7">Feature</h3>
+<h3 id="feature_10">Feature</h3>
 <p><strong>Agent Search: Weight searchable fields (Preview)</strong></p>
 <p>You can specify a weight for searchable fields in your schema to indicate their
 relative importance in search results.</p>
 <p>This feature is in Public Preview.
 For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-field-settings#weight-search">Weight searchable
 fields</a>.</p>
-<h3 id="feature_8">Feature</h3>
+<h3 id="feature_11">Feature</h3>
 <p><strong>Agent Search: Stream answers using agentic retrieval (GA with allowlist)</strong></p>
 <p>You can use agentic retrieval with the streaming answer method.</p>
 <p>Agentic retrieval can return better results as compared to the standard
@@ -3161,13 +3245,13 @@ retrieval</a>.</p>
 <p>This feature is GA with an allowlist, available for select customers.</p>
 <hr />
 <h2 id="2026-04-22">2026-04-22</h2>
-<h3 id="feature_9">Feature</h3>
+<h3 id="feature_12">Feature</h3>
 <p><strong>Agent Search: MCP server (GA)</strong></p>
 <p>Agent Search has a Model Context Protocol (MCP) server hosted at the
 following endpoint: <code>https://discoveryengine.googleapis.com/mcp</code></p>
 <p>This feature is generally available (GA). For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/reference/mcp">MCP Reference:
 discoveryengine.googleapis.com</a>.</p>
-<h3 id="feature_10">Feature</h3>
+<h3 id="feature_13">Feature</h3>
 <p><strong>Agent Search: Dense reciprocal rank for custom ranking</strong></p>
 <p>You can use the dense reciprocal rank transformation function, <code>drr</code>, to
 customize search result ranking. It's an improvement on the reciprocal rank
@@ -3183,7 +3267,7 @@ the following types of signal:</p>
 <p>This feature is generally available (GA).
 For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/custom-ranking">Customize search results
 ranking</a>.</p>
-<h3 id="feature_11">Feature</h3>
+<h3 id="feature_14">Feature</h3>
 <p><strong>Agent Search: Geodistance function for custom ranking (GA)</strong></p>
 <p>The <code>geo_distance</code> function can be used in custom ranking formulas to calculate
 the distance between a source location and a destination location. The function
@@ -3192,7 +3276,7 @@ coordinates, and addresses.</p>
 <p>This feature is generally available (GA).
 For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/custom-ranking#geodistance">Custom ranking: Geodistance—a derived
 signal</a>.</p>
-<h3 id="feature_12">Feature</h3>
+<h3 id="feature_15">Feature</h3>
 <p><strong>Agent Search: Filter searches by document-level relevance (GA)</strong></p>
 <p>When searching in your Agent Search app, you can specify
 document-level relevance filters so that only the documents that meet the
@@ -3221,7 +3305,7 @@ contexts:</p>
 <p>Despite the rebrand, the product functionality remains the same.</p>
 <hr />
 <h2 id="2026-03-26">2026-03-26</h2>
-<h3 id="feature_13">Feature</h3>
+<h3 id="feature_16">Feature</h3>
 <p><strong>Vertex AI Search: Gemini 3.1 Pro and Gemini 3 Flash for answer generation (Preview)</strong></p>
 <p>You can generate answers with the Gemini 3.1 Pro (Preview) and Gemini 3 Flash (Preview)
 models.</p>
@@ -3238,7 +3322,7 @@ the Gemini 3.1 Pro (Preview) model.</p>
 and lifecycle</a>.</p>
 <hr />
 <h2 id="2026-02-24">2026-02-24</h2>
-<h3 id="feature_14">Feature</h3>
+<h3 id="feature_17">Feature</h3>
 <p><strong>Vertex AI Search: Change the pricing model for a project</strong></p>
 <p>There are two pricing models for apps and data stores: the general model
 (pay-as-you-go consumption-based) and the configurable subscription model (a
@@ -3249,7 +3333,7 @@ its data stores and apps use the general model. For more information, see
 project</a>.</p>
 <hr />
 <h2 id="2026-02-17">2026-02-17</h2>
-<h3 id="feature_15">Feature</h3>
+<h3 id="feature_18">Feature</h3>
 <p><strong>Vertex AI Search: Gemini 3 Pro for answer generation (Preview)</strong></p>
 <p>You can generate answers with the Gemini 3 Pro model.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/answer-generation-models">Answer generation model versions and
@@ -3257,7 +3341,7 @@ lifecycle</a> and <a href="https://docs.cloud.google.com/vertex-ai/generative-ai
 3 Pro</a>.</p>
 <hr />
 <h2 id="2026-02-05">2026-02-05</h2>
-<h3 id="feature_16">Feature</h3>
+<h3 id="feature_19">Feature</h3>
 <p><strong>Vertex AI Search: MCP server (Public Preview)</strong></p>
 <p>Vertex AI Search has a Model Context Protocol (MCP) server hosted at the
 following endpoint: <code>https://discoveryengine.googleapis.com/mcp</code></p>
@@ -3265,7 +3349,7 @@ following endpoint: <code>https://discoveryengine.googleapis.com/mcp</code></p>
 discoveryengine.googleapis.com</a>.</p>
 <hr />
 <h2 id="2026-01-26">2026-01-26</h2>
-<h3 id="feature_17">Feature</h3>
+<h3 id="feature_20">Feature</h3>
 <p><strong>Vertex AI Search: Change the pricing model for apps and data stores</strong></p>
 <p>There are two pricing models for apps and data stores: the general model
 (pay-as-you-go consumption-based) and the configurable subscription model (a
@@ -3276,7 +3360,7 @@ from general to configurable. See <a href="https://docs.cloud.google.com/generat
 pricing</a>.</p>
 <hr />
 <h2 id="2025-12-16">2025-12-16</h2>
-<h3 id="feature_18">Feature</h3>
+<h3 id="feature_21">Feature</h3>
 <p><strong>Vertex AI Search: Filter searches by document-level relevance (Public Preview)</strong></p>
 <p>When searching in your Vertex AI Search app, you can specify
 document-level relevance filters so that only the documents that meet the
@@ -3287,7 +3371,7 @@ filter documents by relevance based on keyword and semantic search similarity.</
 <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/filter-by-relevance">Filter searches by document-level relevance</a>.</p>
 <hr />
 <h2 id="2025-12-09">2025-12-09</h2>
-<h3 id="feature_19">Feature</h3>
+<h3 id="feature_22">Feature</h3>
 <p><strong>Vertex AI Search: Configurable pricing for custom search (GA)</strong></p>
 <p>Configurable pricing is available for custom search apps and data stores.</p>
 <p>Configurable pricing offers a flexible alternative to the default pay-as-you-go
@@ -3307,7 +3391,7 @@ search</a> and <a href="https://docs.cloud.google.com/generative-ai-app-builder/
 AI Search pricing</a>.</p>
 <hr />
 <h2 id="2025-11-24">2025-11-24</h2>
-<h3 id="feature_20">Feature</h3>
+<h3 id="feature_23">Feature</h3>
 <p><strong>Vertex AI Search: Natural language query filters (GA)</strong></p>
 <p>For queries on structured data stores, the natural language queries can be
 reformulated as filters and a residual query. For example, "Find a coffee shop
@@ -3322,7 +3406,7 @@ natural language
 understanding</a>.</p>
 <hr />
 <h2 id="2025-11-21">2025-11-21</h2>
-<h3 id="feature_21">Feature</h3>
+<h3 id="feature_24">Feature</h3>
 <p><strong>Vertex AI Search: Allowlist fields for natural language query understanding</strong></p>
 <p>You can specify an allowlist of fields to be used for filter extraction. If you
 have some fields, perhaps for internal use, that you don't want to be used in
@@ -3331,7 +3415,7 @@ filters, then specify an allowlist to restrict the fields that can be used.</p>
 queries</a>.</p>
 <hr />
 <h2 id="2025-11-20">2025-11-20</h2>
-<h3 id="feature_22">Feature</h3>
+<h3 id="feature_25">Feature</h3>
 <p><strong>Vertex AI Search: Updated file size restrictions for unstructured data</strong></p>
 <p>The file size restrictions for unstructured data import have been unified. For
 unstructured data, you can import files up to 200 MB regardless of the
@@ -3340,7 +3424,7 @@ parser type.</p>
 data</a>.</p>
 <hr />
 <h2 id="2025-11-14">2025-11-14</h2>
-<h3 id="feature_23">Feature</h3>
+<h3 id="feature_26">Feature</h3>
 <p><strong>Vertex AI Search: Gemini layout parser (Public Preview)</strong></p>
 <p>For data stores with unstructured documents, you can use Gemini to
 get layout analysis and content extraction on PDF files. Layout parsing
@@ -3350,7 +3434,7 @@ more accurate text recognition.</p>
 documents</a>.</p>
 <hr />
 <h2 id="2025-11-05">2025-11-05</h2>
-<h3 id="feature_24">Feature</h3>
+<h3 id="feature_27">Feature</h3>
 <p><strong>Vertex AI Search: Layout parser support for DOCX, PPTX, and XLSX (GA)</strong></p>
 <p>With the layout parser, support for parsing DOCX, PPTX, and XLSX file formats is
 Generally Available (GA). Both the layout and digital parsers can parse PDF,
@@ -3387,6 +3471,18 @@ pricing</a>.</p>
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#vertex-ai-search">Vertex AI Search</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-08" class="nav-link">2026-12-08</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-12-07" class="nav-link">2026-12-07</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-24" class="nav-link">2026-11-24</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-10" class="nav-link">2026-11-10</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-10-16" class="nav-link">2026-10-16</a>
           </li>

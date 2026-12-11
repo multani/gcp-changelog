@@ -1,5 +1,31 @@
 # Memorystore for Redis
 
+## 2026-11-09
+
+### Feature
+
+Memorystore for Redis supports the `CLIENT` command and the following
+subcommands:
+
+* `CLIENT` | `CACHING`
+* `CLIENT` | `GETNAME`
+* `CLIENT` | `GETREDIR`
+* `CLIENT` | `HELP`
+* `CLIENT` | `ID`
+* `CLIENT` | `INFO`
+* `CLIENT` | `KILL`
+* `CLIENT` | `LIST`
+* `CLIENT` | `NO-TOUCH`
+* `CLIENT` | `REPLY`
+* `CLIENT` | `SETNAME`
+* `CLIENT` | `TRACKING`
+* `CLIENT` | `TRACKINGINFO`
+
+For more information about the `CLIENT` command and its supported subcommands,
+see [Supported and blocked commands](https://docs.cloud.google.com/memorystore/docs/redis/supported-commands).
+This feature is [generally available (GA)](https://docs.cloud.google.com/products#product-launch-stages).
+
+---
 ## 2026-10-08
 
 ### Feature

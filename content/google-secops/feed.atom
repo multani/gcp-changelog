@@ -2,9 +2,478 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Google SecOps</title>
   <subtitle>Changelog for Google Cloud product: Google SecOps</subtitle>
-  <updated>2026-11-05T00:00:00+00:00</updated>
+  <updated>2026-12-09T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:google-secops</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/google-secops/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-12-09:feature:0</id>
+    <published>2026-12-09T00:00:00+00:00</published>
+    <updated>2026-12-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>FileUtilities power-up: Password-protected ZIP support in Extract Archive</strong></p>
+<p>Version 31.0 of the FileUtilities power-up adds the optional <strong>Archive Password</strong>
+parameter to the <strong>Extract Archive</strong> action, adding support for extracting
+password-protected ZIP archives (including ZipCrypto, WinZip AES, and LZMA
+archives).</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/chronicle/docs/soar/marketplace/power-ups/file-utilities#extract-archive">Extract Archive</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-12-09:fixed:1</id>
+    <published>2026-12-09T00:00:00+00:00</published>
+    <updated>2026-12-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Tools power-up: Expanded case SLA details in Get Case SLA</strong></p>
+<p>Version 88.0 of the Tools power-up updates the <strong>Get Case SLA</strong> action to
+retrieve expanded case SLA details and accurately handle paused and unset SLA
+states.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/chronicle/docs/soar/marketplace/power-ups/tools">Tools</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-12-08:breaking:0</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Existing playbook approval links become invalid</strong></p>
+<p>A change to how playbook approval links are generated is rolling out gradually
+to all customers starting Sunday, December 13, 2026. Any approval links
+generated before your instance receives this change become unusable.</p>
+<p>You can still approve or decline pending manual actions directly in Google
+SecOps, or rerun playbooks to generate new approval links after your instance
+receives this change.</p>
+<p>For more information about playbook approval links, see
+<a href="https://docs.cloud.google.com/chronicle/docs/soar/respond/working-with-playbooks/assign-approval-links-in-actions">Assign approval links in actions</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-12-07:feature:0</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Validation of manually added entities in the enhanced Cases experience (Public Preview)</strong></p>
+<p>In the enhanced Cases experience in Google SecOps, the <strong>Add Entities</strong>
+dialog and the <strong>Create Manual Case</strong> wizard validate manually added entity
+identifiers against the expected format for supported structured entity types
+(such as URL and CVE). Valid identifiers are normalized before they are saved
+(for example, CVE IDs are stored in canonical form and defanged URLs are
+refanged), and duplicate detection against existing case entities is
+case-insensitive.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/chronicle/docs/soar/investigate/working-with-cases/create-a-manual-case">Create a case manually</a>
+and
+<a href="https://docs.cloud.google.com/chronicle/docs/secops/investigate/investigation-management/investigation-management-overview">Investigation and case management overview</a>.</p>
+<p>This feature is being rolled out in waves starting Monday, December 7 and
+continuing through Thursday, December 10, 2026.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-12-07:feature:1</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Ontology event fields in the enhanced Cases experience (Public Preview)</strong></p>
+<p>In the enhanced Cases experience in Google SecOps, you can view the
+ontology fields for an alert's UDM event in the <strong>Event Ontology</strong> drawer. Users
+with ontology mapping permissions can also click <strong>Configure event</strong> in the
+drawer to open the event's mapping configuration. These fields help you
+investigate third-party alerts and build playbooks.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/chronicle/docs/secops/investigate/investigation-management/use-events-viewer">Use the Events Viewer</a>
+and
+<a href="https://docs.cloud.google.com/chronicle/docs/secops/investigate/investigation-management/investigation-management-overview">Investigation and case management overview</a>.</p>
+<p>This feature is being rolled out in waves starting Monday, December 7 and
+continuing through Thursday, December 10, 2026.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-12-07:feature:2</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Microsoft Entra ID authentication for Azure Event Hub feeds</strong></p>
+<p>This feature is generally available (GA). Azure Event Hub feeds in Google SecOps now support Microsoft Entra ID (service principal) authentication in both the UI and the Feed Management API. Existing Event Hub connection string authentication remains supported.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/chronicle/docs/administration/create-azure-feed">Create an Azure Event Hub feed</a> and <a href="https://docs.cloud.google.com/chronicle/docs/reference/feed-management-api#azure_event_hub">AZURE_EVENT_HUB</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-12-07:change:3</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Updates in the enhanced Cases experience (Public Preview)</strong></p>
+<p>The enhanced Cases experience in Google SecOps includes the following
+updates in the case details view:</p>
+<ul>
+<li><strong>View Entity Graph moved to Case Actions:</strong> <strong>View Entity Graph</strong> is now
+  located in the <strong>Case Actions</strong> menu (<strong>Case Actions &gt; View Entity Graph</strong>)
+  rather than as a standalone button in the case header. Visibility rules remain
+  unchanged (hidden for threat hunt cases and disabled for manual and overflow
+  cases). For more information, see
+  <a href="https://docs.cloud.google.com/chronicle/docs/soar/investigate/working-with-cases/explore-entities-and-alerts-investigation">Investigate entities and alerts</a>.</li>
+<li><strong>Case view selector moved to the Overview navigation panel:</strong> On the case
+  <strong>Overview</strong> tab, the case view menu now appears in the <strong>Overview</strong>
+  navigation panel alongside the in-page widget links rather than in the widget
+  layout header.</li>
+<li><strong>Informative alert priority:</strong> The <strong>Change Alert Priority</strong> dialog now
+  includes the <strong>Informative</strong> option alongside <strong>Low</strong>, <strong>Medium</strong>, <strong>High</strong>,
+  and <strong>Critical</strong>.</li>
+</ul>
+<p>These updates are being rolled out in waves starting Monday, December 7 and
+continuing through Thursday, December 10, 2026.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-12-06:feature:0</id>
+    <published>2026-12-06T00:00:00+00:00</published>
+    <updated>2026-12-06T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Log Types and Parsers in Content Hub</strong></p>
+<p>This feature is in public preview. You can now browse, search, and inspect supported log types and parsers
+(default, custom, and parser extensions) from the <strong>Log Types and Parsers</strong> page
+in <strong>Content Hub</strong>. Filter log types by parser availability and ingestion
+status, inspect parsing logic (Grok, JSON, or regular expressions), create
+custom parsers, or open parser management directly from the catalog.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/chronicle/docs/secops/content_hub#log-types-parsers-actions">What can I do on the Log Types and Parsers page?</a></p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-12-06:fixed:1</id>
+    <published>2026-12-06T00:00:00+00:00</published>
+    <updated>2026-12-06T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Default Access Settings "Select All" environment selection</strong></p>
+<p>Previously, selecting <strong>Select All</strong> for Environments in <strong>Default Access
+Settings</strong> (<strong>Settings &gt; Access Management &gt; Group Mapping</strong>) saved a
+placeholder instead of expanding to the tenant's current environments. Selecting
+<strong>Select All</strong> now expands to the administrator's current allowed environments
+when saved.</p>
+<p>Administrators who previously saved <strong>Default Access Settings</strong> with <strong>Select All</strong>
+(Current Environments) should open <strong>Default Access Settings</strong> and click <strong>Save</strong>
+again after this release for the fix to take effect. Saving captures a snapshot
+of the administrator's current allowed environments.</p>
+<p>For more information about configuring <strong>Default Access Settings</strong>, see
+<a href="https://docs.cloud.google.com/chronicle/docs/soar/admin-tasks/user-secops/map-users-in-the-secops-platform#map-and-authenticate-users">Map users with third-party identity</a>
+and <a href="https://docs.cloud.google.com/chronicle/docs/soar/admin-tasks/user-secops/map-users-in-the-secops-platform-first-party#map-email-user-groups">Map users with Cloud Identity</a>.</p>
+<p>This fix rolls out in two stages: <a href="https://docs.cloud.google.com/chronicle/docs/soar/overview-and-introduction/soar-gradual-release">first-stage regions</a>
+receive the update on Sunday, December 6, 2026, and <a href="https://docs.cloud.google.com/chronicle/docs/soar/overview-and-introduction/soar-gradual-release#second-stage_regions">second-stage regions</a> receive the update on Sunday,
+December 13, 2026.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-12-06:feature:2</id>
+    <published>2026-12-06T00:00:00+00:00</published>
+    <updated>2026-12-06T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Granular Cloud IAM permissions for the investigation and enhanced Cases experience</strong></p>
+<p>This feature is in public preview. You can now configure granular Cloud IAM permissions to manage user access in the investigation and enhanced Cases experience. Previously, the platform required users to have the entire set of IAM permissions mapped from a legacy SOAR permission to perform any action in that group. The platform now checks only the specific permissions required for each view or action, so users who already have a subset of those permissions might gain access to views or actions that weren't previously available.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/chronicle/docs/secops/investigate/investigation-management/iam-permissions">Map IAM permissions for investigation and case management</a>.</p>
+<p>This feature is being rolled out in waves starting Sunday, December 6 and continuing through Sunday, January 17, 2027.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-12-03:change:0</id>
+    <published>2026-12-03T00:00:00+00:00</published>
+    <updated>2026-12-03T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Google SecOps has updated the list of
+<a href="https://docs.cloud.google.com/chronicle/docs/ingestion/parser-list/supported-default-parsers">supported default parsers</a>.
+Parsers are updated gradually, so it might take one to four days before you see
+the changes reflected in your region.</p>
+<p>The following supported default parsers have been updated. Each parser is listed
+by product name and <code>log_type</code> value, where applicable. This list includes both
+released default parsers and pending parser updates.</p>
+<ul>
+<li>Abnormal Security (<code>ABNORMAL_SECURITY</code>)</li>
+<li>AIX system (<code>AIX_SYSTEM</code>)</li>
+<li>Anomali (<code>ANOMALI_IOC</code>)</li>
+<li>Arista Switch (<code>ARISTA_SWITCH</code>)</li>
+<li>HPE Aruba Networking Central (<code>ARUBA_CENTRAL</code>)</li>
+<li>Atlassian Cloud Admin Audit (<code>ATLASSIAN_AUDIT</code>)</li>
+<li>Atlassian Bitbucket (<code>ATLASSIAN_BITBUCKET</code>)</li>
+<li>Atlassian Confluence (<code>ATLASSIAN_CONFLUENCE</code>)</li>
+<li>Linux Auditing System (AuditD) (<code>AUDITD</code>)</li>
+<li>AWS CloudFront (<code>AWS_CLOUDFRONT</code>)</li>
+<li>AWS Cloudtrail (<code>AWS_CLOUDTRAIL</code>)</li>
+<li>AWS CloudWatch (<code>AWS_CLOUDWATCH</code>)</li>
+<li>AWS Config (<code>AWS_CONFIG</code>)</li>
+<li>AWS RDS (<code>AWS_RDS</code>)</li>
+<li>AWS Security Hub (<code>AWS_SECURITY_HUB</code>)</li>
+<li>AWS VPC Flow (<code>AWS_VPC_FLOW</code>)</li>
+<li>AWS WAF (<code>AWS_WAF</code>)</li>
+<li>Microsoft Azure Activity (<code>AZURE_ACTIVITY</code>)</li>
+<li>Azure AD Directory Audit (<code>AZURE_AD_AUDIT</code>)</li>
+<li>Azure AD (<code>AZURE_AD</code>)</li>
+<li>Azure AD Organizational Context (<code>AZURE_AD_CONTEXT</code>)</li>
+<li>Azure AD Sign-In (<code>AZURE_AD_SIGNIN</code>)</li>
+<li>Azure Application Gateway (<code>AZURE_GATEWAY</code>)</li>
+<li>Microsoft Azure Resource (<code>AZURE_RESOURCE_LOGS</code>)</li>
+<li>Azure SQL (<code>AZURE_SQL</code>)</li>
+<li>BeyondTrust BeyondInsight (<code>BEYONDTRUST_BEYONDINSIGHT</code>)</li>
+<li>BeyondTrust Endpoint Privilege Management (<code>BEYONDTRUST_ENDPOINT</code>)</li>
+<li>Bitdefender (<code>BITDEFENDER</code>)</li>
+<li>Zeek JSON (<code>BRO_JSON</code>)</li>
+<li>Broadcom Support Portal Audit Logs (<code>BROADCOM_SUPPORT_PORTAL</code>)</li>
+<li>Check Point (<code>CHECKPOINT_FIREWALL</code>)</li>
+<li>Checkpoint SmartDefense (<code>CHECKPOINT_SMARTDEFENSE</code>)</li>
+<li>Chrome Management (<code>CHROME_MANAGEMENT</code>)</li>
+<li>CipherTrust Manager (<code>CIPHERTRUST_MANAGER</code>)</li>
+<li>Cisco ACS (<code>CISCO_ACS</code>)</li>
+<li>Cisco ASA (<code>CISCO_ASA_FIREWALL</code>)</li>
+<li>Cisco Firepower NGFW (<code>CISCO_FIREPOWER_FIREWALL</code>)</li>
+<li>Cisco IronPort (<code>CISCO_IRONPORT</code>)</li>
+<li>Cisco ISE (<code>CISCO_ISE</code>)</li>
+<li>Cisco Meraki (<code>CISCO_MERAKI</code>)</li>
+<li>Cisco Secure Access (<code>CISCO_SECURE_ACCESS</code>)</li>
+<li>Cisco Switch (<code>CISCO_SWITCH</code>)</li>
+<li>Cisco WLC/WCS (<code>CISCO_WIRELESS</code>)</li>
+<li>Citrix Netscaler (<code>CITRIX_NETSCALER</code>)</li>
+<li>HP Aruba (ClearPass) (<code>CLEARPASS</code>)</li>
+<li>Google Cloud Identity Context (<code>CLOUD_IDENTITY_CONTEXT</code>)</li>
+<li>Cloudflare Audit (<code>CLOUDFLARE_AUDIT</code>)</li>
+<li>Cloudflare (<code>CLOUDFLARE</code>)</li>
+<li>Corelight (<code>CORELIGHT</code>)</li>
+<li>Palo Alto Cortex XDR Alerts (<code>CORTEX_XDR</code>)</li>
+<li>CrowdStrike Alerts API (<code>CS_ALERTS</code>)</li>
+<li>CrowdStrike Falcon (<code>CS_EDR</code>)</li>
+<li>CyberArk Privileged Access Manager (PAM) (<code>CYBERARK_PAM</code>)</li>
+<li>Darktrace (<code>DARKTRACE</code>)</li>
+<li>Delinea Secret Server (<code>DELINEA_SECRET_SERVER</code>)</li>
+<li>Elastic Audit Beats (<code>ELASTIC_AUDITBEAT</code>)</li>
+<li>Elastic Windows Event Log Beats (<code>ELASTIC_WINLOGBEAT</code>)</li>
+<li>Emerging Threats Pro (<code>ET_PRO_IOC</code>)</li>
+<li>Microsoft Exchange (<code>EXCHANGE_MAIL</code>)</li>
+<li>ExtraHop RevealX (<code>EXTRAHOP</code>)</li>
+<li>F5 ASM (<code>F5_ASM</code>)</li>
+<li>F5 Distributed Cloud Services (<code>F5_DCS</code>)</li>
+<li>Fastly WAF (<code>FASTLY_WAF</code>)</li>
+<li>Fidelis Network (<code>FIDELIS_NETWORK</code>)</li>
+<li>FireEye eMPS (<code>FIREEYE_EMPS</code>)</li>
+<li>FireEye NX (<code>FIREEYE_NX</code>)</li>
+<li>Forcepoint Proxy (<code>FORCEPOINT_WEBPROXY</code>)</li>
+<li>FortiGate (<code>FORTINET_FIREWALL</code>)</li>
+<li>Fortinet FortiEDR (<code>FORTINET_FORTIEDR</code>)</li>
+<li>Cloud Functions Context (<code>GCP_CLOUD_FUNCTIONS_CONTEXT</code>)</li>
+<li>GCP Cloud Audit (<code>GCP_CLOUDAUDIT</code>)</li>
+<li>IAM Context (<code>GCP_IAM_CONTEXT</code>)</li>
+<li>Cloud Intrusion Detection System (<code>GCP_IDS</code>)</li>
+<li>GCP_KUBERNETES_CONTAINER_SECURITY (<code>GCP_KUBERNETES_CONTAINER_SECURITY</code>)</li>
+<li>Cloud Load Balancing (<code>GCP_LOADBALANCING</code>)</li>
+<li>GCP_NETWORK_CONNECTIVITY (<code>GCP_NETWORK_CONNECTIVITY_CONTEXT</code>)</li>
+<li>Resource Manager Context (<code>GCP_RESOURCE_MANAGER_CONTEXT</code>)</li>
+<li>Security Command Center Error (<code>GCP_SECURITYCENTER_ERROR</code>)</li>
+<li>Security Command Center Misconfiguration (<code>GCP_SECURITYCENTER_MISCONFIGURATION</code>)</li>
+<li>Security Command Center Observation (<code>GCP_SECURITYCENTER_OBSERVATION</code>)</li>
+<li>Security Command Center Threat (<code>GCP_SECURITYCENTER_THREAT</code>)</li>
+<li>Security Command Center Unspecified (<code>GCP_SECURITYCENTER_UNSPECIFIED</code>)</li>
+<li>Security Command Center Vulnerability (<code>GCP_SECURITYCENTER_VULNERABILITY</code>)</li>
+<li>Cloud SQL Context (<code>GCP_SQL_CONTEXT</code>)</li>
+<li>VPC Flow Logs (<code>GCP_VPC_FLOW</code>)</li>
+<li>GitHub (<code>GITHUB</code>)</li>
+<li>AWS GuardDuty (<code>GUARDDUTY</code>)</li>
+<li>Hackerone (<code>HACKERONE</code>)</li>
+<li>IBM AS/400 (<code>IBM_AS400</code>)</li>
+<li>Imperva Attack Analytics (<code>IMPERVA_ATTACK_ANALYTICS</code>)</li>
+<li>Imperva CEF (<code>IMPERVA_CEF</code>)</li>
+<li>Infoblox (<code>INFOBLOX</code>)</li>
+<li>Infoblox DNS (<code>INFOBLOX_DNS</code>)</li>
+<li>Island Browser logs (<code>ISLAND_BROWSER</code>)</li>
+<li>Jamf Protect Alerts (<code>JAMF_PROTECT</code>)</li>
+<li>Jamf Protect Telemetry (<code>JAMF_TELEMETRY</code>)</li>
+<li>Jenkins (<code>JENKINS</code>)</li>
+<li>Juniper (<code>JUNIPER_FIREWALL</code>)</li>
+<li>Keycloak (<code>KEYCLOAK</code>)</li>
+<li>Kiteworks (<code>KITEWORKS</code>)</li>
+<li>Kong API Gateway (<code>KONG_GATEWAY</code>)</li>
+<li>Kubernetes Node (<code>KUBERNETES_NODE</code>)</li>
+<li>Linux Sysmon (<code>LINUX_SYSMON</code>)</li>
+<li>McAfee IPS (<code>MCAFEE_IPS</code>)</li>
+<li>Microsoft Defender for Endpoint (<code>MICROSOFT_DEFENDER_ENDPOINT</code>)</li>
+<li>Microsoft Defender for Identity (<code>MICROSOFT_DEFENDER_IDENTITY</code>)</li>
+<li>Microsoft Defender for Office 365 (<code>MICROSOFT_DEFENDER_MAIL</code>)</li>
+<li>Microsoft Graph API Alerts (<code>MICROSOFT_GRAPH_ALERT</code>)</li>
+<li>MISP Threat Intelligence (<code>MISP_IOC</code>)</li>
+<li>NetApp ONTAP (<code>NETAPP_ONTAP</code>)</li>
+<li>Netskope (<code>NETSKOPE_ALERT</code>)</li>
+<li>Netskope V2 (<code>NETSKOPE_ALERT_V2</code>)</li>
+<li>Netskope CASB (<code>NETSKOPE_CASB</code>)</li>
+<li>Netskope Web Proxy (<code>NETSKOPE_WEBPROXY</code>)</li>
+<li>NGINX (<code>NGINX</code>)</li>
+<li>Unix system (<code>NIX_SYSTEM</code>)</li>
+<li>Nutanix Prism (<code>NUTANIX_PRISM</code>)</li>
+<li>Obsidian (<code>OBSIDIAN</code>)</li>
+<li>Office 365 (<code>OFFICE_365</code>)</li>
+<li>Okta (<code>OKTA</code>)</li>
+<li>One Identity Identity Manager (<code>ONE_IDENTITY_IDENTITY_MANAGER</code>)</li>
+<li>Palo Alto Cortex XDR Events (<code>PAN_CORTEX_XDR_EVENTS</code>)</li>
+<li>Palo Alto Networks Firewall (<code>PAN_FIREWALL</code>)</li>
+<li>Palo Alto Panorama (<code>PAN_PANORAMA</code>)</li>
+<li>pfSense (<code>PFSENSE</code>)</li>
+<li>Ping Identity (<code>PING</code>)</li>
+<li>PingIdentity Directory Server Logs (<code>PING_DIRECTORY</code>)</li>
+<li>Ping Federate (<code>PING_FEDERATE</code>)</li>
+<li>Microsoft PowerShell (<code>POWERSHELL</code>)</li>
+<li>Proofpoint Tap Alerts (<code>PROOFPOINT_MAIL</code>)</li>
+<li>Proofpoint On Demand (<code>PROOFPOINT_ON_DEMAND</code>)</li>
+<li>Red Hat OpenShift (<code>REDHAT_OPENSHIFT</code>)</li>
+<li>Salesforce (<code>SALESFORCE</code>)</li>
+<li>Sentinelone Activity (<code>SENTINELONE_ACTIVITY</code>)</li>
+<li>Sentinelone Alerts (<code>SENTINELONE_ALERT</code>)</li>
+<li>SentinelOne Singularity Cloud Funnel (<code>SENTINELONE_CF</code>)</li>
+<li>Symantec Endpoint Protection (<code>SEP</code>)</li>
+<li>ServiceNow CMDB (<code>SERVICENOW_CMDB</code>)</li>
+<li>Snort (<code>SNORT_IDS</code>)</li>
+<li>SonicWall (<code>SONIC_FIREWALL</code>)</li>
+<li>STIX Threat Intelligence (<code>STIX</code>)</li>
+<li>Suricata EVE (<code>SURICATA_EVE</code>)</li>
+<li>Symantec DLP (<code>SYMANTEC_DLP</code>)</li>
+<li>Symantec Web Security Service (<code>SYMANTEC_WSS</code>)</li>
+<li>Tanium Question (<code>TANIUM_QUESTION</code>)</li>
+<li>Tanium Stream (<code>TANIUM_TH</code>)</li>
+<li>Thinkst Canary (<code>THINKST_CANARY</code>)</li>
+<li>ThreatConnect IOC V3 (<code>THREATCONNECT_IOC_V3</code>)</li>
+<li>Apache Tomcat (<code>TOMCAT</code>)</li>
+<li>Trellix HX Audit Events (<code>TRELLIX_HX_AUDIT</code>)</li>
+<li>Trend Micro Vision One Activity (<code>TRENDMICRO_VISION_ONE_ACTIVITY</code>)</li>
+<li>Trend Micro Vision One Detections (<code>TRENDMICRO_VISION_ONE_DETECTIONS</code>)</li>
+<li>Trend Micro Vision One Workbench (<code>TRENDMICRO_VISION_ONE_WORKBENCH</code>)</li>
+<li>Varonis (<code>VARONIS</code>)</li>
+<li>Vectra Respond UX (<code>VECTRA_RUX</code>)</li>
+<li>Venafi ZTPKI (<code>VENAFI_ZTPKI</code>)</li>
+<li>Vmware Avinetworks iWAF (<code>VMWARE_AVINETWORKS_IWAF</code>)</li>
+<li>VMware ESXi (<code>VMWARE_ESX</code>)</li>
+<li>VMware vCenter (<code>VMWARE_VCENTER</code>)</li>
+<li>Wallix Bastion (<code>WALLIX_BASTION</code>)</li>
+<li>Wazuh (<code>WAZUH</code>)</li>
+<li>Microsoft AD (<code>WINDOWS_AD</code>)</li>
+<li>Windows Event (<code>WINEVTLOG</code>)</li>
+<li>Windows Event (XML) (<code>WINEVTLOG_XML</code>)</li>
+<li>wiz.io (<code>WIZ_IO</code>)</li>
+<li>WordPress (<code>WORDPRESS_CMS</code>)</li>
+<li>Workspace Activities (<code>WORKSPACE_ACTIVITY</code>)</li>
+<li>Workspace Alerts (<code>WORKSPACE_ALERTS</code>)</li>
+<li>Workspace ChromeOS Devices (<code>WORKSPACE_CHROMEOS</code>)</li>
+<li>Workspace Groups (<code>WORKSPACE_GROUPS</code>)</li>
+<li>Workspace Mobile Devices (<code>WORKSPACE_MOBILE</code>)</li>
+<li>Workspace Privileges (<code>WORKSPACE_PRIVILEGES</code>)</li>
+<li>Workspace Users (<code>WORKSPACE_USERS</code>)</li>
+<li>Zoom Operation Logs (<code>ZOOM_OPERATION_LOGS</code>)</li>
+<li>Zscaler CASB (<code>ZSCALER_CASB</code>)</li>
+<li>ZScaler Deception (<code>ZSCALER_DECEPTION</code>)</li>
+<li>Zscaler DLP (<code>ZSCALER_DLP</code>)</li>
+<li>ZScaler DNS (<code>ZSCALER_DNS</code>)</li>
+<li>ZScaler NGFW (<code>ZSCALER_FIREWALL</code>)</li>
+<li>Zscaler Internet Access Audit Logs (<code>ZSCALER_INTERNET_ACCESS</code>)</li>
+<li>Zscaler Tunnel (<code>ZSCALER_TUNNEL</code>)</li>
+<li>Zscaler (<code>ZSCALER_WEBPROXY</code>)</li>
+<li>Zscaler Secure Private Access Audit Logs (<code>ZSCALER_ZPA_AUDIT</code>)</li>
+<li>Zscaler Private Access (<code>ZSCALER_ZPA</code>)</li>
+</ul>
+<p>The following log types were added without a default parser. Each log type is
+listed by product name and <code>log_type</code> value, where applicable.</p>
+<ul>
+<li>Accenture Cyber Intelligence Digital Risk Protection (<code>ACI_DRP</code>)</li>
+<li>Accenture Extended Threat Intelligence (<code>ACN_XTI</code>)</li>
+<li>Adobe Campaign (<code>ADOBE_CAMPAIGN</code>)</li>
+<li>AuthUSB SafeDoor (<code>AUTHUSB_SAFEDOOR</code>)</li>
+<li>Carbon Black Cloud Devices (<code>CB_CLOUD_DEVICES</code>)</li>
+<li>Check Point AI Guardrails (<code>CHECKPOINT_AI_GUARDRAILS</code>)</li>
+<li>Check Point Workforce AI Security (<code>CHECKPOINT_WORKFORCE_AI_SECURITY</code>)</li>
+<li>Claude Cowork (<code>CLAUDE_COWORK</code>)</li>
+<li>Cloudflare DEX Device State Events (<code>CLOUDFLARE_DEX_DEVICE_STATE_EVENTS</code>)</li>
+<li>Commerce Tools (<code>COMMERCE_TOOLS</code>)</li>
+<li>Datto RMM (<code>DATTO_RMM</code>)</li>
+<li>Evolveum MidPoint (<code>EVOLVEUM_MIDPOINT</code>)</li>
+<li>FileFlex Enterprise (<code>FILEFLEX_ENTERPRISE</code>)</li>
+<li>Harmonic (<code>HARMONIC</code>)</li>
+<li>Hillstone VPN (<code>HILLSTONE_VPN</code>)</li>
+<li>Kaseya IT Glue (<code>KASEYA_IT_GLUE</code>)</li>
+<li>ManageEngine Data Security Plus (<code>MANAGE_ENGINE_DATA_SECURITY_PLUS</code>)</li>
+<li>Palo Alto Networks Enterprise Data Loss Prevention (<code>PAN_EDLP</code>)</li>
+<li>SonicWall Cloud Secure Edge (<code>SONICWALL_CSE</code>)</li>
+<li>Unqork Audit (<code>UNQORK_AUDIT</code>)</li>
+<li>Zabbix Audit (<code>ZABBIX_AUDIT</code>)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-11-19:feature:0</id>
+    <published>2026-11-19T00:00:00+00:00</published>
+    <updated>2026-11-19T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Self-service additional instance provisioning</strong></p>
+<p>This feature is generally available (GA). Customers with an active Google SecOps unified subscription can now deploy additional Google SecOps instances directly from the Google Cloud console.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/chronicle/docs/onboard/provision-additional-instance">Deploy an additional instance</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-11-16:feature:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Basic Mode search General Availability</strong></p>
+<p>The <strong>Basic Mode</strong> search option on the <strong>SIEM Search</strong> page is now in General Availability (GA). For more information, see <a href="https://docs.cloud.google.com/chronicle/docs/investigation/udm-search.md#choose-search-execution-mode">Choose the search-execution mode</a> and <a href="https://docs.cloud.google.com/chronicle/docs/investigation/udm-search#search-execution-modes">Understand the search-execution modes</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-11-16:feature:1</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Time Since Open column in Investigation Management</strong></p>
+<p>This feature is in public preview. In the enhanced Investigation Management
+experience, the <strong>Case List</strong> table now includes an optional, sortable
+<strong>Time Since Open</strong> column. This column shows how long each case has been open,
+making it easier to track case age and prioritize our triage queue.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/chronicle/docs/secops/investigate/investigation-management/investigation-management-overview#where_can_i_see_cases">Investigation and case management overview</a>.</p>
+<p>This feature is being rolled out in waves starting Monday, November 16 and
+continuing through Thursday, November 19.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-11-15:feature:0</id>
+    <published>2026-11-15T00:00:00+00:00</published>
+    <updated>2026-11-15T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Publisher Agent Version 2.7.2</strong></p>
+<p>Publisher Agent Version 2.7.2 is now available.</p>
+<p>This release includes the following updates and fixes for the Publisher and remote agent:</p>
+<ul>
+<li><strong>Alert lazy loading for remote actions:</strong> Remote action tasks now support loading case data on demand from the server when alert lazy loading is enabled, reducing task payload sizes.</li>
+<li><strong>Integration dependency installation fix:</strong> Fixed an issue where installing integrations with multiple interdependent dependency files could fail before all packages finished installing.</li>
+<li><strong>Remote agent deletion fix:</strong> Fixed directory permissions when running the self-destruction script during remote agent deletion.</li>
+<li><strong>Publisher stability and security updates:</strong> Improved Publisher resilience and addressed security vulnerabilities.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-secops:2026-11-08:feature:0</id>
+    <published>2026-11-08T00:00:00+00:00</published>
+    <updated>2026-11-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Operations in Emerging Threats Center General Availability</strong></p>
+<p>The <strong>Operations</strong> feature in the <strong>Emerging Threats Center</strong> feed is now in General Availability (GA). For more information see, <a href="https://docs.cloud.google.com/chronicle/docs/secops/release-notes#August_24_2026">Operations in Emerging Threats Center</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

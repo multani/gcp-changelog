@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Google Cloud: Lakehouse</title>
+  <subtitle>Changelog for Google Cloud product: Lakehouse</subtitle>
+  <updated>2026-12-10T00:00:00+00:00</updated>
+  <id>urn:github:multani:gcp-changelog:lakehouse</id>
+  <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/lakehouse/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:lakehouse:2026-12-10:feature:0</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Apache Iceberg V3 tables managed by the Lakehouse runtime catalog support the
+built-in <code>GEOGRAPHY</code> data type
+(<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>).</p>
+<p>You can create, insert, query, update, delete, and evolve schemas for Iceberg V3
+tables with <code>GEOGRAPHY</code> columns with full read and write interoperability across
+BigQuery and open source engines like Apache Spark. For more
+information, see
+<a href="https://docs.cloud.google.com/lakehouse/docs/use-iceberg-v3-geography-datatype">Use the geography data type in Iceberg V3 tables</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:lakehouse:2026-12-02:feature:0</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can view the data products that a Delta Sharing connection catalog has
+published to SAP Business Data Cloud (BDC), and unpublish them, in the Google
+Cloud console or with the <code>gcloud biglake data-product-sharing unpublish</code>
+command. Unpublishing deletes the share in SAP BDC and revokes SAP BDC's access
+to the shared Apache Iceberg tables. This feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/lakehouse/docs/publish-data-to-sap-bdc#unpublish">View and unpublish data
+products</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:lakehouse:2026-11-18:feature:0</id>
+    <published>2026-11-18T00:00:00+00:00</published>
+    <updated>2026-11-18T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Lakehouse supports BigQuery <a href="https://docs.cloud.google.com/lakehouse/docs/fine-grained-access-control">row-level security and column-level security with
+dynamic data masking</a> on Apache
+Iceberg tables in the Lakehouse runtime catalog
+(<a href="https://cloud.google.com/products#product-launch-stages">GA</a>). You can
+restrict which rows principals can see and mask sensitive column values by
+managing these policies with GoogleSQL DDL statements in BigQuery. On catalogs that use
+credential vending mode, the Apache Iceberg REST catalog endpoint vends storage
+credentials only to principals that have unmasked access to every protected
+column and, if the table has row-level access policies, unfiltered row access.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:lakehouse:2026-11-16:feature:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can create, manage, and query
+<a href="https://docs.cloud.google.com/lakehouse/docs/manage-views">Apache Iceberg views</a> in the Lakehouse runtime
+catalog from Iceberg-compatible open source engines such as Apache Spark and
+Trino through the Apache Iceberg REST catalog endpoint
+(<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>). Iceberg
+views are open, non-materialized logical tables defined by SQL that you can use
+to build modular SQL pipelines and expose curated projections over Apache
+Iceberg tables.</p>]]></content>
+  </entry>
+</feed>

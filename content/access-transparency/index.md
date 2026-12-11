@@ -1,5 +1,21 @@
 # Access Transparency
 
+## 2026-11-14
+
+### Feature
+
+Service Usage is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)).
+
+---
+## 2026-11-13
+
+### Feature
+
+Cloud Quotas is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)).
+
+---
 ## 2026-10-16
 
 ### Feature

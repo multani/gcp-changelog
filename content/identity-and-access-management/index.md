@@ -1,5 +1,74 @@
 # Identity and Access Management
 
+## 2026-12-08
+
+### Change
+
+The following Privileged Access Manager features
+([Preview](https://cloud.google.com/products#product-launch-stages)) no longer
+require the Security Command Center Premium or Enterprise tier:
+
+* [Multi-level and multi-party approvals](https://docs.cloud.google.com/iam/docs/pam-overview#mp-approvals)
+* [Scope customization](https://docs.cloud.google.com/iam/docs/pam-overview#customize-scope)
+
+For more information, see
+[Privileged Access Manager overview](https://docs.cloud.google.com/iam/docs/pam-overview).
+
+### Feature
+
+Regional and multi-regional endpoints for Agent Identity and its auth
+manager
+(`agentidentity.LOCATION.rep.googleapis.com` and
+`agentidentitycredentials.LOCATION.rep.googleapis.com`)
+are
+[generally available](https://cloud.google.com/products#product-launch-stages)
+in supported US regions and in the `us` and `eu` multi-regions.
+
+You can meet data residency and data sovereignty requirements by using regional
+and multi-regional endpoints. These endpoints let you route traffic, such as
+auth provider management, credential retrieval, and 3-legged OAuth callbacks,
+directly to resources in a specific location.
+
+For more information, see [Configure regional and multi-regional endpoints for
+Agent Identity](https://docs.cloud.google.com/iam/docs/configure-regional-endpoints) and
+[Agent Identity locations](https://docs.cloud.google.com/iam/docs/agent-identity-locations).
+
+---
+## 2026-11-23
+
+### Feature
+
+Authenticating agents on Google Cloud to external services and workloads hosted
+on Cloud Run or Google Kubernetes Engine (GKE) by using an agent's own
+identity is
+[generally available](https://cloud.google.com/products#product-launch-stages).
+Agent Identity issues OpenID Connect (OIDC) ID tokens that external
+APIs, third-party cloud platforms, and on-premises backends can verify through
+public Security Token Service discovery and JSON Web Key Set (JWKS) endpoints.
+
+For more information, see
+[Authenticate to external services using an agent's own identity](https://docs.cloud.google.com/iam/docs/auth-agent-own-identity-external).
+
+---
+## 2026-11-16
+
+### Feature
+
+Using System for Cross-domain Identity Management (SCIM) data as the source for
+both user and group claims (`enabled-for-users-groups` mode) in
+Workforce Identity Federation is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+for Gemini Enterprise and Looker across web sign-in and OAuth
+sign-in workflows.
+
+For more information, see the following documentation:
+
+* [SCIM provisioning for Workforce Identity Federation](https://docs.cloud.google.com/iam/docs/workforce-identity-federation-scim)
+* [Configure SCIM with Microsoft Entra ID](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra)
+* [Configure SCIM with Okta](https://docs.cloud.google.com/iam/docs/configure-scim-okta)
+* [Troubleshoot SCIM provisioning and synchronization](https://docs.cloud.google.com/iam/docs/troubleshooting-workforce-identity-federation#scim-signin-users-groups-fail)
+
+---
 ## 2026-10-29
 
 ### Feature

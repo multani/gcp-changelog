@@ -1,5 +1,454 @@
 # Google SecOps
 
+## 2026-12-09
+
+### Feature
+
+**FileUtilities power-up: Password-protected ZIP support in Extract Archive**
+
+Version 31.0 of the FileUtilities power-up adds the optional **Archive Password**
+parameter to the **Extract Archive** action, adding support for extracting
+password-protected ZIP archives (including ZipCrypto, WinZip AES, and LZMA
+archives).
+
+For more information, see
+[Extract Archive](https://docs.cloud.google.com/chronicle/docs/soar/marketplace/power-ups/file-utilities#extract-archive).
+
+### Fixed
+
+**Tools power-up: Expanded case SLA details in Get Case SLA**
+
+Version 88.0 of the Tools power-up updates the **Get Case SLA** action to
+retrieve expanded case SLA details and accurately handle paused and unset SLA
+states.
+
+For more information, see
+[Tools](https://docs.cloud.google.com/chronicle/docs/soar/marketplace/power-ups/tools).
+
+---
+## 2026-12-08
+
+### Breaking
+
+**Existing playbook approval links become invalid**
+
+A change to how playbook approval links are generated is rolling out gradually
+to all customers starting Sunday, December 13, 2026. Any approval links
+generated before your instance receives this change become unusable.
+
+You can still approve or decline pending manual actions directly in Google
+SecOps, or rerun playbooks to generate new approval links after your instance
+receives this change.
+
+For more information about playbook approval links, see
+[Assign approval links in actions](https://docs.cloud.google.com/chronicle/docs/soar/respond/working-with-playbooks/assign-approval-links-in-actions).
+
+---
+## 2026-12-07
+
+### Feature
+
+**Validation of manually added entities in the enhanced Cases experience (Public Preview)**
+
+In the enhanced Cases experience in Google SecOps, the **Add Entities**
+dialog and the **Create Manual Case** wizard validate manually added entity
+identifiers against the expected format for supported structured entity types
+(such as URL and CVE). Valid identifiers are normalized before they are saved
+(for example, CVE IDs are stored in canonical form and defanged URLs are
+refanged), and duplicate detection against existing case entities is
+case-insensitive.
+
+For more information, see
+[Create a case manually](https://docs.cloud.google.com/chronicle/docs/soar/investigate/working-with-cases/create-a-manual-case)
+and
+[Investigation and case management overview](https://docs.cloud.google.com/chronicle/docs/secops/investigate/investigation-management/investigation-management-overview).
+
+This feature is being rolled out in waves starting Monday, December 7 and
+continuing through Thursday, December 10, 2026.
+
+### Feature
+
+**Ontology event fields in the enhanced Cases experience (Public Preview)**
+
+In the enhanced Cases experience in Google SecOps, you can view the
+ontology fields for an alert's UDM event in the **Event Ontology** drawer. Users
+with ontology mapping permissions can also click **Configure event** in the
+drawer to open the event's mapping configuration. These fields help you
+investigate third-party alerts and build playbooks.
+
+For more information, see
+[Use the Events Viewer](https://docs.cloud.google.com/chronicle/docs/secops/investigate/investigation-management/use-events-viewer)
+and
+[Investigation and case management overview](https://docs.cloud.google.com/chronicle/docs/secops/investigate/investigation-management/investigation-management-overview).
+
+This feature is being rolled out in waves starting Monday, December 7 and
+continuing through Thursday, December 10, 2026.
+
+### Feature
+
+**Microsoft Entra ID authentication for Azure Event Hub feeds**
+
+This feature is generally available (GA). Azure Event Hub feeds in Google SecOps now support Microsoft Entra ID (service principal) authentication in both the UI and the Feed Management API. Existing Event Hub connection string authentication remains supported.
+
+For more information, see [Create an Azure Event Hub feed](https://docs.cloud.google.com/chronicle/docs/administration/create-azure-feed) and [AZURE\_EVENT\_HUB](https://docs.cloud.google.com/chronicle/docs/reference/feed-management-api#azure_event_hub).
+
+### Change
+
+**Updates in the enhanced Cases experience (Public Preview)**
+
+The enhanced Cases experience in Google SecOps includes the following
+updates in the case details view:
+
+* **View Entity Graph moved to Case Actions:** **View Entity Graph** is now
+  located in the **Case Actions** menu (**Case Actions > View Entity Graph**)
+  rather than as a standalone button in the case header. Visibility rules remain
+  unchanged (hidden for threat hunt cases and disabled for manual and overflow
+  cases). For more information, see
+  [Investigate entities and alerts](https://docs.cloud.google.com/chronicle/docs/soar/investigate/working-with-cases/explore-entities-and-alerts-investigation).
+* **Case view selector moved to the Overview navigation panel:** On the case
+  **Overview** tab, the case view menu now appears in the **Overview**
+  navigation panel alongside the in-page widget links rather than in the widget
+  layout header.
+* **Informative alert priority:** The **Change Alert Priority** dialog now
+  includes the **Informative** option alongside **Low**, **Medium**, **High**,
+  and **Critical**.
+
+These updates are being rolled out in waves starting Monday, December 7 and
+continuing through Thursday, December 10, 2026.
+
+---
+## 2026-12-06
+
+### Feature
+
+**Log Types and Parsers in Content Hub**
+
+This feature is in public preview. You can now browse, search, and inspect supported log types and parsers
+(default, custom, and parser extensions) from the **Log Types and Parsers** page
+in **Content Hub**. Filter log types by parser availability and ingestion
+status, inspect parsing logic (Grok, JSON, or regular expressions), create
+custom parsers, or open parser management directly from the catalog.
+
+For more information, see
+[What can I do on the Log Types and Parsers page?](https://docs.cloud.google.com/chronicle/docs/secops/content_hub#log-types-parsers-actions)
+
+### Fixed
+
+**Default Access Settings "Select All" environment selection**
+
+Previously, selecting **Select All** for Environments in **Default Access
+Settings** (**Settings > Access Management > Group Mapping**) saved a
+placeholder instead of expanding to the tenant's current environments. Selecting
+**Select All** now expands to the administrator's current allowed environments
+when saved.
+
+Administrators who previously saved **Default Access Settings** with **Select All**
+(Current Environments) should open **Default Access Settings** and click **Save**
+again after this release for the fix to take effect. Saving captures a snapshot
+of the administrator's current allowed environments.
+
+For more information about configuring **Default Access Settings**, see
+[Map users with third-party identity](https://docs.cloud.google.com/chronicle/docs/soar/admin-tasks/user-secops/map-users-in-the-secops-platform#map-and-authenticate-users)
+and [Map users with Cloud Identity](https://docs.cloud.google.com/chronicle/docs/soar/admin-tasks/user-secops/map-users-in-the-secops-platform-first-party#map-email-user-groups).
+
+This fix rolls out in two stages: [first-stage regions](https://docs.cloud.google.com/chronicle/docs/soar/overview-and-introduction/soar-gradual-release)
+receive the update on Sunday, December 6, 2026, and [second-stage regions](https://docs.cloud.google.com/chronicle/docs/soar/overview-and-introduction/soar-gradual-release#second-stage_regions) receive the update on Sunday,
+December 13, 2026.
+
+### Feature
+
+**Granular Cloud IAM permissions for the investigation and enhanced Cases experience**
+
+This feature is in public preview. You can now configure granular Cloud IAM permissions to manage user access in the investigation and enhanced Cases experience. Previously, the platform required users to have the entire set of IAM permissions mapped from a legacy SOAR permission to perform any action in that group. The platform now checks only the specific permissions required for each view or action, so users who already have a subset of those permissions might gain access to views or actions that weren't previously available.
+
+For more information, see [Map IAM permissions for investigation and case management](https://docs.cloud.google.com/chronicle/docs/secops/investigate/investigation-management/iam-permissions).
+
+This feature is being rolled out in waves starting Sunday, December 6 and continuing through Sunday, January 17, 2027.
+
+---
+## 2026-12-03
+
+### Change
+
+Google SecOps has updated the list of
+[supported default parsers](https://docs.cloud.google.com/chronicle/docs/ingestion/parser-list/supported-default-parsers).
+Parsers are updated gradually, so it might take one to four days before you see
+the changes reflected in your region.
+
+The following supported default parsers have been updated. Each parser is listed
+by product name and `log_type` value, where applicable. This list includes both
+released default parsers and pending parser updates.
+
+* Abnormal Security (`ABNORMAL_SECURITY`)
+* AIX system (`AIX_SYSTEM`)
+* Anomali (`ANOMALI_IOC`)
+* Arista Switch (`ARISTA_SWITCH`)
+* HPE Aruba Networking Central (`ARUBA_CENTRAL`)
+* Atlassian Cloud Admin Audit (`ATLASSIAN_AUDIT`)
+* Atlassian Bitbucket (`ATLASSIAN_BITBUCKET`)
+* Atlassian Confluence (`ATLASSIAN_CONFLUENCE`)
+* Linux Auditing System (AuditD) (`AUDITD`)
+* AWS CloudFront (`AWS_CLOUDFRONT`)
+* AWS Cloudtrail (`AWS_CLOUDTRAIL`)
+* AWS CloudWatch (`AWS_CLOUDWATCH`)
+* AWS Config (`AWS_CONFIG`)
+* AWS RDS (`AWS_RDS`)
+* AWS Security Hub (`AWS_SECURITY_HUB`)
+* AWS VPC Flow (`AWS_VPC_FLOW`)
+* AWS WAF (`AWS_WAF`)
+* Microsoft Azure Activity (`AZURE_ACTIVITY`)
+* Azure AD Directory Audit (`AZURE_AD_AUDIT`)
+* Azure AD (`AZURE_AD`)
+* Azure AD Organizational Context (`AZURE_AD_CONTEXT`)
+* Azure AD Sign-In (`AZURE_AD_SIGNIN`)
+* Azure Application Gateway (`AZURE_GATEWAY`)
+* Microsoft Azure Resource (`AZURE_RESOURCE_LOGS`)
+* Azure SQL (`AZURE_SQL`)
+* BeyondTrust BeyondInsight (`BEYONDTRUST_BEYONDINSIGHT`)
+* BeyondTrust Endpoint Privilege Management (`BEYONDTRUST_ENDPOINT`)
+* Bitdefender (`BITDEFENDER`)
+* Zeek JSON (`BRO_JSON`)
+* Broadcom Support Portal Audit Logs (`BROADCOM_SUPPORT_PORTAL`)
+* Check Point (`CHECKPOINT_FIREWALL`)
+* Checkpoint SmartDefense (`CHECKPOINT_SMARTDEFENSE`)
+* Chrome Management (`CHROME_MANAGEMENT`)
+* CipherTrust Manager (`CIPHERTRUST_MANAGER`)
+* Cisco ACS (`CISCO_ACS`)
+* Cisco ASA (`CISCO_ASA_FIREWALL`)
+* Cisco Firepower NGFW (`CISCO_FIREPOWER_FIREWALL`)
+* Cisco IronPort (`CISCO_IRONPORT`)
+* Cisco ISE (`CISCO_ISE`)
+* Cisco Meraki (`CISCO_MERAKI`)
+* Cisco Secure Access (`CISCO_SECURE_ACCESS`)
+* Cisco Switch (`CISCO_SWITCH`)
+* Cisco WLC/WCS (`CISCO_WIRELESS`)
+* Citrix Netscaler (`CITRIX_NETSCALER`)
+* HP Aruba (ClearPass) (`CLEARPASS`)
+* Google Cloud Identity Context (`CLOUD_IDENTITY_CONTEXT`)
+* Cloudflare Audit (`CLOUDFLARE_AUDIT`)
+* Cloudflare (`CLOUDFLARE`)
+* Corelight (`CORELIGHT`)
+* Palo Alto Cortex XDR Alerts (`CORTEX_XDR`)
+* CrowdStrike Alerts API (`CS_ALERTS`)
+* CrowdStrike Falcon (`CS_EDR`)
+* CyberArk Privileged Access Manager (PAM) (`CYBERARK_PAM`)
+* Darktrace (`DARKTRACE`)
+* Delinea Secret Server (`DELINEA_SECRET_SERVER`)
+* Elastic Audit Beats (`ELASTIC_AUDITBEAT`)
+* Elastic Windows Event Log Beats (`ELASTIC_WINLOGBEAT`)
+* Emerging Threats Pro (`ET_PRO_IOC`)
+* Microsoft Exchange (`EXCHANGE_MAIL`)
+* ExtraHop RevealX (`EXTRAHOP`)
+* F5 ASM (`F5_ASM`)
+* F5 Distributed Cloud Services (`F5_DCS`)
+* Fastly WAF (`FASTLY_WAF`)
+* Fidelis Network (`FIDELIS_NETWORK`)
+* FireEye eMPS (`FIREEYE_EMPS`)
+* FireEye NX (`FIREEYE_NX`)
+* Forcepoint Proxy (`FORCEPOINT_WEBPROXY`)
+* FortiGate (`FORTINET_FIREWALL`)
+* Fortinet FortiEDR (`FORTINET_FORTIEDR`)
+* Cloud Functions Context (`GCP_CLOUD_FUNCTIONS_CONTEXT`)
+* GCP Cloud Audit (`GCP_CLOUDAUDIT`)
+* IAM Context (`GCP_IAM_CONTEXT`)
+* Cloud Intrusion Detection System (`GCP_IDS`)
+* GCP\_KUBERNETES\_CONTAINER\_SECURITY (`GCP_KUBERNETES_CONTAINER_SECURITY`)
+* Cloud Load Balancing (`GCP_LOADBALANCING`)
+* GCP\_NETWORK\_CONNECTIVITY (`GCP_NETWORK_CONNECTIVITY_CONTEXT`)
+* Resource Manager Context (`GCP_RESOURCE_MANAGER_CONTEXT`)
+* Security Command Center Error (`GCP_SECURITYCENTER_ERROR`)
+* Security Command Center Misconfiguration (`GCP_SECURITYCENTER_MISCONFIGURATION`)
+* Security Command Center Observation (`GCP_SECURITYCENTER_OBSERVATION`)
+* Security Command Center Threat (`GCP_SECURITYCENTER_THREAT`)
+* Security Command Center Unspecified (`GCP_SECURITYCENTER_UNSPECIFIED`)
+* Security Command Center Vulnerability (`GCP_SECURITYCENTER_VULNERABILITY`)
+* Cloud SQL Context (`GCP_SQL_CONTEXT`)
+* VPC Flow Logs (`GCP_VPC_FLOW`)
+* GitHub (`GITHUB`)
+* AWS GuardDuty (`GUARDDUTY`)
+* Hackerone (`HACKERONE`)
+* IBM AS/400 (`IBM_AS400`)
+* Imperva Attack Analytics (`IMPERVA_ATTACK_ANALYTICS`)
+* Imperva CEF (`IMPERVA_CEF`)
+* Infoblox (`INFOBLOX`)
+* Infoblox DNS (`INFOBLOX_DNS`)
+* Island Browser logs (`ISLAND_BROWSER`)
+* Jamf Protect Alerts (`JAMF_PROTECT`)
+* Jamf Protect Telemetry (`JAMF_TELEMETRY`)
+* Jenkins (`JENKINS`)
+* Juniper (`JUNIPER_FIREWALL`)
+* Keycloak (`KEYCLOAK`)
+* Kiteworks (`KITEWORKS`)
+* Kong API Gateway (`KONG_GATEWAY`)
+* Kubernetes Node (`KUBERNETES_NODE`)
+* Linux Sysmon (`LINUX_SYSMON`)
+* McAfee IPS (`MCAFEE_IPS`)
+* Microsoft Defender for Endpoint (`MICROSOFT_DEFENDER_ENDPOINT`)
+* Microsoft Defender for Identity (`MICROSOFT_DEFENDER_IDENTITY`)
+* Microsoft Defender for Office 365 (`MICROSOFT_DEFENDER_MAIL`)
+* Microsoft Graph API Alerts (`MICROSOFT_GRAPH_ALERT`)
+* MISP Threat Intelligence (`MISP_IOC`)
+* NetApp ONTAP (`NETAPP_ONTAP`)
+* Netskope (`NETSKOPE_ALERT`)
+* Netskope V2 (`NETSKOPE_ALERT_V2`)
+* Netskope CASB (`NETSKOPE_CASB`)
+* Netskope Web Proxy (`NETSKOPE_WEBPROXY`)
+* NGINX (`NGINX`)
+* Unix system (`NIX_SYSTEM`)
+* Nutanix Prism (`NUTANIX_PRISM`)
+* Obsidian (`OBSIDIAN`)
+* Office 365 (`OFFICE_365`)
+* Okta (`OKTA`)
+* One Identity Identity Manager (`ONE_IDENTITY_IDENTITY_MANAGER`)
+* Palo Alto Cortex XDR Events (`PAN_CORTEX_XDR_EVENTS`)
+* Palo Alto Networks Firewall (`PAN_FIREWALL`)
+* Palo Alto Panorama (`PAN_PANORAMA`)
+* pfSense (`PFSENSE`)
+* Ping Identity (`PING`)
+* PingIdentity Directory Server Logs (`PING_DIRECTORY`)
+* Ping Federate (`PING_FEDERATE`)
+* Microsoft PowerShell (`POWERSHELL`)
+* Proofpoint Tap Alerts (`PROOFPOINT_MAIL`)
+* Proofpoint On Demand (`PROOFPOINT_ON_DEMAND`)
+* Red Hat OpenShift (`REDHAT_OPENSHIFT`)
+* Salesforce (`SALESFORCE`)
+* Sentinelone Activity (`SENTINELONE_ACTIVITY`)
+* Sentinelone Alerts (`SENTINELONE_ALERT`)
+* SentinelOne Singularity Cloud Funnel (`SENTINELONE_CF`)
+* Symantec Endpoint Protection (`SEP`)
+* ServiceNow CMDB (`SERVICENOW_CMDB`)
+* Snort (`SNORT_IDS`)
+* SonicWall (`SONIC_FIREWALL`)
+* STIX Threat Intelligence (`STIX`)
+* Suricata EVE (`SURICATA_EVE`)
+* Symantec DLP (`SYMANTEC_DLP`)
+* Symantec Web Security Service (`SYMANTEC_WSS`)
+* Tanium Question (`TANIUM_QUESTION`)
+* Tanium Stream (`TANIUM_TH`)
+* Thinkst Canary (`THINKST_CANARY`)
+* ThreatConnect IOC V3 (`THREATCONNECT_IOC_V3`)
+* Apache Tomcat (`TOMCAT`)
+* Trellix HX Audit Events (`TRELLIX_HX_AUDIT`)
+* Trend Micro Vision One Activity (`TRENDMICRO_VISION_ONE_ACTIVITY`)
+* Trend Micro Vision One Detections (`TRENDMICRO_VISION_ONE_DETECTIONS`)
+* Trend Micro Vision One Workbench (`TRENDMICRO_VISION_ONE_WORKBENCH`)
+* Varonis (`VARONIS`)
+* Vectra Respond UX (`VECTRA_RUX`)
+* Venafi ZTPKI (`VENAFI_ZTPKI`)
+* Vmware Avinetworks iWAF (`VMWARE_AVINETWORKS_IWAF`)
+* VMware ESXi (`VMWARE_ESX`)
+* VMware vCenter (`VMWARE_VCENTER`)
+* Wallix Bastion (`WALLIX_BASTION`)
+* Wazuh (`WAZUH`)
+* Microsoft AD (`WINDOWS_AD`)
+* Windows Event (`WINEVTLOG`)
+* Windows Event (XML) (`WINEVTLOG_XML`)
+* wiz.io (`WIZ_IO`)
+* WordPress (`WORDPRESS_CMS`)
+* Workspace Activities (`WORKSPACE_ACTIVITY`)
+* Workspace Alerts (`WORKSPACE_ALERTS`)
+* Workspace ChromeOS Devices (`WORKSPACE_CHROMEOS`)
+* Workspace Groups (`WORKSPACE_GROUPS`)
+* Workspace Mobile Devices (`WORKSPACE_MOBILE`)
+* Workspace Privileges (`WORKSPACE_PRIVILEGES`)
+* Workspace Users (`WORKSPACE_USERS`)
+* Zoom Operation Logs (`ZOOM_OPERATION_LOGS`)
+* Zscaler CASB (`ZSCALER_CASB`)
+* ZScaler Deception (`ZSCALER_DECEPTION`)
+* Zscaler DLP (`ZSCALER_DLP`)
+* ZScaler DNS (`ZSCALER_DNS`)
+* ZScaler NGFW (`ZSCALER_FIREWALL`)
+* Zscaler Internet Access Audit Logs (`ZSCALER_INTERNET_ACCESS`)
+* Zscaler Tunnel (`ZSCALER_TUNNEL`)
+* Zscaler (`ZSCALER_WEBPROXY`)
+* Zscaler Secure Private Access Audit Logs (`ZSCALER_ZPA_AUDIT`)
+* Zscaler Private Access (`ZSCALER_ZPA`)
+
+The following log types were added without a default parser. Each log type is
+listed by product name and `log_type` value, where applicable.
+
+* Accenture Cyber Intelligence Digital Risk Protection (`ACI_DRP`)
+* Accenture Extended Threat Intelligence (`ACN_XTI`)
+* Adobe Campaign (`ADOBE_CAMPAIGN`)
+* AuthUSB SafeDoor (`AUTHUSB_SAFEDOOR`)
+* Carbon Black Cloud Devices (`CB_CLOUD_DEVICES`)
+* Check Point AI Guardrails (`CHECKPOINT_AI_GUARDRAILS`)
+* Check Point Workforce AI Security (`CHECKPOINT_WORKFORCE_AI_SECURITY`)
+* Claude Cowork (`CLAUDE_COWORK`)
+* Cloudflare DEX Device State Events (`CLOUDFLARE_DEX_DEVICE_STATE_EVENTS`)
+* Commerce Tools (`COMMERCE_TOOLS`)
+* Datto RMM (`DATTO_RMM`)
+* Evolveum MidPoint (`EVOLVEUM_MIDPOINT`)
+* FileFlex Enterprise (`FILEFLEX_ENTERPRISE`)
+* Harmonic (`HARMONIC`)
+* Hillstone VPN (`HILLSTONE_VPN`)
+* Kaseya IT Glue (`KASEYA_IT_GLUE`)
+* ManageEngine Data Security Plus (`MANAGE_ENGINE_DATA_SECURITY_PLUS`)
+* Palo Alto Networks Enterprise Data Loss Prevention (`PAN_EDLP`)
+* SonicWall Cloud Secure Edge (`SONICWALL_CSE`)
+* Unqork Audit (`UNQORK_AUDIT`)
+* Zabbix Audit (`ZABBIX_AUDIT`)
+
+---
+## 2026-11-19
+
+### Feature
+
+**Self-service additional instance provisioning**
+
+This feature is generally available (GA). Customers with an active Google SecOps unified subscription can now deploy additional Google SecOps instances directly from the Google Cloud console.
+
+For more information, see [Deploy an additional instance](https://docs.cloud.google.com/chronicle/docs/onboard/provision-additional-instance).
+
+---
+## 2026-11-16
+
+### Feature
+
+**Basic Mode search General Availability**
+
+The **Basic Mode** search option on the **SIEM Search** page is now in General Availability (GA). For more information, see [Choose the search-execution mode](https://docs.cloud.google.com/chronicle/docs/investigation/udm-search.md#choose-search-execution-mode) and [Understand the search-execution modes](https://docs.cloud.google.com/chronicle/docs/investigation/udm-search#search-execution-modes).
+
+### Feature
+
+**Time Since Open column in Investigation Management**
+
+This feature is in public preview. In the enhanced Investigation Management
+experience, the **Case List** table now includes an optional, sortable
+**Time Since Open** column. This column shows how long each case has been open,
+making it easier to track case age and prioritize our triage queue.
+
+For more information, see [Investigation and case management overview](https://docs.cloud.google.com/chronicle/docs/secops/investigate/investigation-management/investigation-management-overview#where_can_i_see_cases).
+
+This feature is being rolled out in waves starting Monday, November 16 and
+continuing through Thursday, November 19.
+
+---
+## 2026-11-15
+
+### Feature
+
+**Publisher Agent Version 2.7.2**
+
+Publisher Agent Version 2.7.2 is now available.
+
+This release includes the following updates and fixes for the Publisher and remote agent:
+
+* **Alert lazy loading for remote actions:** Remote action tasks now support loading case data on demand from the server when alert lazy loading is enabled, reducing task payload sizes.
+* **Integration dependency installation fix:** Fixed an issue where installing integrations with multiple interdependent dependency files could fail before all packages finished installing.
+* **Remote agent deletion fix:** Fixed directory permissions when running the self-destruction script during remote agent deletion.
+* **Publisher stability and security updates:** Improved Publisher resilience and addressed security vulnerabilities.
+
+---
+## 2026-11-08
+
+### Feature
+
+**Operations in Emerging Threats Center General Availability**
+
+The **Operations** feature in the **Emerging Threats Center** feed is now in General Availability (GA). For more information see, [Operations in Emerging Threats Center](https://docs.cloud.google.com/chronicle/docs/secops/release-notes#August_24_2026).
+
+---
 ## 2026-11-05
 
 ### Feature

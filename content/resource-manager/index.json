@@ -1,6 +1,20 @@
 {
   "name": "Resource Manager",
   "entries": {
+    "2026-12-02": [
+      {
+        "kind": "Feature",
+        "content": "IAM policy tools (`get_*_iam_policy` and `set_*_iam_policy`) and toolset\nendpoints (`/mcp/projects`, `/mcp/folders`, and `/mcp/organizations`) for the\nResource Manager remote MCP server are available in\n[Preview](https://cloud.google.com/products#product-launch-stages). These tools\nlet AI agents retrieve and update IAM policies across Google Cloud projects,\nfolders, and organizations.\n\nFor more information, see\n[Use the Resource Manager remote MCP server](https://docs.cloud.google.com/resource-manager/docs/use-resourcemanager-mcp)\nand the [Resource Manager MCP reference](https://docs.cloud.google.com/resource-manager/reference/mcp).",
+        "summary": null
+      }
+    ],
+    "2026-11-13": [
+      {
+        "kind": "Change",
+        "content": "Essential Contacts write operations (`CreateContact`,\n`UpdateContact`, `DeleteContact`, and `SendTestMessage`) in the `v1` API now\ngenerate [Admin Activity audit logs](https://docs.cloud.google.com/logging/docs/audit#admin-activity)\n(`ADMIN_WRITE`) in addition to Data Access audit logs (`DATA_WRITE`). If you\nhave Data Access audit logs enabled for Essential Contacts,\nthese operations generate both an Admin Activity log entry and a Data Access\nlog entry.\n\nFor more information, see\n[Essential Contacts audit logging](https://docs.cloud.google.com/resource-manager/docs/essential-contacts-audit-logging#admin-activity-write-logs).",
+        "summary": null
+      }
+    ],
     "2026-10-30": [
       {
         "kind": "Feature",

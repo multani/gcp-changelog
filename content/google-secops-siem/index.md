@@ -1,5 +1,12 @@
 # Google SecOps SIEM
 
+## 2026-11-24
+
+### Deprecated
+
+**These SIEM Release Notes are now deprecated. For future updates on new features, changes, and announcements, see [Google SecOps Release Notes](https://docs.cloud.google.com/chronicle/docs/secops/release-notes).**
+
+---
 ## 2026-10-28
 
 ### Announcement

@@ -1,5 +1,77 @@
 # NetApp Volumes
 
+## 2026-12-10
+
+### Feature
+
+Google Cloud NetApp Volumes lets you test Active Directory policy connections
+for the Flex Unified Default-mode service level in General Availability
+([GA](https://cloud.google.com/products#product-launch-stages)). You can use the
+Google Cloud console to verify that a policy connects to Active Directory and to
+troubleshoot configuration errors. For more information, see
+[Test the Active Directory policy connection](https://docs.cloud.google.com/netapp/volumes/docs/configure-and-use/active-directory/test-ad-policy-connection).
+
+---
+## 2026-12-03
+
+### Feature
+
+Google Cloud NetApp Volumes supports Flex Unified large capacity pools with 12
+endpoints in allow-listed General Availability (GA). These zonal pools provide
+higher capacity, throughput, and IOPS than pools with 6 endpoints.
+
+To request allowlist access, contact [sales](https://cloud.google.com/contact).
+For more information about limits for Flex Unified large capacity pools, see
+[Feature comparison](https://docs.cloud.google.com/netapp/volumes/docs/discover/service-levels#feature-comparison).
+
+---
+## 2026-11-24
+
+### Announcement
+
+The Flex File service level for Google Cloud NetApp Volumes is no longer
+available in the following regions:
+
+* `asia-east2` (Hong Kong)
+* `europe-central2` (Warsaw)
+* `europe-west6` (Zurich)
+* `europe-west10` (Berlin)
+* `northamerica-south1` (Querétaro)
+* `us-south1` (Dallas)
+
+Other service levels remain available in `europe-west6` (Standard, Premium, and
+Extreme) and `us-south1` (Flex Unified). For more information about available
+regions, see
+[Supported regions](https://docs.cloud.google.com/netapp/volumes/docs/discover/service-levels#supported_regions).
+
+---
+## 2026-11-23
+
+### Announcement
+
+Through December 31, 2026, Google Cloud NetApp Volumes sends email notifications
+to the Google group for NetApp Volumes maintenance, in addition to
+[Unified Maintenance](https://docs.cloud.google.com/unified-maintenance/docs/overview) alerts.
+After December 31, 2026, NetApp Volumes no longer sends email notifications to
+the Google group, and Unified Maintenance is the only source of planned
+maintenance notifications.
+
+For more information, see
+[Monitor and plan for maintenance events](https://docs.cloud.google.com/netapp/volumes/docs/monitor/maintenance-events).
+
+### Feature
+
+Google Cloud NetApp Volumes is integrated with
+[Unified Maintenance](https://docs.cloud.google.com/unified-maintenance/docs/overview). This integration
+supports the Flex Unified, Flex File, Standard, Premium, and Extreme service
+levels.
+
+You can view upcoming and past planned maintenance events for your storage pools
+in Cloud Hub, and track event logs and configure automated alerts in Cloud
+Logging. For more information, see
+[Monitor and plan for maintenance events](https://docs.cloud.google.com/netapp/volumes/docs/monitor/maintenance-events).
+
+---
 ## 2026-10-30
 
 ### Announcement

@@ -1,5 +1,280 @@
 # Managed Service for Apache Spark
 
+## 2026-12-03
+
+### Announcement
+
+The following **Managed Service for Apache Spark**
+(formerly Google Cloud Serverless for Apache Spark) subminor
+[runtime versions](https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions)
+are available:
+
+* 1.2.92
+* 2.2.92
+* 2.3.45
+
+### Breaking
+
+**Managed Service for Apache Spark** (formerly Google Cloud Serverless for
+Apache Spark) runtime versions `1.2.92`, `2.2.92`, and `2.3.45` include the
+following breaking changes and potential breaking changes:
+
+* **Spark BigQuery connector (`0.42.3` to `0.46.2`) breaking changes in
+  `2.3.45`:** Upgraded the Spark BigQuery connector to `0.46.2`. For all
+  changes, see the
+  [Spark BigQuery connector release notes](https://github.com/GoogleCloudDataproc/spark-bigquery-connector/blob/master/CHANGES.md).
+  Breaking and behavior changes include:
+  + `REPEATED RECORD<key NULLABLE, value>` columns are read as
+    `ARRAY<STRUCT>` instead of `MAP`.
+  + Full query pushdown is removed (`enablePushdownSession` has no
+    effect).
+  + View reads (`viewsEnabled`) materialize into temporary tables in the
+    view's dataset (or in `materializationDataset`), and require the
+    `bigquery.tables.create` permission on that dataset.
+  + Indirect `SaveMode.Append` writes don't update table metadata, such
+    as column descriptions or `bigQueryTableLabels`. Metadata is updated
+    only on `SaveMode.Overwrite`.
+  + Indirect `SaveMode.Overwrite` writes with
+    `spark.sql.sources.partitionOverwriteMode=DYNAMIC` apply dynamic
+    partition overwrite only to partitioned BigQuery tables. Writes to
+    unpartitioned tables run a `WRITE_TRUNCATE` load job using the Spark
+    DataFrame schema, replacing the existing table schema and column names
+    when they differ.
+* **Potential breaking changes across `1.2.92`, `2.2.92`, and `2.3.45`:**
+  + **Custom container privilege restrictions:** Custom containers that
+    rely on `setuid` binaries or Linux file capabilities to elevate
+    privileges fail with `EPERM`. Configure custom container workloads to
+    run as non-root without privilege elevation.
+  + **Removed Python packages:** Removed `fastapi`, `fastapi-cli`,
+    `starlette`, `uvicorn`, `uvloop`, `gradio`, and `gradio_client` across
+    all three runtimes (plus `async-timeout` and `dask-expr` in `1.2.92`
+    and `2.2.92`). Workloads that import these packages must install them
+    through job dependencies or custom containers.
+  + **Removed classpath JARs:** Removed `ini4j-0.5.4.jar`,
+    `checker-qual-3.42.0.jar` (replaced by `jspecify-1.0.1.jar` for Guava
+    `33.7.2-jre`), `netty-tcnative-boringssl-static`, and
+    `netty-tcnative-classes` (`2.0.61.Final`) across all three runtimes,
+    and removed `grpc-inprocess-1.62.2.jar` and
+    `annotations-api-6.0.53.jar` in `1.2.92`. Custom workloads that import
+    these JARs directly from the system classpath must shade or bundle
+    them.
+  + **Java library upgrades:** Upgraded `aircompressor` (`0.26`/`0.27` to
+    `2.0.3`, which drops Java 8 and changes internal
+    `io.airlift.compress.*` APIs), `grpc-*` (`1.62.2` to `1.73.0` in
+    `1.2.92` and `2.2.92`), `jackson-*` (`2.17.3` to `2.18.11`), `guava`
+    (`33.1.0-jre` to `33.7.2-jre`), and `jline`
+    (`3.22.0` to `3.30.15` in `2.2.92` and `2.3.45`).
+  + **Major Python ecosystem upgrades:** Upgraded `pyarrow` (`15.0` to
+    `25.0.1`), `langchain` (`0.2.17`/`0.3.27` to `1.3.9`), `langchain-core`
+    (`0.2.43`/`0.3.81` to `1.6.10`), `langchain-text-splitters`
+    (`0.2.4`/`0.3.9` to `1.1.3`), `dask` and `distributed`
+    (`2024.5.2`/`2025.5.1` to `2026.1.1`), `datasets` (`2.14.4`/`3.6.0` to
+    `5.0.1`), `cryptography` (`50.0.2`), `pyopenssl` (`26.4.0`), `cffi`
+    (`2.0.0`), `filelock` (`4.3.1`), `pillow` (`13.0.0`),
+    `sentence-transformers` (`5.6.1`), `oauthlib` (`4.0.1`), `packaging`
+    (`26.3`), `setuptools` (`81.0`), `pip` (`26.2.2`), and `virtualenv`
+    (`21.14.13`), plus `narwhals` (`2.30.0`) in `2.3.45`, and `rich`
+    (`15.0.0`), `xxhash` (`4.1.0`), and `jaraco.context` (`6.1.2`) in
+    `1.2.92` and `2.2.92`. Also includes minor upgrades with potential
+    compatibility changes: `transformers` (`4.57.6`), `huggingface_hub`
+    (`0.36.0`), `nltk` (`3.10.4`), `urllib3` (`2.8.0`), and in `2.3.45`
+    `google-cloud-aiplatform` (`1.148.1`), `google-genai` (`1.67.0`),
+    `protobuf` (`5.29.6`, which switches to a self-contained PyPI `upb`
+    wheel), and `opentelemetry-instrumentation` /
+    `opentelemetry-semantic-conventions` (`0.66b1`).
+
+For per-runtime package tables and compatibility remarks, see
+[Serverless library upgrades](https://docs.cloud.google.com/managed-spark/docs/release-notes/serverless-library-upgrades).
+
+### Feature
+
+**Managed Service for Apache Spark** (formerly Google Cloud Serverless for
+Apache Spark) runtime versions `1.2.92`, `2.2.92`, and `2.3.45` add the
+following features:
+
+* **AlloyDB connector (`2.3.45`):** Packaged the AlloyDB connector
+  (`1.0.5`) in runtime `2.3.45`, activated on demand for workloads that
+  configure an AlloyDB Agent Mode catalog.
+* **Spark SQL AI functions (`2.2.92` and `2.3.45`):** Added the shaded
+  `spark-ai-functions` (`0.1.0-google-1`) extension, opt-in with
+  `spark.dataproc.ai.functions.enabled=true` (inactive by default).
+* **Lightning Engine execution updates (`1.2.92`, `2.2.92`, and
+  `2.3.45`):**
+  + Enabled Iceberg Low Shuffle Merge by default for Lightning Engine
+    (`spark.dataproc.sql.optimizer.lowShuffleMerge.enabled=true`).
+  + Removed the forced disable setting for
+    `spark.gluten.sql.columnar.backend.velox.flushablePartialAggregation`,
+    making flushable partial aggregation configurable.
+
+### Change
+
+**Managed Service for Apache Spark** (formerly Google Cloud Serverless for
+Apache Spark) runtime versions `1.2.92`, `2.2.92`, and `2.3.45` include the
+following component, dependency, and security updates:
+
+* **Apache Spark and Apache Gluten (`1.2.92`):** Upgraded Apache Spark and
+  PySpark from `3.5.1` to `3.5.3`, and upgraded Apache Gluten from `1.2.0-2`
+  to `1.6.0`, in line with Spark `3.5.3` in the `2.2` and `2.3` runtimes.
+* **Cloud Storage connector and Apache Hadoop (`1.2.92`, `2.2.92`, and
+  `2.3.45`):** Upgraded the Cloud Storage connector to `3.0.23` in runtimes
+  `1.2.92` and `2.2.92` (from `3.0.20`) and to `3.1.22` in runtime `2.3.45`
+  (from `3.1.20`). Upgraded Apache Hadoop client and cloud-storage libraries
+  from `3.3.5` to `3.3.6` across all three runtimes.
+* **Metastore, OpenLineage, and Iceberg updates:** Upgraded
+  `bigquery-metastore-client` to `0.0.20261201` (from `0.0.20260825`) and
+  `hms-proxy` (`dpms-proxy`) to `v0.0.81` (from `v0.0.80`) across all three
+  runtimes. Upgraded OpenLineage to `1.49.2` (from `1.49.1`) in `2.3.45`,
+  and rebuilt Iceberg runtime bundles (`1.6.1` and `1.10.0` in `2.2.92`;
+  `1.9.0` and `1.10.0` in `2.3.45`).
+* **Python and Java library upgrades:** Upgraded Python and Java dependencies
+  to address bug fixes and security vulnerabilities. For package-by-package
+  tables of major and minor upgrades in `1.2.92`, `2.2.92`, and `2.3.45`, see
+  [Serverless library upgrades](https://docs.cloud.google.com/managed-spark/docs/release-notes/serverless-library-upgrades).
+
+---
+## 2026-12-01
+
+### Change
+
+Managed Service for Apache Spark (formerly Google Cloud Serverless for Apache
+Spark): In
+[runtime version 4.0](https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0#unsupported),
+batch workloads and interactive sessions without `ttl` default to 1 hour.
+Earlier runtimes default to 4 hours for batch workloads (runtimes `1.2` and
+`2.1` through `3.0`) and 24 hours for interactive sessions. Because `ttl` is
+measured from submission and includes queued provisioning wait time, set `ttl`
+explicitly for workloads needing more than 1 hour.
+
+---
+## 2026-11-27
+
+### Feature
+
+**Private Preview: Managed Service for Apache Spark on GKE v2**
+
+Run fully managed Apache Spark workloads natively on your Standard GKE clusters with the next-generation Managed Service for Apache Spark on GKE.
+
+To enroll in the preview and get projects allowlisted, reach out to dataproc-previews@google.com.
+
+---
+## 2026-11-23
+
+### Announcement
+
+The following **Managed Service for Apache Spark**
+(formerly Google Cloud Serverless for Apache Spark) subminor
+[runtime versions](https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions)
+are available:
+
+* 1.2.91
+* 2.2.91
+* 2.3.44
+* 3.0.19
+* 4.0.1
+
+### Announcement
+
+New [**Managed Service for Apache Spark** (formerly Dataproc on Compute Engine) subminor cluster image versions](https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists#supported-image-versions):
+
+* 2.2.90-debian12, 2.2.90-rocky9, 2.2.90-ubuntu22, 2.2.90-ubuntu22-arm
+* 2.3.39-debian12, 2.3.39-ml-ubuntu22, 2.3.39-rocky9, 2.3.39-ubuntu22, 2.3.39-ubuntu22-arm
+* 3.0.5-debian13, 3.0.5-ml-ubuntu24, 3.0.5-rocky9, 3.0.5-ubuntu24
+
+### Security
+
+**Managed Service for Apache Spark** (formerly Dataproc on Compute Engine) image
+versions `2.2.90`, `2.3.39`, and `3.0.5`, and **Serverless Spark** runtime
+versions `1.2.91`, `2.2.91`, `2.3.44`, `3.0.19`, and `4.0.1` address the OpenJDK
+vulnerability
+[CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)
+(Java4Shell). For more information, see security bulletin
+[GCP-2026-082](https://docs.cloud.google.com/support/bulletins#gcp-2026-082).
+
+---
+## 2026-11-19
+
+### Announcement
+
+Managed Service for Apache Spark (formerly Dataproc on Compute Engine): cluster
+[image version 4.0](https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-4.0)
+is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)) with the
+following image versions:
+
+* `4.0.0-debian13`, `4.0.0-ml-ubuntu24`, `4.0.0-rocky9`, and `4.0.0-ubuntu24`
+
+  + The `4.0.0-ml-ubuntu24` image extends the `4.0` base image with machine
+    learning libraries and GPU support.
+
+Image version `4.0` is a lightweight image that contains the following
+pre-installed components, reducing exposure to Common Vulnerabilities and
+Exposures (CVEs):
+
+* Apache Gluten 1.6
+* Apache Hadoop 3.5.0
+* Apache Hive 4.2.0
+* Apache Iceberg 1.12.0 (pre-installed optional component)
+* Apache Spark 4.2.0
+* Apache Tez 0.10.5
+* Cloud Storage Connector 4.0.7
+* Conscrypt 2.6
+* Delta Lake 4.4.0 (pre-installed optional component)
+* Java 25 for Spark workloads, with Java 21 for backward compatibility
+* Python 3.13 with Pixi 0.76.0
+* R 4.5
+* Scala 2.13.17
+* Spark-BigQuery Connector 0.46.0
+
+You can activate the pre-installed Apache Iceberg and Delta Lake components, or
+install additional
+[optional components](https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-4.0),
+when you create a `4.0` cluster.
+
+**Recommendation**: Use image version `2.3` or later when creating a Managed
+Service for Apache Spark cluster to meet security compliance requirements.
+
+---
+## 2026-11-09
+
+### Announcement
+
+Managed Service for Apache Spark (formerly Google Cloud Serverless for Apache Spark):
+[Runtime version 4.0](https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0)
+is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)).
+This version includes the following components:
+
+* Apache Spark 4.2.0
+* BigQuery Connector 0.46.0
+* Cloud Storage Connector 4.0.7
+* Java 25
+* Python 3.13
+* Scala 2.13.17
+
+Runtime 4.0 also introduces the following changes:
+
+* Batch workloads run in the [premium tier](https://docs.cloud.google.com/managed-spark/docs/tiers) and use
+  [Lightning Engine](https://docs.cloud.google.com/managed-spark/docs/guides/lightning-engine-serverless)
+  by default.
+* [Memory shapes](https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0#memory-shapes)
+  determine the memory of drivers and executors. The default `highmem` memory
+  shape provides 7.75 GiB of memory per vCPU.
+* Premium tier workloads that use the default driver configuration are
+  eligible to run the driver on a
+  [fast-startup VM](https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0#fast-startup-driver),
+  which reduces startup time.
+* The [Lakehouse runtime catalog](https://docs.cloud.google.com/managed-spark/docs/guides/create-lakehouse#default-catalog)
+  is the default Spark catalog for batch workloads and interactive sessions.
+* Workloads that don't use GPUs consume the
+  [Data Compute Units quota](https://docs.cloud.google.com/managed-spark/quotas-serverless#dataproc-serverless-dcu-quota)
+  instead of Compute Engine CPU and disk quotas.
+
+Runtime 4.0 doesn't support some features of earlier runtimes, such as SparkR
+batches, Jupyter sessions, and the Persistent History Server. For more
+information, see
+[Unsupported functionality and behavior changes](https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0#unsupported).
+
+---
 ## 2026-10-12
 
 ### Announcement

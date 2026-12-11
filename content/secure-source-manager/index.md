@@ -1,5 +1,28 @@
 # Secure Source Manager
 
+## 2026-12-04
+
+### Feature
+
+Secure Source Manager is available in the `us-west2` (Los Angeles, California) [region](https://docs.cloud.google.com/secure-source-manager/docs/locations#regions).
+
+---
+## 2026-11-20
+
+### Announcement
+
+Starting the week of November 30, 2026, as part of internal infrastructure
+improvements, the IP addresses behind some public Secure Source Manager
+hostnames (`*.sourcemanager.dev` for the web UI, Git over HTTPS, and the API)
+will change. SSH endpoints (`*-ssh.*.sourcemanager.dev`) and Private Service
+Connect instances aren't affected.
+
+If you have firewall rules or allowlists pinned to an instance's IP address,
+update them to allow the instance's hostname (`*.sourcemanager.dev`) instead.
+For more information, see
+[Public endpoint IP addresses](https://docs.cloud.google.com/secure-source-manager/docs/public-network-integrations#public-endpoint-ip-addresses).
+
+---
 ## 2026-10-30
 
 ### Feature

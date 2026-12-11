@@ -1,6 +1,34 @@
 {
   "name": "Model Armor",
   "entries": {
+    "2026-12-07": [
+      {
+        "kind": "Feature",
+        "content": "Data residency enforcement in project-level floor settings is generally\navailable ([GA](https://cloud.google.com/products#product-launch-stages)). By\ndefault, Model Armor enforces strict in-jurisdiction processing\nfor regional and multi-regional traffic, and this setting enforces templates\ncreated or updated in the project to maintain data residency as well.\n\nTo allow cross-jurisdictional routing when configured filters aren't locally\navailable, you can disable data residency enforcement in floor settings. For\nmore information, see [Configure data residency in floor\nsettings](https://docs.cloud.google.com/model-armor/configure-data-residency#configure-floor-settings) and\n[Data residency for Model Armor integrations using floor\nsettings](https://docs.cloud.google.com/model-armor/data-residency#integrations-drz-floor-settings).",
+        "summary": null
+      }
+    ],
+    "2026-11-17": [
+      {
+        "kind": "Feature",
+        "content": "You can use custom organization policies to ensure that updated\nModel Armor `FloorSetting` resources enforce required filters, such as\nresponsible AI or prompt injection and jailbreak detection. This feature is\ngenerally available\n([GA](https://cloud.google.com/products#product-launch-stages)). For more\ninformation, see [Use custom organization\npolicies](https://docs.cloud.google.com/model-armor/access-control/custom-constraints).",
+        "summary": null
+      }
+    ],
+    "2026-11-12": [
+      {
+        "kind": "Feature",
+        "content": "Filter version `v4` under the `Latest` alias includes an updated [prompt\ninjection and jailbreak detection](https://docs.cloud.google.com/model-armor/overview#ma-prompt-injection)\nfilter with the following improvements:\n\n* Higher recall for indirect prompt injection (IPI) and tool calls.\n* Higher recall for conversational inputs at a lower false positive rate.\n* Higher recall for jailbreak attacks.\n\nFor more information, see [Filter version history](https://docs.cloud.google.com/model-armor/version-history#release-history).",
+        "summary": null
+      }
+    ],
+    "2026-11-10": [
+      {
+        "kind": "Feature",
+        "content": "Model Armor image screening is [generally available\n(GA)](https://cloud.google.com/products#product-launch-stages).\n\nYou can extract and screen images embedded within supported rich text documents\n(PDF, Word, Excel, and PowerPoint). Pricing for image screening is in effect and\nconverts processed images into tokens based on image size. For more information,\nsee [Screen images](https://docs.cloud.google.com/model-armor/screen-images),\n[Pricing](https://docs.cloud.google.com/model-armor/overview#pricing), and [Token calculation and pricing for\nimages](https://docs.cloud.google.com/model-armor/screen-images#tokens).",
+        "summary": null
+      }
+    ],
     "2026-11-05": [
       {
         "kind": "Feature",

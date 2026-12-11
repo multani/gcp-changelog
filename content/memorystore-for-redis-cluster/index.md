@@ -1,5 +1,18 @@
 # Memorystore for Redis Cluster
 
+## 2026-11-16
+
+### Feature
+
+Memorystore for Redis Cluster supports two-zone deployments. If a zone
+experiences resource constraints when you create or scale a multi-zone cluster,
+then Memorystore for Redis Cluster automatically deploys the cluster across two
+zones. This deployment ensures that your cluster provisions or scales
+successfully. For more information, see
+[Two-zone deployments for high availability and resilience](https://docs.cloud.google.com/memorystore/docs/cluster/ha-and-replicas#two-zone-deployments). This
+feature is [generally available (GA)](https://docs.cloud.google.com/products#product-launch-stages).
+
+---
 ## 2026-10-28
 
 ### Feature

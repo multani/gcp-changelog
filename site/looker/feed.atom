@@ -2,9 +2,400 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Looker</title>
   <subtitle>Changelog for Google Cloud product: Looker</subtitle>
-  <updated>2026-10-30T00:00:00+00:00</updated>
+  <updated>2026-12-02T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:looker</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/looker/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:announcement:0</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following breaking changes apply to Looker 26.24 and Looker 26.18 ESR.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:breaking:1</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>On Looker-hosted instances,
+<a href="https://docs.cloud.google.com/looker/docs/connecting-to-your-db">database connections</a> block the
+<code>clientCertificateKeyStoreUrl</code> parameter for MariaDB-driver dialects (MySQL,
+MariaDB, SingleStore, Amazon RDS for MySQL, Amazon Aurora MySQL, and Cloud SQL
+for MySQL) and the <code>sslpasswordcallback</code> parameter for PostgreSQL-driver
+dialects (PostgreSQL, AlloyDB for PostgreSQL, Cloud SQL for PostgreSQL, Amazon
+RDS for PostgreSQL, Amazon Aurora PostgreSQL, Microsoft Azure PostgreSQL, and
+Greenplum). The PostgreSQL-driver <code>sslfactory</code> and <code>sslhostnameverifier</code>
+parameters and the Amazon Redshift <code>sslFactory</code> parameter accept only built-in
+driver SSL classes. These restrictions are off by default on customer-hosted
+instances.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:breaking:2</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The Looker API
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/ApiAuth/login"><code>login</code> endpoint</a>
+requires the <code>client_id</code> and <code>client_secret</code> parameters in an
+<code>application/x-www-form-urlencoded</code> request body. Looker ignores credentials
+that are passed in the URL query string and returns an HTTP <code>404 Not Found</code>
+status code. For more information, see
+<a href="https://docs.cloud.google.com/looker/docs/api-troubleshooting">Looker API troubleshooting</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:breaking:3</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>When you enable <strong>OAuth</strong> or change the <strong>Mail server</strong>, <strong>Port</strong>,
+<strong>OAuth client ID</strong>, or <strong>Token URL</strong> fields in
+<a href="https://docs.cloud.google.com/looker/docs/admin-panel-platform-smtp">custom SMTP settings</a> or through the
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Config/set_smtp_settings"><code>set_smtp_settings</code> endpoint</a>,
+you must re-enter the <strong>OAuth client secret</strong> value to save or test the
+configuration. Switching from <strong>OAuth</strong> to <strong>Basic authentication</strong> deletes
+stored OAuth credentials.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:breaking:4</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>For <a href="https://docs.cloud.google.com/looker/docs/editing-user-defined-dashboards">dashboard tile notes</a> that
+appear on hover, Looker strips <code>style</code> and <code>table</code> HTML elements and <code>style</code>,
+<code>class</code>, and <code>id</code> attributes and limits note height to 300 px. Hover notes
+include <strong>On icon hover</strong> notes, notes on compact KPI (Single Value) tiles
+(150 px or shorter on granular layouts, or 120 px or shorter on
+classic layouts), and notes on public Looks. Non-hover tile notes remain
+unchanged. For details, see <a href="https://docs.cloud.google.com/looker/docs/html-sanitization">HTML sanitization</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:announcement:5</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Starting December 2, 2026, Google Cloud deploys time-sensitive mandatory
+maintenance updates for Looker (Google Cloud core) and Looker-hosted Looker
+(original) instances, and requires manual upgrades for customer-hosted Looker
+(original) instances. Updates to Looker (Google Cloud core) and Looker-hosted
+instances occur on an accelerated schedule between December 2, 2026, and
+December 16, 2026. Before December 16, 2026, you must manually upgrade
+customer-hosted instances. As of December 16, 2026, versions earlier than Looker
+26.24, except the Looker 26.18
+<a href="https://docs.cloud.google.com/looker/docs/standard-extended-support-release-program-overview">Extended Support Release (ESR)</a>,
+are no longer supported. You can refer to <a href="https://docs.cloud.google.com/looker/docs/looker-versions">Version release dates</a> to view a Looker version mapping table to find relevant release notes for your upgrade.</p>
+<p><strong>Looker (Google Cloud core) and Looker-hosted non-ESR instances</strong>: Google Cloud
+automatically upgrades your Looker (Google Cloud core) and Looker-hosted non-ESR
+Looker (original) instances to Looker 26.24 between December 2, 2026, and
+December 16, 2026. Note the following maintenance details and potential impact:</p>
+<ul>
+<li>Looker performs updates during standard or configured maintenance windows
+  for your Looker instances. However, Looker doesn't honor maintenance
+  exclusion windows, maintenance deferrals, deny maintenance periods, or
+  other version update holds during this mandatory update.</li>
+<li>Instances might experience temporary downtime during the maintenance update
+  between December 2, 2026, and December 16, 2026. Upgrades that span
+  multiple minor versions might require extended downtime.</li>
+<li>Instances that upgrade from earlier versions might behave differently
+  across application features.</li>
+</ul>
+<p>To minimize disruption for Looker (Google Cloud core) and Looker-hosted non-ESR
+instances, complete the following steps:</p>
+<ol>
+<li>To identify required changes, review the
+   <a href="https://docs.cloud.google.com/looker/docs/release-notes">Looker release notes</a> for each version between
+   your current version and Looker 26.24.</li>
+<li>After the update, test your critical workflows, focusing on dashboards,
+   schedules, embedded content, and database connections.</li>
+</ol>
+<p><strong>Looker-hosted ESR instances</strong>: Google Cloud automatically upgrades your
+hosted ESR instances between December 2, 2026, and December 16, 2026. Instances
+that run Looker 26.18 ESR or earlier move to Looker 26.18 ESR, and instances
+that run a version later than Looker 26.18 ESR move to Looker 26.24. This
+mandatory update applies to all hosted ESR instances, including instances with
+existing holds or exclusions. Note the following maintenance details and
+potential impact:</p>
+<ul>
+<li>Although Looker schedules updates during standard or configured maintenance
+  windows when possible, updates might occur outside your preferred
+  maintenance window between December 2, 2026, and December 16, 2026. Looker
+  doesn't honor maintenance exclusion windows, maintenance deferrals, or
+  other version update holds during this mandatory update.</li>
+<li>Instances might experience temporary downtime during the maintenance update.
+  Upgrades that span multiple minor versions might require extended downtime.</li>
+<li>Instances that upgrade from earlier versions might behave differently
+  across reporting and application integrations.</li>
+</ul>
+<p>To minimize disruption for Looker-hosted ESR instances, complete the following
+steps:</p>
+<ol>
+<li>To identify required changes, review the
+   <a href="https://docs.cloud.google.com/looker/docs/release-notes">Looker release notes</a> for each version between
+   your current version and Looker 26.18 ESR. If your instance runs a version
+   later than Looker 26.18 ESR, review the release notes through Looker 26.24.</li>
+<li>After the update, test your critical workflows, focusing on dashboards,
+   schedules, embedded content, and database connections.</li>
+</ol>
+<p><strong>Customer-hosted instances</strong>: Starting December 2, 2026, updated builds are
+available only for Looker 26.24 and Looker 26.18 ESR. Versions other than Looker
+26.24 and Looker 26.18 ESR are deprecated as of December 2, 2026, and won't
+receive updated builds. Before December 16, 2026, you must manually upgrade your
+customer-hosted instances to Looker 26.24 or Looker 26.18 ESR. Note the
+following timeline details and potential impact:</p>
+<ul>
+<li>As of December 16, 2026, all versions earlier than Looker 26.24, except
+  Looker 26.18 ESR, are no longer supported.</li>
+<li>Instances might experience temporary downtime while you restart them to
+  apply the updated build. Downtime duration depends on your current Looker
+  version and environment size.</li>
+<li>Upgrading from earlier Looker versions to Looker 26.24 or Looker 26.18 ESR
+  might introduce behavioral differences depending on your application and
+  usage.</li>
+</ul>
+<p>To minimize disruption and upgrade your customer-hosted instances, complete the
+following steps:</p>
+<ol>
+<li>To identify required changes, review the
+   <a href="https://docs.cloud.google.com/looker/docs/release-notes">Looker release notes</a> for each version between
+   your current version and your target version (Looker 26.24 or Looker 26.18
+   ESR).</li>
+<li>Starting December 2, 2026, download the Looker 26.24 or Looker 26.18 ESR
+   JAR files. This accelerated schedule replaces the earlier December 8, 2026,
+   Looker 26.24 download date announced on November 6, 2026. For instructions,
+   see
+   <a href="https://docs.cloud.google.com/looker/docs/downloading-looker-jar-files">Downloading the Looker JAR files</a>.</li>
+<li>Before you upgrade production, test the update in a staging or test
+   environment. Focus on key dashboards, scheduled jobs, embedded content,
+   custom integrations, and database connections.</li>
+<li>Before December 16, 2026, manually upgrade your production instances. For
+   instructions, see
+   <a href="https://docs.cloud.google.com/looker/docs/updating-looker-instance">Updating a customer-hosted Looker instance</a>.</li>
+</ol>
+<p>If you have questions or need assistance, contact
+<a href="https://cloud.google.com/support-hub">Cloud Customer Care</a> or your account
+team. When you contact Customer Care, include a reference to this mandatory
+maintenance update, your Looker hostname or project ID, and your current Looker
+version.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:breaking:6</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Queries that substitute a
+<a href="https://docs.cloud.google.com/looker/docs/admin-panel-users-user-attributes">user attribute</a> directly into
+the LookML
+<a href="https://docs.cloud.google.com/looker/docs/reference/param-view-sql-table-name"><code>sql_table_name</code> parameter</a>
+by using <a href="https://docs.cloud.google.com/looker/docs/liquid-variable-reference">Liquid</a> fail when the
+<strong>User Access</strong> setting is <strong>Edit</strong>. Affected queries return the following
+error: <code>Cannot interpolate user-editable user attribute
+"ATTRIBUTE_NAME" in sql_table_name.</code> To resolve this error,
+change the <strong>User Access</strong> setting to <strong>View</strong> or <strong>None</strong>, replace direct
+substitution with explicit
+<a href="https://docs.cloud.google.com/looker/docs/liquid-variable-reference#two_kinds_of_liquid_usage">Liquid conditionals</a>
+(<code>{% if %}</code> or <code>{% case %}</code>), or use
+a LookML <a href="https://docs.cloud.google.com/looker/docs/reference/param-field-parameter"><code>parameter</code> field</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:breaking:7</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>When you change the host, port, or TLS settings for
+<a href="https://docs.cloud.google.com/looker/docs/admin-panel-authentication-ldap">LDAP authentication</a>, either in
+the <strong>Admin</strong> panel or by using the <code>test_ldap_config_auth</code>,
+<code>test_ldap_config_user_auth</code>, or
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Auth/update_ldap_config"><code>update_ldap_config</code></a>
+API endpoints, you must provide the <code>auth_password</code> parameter. Omitting the
+<code>auth_password</code> parameter returns an HTTP <code>422 Unprocessable Entity</code> status
+code.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-23:announcement:0</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can now <a href="https://docs.cloud.google.com/looker/docs/conversational-analytics-looker-comparison">compare Conversational Analytics capabilities across multiple platforms</a> to determine the ideal offering for your use case. This guide compares functional, administrative, and security
+capabilities across the Looker UI, the Looker API, and the Conversational Analytics API.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-23:feature:1</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><a href="https://docs.cloud.google.com/looker/docs/customer-hosted-export-to-core">Single-hop, self-service migration</a>
+from a customer-hosted Looker instance to Looker (Google Cloud core) is
+available in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>. You can run
+a unified Python script to export and encrypt your data with a Cloud KMS
+customer-managed encryption key (CMEK). After you upload the encrypted
+deliverables to Cloud Storage, you can import them directly without manual
+handoffs or support tickets.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-20:feature:0</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Compact numbers and basic value formatting are generally available (<a href="https://cloud.google.com/products#product-launch-stages">GA</a>) in the default Explore interface for instances that use Looker 26.20 and later. You can <a href="https://docs.cloud.google.com/looker/docs/custom-formatting#using-custom-formatting-in-the-default-explore-interface">abbreviate large values and choose a decimal precision and display format</a> for single value, column, bar, line, scatterplot, area, waterfall, and table charts without writing an Excel-style formatting string.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-16:feature:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><a href="https://docs.cloud.google.com/looker/docs/looker-core-workforce-identity">Workforce Identity Federation</a> is generally available (<a href="https://cloud.google.com/products#product-launch-stages">GA</a>) for Looker (Google Cloud core) instances that use public secure, private, or hybrid connections. You can use the Google Cloud console or Google Cloud CLI (<code>--workforce-auth-enabled</code> and <code>--[no-]google-auth-enabled</code>) to configure Workforce Identity Federation as the primary authentication method when you create or update an instance, with optional secondary Google OAuth.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-15:announcement:0</id>
+    <published>2026-11-15T00:00:00+00:00</published>
+    <updated>2026-11-15T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Beginning February 1, 2027, billing will be in effect for usage of Gemini-assisted features that exceeds their instance token allocation. Gemini-assisted features are a set of agentic capabilities that include Conversational Analytics and other generally available features that use Gemini.</p>
+<p>For more information about Gemini billing management, see <a href="https://docs.cloud.google.com/looker/docs/gemini-looker-billing-overview">Manage billing for Gemini-assisted features in Looker</a>.
+For additional pricing information, see <a href="https://cloud.google.com/looker/pricing">Looker pricing</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-13:announcement:0</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Beginning November 9, 2026, the following features will be automatically enabled for Looker (original) and Looker (Google Cloud core) instances running Looker 26.22.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-13:feature:1</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Looker (original) now supports <a href="https://docs.cloud.google.com/looker/docs/admin-panel-authentication-google#mirroring">Google Group mirroring</a>, which lets administrators automatically assign Looker roles and groups that are based on Google Groups membership. The updated <strong>Google Authentication</strong> admin page also adds <a href="https://docs.cloud.google.com/looker/docs/admin-panel-authentication-google#advanced_role_management">advanced role management</a> and <a href="https://docs.cloud.google.com/looker/docs/admin-panel-authentication-google#configuring_google_authentication_using_the_api">programmatic configuration through the Looker API</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-13:feature:2</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Looker admins can now associate their Looker instance with a Google Cloud project that has a valid billing account. You can specify a Google Cloud project on your instance's <a href="https://docs.cloud.google.com/looker/docs/admin-panel-platform-gil#designate-billing-project"><strong>Gemini in Looker</strong> admin page</a>.</p>
+<p>We recommend associating your Looker instance with a Google Cloud project to prepare for future Gemini usage billing, which begins on February 1, 2027. For more information about Gemini billing management, see <a href="https://docs.cloud.google.com/looker/docs/gemini-looker-billing-overview">Manage billing for Gemini-assisted features in Looker</a>.</p>
+<p><strong>Note</strong>: This release note was updated on November 16, 2026.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-13:feature:3</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Looker visualizations now support grouping rows or pivot columns that are outside of row or column limits into a consolidated "Other" category. When you use <a href="https://docs.cloud.google.com/looker/docs/table-options#limit_displayed_rows">Limit Displayed Rows</a> or <a href="https://docs.cloud.google.com/looker/docs/table-options#limit_displayed_pivot_columns">Limit Displayed Pivot Columns</a>, select <strong>Group remaining rows into 'Other'</strong> or <strong>Group remaining pivots into 'Other'</strong> to display the top N rows or pivot columns alongside an aggregated "Other" category. You can also customize the category label and, for some chart types, choose a custom color.</p>
+<p>Row grouping is supported on table, bar, column, line, area, scatterplot, pie, and donut multiples visualizations. Pivot grouping is supported on table, bar, column, line, area, and scatterplot visualizations.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-13:feature:4</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>When you <a href="https://docs.cloud.google.com/looker/docs/downloading#filter_and_query_metadata">download Looks, Explores, or dashboard tiles</a>, you can include filter and query information in the downloaded file. PNG images can include a filter banner, and Excel workbooks can include query metadata and filter sheets. Dashboard editors can set the default Excel metadata option for tile downloads in the <a href="https://docs.cloud.google.com/looker/docs/editing-user-defined-dashboards#download-add-query-metadata-sheet">dashboard settings</a>. When you download a <a href="https://docs.cloud.google.com/looker/docs/tabbed-dashboards#download-pdf">tabbed dashboard as a PDF</a>, you can choose whether all dashboard filters appear at the top of the PDF or each tab's active filters appear under that tab's header.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-13:feature:5</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Looker administrators can now opt in to the <a href="https://docs.cloud.google.com/looker/docs/db-config-google-bigquery#official-jdbc-driver">official Google BigQuery JDBC driver</a> (<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>) on <a href="https://docs.cloud.google.com/looker/docs/db-config-google-bigquery">BigQuery connections</a>. The new driver is built and supported by Google and will replace the current Looker legacy driver in a future release.</p>
+<p>To try the driver, perform the following steps:</p>
+<ol>
+<li>Open the <a href="https://docs.cloud.google.com/looker/docs/admin-panel-database-connections"><strong>Connections</strong></a> admin page by selecting <strong>Admin &gt; Database &gt; Connections</strong>.</li>
+<li>Click the <strong>Edit</strong> button for a BigQuery connection. (See <a href="https://docs.cloud.google.com/looker/docs/admin-panel-database-connections#editing-connections">Editing connections</a> for more information.)</li>
+<li>Turn off the <a href="https://docs.cloud.google.com/looker/docs/db-config-google-bigquery#stable_driver"><strong>Use latest stable driver</strong></a> toggle on the connection.</li>
+<li>From the <a href="https://docs.cloud.google.com/looker/docs/connecting-to-your-db#driver-version"><strong>Driver Version</strong></a> drop-down menu, choose one of the <strong>BigQuery Official [Preview]</strong> driver options.</li>
+<li>Select <strong>Test</strong> to <a href="https://docs.cloud.google.com/looker/docs/db-config-google-bigquery#testing_the_connection">check the connection</a>, and then select <strong>Update Connection</strong>.</li>
+</ol>
+<p>Note the following details:</p>
+<ul>
+<li>Existing connections continue to use the current driver unless an administrator opts in.</li>
+<li>You can switch back at any time by choosing the previous <a href="https://docs.cloud.google.com/looker/docs/connecting-to-your-db#driver-version">driver version</a>.</li>
+</ul>
+<p>If you encounter an issue during the Preview of Looker support of the official BigQuery driver, report it to <a href="mailto:cloud-looker-dialects@google.com">cloud-looker-dialects@google.com</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-13:change:6</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>When you <a href="https://docs.cloud.google.com/looker/docs/downloading#downloading_a_dashboard_as_a_pdf">download a dashboard as a PDF</a> or <a href="https://docs.cloud.google.com/looker/docs/scheduling-and-sending-dashboards#expand_tables_to_show_all_rows">set up a PDF dashboard delivery</a>, selecting <strong>Expand tables to show all rows</strong> makes the <strong>Fit Page to Dashboard</strong> option unavailable and sets <strong>Paper Size</strong> to <strong>A4</strong>, with page breaks enabled by default.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-13:feature:7</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The Sankey chart type is now generally available. Sankey charts visualize the flow and distribution of data between categories, stages, or states. Sankey charts are especially useful for analyzing multi-step pathways, such as customer journeys, website navigation flows, or resource allocations across different systems. Learn more about using <a href="https://docs.cloud.google.com/looker/docs/sankey-options">Sankey charts</a> in Looker.</p>
+<p><strong>Note:</strong> This feature was not released for Looker 26.22, and will be available in a future release. This item was updated on November 16, 2026.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-13:breaking:8</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Two-factor authentication (2FA) is now enabled by default for all new and existing Looker (original) instances that use email and password authentication and that didn't opt out during the advance opt-out window. Administrators retain full control to manage or disable 2FA by using the <a href="https://docs.cloud.google.com/looker/docs/admin-panel-authentication-two-factor"><strong>Admin &gt; Authentication &gt; Two-Factor</strong> panel</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-11-11:announcement:0</id>
+    <published>2026-11-11T00:00:00+00:00</published>
+    <updated>2026-11-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The latest versions in the Looker (Google Cloud core)
+<a href="https://docs.cloud.google.com/looker/docs/looker-core-release-process#release_channels">release channels</a>
+are beginning deployment as follows:</p>
+<ul>
+<li>Latest version in the Rapid channel: <strong>Looker 26.24</strong></li>
+<li>Latest version in the No Channel channel: <strong>Looker 26.24</strong></li>
+</ul>
+<p>The latest version in the Regular channel is <strong>Looker 26.20</strong>.</p>
+<p><strong>Note:</strong> This item was added on November 12, 2026.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

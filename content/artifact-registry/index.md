@@ -1,5 +1,14 @@
 # Artifact Registry
 
+## 2026-12-08
+
+### Feature
+
+Connector repositories are now [generally available](https://cloud.google.com/products/#product-launch-stages).
+For more information, see
+[Connector repository overview](https://docs.cloud.google.com/artifact-registry/docs/repositories/connector-overview).
+
+---
 ## 2026-09-15
 
 ### Feature

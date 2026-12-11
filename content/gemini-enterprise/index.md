@@ -1,5 +1,828 @@
 # Gemini Enterprise
 
+## 2026-12-09
+
+### Feature
+
+**Gemini Enterprise: Add skills to a Gemini Agent step in Workflow Builder**
+
+You can add existing skills or create new skills for a **Gemini Agent** step in
+Workflow Builder from the configuration pane, or ask the assistant in the chat
+field to add an existing skill.
+
+For more information, see [Add skills to a Gemini Agent
+step](https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder/create-workflows#add-skills).
+
+### Feature
+
+**Gemini: Gemini Team Standard and Premium plans**
+
+The Gemini Team Standard and Premium plans are generally available for small
+businesses, startups, and teams of 1-200 users. Gemini is an AI agent that
+plans and completes multistep work across your files and connectors.
+
+To get started,
+[sign up online](https://enterprise.gemini.google.com/signup/gemini_team) or
+[buy the Standard plan through Google sales or a partner](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/sign-up#buy-through-sales).
+Standard includes a 30-day free trial for up to five users, and Premium is
+available only through online sign-up as a paid subscription. For eligibility
+and steps, see
+[Sign up for Gemini Team](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/sign-up).
+
+**Supported surfaces**
+
+Gemini Team is available on the following surfaces:
+
+* **[Gemini on web](https://docs.cloud.google.com/gemini-enterprise/client/team/web)**: Access tasks,
+  scheduled tasks, skills, plugins, connectors, projects, memory, and Gemini
+  Notebook for business.
+* **[Gemini on mobile](https://docs.cloud.google.com/gemini-enterprise/client/team/mobile)**: Run and
+  schedule tasks, use skills, plugins, and connectors, receive task
+  notifications, and use voice input and text-to-speech.
+
+For more information, see
+[Feature availability by surface](https://docs.cloud.google.com/gemini-enterprise/client/team/user#feature-availability)
+
+**For users**
+
+The following features are available to users. Feature links open the Gemini on
+web documentation:
+
+* **[Tasks](https://docs.cloud.google.com/gemini-enterprise/client/team/web/run-tasks)**: Run multistep
+  tasks and
+  [preview and download outputs](https://docs.cloud.google.com/gemini-enterprise/client/team/web/work-with-outputs).
+* **[Scheduled tasks](https://docs.cloud.google.com/gemini-enterprise/client/team/web/scheduled-tasks)**:
+  Automate recurring work from hourly to yearly.
+* **[Skills](https://docs.cloud.google.com/gemini-enterprise/client/team/web/use-skills)**: Save reusable
+  instructions so Gemini follows your team's steps and formats.
+* **[Plugins](https://docs.cloud.google.com/gemini-enterprise/client/team/web/plugins)**: Install bundled
+  skills and connectors for a role or product.
+* **[Connectors](https://docs.cloud.google.com/gemini-enterprise/client/team/connectors)**:
+  [Connect Google and third-party apps](https://docs.cloud.google.com/gemini-enterprise/client/team/web/customize-connectors)
+  such as Google Drive, Gmail, Slack, Jira, and Salesforce.
+* **[Models](https://docs.cloud.google.com/gemini-enterprise/client/team/models)**: Choose from Google
+  models or admin-enabled partner models such as Claude.
+* **[Projects](https://docs.cloud.google.com/gemini-enterprise/client/team/web/create-projects)**: Organize
+  related tasks with shared files.
+* **[Memory](https://docs.cloud.google.com/gemini-enterprise/client/team/web/personalize-memory)**: Save
+  your preferences and working context across tasks.
+* **[Gemini Notebook for business](https://docs.cloud.google.com/gemini-enterprise/client/team/notebook)**:
+  Ground answers in your sources with inline citations and generate reports,
+  slides, and audio or video overviews.
+
+**For administrators**
+
+Manage Gemini in the Gemini admin console and the Google Admin console
+([Administrator guide](https://docs.cloud.google.com/gemini-enterprise/client/team/admin)):
+
+* **[Team and licenses](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/assign-licenses)**:
+  Invite users, assign licenses and roles, and manage groups.
+* **[Analytics](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/view-analytics)**: Monitor
+  adoption, retention, and usage, and export reports as CSV files.
+* **[Connectors](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/manage-connectors)**: Set
+  up Google and third-party connectors and manage tool access.
+* **[Custom Model Context Protocol (MCP) servers](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/custom-mcp-server)**:
+  Register custom MCP servers.
+* **[Feature and model controls](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/control-features-and-sharing)**:
+  Manage memory, skills, Google and partner models, and sharing settings.
+* **[Agent governance](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/govern-agents)**:
+  Inspect, suspend, or delete user-owned agents and manage coworker agent
+  access.
+* **[Skill governance](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/govern-skills)**:
+  Inspect, disable, or delete organization skills.
+* **[Plugin management](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/manage-plugins)**:
+  Choose which plugins your organization can use.
+* **[Billing](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/how-billing-works)**: Manage
+  subscriptions, prepaid credits, payment methods, and invoices.
+* **[Quotas](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/quotas)**: Manage weekly
+  usage quotas (pooled or unpooled, depending on your subscription) and
+  pay-as-you-go usage above quota for online billing accounts.
+* **[Security and governance](https://docs.cloud.google.com/gemini-enterprise/client/team/security)**: Use
+  built-in isolated task environments, Agent Gateway, Model Armor safety
+  screening, and
+  [data storage protections](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/security-and-data).
+* **[Support](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/get-support)**: Search help
+  articles and start an AI support chat in the Gemini admin console.
+
+For more details, see the
+[Gemini Team overview](https://docs.cloud.google.com/gemini-enterprise/client/team) and
+[Get started](https://docs.cloud.google.com/gemini-enterprise/client/team/get-started).
+
+### Feature
+
+**Gemini: Enterprise, Enterprise Plus, and Pay-as-you-go plans**
+
+The new version of the Enterprise, Enterprise Plus, and Pay-as-you-go
+plans is generally available. Gemini is an
+AI agent that plans and completes multistep work across your files and
+connectors within administrator controls.
+
+To sign up,
+[contact Google Cloud sales](https://cloud.google.com/contact/gemini-enterprise).
+
+**Supported surfaces**
+
+Gemini is available on the following surfaces:
+
+* **[Gemini on web](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/web)**: Access tasks,
+  scheduled tasks, skills, plugins, connectors, projects, memory, and Gemini
+  Notebook for business.
+* **[Gemini on mobile](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/mobile)**: Run and
+  schedule tasks, use skills, plugins, and connectors, receive task
+  notifications, and use voice input and text-to-speech.
+
+For more information, see
+[Feature availability by surface](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/user#feature-availability).
+
+**For users**
+
+The following features are available to users. Feature links open the Gemini on
+web documentation:
+
+* **[Tasks](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/web/run-tasks)**: Run
+  multistep tasks and
+  [preview and download outputs](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/web/work-with-outputs).
+* **[Scheduled tasks](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/web/scheduled-tasks)**:
+  Automate recurring work from hourly to yearly.
+* **[Skills](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/web/use-skills)**: Save
+  reusable instructions so Gemini follows your team's steps and formats.
+* **[Plugins](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/web/plugins)**: Install
+  bundled skills and connectors for a role or product.
+* **[Connectors](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/connectors)**:
+  [Connect Google and third-party apps](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/web/customize-connectors)
+  such as Google Drive, Gmail, Slack, Jira, and Salesforce.
+* **[Models](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/models)**: Choose from Google
+  models or admin-enabled partner models such as Claude.
+* **[Projects](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/web/create-projects)**:
+  Organize related tasks with shared files.
+* **[Memory](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/web/personalize-memory)**:
+  Save your preferences and working context across tasks.
+* **[Gemini Notebook for business](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/notebook)**:
+  Ground answers in your sources with inline citations, share notebooks, and
+  generate reports, slides, and audio or video overviews.
+
+**For administrators**
+
+The following administrative features are available in the
+[Gemini admin console](https://gemini.admin.google.com):
+
+* **Licenses**: Assign Enterprise and Enterprise Plus licenses or configure Pay-as-you-go
+  access.
+* **Quotas and billing**: Set monthly spend caps and turn on pay-as-you-go
+  usage above quota.
+* **Feature controls**: Turn features such as skills, plugins, and memory on or
+  off for the organization.
+* **Model controls**: Choose which Google models and partner models users can
+  select.
+* **Connectors**: Configure built-in Google and third-party connectors.
+* **Custom Model Context Protocol (MCP) servers**
+  ([Preview](https://cloud.google.com/products#product-launch-stages)): Connect
+  remote or VPC-hosted MCP servers.
+* **[Security and governance](https://docs.cloud.google.com/gemini-enterprise/client/enterprise/security)**:
+  Enforce organization policies and built-in Agent Gateway and Model Armor
+  protections (including blocking mode).
+
+If your organization requires administrative features not listed here, contact
+your account manager.
+
+For more information, see
+[Enterprise, Enterprise Plus, and Pay-as-you-go plans](https://docs.cloud.google.com/gemini-enterprise/client/enterprise).
+
+---
+## 2026-12-08
+
+### Feature
+
+**Gemini Enterprise: Plugin and marketplace controls for Google Antigravity**
+
+As a Gemini Enterprise administrator, you can control access to Google
+Antigravity agent plugins and the plugin marketplace in the Google Cloud
+console. In the **Plugins** section on the **AI developer tools** tab,
+configure the **Enable agent plugins** and **Enable the plugin marketplace**
+toggles. For Gemini Enterprise Agent Platform pay-as-you-go and Enterprise
+Gateway deployments, configure the `pluginControls` object in the
+`admin_settings.json` file using mobile device management (MDM).
+
+For more information, see
+[Configure plugin settings](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#configure-plugin-settings).
+
+### Feature
+
+**Gemini Enterprise: New Microsoft 365 data store actions**
+
+The [Microsoft 365](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365) data store
+supports 37 additional actions across Excel, Outlook, Microsoft To Do, and
+Microsoft Teams:
+
+* **Excel (SharePoint and OneDrive)**: Create worksheets and tables; add,
+  update, and delete table columns, table rows, cell ranges, and charts; sort
+  ranges and tables; filter tables; and read chart and table column details.
+* **Outlook and Microsoft To Do**: Cancel calendar events, create forwarding
+  drafts, create Outlook categories, create and update inbox rules, configure
+  automatic replies, and create or update Microsoft To Do tasks.
+* **Microsoft Teams**: List and retrieve Teams meeting transcripts, create
+  teams, reply to chat messages, edit channel message replies, and create or
+  replace Shifts schedules.
+
+For more information about the supported actions and their required Microsoft
+Graph permissions, see
+[Supported actions](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365#supported-actions)
+in the Microsoft 365 overview.
+
+### Feature
+
+**Gemini Notebook for business: Customizations for Studio outputs**
+
+The following customization and formats are available starting December 8,
+2026, beginning with global and the US multi-region, then the EU multi-region:
+
+* **Audio overview customizations**: You can choose from the following formats
+  for your audio overviews: *Deep Dive* (default), *Brief*, *Critique*,
+  and *Debate*.
+* **Video overview customizations**: You can choose from *Cinematic*,
+  *Short*, and *Explainer* formats for your video overviews, and select
+  the output language (for *Explainer* and *Short*) and specific sources. If you
+  choose the *Explainer* format, you can also select a visual style, such as
+  *Whiteboard*, *Anime*, or *Watercolor*.
+* **Slide deck customizations**: You can choose between the *Detailed Deck* and
+  *Presenter Slides* formats, and you can customize the output language, length,
+  and sources.
+* **Infographic customizations**: You can select the output language and
+  specific sources for your infographics.
+* **Report types**: You can choose between the *Interactive* and *Document*
+  report formats. The *Interactive* format embeds Studio content, such as
+  infographics and audio overviews, into the report. The *Document* format
+  provides templates such as *Briefing Doc*, *Study Guide*, and
+  *Blog Post*. You can also select *Create Your Own* to define a custom
+  template, such as an FAQ.
+* **Flashcards**: You can select the output language and specific sources for
+  your flashcards.
+* **Quizzes**: You can select the output language and specific sources for
+  your quizzes.
+
+**Note:** If Studio features are turned off for the project, for example to meet
+Impact Level 5 (IL5) compliance requirements, then these
+features and customizations aren't available.
+
+For general information about Gemini Notebook for business, see [What is Gemini
+Notebook for business?](https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/overview).
+
+### Change
+
+**Gemini Enterprise: Mobile app renamed to Google Gemini Business**
+
+In the Google Play Store and the App Store for iPhone, the mobile app changes
+its name from Google Gemini Enterprise to Google Gemini Business.
+
+If you already have the app installed, it displays the name Gemini Business on
+your device after you update the app. You don't need to reinstall the app.
+
+Because the package and bundle IDs stay the same, existing Mobile Device
+Management (MDM) configurations continue to work.
+
+For more information, see [Use the mobile
+app](https://docs.cloud.google.com/gemini/enterprise/docs/use-the-mobile-app) and [Configure the mobile
+app](https://docs.cloud.google.com/gemini/enterprise/docs/configure-mobile-app).
+
+---
+## 2026-12-07
+
+### Feature
+
+**Gemini Enterprise: Monitor AI developer tools with the Developer tools
+metrics dashboard**
+
+The **Developer tools metrics** dashboard in Gemini Enterprise is generally
+available (GA) with a three-tab layout to monitor AI developer tools adoption,
+token attribution, and per-user activity:
+
+* **Engagement & adoption**: Track project-wide active user adoption (hourly,
+  daily, weekly, and monthly), daily API calls with error breakdowns, and tool
+  call metrics.
+* **Cost & token attribution**: Monitor total token consumption, context cache
+  hit rates, daily token usage by token type, and quota type breakdowns
+  (Regular Quota vs. Overage Quota token counts).
+* **User details** (Preview): Inspect per-user token usage, context cache hit
+  rates, activity, and billable overage token breakdowns powered by Cloud
+  Logging and Observability Analytics, with filters for `user_id` and
+  `location`.
+
+For more information, see [View AI developer tools
+metrics](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-metrics).
+
+---
+## 2026-12-05
+
+### Feature
+
+**Gemini Enterprise: Oracle NetSuite data store**
+
+The [Oracle NetSuite](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/oracle_netsuite) data
+store is generally available (GA) in Gemini Enterprise. You can connect Oracle
+NetSuite to search and read your NetSuite records, reports, saved searches, and
+File Cabinet files, and, after an administrator enables them, to perform actions
+such as creating and updating records and uploading files.
+
+For more information, see [Set up an Oracle NetSuite data
+store](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/oracle_netsuite/set-up-data-store).
+
+---
+## 2026-12-04
+
+### Feature
+
+**Gemini Enterprise: Generally available third-party data stores**
+
+The following third-party data stores are generally available (GA) in Gemini
+Enterprise:
+
+* [Bitly](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/bitly)
+* [CourtListener](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/courtlistener)
+* [Notion](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/notion)
+
+For more information, see [Connect a third-party data
+source](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-third-party-data-source).
+
+---
+## 2026-12-02
+
+### Feature
+
+**Gemini Enterprise: Mailchimp data store**
+
+The [Mailchimp](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/mailchimp) data store is
+generally available (GA) in Gemini Enterprise. You can connect Mailchimp to
+search and read your Mailchimp campaigns, lists, and list members, and to
+perform actions such as creating, scheduling, and sending campaigns and adding
+or updating list members.
+
+For more information, see [Set up a Mailchimp data
+store](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/mailchimp/set-up-data-store).
+
+### Feature
+
+**Gemini Enterprise: Semrush data store**
+
+The [Semrush](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/semrush) data store is
+generally available (GA) in Gemini Enterprise. For more information, see
+[Connect a third-party data
+source](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-third-party-data-source).
+
+### Feature
+
+**Gemini Enterprise: Syntheia data store**
+
+The [Syntheia](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/syntheia) data store is
+generally available (GA) in Gemini Enterprise. You can connect Syntheia to
+search and read documents in your Syntheia workspace, upload documents, and
+compare them using natural language.
+
+For more information, see [Set up a Syntheia data
+store](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/syntheia/set-up-data-store).
+
+### Feature
+
+The [Canvas](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/instructure-canvas) (Canvas LMS)
+data store is
+[generally available (GA)](https://cloud.google.com/products#product-launch-stages)
+in Gemini Enterprise. You can connect Canvas LMS to search your Canvas data and
+perform actions on it.
+
+For more information, see [Set up a Canvas data
+store](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/instructure-canvas/set-up-data-store).
+
+### Feature
+
+**Gemini Enterprise: Apollo data store**
+
+The [Apollo](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/apollo) data store is
+generally available (GA) in Gemini Enterprise. You can connect Apollo to
+search contacts, accounts, deals, tasks, and sequences, and manage outbound
+sales workflows in Apollo.io using natural language.
+
+For more information, see [Set up an Apollo data
+store](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/apollo/set-up-data-store).
+
+### Feature
+
+**Gemini Enterprise: Gemini 4 Carbon and Gemini 4 Neon are available in
+AlphaEvolve**
+
+AlphaEvolve experiments can generate candidate programs with
+Gemini 4 Carbon and Gemini 4 Neon in the `global`, `us`,
+and `eu` regions. To use either model, specify `gemini-4-carbon` or
+`gemini-4-neon` in
+[Generation settings](https://docs.cloud.google.com/gemini/enterprise/docs/alphaevolve/reference-guide/api-reference#generation-settings).
+Neither model replaces the default model, Gemini 4 Argon.
+
+Your use of either model is governed by the
+[terms](https://cloud.google.com/terms/service-terms) applicable to that model.
+
+For more information, see [Supported
+models](https://docs.cloud.google.com/gemini/enterprise/docs/alphaevolve/reference-guide/api-reference#supported-models),
+[Default
+model](https://docs.cloud.google.com/gemini/enterprise/docs/alphaevolve/reference-guide/api-reference#default-model),
+and [AlphaEvolve
+limitations](https://docs.cloud.google.com/gemini/enterprise/docs/locations#alphaevolve-limitations).
+
+---
+## 2026-12-01
+
+### Feature
+
+**Gemini Enterprise: Datadog data store**
+
+The [Datadog](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/datadog) data store is
+generally available (GA) in Gemini Enterprise. You can use natural language to
+search Datadog monitors, logs, metrics, traces, and incidents, and read or edit
+dashboards and notebooks. For more information, see
+[Connect a third-party data source](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-third-party-data-source).
+
+---
+## 2026-11-30
+
+### Feature
+
+**GA**: The [Mermaid Chart](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/mermaid_chart) data
+store is
+[generally available (GA)](https://cloud.google.com/products#product-launch-stages)
+in Gemini Enterprise. The connector uses Google-managed OAuth, so each user
+authorizes it with their Mermaid Chart account before running queries. For more
+information, see
+[Set up a Mermaid Chart data store](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/mermaid_chart/set-up-data-store).
+
+---
+## 2026-11-20
+
+### Feature
+
+**Gemini Enterprise: Generally available third-party data stores**
+
+The following third-party data stores are generally available (GA) in Gemini
+Enterprise:
+
+* [AirOps](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/airops)
+* [Airtable](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/airtable)
+* [Aiwyn Tax](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/aiwyn_tax)
+* [AllTrails](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/alltrails)
+* [Apollo GraphOS](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/apollo-graphos)
+* [Asana](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/asana)
+* [Atlan](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/atlan-mcp)
+* [Attio](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/attio)
+* [Autodesk Product
+  Help](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/autodesk-product-help)
+* [AWS Marketplace](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/aws-marketplace)
+* [Blockscout](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/blockscout)
+* [Calendly](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/calendly)
+* [Campfire](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/campfire)
+* [Cisco Workspaces](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/cisco-workspaces)
+* [Cohesity](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/cohesity)
+* [CoinDesk](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/coindesk)
+* [Courtroom5](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/courtroom5)
+* [Crossbeam](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/crossbeam)
+* [Crypto](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/crypto)
+* [D&B Commercial
+  Graph](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/d-and-b-commercial-graph)
+* [D&B Finance
+  Analytics](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/d_b_finance_analytics)
+* [Daloopa](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/daloopa)
+* [Descript](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/descript)
+* [DirectBooker](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/directbooker)
+* [Egnyte](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/egnyte)
+* [Excalidraw](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/excalidraw)
+* [FactSet AI-Ready
+  Data](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/factset_ai_ready_data)
+* [Fibery](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/fibery)
+* [Finnhub](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/finnhub)
+* [Freshservice](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/freshservice)
+* [Fullstory](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/fullstory)
+* [GitLab](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/gitlab)
+* [Globalping](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/globalping)
+* [Google Compute
+  Engine](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/google-compute-engine)
+* [Google Stitch](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/googlestitch)
+* [Grafana](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/grafana)
+* [Granted](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/granted)
+* [Guru](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/guru)
+* [Hex](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/hex)
+* [Hugging Face](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/huggingface)
+* [iManage platform](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/imanage-platform)
+* [Intercom](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/intercom)
+* [Kiwi.com](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/kiwi-com)
+* [Linear](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/linear)
+* [LumApps](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/lumapps)
+* [Mercury](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/mercury-mcp)
+* [Microsoft Learn](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/microsoft-learn)
+* [Midpage](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/midpage)
+* [MongoDB Atlas](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/mongodb-atlas)
+* [Moody's](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/moody_s)
+* [MSCI](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/msci)
+* [NetDocuments](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/netdocuments)
+* [Omni Analytics](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/omni_analytics)
+* [Open Targets](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/open_targets)
+* [PagerDuty](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/pagerduty)
+* [Pendo](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/pendo_mcp)
+* [pg-aiguide](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/pg_aiguide)
+* [Pylon](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/pylon)
+* [Ramp](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ramp-mcp)
+* [Relativity](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/relativity)
+* [S&P Global - Deterministic
+  Retrieval](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/s_p_global)
+* [Sanity](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/sanity)
+* [ServiceM8](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/servicem8)
+* [Solve Intelligence](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/solve-intelligence)
+* [Sourcegraph](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/sourcegraph)
+* [Squarespace](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/squarespace)
+* [Starburst](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/starburst)
+* [Streak](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/streak)
+* [Stripe](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/stripe)
+* [Supermetrics](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/supermetrics)
+* [SurveyMonkey](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/surveymonkey)
+* [Taskrabbit](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/taskrabbit)
+* [Tavily](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/tavily)
+* [Trivago](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/trivago)
+* [Twilio Docs](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/twilio_docs)
+* [Vanta](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/vanta)
+* [Viator](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/viator)
+* [Webex Meetings](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/webex-meetings)
+* [Windsor.ai](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/windsor-ai)
+* [Wix](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/wix)
+* [Zapier](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/zapier)
+* [Zoho Desk](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/zohodesk)
+* [Zoho Projects](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/zohoprojects)
+
+For more information, see [Connect a third-party data
+source](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-third-party-data-source).
+
+---
+## 2026-11-19
+
+### Feature
+
+**Gemini Enterprise: Microsoft 365 data store**
+
+The [Microsoft 365](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365) data store is
+generally available (GA). A single Microsoft 365 data store gives the Gemini
+Enterprise assistant access to SharePoint, OneDrive, Excel, Outlook mail,
+calendars, contacts, and tasks, Microsoft Teams, and Microsoft Entra users and
+groups, so you don't need a separate data store for each product. If you
+already use separate SharePoint, OneDrive, Outlook, or Teams data stores, you
+can create a Microsoft 365 data store to replace them, and then remove the
+separate data stores.
+
+* **Actions**: Users can use natural language to search, read, create, and
+  update content across these products, for example to send mail, schedule
+  meetings, share files, and post Teams messages. Administrators choose which
+  actions to enable, and Gemini Enterprise requests only the Microsoft Graph
+  permissions those actions need.
+* **Authentication**: Use Google-managed OAuth, which doesn't require you to
+  register your own Microsoft Entra application, or bring your own Microsoft
+  Entra application.
+* **Government clouds**: GCC tenants are supported with either
+  authentication method. GCC High and DoD tenants are supported with your own
+  Microsoft Entra application.
+
+For more information, see [Set up a Microsoft 365 data
+store](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365/set-up-data-store).
+
+---
+## 2026-11-18
+
+### Feature
+
+**Gemini Enterprise: Gemini 4 Neon available in web app, mobile app,
+Workflow Builder, and AI developer tools**
+
+Gemini 4 Neon is generally available (GA) for the Gemini Enterprise web app,
+mobile app, Workflow Builder, and AI developer tools.
+
+* **Location availability**: Supported in `global`, `us`, and `eu`
+  multi-regions, with data residency and ML processing support in `us` and
+  `eu`. For unsupported in-country regions, you must confirm the warning
+  dialog to route traffic to the `global` endpoint. For more information,
+  see [Data residency for Gemini
+  Enterprise](https://docs.cloud.google.com/gemini/enterprise/docs/locations).
+* **App availability**: Turned off by default. To make Gemini 4 Neon
+  available to users, an administrator must turn on the model. For more
+  information, see [Manage features on the web
+  app](https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features).
+* **Workflow Builder**: Gemini 4 Neon is available in Workflow Builder for
+  agent flow nodes and no-code agents. For more information, see [Workflow
+  Builder](https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder).
+* **AI developer tools**: Enabled by default for licensed users when
+  **Antigravity authorized models** uses the default selection. If
+  your organization specifies a custom model list, an administrator must
+  manually select Gemini 4 Neon. For more information, see [Configure AI
+  developer tools
+  settings](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings).
+
+### Feature
+
+**Gemini Enterprise: Create interactive web apps in Canvas**
+
+You can ask Gemini Enterprise to create interactive single-page HTML-based web apps. Describe an app, dashboard, or prototype in chat, and Canvas generates a working, interactive single-page app as a single self-contained HTML file, with no code required. Users have the ability to create, preview, edit and export and share the generated HTML.
+
+This feature is generally available (GA). For more information, see:
+
+* [Create documents, slides, and web apps in Canvas](https://docs.cloud.google.com/gemini/enterprise/docs/assistant-canvas)
+  as a Gemini Enterprise end user.
+* [Manage web app features](https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features)
+  as a Gemini Enterprise administrator.
+
+### Change
+
+**Gemini Enterprise: Read-only actions and actions that change data for Google
+Workspace connectors**
+
+For Google Workspace connectors, read-only actions are enabled by default,
+while actions that change data are turned off by default until an
+administrator enables them. Actions run with the permissions of the user who
+authorized the connector.
+
+For more information, see the supported actions for the following connectors:
+
+* [Google Calendar](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/gcal#supported-actions)
+* [Google Chat](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/gchat#supported-actions)
+* [Google Drive](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/gdrive#supported-actions)
+* [Gmail](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/gmail#supported-actions)
+
+---
+## 2026-11-16
+
+### Feature
+
+**Gemini Enterprise: Gemini 4 Hydrogen is available in AlphaEvolve**
+
+AlphaEvolve experiments can generate candidate programs with Gemini 4 Hydrogen
+in the `global`, `us`, and `eu` regions. To use Gemini 4 Hydrogen, specify
+`gemini-4-hydrogen` in
+[Generation settings](https://docs.cloud.google.com/gemini/enterprise/docs/alphaevolve/reference-guide/api-reference#generation-settings).
+Gemini 4 Hydrogen doesn't replace the default model.
+
+For more information, see [Supported
+models](https://docs.cloud.google.com/gemini/enterprise/docs/alphaevolve/reference-guide/api-reference#supported-models),
+[Default
+model](https://docs.cloud.google.com/gemini/enterprise/docs/alphaevolve/reference-guide/api-reference#default-model),
+and [AlphaEvolve
+limitations](https://docs.cloud.google.com/gemini/enterprise/docs/locations#alphaevolve-limitations).
+
+### Change
+
+**Gemini Enterprise: Antigravity teamwork setting also controls the `/swarm` command**
+
+In the Google Cloud console, the **`/teamwork-preview` command** setting in the
+**Features** section of the AI developer tools settings is renamed to
+**`/teamwork` command**, which matches the name of the Google Antigravity
+command. In supported versions of Antigravity, the setting also controls
+the `/swarm` command, which lets users run a team of agents that coordinate
+through a shared message board. When the setting is turned off, users in your
+organization can't use either command.
+
+For more information, see
+[Configure feature settings](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#configure-feature-settings).
+
+---
+## 2026-11-13
+
+### Feature
+
+**Gemini Enterprise: 3-legged OAuth authentication with Agent Identity auth
+manager for A2A agents**
+
+Support for 3-legged OAuth (3LO) authentication with Agent Identity auth
+manager for Agent2Agent (A2A) agents is generally available (GA).
+
+This integration lets A2A agents built with the Agent Development Kit (ADK) and
+deployed on Agent Runtime authenticate to downstream Model Context Protocol
+(MCP) servers, Google Cloud services, and third-party APIs on behalf of the
+signed-in Gemini Enterprise user. When a tool requires user consent, Gemini
+Enterprise automatically prompts the user, validates the callback at
+`https://vertexaisearch.cloud.google.com/validateUserId`, finalizes credentials
+with Agent Identity auth manager, and resumes the A2A conversation.
+
+For more information, see the following resources:
+
+* [Configure 3-legged OAuth with Agent Identity auth manager for A2A
+  agents](https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-a2a-agent#auth-manager)
+* [Authenticate using 3-legged OAuth with auth
+  manager](https://docs.cloud.google.com/iam/docs/auth-with-3lo-v2)
+
+### Feature
+
+**Gemini Enterprise: Single-user quota limits for AI developer tools**
+
+Single-user quota limits apply to AI developer tools, including Google
+Antigravity, in the Gemini Enterprise Standard and Gemini Enterprise Plus
+editions. For AI developer tools, the quota multiplier applies to the weekly
+quota and resets on each user's seven-day cycle.
+
+This feature is generally available (GA). For more information, see
+[Single-user quota
+limits](https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage#single-user-quota-limits)
+and [Configure a single-user quota
+limit](https://docs.cloud.google.com/gemini/enterprise/docs/feature-usage#configure-single-user-quota-limit).
+
+---
+## 2026-11-12
+
+### Feature
+
+**Gemini Enterprise: Gemini 4 Hydrogen available in web app, mobile app,
+Workflow Builder, and AI developer tools**
+
+Gemini 4 Hydrogen is generally available (GA) for the Gemini Enterprise web
+app, mobile app, Workflow Builder, and AI developer tools.
+
+* **Location availability**: Supported in `global`, `us`, and `eu`
+  multi-regions, with data residency and ML processing support in `us` and
+  `eu`. For more information, see [Data residency for Gemini
+  Enterprise](https://docs.cloud.google.com/gemini/enterprise/docs/locations).
+* **App availability**: Turned off by default. Gemini 4 Hydrogen is
+  supported in the web app and mobile app. For more information about
+  turning on the model, see [Manage features on the web
+  app](https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features).
+* **Workflow Builder**: Gemini 4 Hydrogen is available in Workflow Builder.
+  For more information, see [Workflow
+  Builder](https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder).
+* **AI developer tools**: Enabled by default for licensed users when
+  **Antigravity authorized models** uses the default selection. If
+  your organization specifies a custom model list, an administrator must
+  manually select Gemini 4 Hydrogen. For more information, see [Configure
+  AI developer tools
+  settings](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings).
+
+### Change
+
+**Gemini Notebook for business: Gemini Notebook Enterprise renamed to Gemini
+Notebook for business**
+
+Gemini Notebook Enterprise is renamed to Gemini Notebook for business. Despite
+the rebrand, the product capabilities remain the same, and the APIs still use
+the same endpoints.
+
+For more information, see [What is Gemini Notebook for
+business?](https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/overview) and [Create
+and manage notebooks
+(API)](https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks).
+
+### Feature
+
+**Gemini Enterprise: Gemini 3.8 Flash regional availability in Canada and
+Japan**
+
+Gemini 3.8 Flash is generally available (GA) in Canada and Japan.
+
+* **Location availability**: Supported in the Canada and Japan
+  in-country regions with in-region at-rest data
+  residency (DRZ) and machine learning processing (MLP).
+* **App availability**: Turned on by default in the web app for the Canada
+  and Japan regions. Administrators can manage access with the
+  **Gemini 3.8 Flash** toggle under **Model availability**.
+
+For more information, see [Data residency for Gemini
+Enterprise](https://docs.cloud.google.com/gemini/enterprise/docs/locations).
+
+### Feature
+
+**Gemini Enterprise: View and restore skill versions**
+
+Skill owners can view the version history of a skill, inspect the instructions
+and files of earlier versions in read-only mode, and restore an earlier version
+as the latest version on the **Skills** page.
+
+For more information, see [View and restore skill
+versions](https://docs.cloud.google.com/gemini/enterprise/docs/skills#version-history).
+
+---
+## 2026-11-10
+
+### Feature
+
+**Gemini Enterprise: Gemini 4 Carbon available in web app, mobile app,
+Workflow Builder, and AI developer tools**
+
+Gemini 4 Carbon is generally available (GA) for the Gemini Enterprise web app,
+mobile app, Workflow Builder, and AI developer tools.
+
+* **Location availability**: Supported in `global`, `us`, and `eu`
+  multi-regions, with data residency and ML processing support in `us` and
+  `eu`. For more information, see [Data residency for Gemini
+  Enterprise](https://docs.cloud.google.com/gemini/enterprise/docs/locations).
+* **App availability**: Turned off by default. Gemini 4 Carbon is supported
+  in the web app and mobile app. For more information about turning on the
+  model, see [Manage features on the web
+  app](https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features).
+* **Workflow Builder**: Gemini 4 Carbon is available in Workflow Builder.
+  For more information, see [Workflow
+  Builder](https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder).
+* **AI developer tools**: Enabled by default for licensed users when
+  **Antigravity authorized models** uses the default selection. If
+  your organization specifies a custom model list, an administrator must
+  manually select Gemini 4 Carbon. For more information, see [Configure AI
+  developer tools
+  settings](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings).
+
+---
 ## 2026-11-04
 
 ### Feature

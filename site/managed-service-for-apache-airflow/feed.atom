@@ -2,9 +2,593 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Managed Service for Apache Airflow</title>
   <subtitle>Changelog for Google Cloud product: Managed Service for Apache Airflow</subtitle>
-  <updated>2026-10-30T00:00:00+00:00</updated>
+  <updated>2026-12-04T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/managed-service-for-apache-airflow/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-12-04:change:0</id>
+    <published>2026-12-04T00:00:00+00:00</published>
+    <updated>2026-12-04T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New Managed Airflow (Gen 2) environments can no longer be created in
+Delhi (asia-south2), Dammam (me-central2), Tel Aviv (me-west1),
+Toronto (northamerica-northeast2), and Santiago (southamerica-west1).</p>
+<p>We are switching these regions to support only Managed Airflow (Gen 3)
+environments. Existing Managed Airflow (Gen 2) environments in these regions
+aren't affected by this change.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-12-02:announcement:0</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>After April 2027, no new Managed Airflow Gen 2 versions will be released:</p>
+<ul>
+<li>You can continue using existing Managed Airflow Gen 2 versions and upgrade to
+  already released versions but new versions won't be released anymore.</li>
+<li>You will still be able to create new Managed Airflow Gen 2 environments. Per
+  <a href="https://docs.cloud.google.com/composer/docs/composer-versioning-overview#version-deprecation-and-support">Managed Airflow versioning policy</a>,
+  you will be able to use already released versions to create environments
+  within 12 months after the release date (18 months for extended upgrade
+  timeline versions).</li>
+</ul>
+<p>We recommend migrating from Managed Airflow Gen 2 to Managed Airflow Gen 3, and
+planning your upgrade to Apache Airflow 3.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-12-02:change:1</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><em>(Airflow 3.3.1, 3.2.2, and 2.11.1)</em> Python upgraded to version 3.12.16 from
+3.11.8:</p>
+<ul>
+<li>Newly created environments use Python 3.12.16. Python 3.11.8 is no longer
+  available.</li>
+<li>Existing environments keep using Python 3.11.8 until you upgrade them to a
+  version that uses Python 3.12.16.</li>
+</ul>
+<p>Python 3.12 changes might require updates to your DAGs and custom PyPI packages:</p>
+<ul>
+<li>Removed modules and APIs: <code>imp</code>, <code>asyncore</code>, <code>asynchat</code>, <code>smtpd</code>, and
+  deprecated APIs such as <code>configparser.SafeConfigParser</code> and <code>unittest</code>
+  aliases like <code>assertEquals</code> are removed. The <code>backports.tarfile</code> module is
+  no longer preinstalled. For the full list of removed modules and APIs, see
+  <a href="https://docs.python.org/3/whatsnew/3.12.html#removed">What's new in Python 3.12</a>.</li>
+<li><code>pkg_resources</code> in <code>PythonVirtualenvOperator</code>: Python 3.12 virtual
+  environments don't include <code>setuptools</code>. The <code>setuptools</code> package version
+  82 and later doesn't provide the <code>pkg_resources</code> module. If your virtualenv
+  tasks use packages that need <code>pkg_resources</code>, add <code>setuptools&lt;82</code> to the
+  operator's <code>requirements</code>.</li>
+<li>Package versions without Python 3.12 support: old package versions that don't
+  support Python 3.12 fail to install. If you use a version constraint,
+  change it to a version that supports Python 3.12, or remove the constraint.
+  To run code that requires Python 3.11, use
+  <a href="https://docs.cloud.google.com/composer/docs/composer-3/use-kubernetes-pod-operator">KubernetesPodOperator</a>.</li>
+<li>Invalid escape sequences: invalid escape sequences in strings, such as
+  <code>'\['</code>, now produce a <code>SyntaxWarning</code> instead of a hidden
+  <code>DeprecationWarning</code>. The warning can appear in Airflow logs. Use raw
+  strings, such as <code>r'\['</code>, to fix this warning.</li>
+</ul>
+<p>Before you upgrade, check compatibility for your environment:</p>
+<ul>
+<li>Run an
+  <a href="https://docs.cloud.google.com/composer/docs/composer-3/upgrade-environments#agentic-upgrade-check">agentic upgrade check</a>
+  to inspect your DAGs for Python 3.12 compatibility.</li>
+<li>Run a
+  <a href="https://docs.cloud.google.com/composer/docs/composer-3/upgrade-environments#upgrade-check">PyPI package conflict check</a>
+  to find custom PyPI packages that can't be installed with the new build.</li>
+</ul>
+<p>If custom PyPI packages fail to install during an upgrade, the upgrade fails
+and your environment stays with the version and packages prior to the initiated
+upgrade operation.</p>
+<p>If your environment becomes unhealthy or your DAGs fail after the upgrade, you
+can return to the previous state:</p>
+<ul>
+<li>In Managed Airflow (Gen 3),
+  <a href="https://docs.cloud.google.com/composer/docs/composer-3/upgrade-environments#rollback">roll back the upgrade</a>
+  to a previous build that uses Python 3.11.8.</li>
+<li>In Managed Airflow (Gen 2), create an environment with a previous version
+  that uses Python 3.11.8, and
+  <a href="https://docs.cloud.google.com/composer/docs/composer-2/save-load-snapshots">load a snapshot</a>
+  of the environment taken before the upgrade.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-12-02:change:2</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><em>(Airflow 3.3.1, 3.2.2, and 2.11.1)</em> Managed Airflow images and builds no
+longer pre-install <code>site-packages/ray/jars/ray_dist.jar</code>, the Java runtime that
+Ray uses for Java and cross-language (Python-Java) workloads:</p>
+<ul>
+<li>Python-only Ray workloads are unaffected by this change.</li>
+<li>Remote Java or cross-language Ray jobs submitted to an external cluster (such
+  as Ray on Vertex AI or KubeRay on GKE) are unaffected because they use the
+  <code>ray_dist.jar</code> inside the remote cluster image, not the environment's local
+  copy.</li>
+<li>Only workloads that start a local Java or cross-language Ray runtime directly
+  inside the Airflow worker, or custom code directly reading
+  <code>site-packages/ray/jars/ray_dist.jar</code>, might require action.</li>
+<li>Existing environments are affected by this change when you upgrade them
+  to a version or build that doesn't have <code>ray/jars/ray_dist.jar</code>
+  pre-installed.</li>
+</ul>
+<p>If you start a local Java or cross-language Ray runtime directly inside an
+Airflow worker, you must manually supply the missing runtime library. Follow
+these steps:</p>
+<ol>
+<li>Extract <code>ray_dist.jar</code> from the exact version of the <code>ray</code> package installed
+   in your environment. For the list of packages in your environment, see
+   <a href="https://docs.cloud.google.com/composer/docs/versions-packages">Preinstalled packages changelog</a>.</li>
+<li>Upload the extracted <code>ray_dist.jar</code> to the <code>data/</code> folder of your
+   Managed Airflow environment's bucket.</li>
+<li>Add the JAR file path to your Ray jobs using Ray's native <code>java_jars</code>
+   runtime environment configuration option.</li>
+</ol>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-12-02:change:3</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><em>(Airflow 3.3.1, 3.2.2, and 2.11.1)</em>
+The <code>apache-airflow-providers-google</code> package was upgraded to version 22.9.0.
+For more information about changes, see the
+<a href="https://airflow.apache.org/docs/apache-airflow-providers-google/stable/changelog.html">apache-airflow-providers-google changelog</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-12-02:change:4</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><em>(Airflow 3.3.1, 3.2.2, and 2.11.1)</em>
+The <code>apache-airflow-providers-cncf-kubernetes</code> package was
+<a href="https://airflow.apache.org/docs/apache-airflow-providers-cncf-kubernetes/stable/changelog.html">upgraded to version 11.0.0</a>.
+For changes in other packages, see the
+<a href="https://cloud.google.com/composer/docs/versions-packages">preinstalled packages changelog</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-12-02:change:5</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
+are available in Managed Airflow (Gen 3):</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-3-1-build-12">composer-3-airflow-3.3.1-build.12</a></li>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-2-2-build-16">composer-3-airflow-3.2.2-build.16</a></li>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-29">composer-3-airflow-2.11.1-build.29</a> (default)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-12-02:change:6</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
+are available in Managed Airflow (Gen 2):</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-2-19-0-airflow-2-11-1">composer-2.19.0-airflow-2.11.1</a> (default)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-26:feature:0</id>
+    <published>2026-11-26T00:00:00+00:00</published>
+    <updated>2026-11-26T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><a href="https://docs.cloud.google.com/composer/docs/composer-3/upgrade-environments#agentic-upgrade-check">Agentic upgrade check</a>
+is available in Managed Airflow.</p>
+<p>Before upgrading your environment, you can run an upgrade check in the Google
+Cloud console to ask Managed Airflow Agent what changes your DAGs require to
+work with a selected Airflow build or image version.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-26:issue:1</id>
+    <published>2026-11-26T00:00:00+00:00</published>
+    <updated>2026-11-26T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Airflow tasks that use Apache Beam Java operators (<code>BeamRunJavaPipelineOperator</code>
+and <code>DataflowCreateJavaJobOperator</code>) can stop responding or deadlock when the
+<code>JAVA_TOOL_OPTIONS</code> environment variable is set on Airflow workers as part of
+the <a href="https://docs.cloud.google.com/composer/docs/release-notes#November_20_2026">CVE-2026-114938</a>
+mitigation.</p>
+<p>Starting November 25, 2026, Managed Airflow no longer automatically sets
+<code>JAVA_TOOL_OPTIONS</code> in builds that already include a patched OpenJDK 21 version:</p>
+<ul>
+<li>Managed Airflow (Gen 3): <code>composer-3-airflow-3.3.1-build.10</code>,
+  <code>composer-3-airflow-3.2.2-build.14</code>, <code>composer-3-airflow-2.11.1-build.27</code>,
+  and later builds.</li>
+<li>Managed Airflow (Gen 2): <code>composer-2.18.2-airflow-2.11.1</code> and later versions.</li>
+</ul>
+<p>To resolve this issue, upgrade your environment to one of these patched versions
+and remove any manual <code>JAVA_TOOL_OPTIONS</code> environment variable, or install the
+<a href="https://github.com/GoogleCloudPlatform/python-docs-samples/blob/main/composer/workflows/beam_pipe_deadlock_fix.py"><code>beam_pipe_deadlock_fix.py</code></a>
+workaround plugin from GitHub in the <code>plugins/</code> folder of your environment's
+bucket. For affected versions and step-by-step instructions, see the known issue
+for
+<a href="https://docs.cloud.google.com/composer/docs/composer-3/known-issues#apache-beam-java-tool-options-deadlock">Managed Airflow (Gen 3)</a>
+or
+<a href="https://docs.cloud.google.com/composer/docs/composer-2/known-issues#apache-beam-java-tool-options-deadlock">Managed Airflow (Gen 2)</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-24:announcement:0</id>
+    <published>2026-11-24T00:00:00+00:00</published>
+    <updated>2026-11-24T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>In December 2026, new Managed Airflow images and builds will no longer
+pre-install <code>site-packages/ray/jars/ray_dist.jar</code>, the Java runtime that Ray
+uses for Java and cross-language (Python-Java) workloads:</p>
+<ul>
+<li>Python-only Ray workloads are unaffected by this change.</li>
+<li>Remote Java or cross-language Ray jobs submitted to an external cluster (such
+  as Ray on Vertex AI or KubeRay on GKE) are unaffected because they use the
+  <code>ray_dist.jar</code> inside the remote cluster image, not the environment's local
+  copy.</li>
+<li>Only workloads that start a local Java or cross-language Ray runtime directly
+  inside the Airflow worker, or custom code directly reading
+  <code>site-packages/ray/jars/ray_dist.jar</code>, might require action.</li>
+<li>Existing environments will be affected by this change when you upgrade them
+  to a version or build that doesn't have <code>ray/jars/ray_dist.jar</code>
+  pre-installed.</li>
+</ul>
+<p>If you start a local Java or cross-language Ray runtime directly inside an
+Airflow worker, you will need to manually supply the missing runtime library.
+Follow these steps:</p>
+<ol>
+<li>Extract <code>ray_dist.jar</code> from the exact version of the <code>ray</code> package installed
+   in your environment. For the list of packages in your environment, see
+   <a href="https://docs.cloud.google.com/composer/docs/versions-packages">Preinstalled packages changelog</a>.</li>
+<li>Upload the extracted <code>ray_dist.jar</code> to the <code>data/</code> folder of your
+   Managed Airflow environment's bucket.</li>
+<li>Add the JAR file path to your Ray jobs using Ray's native <code>java_jars</code>
+   runtime environment configuration option.</li>
+</ol>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-24:announcement:1</id>
+    <published>2026-11-24T00:00:00+00:00</published>
+    <updated>2026-11-24T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>In December 2026, Managed Airflow (Gen 3) and Managed Airflow (Gen 2)
+environments will start using Python 3.12:</p>
+<ul>
+<li>New Airflow builds of Managed Airflow (Gen 3) and versions of
+  Managed Airflow (Gen 2) will switch to Python 3.12.</li>
+<li>Python 3.11.8 will no longer be available in new versions and Airflow builds
+  of Managed Airflow.</li>
+<li>Existing Managed Airflow (Gen 3) environments will keep using Python 3.11.8
+  until you manually upgrade the Airflow build of your environment to a build
+  that uses Python 3.12.</li>
+<li>Existing Managed Airflow (Gen 2) environments will keep using Python 3.11.8
+  until you manually upgrade your environment to a version that uses
+  Python 3.12.</li>
+<li>Managed Airflow (Gen 3) builds and Managed Airflow (Gen 2) versions released
+  before this change will keep using Python 3.11.8.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-20:security:0</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Updated: 2026-11-20</strong></p>
+<p>Managed Airflow service released new Managed Airflow versions addressing
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-114938">CVE-2026-114938</a>
+vulnerability.</p>
+<p>Users who want to eliminate scanner notifications about JVMs being vulnerable
+to CVE-2026-114938 in their Managed Airflow Gen 2 environments are requested to
+upgrade to the latest Gen 2 version: composer-2.18.2-airflow-2.11.1.</p>
+<p>Users of early Managed Airflow (Gen 2) versions (composer-2.5.3-* or earlier)
+are requested to upgrade to the latest Gen 2 version, or migrate to Gen 3
+versions:</p>
+<ul>
+<li>Gen 2 version: composer-2.18.2-airflow-2.11.1</li>
+<li>Gen 3 versions: 3.3.1-build.10, 3.2.2-build.14, and 2.11.1-build.27</li>
+</ul>
+<p>As temporary mitigation solution that doesn't require upgrading, you can
+<a href="https://docs.cloud.google.com/composer/docs/composer-3/set-environment-variables">set the following environment variable</a>
+in the environment:</p>
+<ul>
+<li>Variable name: <code>JAVA_TOOL_OPTIONS</code></li>
+<li>Variable value: <code>-XX:+IgnoreUnrecognizedVMOptions -XX:UseAVX=2</code></li>
+</ul>
+<p>If the <code>JAVA_TOOL_OPTIONS</code> variable is already set, append the <code>-XX</code> flags to
+the existing value.</p>
+<p>Additionally, for all Managed Airflow Gen 3 and Gen 2 environments starting
+from version composer-2.5.4-*, running any of the following operations sets
+this environment variable automatically, if it's not set already:</p>
+<ul>
+<li>Upgrading the environment to any other supported version (preferrably to the
+  latest Managed Airflow version).</li>
+<li>
+<p>Managed Airflow (Gen 2):</p>
+</li>
+<li>
+<p><a href="https://docs.cloud.google.com/composer/docs/composer-2/enable-saving-logs-to-environment-bucket#existing">Enabling or disabling saving task logs to the environment's bucket</a>.</p>
+</li>
+<li>
+<p>Managed Airflow (Gen 3):</p>
+</li>
+<li>
+<p>Adding, removing or updating any environment variable.</p>
+</li>
+<li>Adding or removing custom PyPI packages, or changing their constraints.</li>
+<li>Adding, removing or changing Airflow configuration option overrides.</li>
+<li>Loading an environment snapshot.</li>
+</ul>
+<p><strong>Note:</strong> Setting <code>JAVA_TOOL_OPTIONS</code> can cause Airflow tasks that use Apache Beam
+Java operators (<code>BeamRunJavaPipelineOperator</code> and
+<code>DataflowCreateJavaJobOperator</code>) to stop responding. Starting November 25, 2026,
+<code>composer-2.18.2-airflow-2.11.1</code>, <code>composer-3-airflow-3.3.1-build.10</code>,
+<code>composer-3-airflow-3.2.2-build.14</code>, and <code>composer-3-airflow-2.11.1-build.27</code>
+no longer automatically set <code>JAVA_TOOL_OPTIONS</code> because they include a patched
+OpenJDK 21 version. For workaround instructions on earlier versions, see the
+known issue for
+<a href="https://docs.cloud.google.com/composer/docs/composer-3/known-issues#apache-beam-java-tool-options-deadlock">Managed Airflow (Gen 3)</a>
+or
+<a href="https://docs.cloud.google.com/composer/docs/composer-2/known-issues#apache-beam-java-tool-options-deadlock">Managed Airflow (Gen 2)</a>.</p>
+<p><strong>Published on: 2026-11-19</strong></p>
+<p>Managed Airflow service is preparing a fix for the
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-114938">CVE-2026-114938</a>
+vulnerability. This fix will be published in an upcoming Managed Airflow
+version, and will be backported to past Managed Airflow versions released
+between 2024 and 2026.</p>
+<p>After the fix is deployed to production, Managed Airflow will provide
+instructions detailing the steps customers must take to prevent potential
+exploitation of CVE-2026-114938.</p>
+<p>In the meantime, all customers are requested to configure the following
+<a href="https://docs.cloud.google.com/composer/docs/composer-3/set-environment-variables">environment variable</a>
+in their Managed Airflow environments, which effectively blocks exploitation of
+CVE-2026-114938:</p>
+<p><code>JAVA_TOOL_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:UseAVX=2</code></p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-20:change:1</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
+are available in Managed Airflow (Gen 3):</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-3-1-build-10">composer-3-airflow-3.3.1-build.10</a> (extended upgrade timeline version)</li>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-2-2-build-14">composer-3-airflow-3.2.2-build.14</a> (extended upgrade timeline version)</li>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-27">composer-3-airflow-2.11.1-build.27</a> (default, extended upgrade timeline version)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-20:change:2</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
+are available in Managed Airflow (Gen 2):</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-2-18-2-airflow-2-11-1">composer-2.18.2-airflow-2.11.1</a> (default, extended upgrade timeline version)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-20:deprecated:3</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following Managed Airflow versions and builds have reached their
+<a href="https://docs.cloud.google.com/composer/docs/composer-versioning-overview#version-deprecation-and-support">end of support period</a>:
+composer-3-airflow-3.1.0-build.2.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-19:security:0</id>
+    <published>2026-11-19T00:00:00+00:00</published>
+    <updated>2026-11-19T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Managed Airflow service is preparing a fix for the
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-114938">CVE-2026-114938</a>
+vulnerability. This fix will be published in an upcoming Managed Airflow
+version, and will be backported to past Managed Airflow versions released
+between 2024 and 2026.</p>
+<p>After the fix is deployed to production, Managed Airflow will provide
+instructions detailing the steps customers must take to prevent potential
+exploitation of CVE-2026-114938.</p>
+<p>In the meantime, all customers are requested to configure the following
+<a href="https://docs.cloud.google.com/composer/docs/composer-3/set-environment-variables">environment variable</a>
+in their Managed Airflow environments, which effectively blocks exploitation of
+CVE-2026-114938:</p>
+<p><code>JAVA_TOOL_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:UseAVX=2</code></p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-16:fixed:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Fixed an issue where the Airflow UI Grid View failed to load for dynamically
+mapped tasks (<code>.expand()</code>) with operators that define extra UI links, such as
+<code>GKEStartPodOperator</code>, when <code>[core]compress_serialized_dags</code> was set to <code>True</code>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-16:change:1</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
+are available in Managed Airflow (Gen 3):</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-3-1-build-9">composer-3-airflow-3.3.1-build.9</a></li>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-2-2-build-13">composer-3-airflow-3.2.2-build.13</a></li>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-26">composer-3-airflow-2.11.1-build.26</a> (default)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-16:change:2</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
+are available in Managed Airflow (Gen 2):</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-2-18-1-airflow-2-11-1">composer-2.18.1-airflow-2.11.1</a> (default)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-12:fixed:0</id>
+    <published>2026-11-12T00:00:00+00:00</published>
+    <updated>2026-11-12T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Resolved the Python 3.11 <code>google-api-core</code> (versions 2.28.0 to 2.43.0)
+<a href="https://docs.cloud.google.com/composer/docs/release-notes#October_30_2026">performance degradation issue</a>
+for new environments and image updates:</p>
+<ul>
+<li>Images released on or after November 6, 2026
+  (<code>composer-3-airflow-3.3.1-build.6</code>, <code>composer-3-airflow-3.2.2-build.10</code>,
+  <code>composer-3-airflow-2.11.1-build.23</code>, and <code>composer-2.17.17-airflow-2.11.1</code>)
+  preinstall <code>google-api-core</code> 2.43.1.</li>
+<li>Base container images for earlier affected Managed Airflow (Gen 3) and Managed
+  Airflow (Gen 2) builds have been patched across all regions. Newly created
+  environments aren't affected, even when created with an earlier build.</li>
+</ul>
+<p>Existing environments continue running cached container images until updated
+through scheduled maintenance or a manual environment update (such as upgrading
+the image version, updating a PyPI package, or restarting Airflow workloads in
+eligible Gen 3 regions). For step-by-step mitigation instructions, see the known
+issue for
+<a href="https://docs.cloud.google.com/composer/docs/composer-3/known-issues#google-api-core-2-30-3-to-2-43-0">Managed Airflow (Gen 3)</a>
+or
+<a href="https://docs.cloud.google.com/composer/docs/composer-2/known-issues#google-api-core-2-30-3-to-2-43-0">Managed Airflow (Gen 2)</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-10:breaking:0</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><em>(Airflow 3.3.1, 3.2.2, and 2.11.1)</em> Upgraded the <code>pip</code> package from version
+23.2.1 to version 26.2.2. This update is available in Managed Airflow (Gen 3)
+builds <code>composer-3-airflow-3.3.1-build.8</code>,
+<code>composer-3-airflow-3.2.2-build.12</code>, and <code>composer-3-airflow-2.11.1-build.25</code>
+and later, and in the Managed Airflow (Gen 2) image
+<code>composer-2.18.0-airflow-2.11.1</code> and later.</p>
+<p>This version includes security fixes and changes how custom PyPI packages are
+installed:</p>
+<ul>
+<li><strong>PEP 440 version specifiers</strong>: <code>pip</code> 26.2.2 enforces
+  <a href="https://peps.python.org/pep-0440/#version-specifiers">PEP 440</a> compliance
+  and supports the <code>.*</code> wildcard only with <code>==</code> and <code>!=</code>. For example, use
+  <code>gcsfs&gt;=0.8</code> instead of <code>gcsfs&gt;=0.8.*</code>.</li>
+<li><strong>Isolated source builds</strong>: source packages (<code>.tar.gz</code>) are always built in
+  an isolated environment. If you install source packages from a private
+  repository that is your only package index, make sure that the repository
+  contains precompiled wheel packages (<code>.whl</code>) for <code>setuptools</code> and any other
+  build dependencies (listed under <code>[build-system] requires</code> in
+  <code>pyproject.toml</code>). Alternatively, publish your packages as <code>.whl</code> packages.
+  As a temporary workaround to disable build isolation, add
+  <code>no-build-isolation = false</code> to the <code>[global]</code> section of your <code>pip.conf</code>
+  file. This workaround works only if the build dependencies are already
+  installed in your environment.</li>
+<li><strong>Legacy <code>pkg_resources</code> builds</strong>: older source packages that rely on
+  <code>pkg_resources</code> might fail to build. Use newer package versions with
+  precompiled <code>.whl</code> packages, or for your own private packages, build them
+  as <code>.whl</code> packages or update their build scripts so that they don't use the
+  legacy <code>pkg_resources</code> module.</li>
+</ul>
+<p>Make sure that your custom PyPI packages are compatible with these changes
+before you upgrade your environment. If the installation of PyPI packages fails
+during an upgrade, your environment keeps running with its current version and
+packages.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-10:feature:1</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><a href="https://docs.cloud.google.com/composer/docs/composer-3/hibernate-environments">Environment hibernation</a>
+is now supported for Managed Airflow (Gen 3) environments with Airflow 2.10.5
+and Airflow 2.11.1.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-10:fixed:2</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Fixed an issue where running an Airflow CLI command through the API or the
+<code>gcloud composer environments run</code> command returned an internal error instead
+of a <code>FAILED_PRECONDITION</code> error when the environment's Airflow scheduler or
+web server pod wasn't running.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-10:change:3</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
+are available in Managed Airflow (Gen 3):</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-3-1-build-8">composer-3-airflow-3.3.1-build.8</a></li>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-2-2-build-12">composer-3-airflow-3.2.2-build.12</a></li>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-25">composer-3-airflow-2.11.1-build.25</a> (default)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-airflow:2026-11-10:change:4</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
+are available in Managed Airflow (Gen 2):</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-2-18-0-airflow-2-11-1">composer-2.18.0-airflow-2.11.1</a> (default)</li>
+</ul>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

@@ -1,5 +1,68 @@
 # Cloud Logging
 
+## 2026-12-07
+
+### Feature
+
+Google Cloud Observability documentation includes guidance for centralizing
+storage, access governance, and cross-project queries for your log, metric,
+and trace data.
+
+For more information, see the following guides:
+
+* [Centralized observability best practices](https://docs.cloud.google.com/stackdriver/docs/observability/best-practices-centralized-observability)
+* [Centralize log data](https://docs.cloud.google.com/stackdriver/docs/observability/centralize-log-data)
+* [Centralize metric data](https://docs.cloud.google.com/stackdriver/docs/observability/centralize-metric-data)
+* [Centralize trace data](https://docs.cloud.google.com/stackdriver/docs/observability/centralize-trace-data)
+
+---
+## 2026-11-17
+
+### Change
+
+Ops Agent version 2.72.0 changed the processing of all supported logging
+pipelines from the Logging Agent service to the Metric Agent service.
+When you upgrade from an earlier version of the Ops Agent to version 2.72.0
+or later, you will see duplicated logs for a period, because each service
+maintains its own record of the logs it has processed. This is expected.
+If the duplicated logs are causing problems, then you can temporarily
+reconfigure the agent to continue using the Logging Agent service.
+For more information, see
+[Upgraded logging pipelines](https://docs.cloud.google.com/logging/docs/agent/ops-agent/troubleshoot-run-ingest#upgraded-logging).
+
+---
+## 2026-11-12
+
+### Feature
+
+Creating SQL-based alerting policies to monitor your Observability Analytics
+query results in Cloud Monitoring is
+[generally available (GA)](https://docs.cloud.google.com/products#product-launch-stages). You can create
+SQL-based alerting policies by using the Google Cloud console or the
+Cloud Monitoring API.
+
+For more information, see
+[Monitor your SQL query results with an alerting policy](https://docs.cloud.google.com/logging/docs/analyze/sql-in-alerting).
+
+---
+## 2026-11-10
+
+### Feature
+
+VM Extension Manager extension policies for the Ops Agent
+are now available at the folder and organization levels in
+[Preview](https://docs.cloud.google.com/products#product-launch-stages).
+Extension policies provide zonal and global Ops Agent installation,
+version upgrades, and configuration management. For more information, see
+[VM Extension Manager policies for the
+Ops Agent](https://docs.cloud.google.com/logging/docs/agent/ops-agent/agent-vmem-policies).
+
+In addition, new read-only APIs are available in
+[Preview](https://docs.cloud.google.com/products#product-launch-stages) for querying the details and
+status of installed VM extensions. For more information, see
+[View extension details and status](https://docs.cloud.google.com/logging/docs/agent/ops-agent/view-agent-vmem-extension-state).
+
+---
 ## 2026-09-28
 
 ### Fixed

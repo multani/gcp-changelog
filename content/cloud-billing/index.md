@@ -1,5 +1,39 @@
 # Cloud Billing
 
+## 2026-11-10
+
+### Feature
+
+**Estimate costs for AI agents using the new cost estimator agent (Preview)**
+
+Cloud Billing is introducing cost estimation directly inside the
+Billing section of the Google Cloud console, starting with **cost estimation for
+AI agents** now available in
+[Preview](https://cloud.google.com/products#product-launch-stages).
+
+Using the new
+[Cost estimator agent](https://docs.cloud.google.com/billing/docs/how-to/estimate-costs#cost-estimator-agent),
+you can generate high-level estimates based on
+reference architectures for agents built with
+Gemini Enterprise Agent Platform,
+helping you understand the potential cost of your agent before you build it.
+
+To get cost estimates for your planned Google Cloud workloads and other cloud
+infrastructure, you can also use the
+[Google Cloud pricing calculator](https://docs.cloud.google.com/billing/docs/how-to/estimate-costs#pricing-calculator).
+With the pricing calculator, you can estimate costs for a wide range of
+Google Cloud services and products.
+
+Cost estimates help you set spend caps, create Cloud Billing
+budgets and alerts, allocate project quotas, and get financial sign-off for a
+launch.
+
+For more information about the cost estimator tools, see the following:
+
+* [Cost estimator agent](https://docs.cloud.google.com/billing/docs/how-to/estimate-costs#cost-estimator-agent)
+* [Pricing calculator](https://docs.cloud.google.com/billing/docs/how-to/estimate-costs#pricing-calculator)
+
+---
 ## 2026-10-21
 
 ### Feature

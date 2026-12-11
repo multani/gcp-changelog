@@ -1,6 +1,20 @@
 {
   "name": "Data Studio",
   "entries": {
+    "2026-11-23": [
+      {
+        "kind": "Deprecated",
+        "content": "The end-of-support date for MySQL 5.6 and 5.7 in the MySQL connector has changed\nfrom February 26, 2027, to December 15, 2026. After that date, new and existing\ndata sources that connect to MySQL 5.6 or 5.7 might fail to connect or might not\nproperly load data.\n\nTo avoid disruption, upgrade your database to MySQL 8.0 or later. For more\ninformation, see [Connect to MySQL](https://docs.cloud.google.com/data-studio/connect-to-mysql).",
+        "summary": null
+      }
+    ],
+    "2026-11-18": [
+      {
+        "kind": "Change",
+        "content": "The `LOG` function documentation clarifies which connectors and situations use\nbase *e* (natural logarithm) or base 2. Product behavior hasn't changed.\nBase *e* applies when the underlying dataset calculates the formula, and\nbase 2 applies when Data Studio calculates it. For a consistent base across\nany connector or blend, use `LOG10` for base 10 or in a change-of-base formula.\n\nFor more information, see the [`LOG` function reference](https://docs.cloud.google.com/data-studio/log).",
+        "summary": null
+      }
+    ],
     "2026-11-05": [
       {
         "kind": "Feature",

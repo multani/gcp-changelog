@@ -2,9 +2,326 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Managed Service for Apache Spark</title>
   <subtitle>Changelog for Google Cloud product: Managed Service for Apache Spark</subtitle>
-  <updated>2026-10-12T00:00:00+00:00</updated>
+  <updated>2026-12-03T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/managed-service-for-apache-spark/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-03:announcement:0</id>
+    <published>2026-12-03T00:00:00+00:00</published>
+    <updated>2026-12-03T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following <strong>Managed Service for Apache Spark</strong>
+(formerly Google Cloud Serverless for Apache Spark) subminor
+<a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions">runtime versions</a>
+are available:</p>
+<ul>
+<li>1.2.92</li>
+<li>2.2.92</li>
+<li>2.3.45</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-03:breaking:1</id>
+    <published>2026-12-03T00:00:00+00:00</published>
+    <updated>2026-12-03T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
+Apache Spark) runtime versions <code>1.2.92</code>, <code>2.2.92</code>, and <code>2.3.45</code> include the
+following breaking changes and potential breaking changes:</p>
+<ul>
+<li><strong>Spark BigQuery connector (<code>0.42.3</code> to <code>0.46.2</code>) breaking changes in
+  <code>2.3.45</code>:</strong> Upgraded the Spark BigQuery connector to <code>0.46.2</code>. For all
+  changes, see the
+  <a href="https://github.com/GoogleCloudDataproc/spark-bigquery-connector/blob/master/CHANGES.md">Spark BigQuery connector release notes</a>.
+  Breaking and behavior changes include:</li>
+<li><code>REPEATED RECORD&lt;key NULLABLE, value&gt;</code> columns are read as
+    <code>ARRAY&lt;STRUCT&gt;</code> instead of <code>MAP</code>.</li>
+<li>Full query pushdown is removed (<code>enablePushdownSession</code> has no
+    effect).</li>
+<li>View reads (<code>viewsEnabled</code>) materialize into temporary tables in the
+    view's dataset (or in <code>materializationDataset</code>), and require the
+    <code>bigquery.tables.create</code> permission on that dataset.</li>
+<li>Indirect <code>SaveMode.Append</code> writes don't update table metadata, such
+    as column descriptions or <code>bigQueryTableLabels</code>. Metadata is updated
+    only on <code>SaveMode.Overwrite</code>.</li>
+<li>Indirect <code>SaveMode.Overwrite</code> writes with
+    <code>spark.sql.sources.partitionOverwriteMode=DYNAMIC</code> apply dynamic
+    partition overwrite only to partitioned BigQuery tables. Writes to
+    unpartitioned tables run a <code>WRITE_TRUNCATE</code> load job using the Spark
+    DataFrame schema, replacing the existing table schema and column names
+    when they differ.</li>
+<li><strong>Potential breaking changes across <code>1.2.92</code>, <code>2.2.92</code>, and <code>2.3.45</code>:</strong></li>
+<li><strong>Custom container privilege restrictions:</strong> Custom containers that
+    rely on <code>setuid</code> binaries or Linux file capabilities to elevate
+    privileges fail with <code>EPERM</code>. Configure custom container workloads to
+    run as non-root without privilege elevation.</li>
+<li><strong>Removed Python packages:</strong> Removed <code>fastapi</code>, <code>fastapi-cli</code>,
+    <code>starlette</code>, <code>uvicorn</code>, <code>uvloop</code>, <code>gradio</code>, and <code>gradio_client</code> across
+    all three runtimes (plus <code>async-timeout</code> and <code>dask-expr</code> in <code>1.2.92</code>
+    and <code>2.2.92</code>). Workloads that import these packages must install them
+    through job dependencies or custom containers.</li>
+<li><strong>Removed classpath JARs:</strong> Removed <code>ini4j-0.5.4.jar</code>,
+    <code>checker-qual-3.42.0.jar</code> (replaced by <code>jspecify-1.0.1.jar</code> for Guava
+    <code>33.7.2-jre</code>), <code>netty-tcnative-boringssl-static</code>, and
+    <code>netty-tcnative-classes</code> (<code>2.0.61.Final</code>) across all three runtimes,
+    and removed <code>grpc-inprocess-1.62.2.jar</code> and
+    <code>annotations-api-6.0.53.jar</code> in <code>1.2.92</code>. Custom workloads that import
+    these JARs directly from the system classpath must shade or bundle
+    them.</li>
+<li><strong>Java library upgrades:</strong> Upgraded <code>aircompressor</code> (<code>0.26</code>/<code>0.27</code> to
+    <code>2.0.3</code>, which drops Java 8 and changes internal
+    <code>io.airlift.compress.*</code> APIs), <code>grpc-*</code> (<code>1.62.2</code> to <code>1.73.0</code> in
+    <code>1.2.92</code> and <code>2.2.92</code>), <code>jackson-*</code> (<code>2.17.3</code> to <code>2.18.11</code>), <code>guava</code>
+    (<code>33.1.0-jre</code> to <code>33.7.2-jre</code>), and <code>jline</code>
+    (<code>3.22.0</code> to <code>3.30.15</code> in <code>2.2.92</code> and <code>2.3.45</code>).</li>
+<li><strong>Major Python ecosystem upgrades:</strong> Upgraded <code>pyarrow</code> (<code>15.0</code> to
+    <code>25.0.1</code>), <code>langchain</code> (<code>0.2.17</code>/<code>0.3.27</code> to <code>1.3.9</code>), <code>langchain-core</code>
+    (<code>0.2.43</code>/<code>0.3.81</code> to <code>1.6.10</code>), <code>langchain-text-splitters</code>
+    (<code>0.2.4</code>/<code>0.3.9</code> to <code>1.1.3</code>), <code>dask</code> and <code>distributed</code>
+    (<code>2024.5.2</code>/<code>2025.5.1</code> to <code>2026.1.1</code>), <code>datasets</code> (<code>2.14.4</code>/<code>3.6.0</code> to
+    <code>5.0.1</code>), <code>cryptography</code> (<code>50.0.2</code>), <code>pyopenssl</code> (<code>26.4.0</code>), <code>cffi</code>
+    (<code>2.0.0</code>), <code>filelock</code> (<code>4.3.1</code>), <code>pillow</code> (<code>13.0.0</code>),
+    <code>sentence-transformers</code> (<code>5.6.1</code>), <code>oauthlib</code> (<code>4.0.1</code>), <code>packaging</code>
+    (<code>26.3</code>), <code>setuptools</code> (<code>81.0</code>), <code>pip</code> (<code>26.2.2</code>), and <code>virtualenv</code>
+    (<code>21.14.13</code>), plus <code>narwhals</code> (<code>2.30.0</code>) in <code>2.3.45</code>, and <code>rich</code>
+    (<code>15.0.0</code>), <code>xxhash</code> (<code>4.1.0</code>), and <code>jaraco.context</code> (<code>6.1.2</code>) in
+    <code>1.2.92</code> and <code>2.2.92</code>. Also includes minor upgrades with potential
+    compatibility changes: <code>transformers</code> (<code>4.57.6</code>), <code>huggingface_hub</code>
+    (<code>0.36.0</code>), <code>nltk</code> (<code>3.10.4</code>), <code>urllib3</code> (<code>2.8.0</code>), and in <code>2.3.45</code>
+    <code>google-cloud-aiplatform</code> (<code>1.148.1</code>), <code>google-genai</code> (<code>1.67.0</code>),
+    <code>protobuf</code> (<code>5.29.6</code>, which switches to a self-contained PyPI <code>upb</code>
+    wheel), and <code>opentelemetry-instrumentation</code> /
+    <code>opentelemetry-semantic-conventions</code> (<code>0.66b1</code>).</li>
+</ul>
+<p>For per-runtime package tables and compatibility remarks, see
+<a href="https://docs.cloud.google.com/managed-spark/docs/release-notes/serverless-library-upgrades">Serverless library upgrades</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-03:feature:2</id>
+    <published>2026-12-03T00:00:00+00:00</published>
+    <updated>2026-12-03T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
+Apache Spark) runtime versions <code>1.2.92</code>, <code>2.2.92</code>, and <code>2.3.45</code> add the
+following features:</p>
+<ul>
+<li><strong>AlloyDB connector (<code>2.3.45</code>):</strong> Packaged the AlloyDB connector
+  (<code>1.0.5</code>) in runtime <code>2.3.45</code>, activated on demand for workloads that
+  configure an AlloyDB Agent Mode catalog.</li>
+<li><strong>Spark SQL AI functions (<code>2.2.92</code> and <code>2.3.45</code>):</strong> Added the shaded
+  <code>spark-ai-functions</code> (<code>0.1.0-google-1</code>) extension, opt-in with
+  <code>spark.dataproc.ai.functions.enabled=true</code> (inactive by default).</li>
+<li><strong>Lightning Engine execution updates (<code>1.2.92</code>, <code>2.2.92</code>, and
+  <code>2.3.45</code>):</strong></li>
+<li>Enabled Iceberg Low Shuffle Merge by default for Lightning Engine
+    (<code>spark.dataproc.sql.optimizer.lowShuffleMerge.enabled=true</code>).</li>
+<li>Removed the forced disable setting for
+    <code>spark.gluten.sql.columnar.backend.velox.flushablePartialAggregation</code>,
+    making flushable partial aggregation configurable.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-03:change:3</id>
+    <published>2026-12-03T00:00:00+00:00</published>
+    <updated>2026-12-03T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
+Apache Spark) runtime versions <code>1.2.92</code>, <code>2.2.92</code>, and <code>2.3.45</code> include the
+following component, dependency, and security updates:</p>
+<ul>
+<li><strong>Apache Spark and Apache Gluten (<code>1.2.92</code>):</strong> Upgraded Apache Spark and
+  PySpark from <code>3.5.1</code> to <code>3.5.3</code>, and upgraded Apache Gluten from <code>1.2.0-2</code>
+  to <code>1.6.0</code>, in line with Spark <code>3.5.3</code> in the <code>2.2</code> and <code>2.3</code> runtimes.</li>
+<li><strong>Cloud Storage connector and Apache Hadoop (<code>1.2.92</code>, <code>2.2.92</code>, and
+  <code>2.3.45</code>):</strong> Upgraded the Cloud Storage connector to <code>3.0.23</code> in runtimes
+  <code>1.2.92</code> and <code>2.2.92</code> (from <code>3.0.20</code>) and to <code>3.1.22</code> in runtime <code>2.3.45</code>
+  (from <code>3.1.20</code>). Upgraded Apache Hadoop client and cloud-storage libraries
+  from <code>3.3.5</code> to <code>3.3.6</code> across all three runtimes.</li>
+<li><strong>Metastore, OpenLineage, and Iceberg updates:</strong> Upgraded
+  <code>bigquery-metastore-client</code> to <code>0.0.20261201</code> (from <code>0.0.20260825</code>) and
+  <code>hms-proxy</code> (<code>dpms-proxy</code>) to <code>v0.0.81</code> (from <code>v0.0.80</code>) across all three
+  runtimes. Upgraded OpenLineage to <code>1.49.2</code> (from <code>1.49.1</code>) in <code>2.3.45</code>,
+  and rebuilt Iceberg runtime bundles (<code>1.6.1</code> and <code>1.10.0</code> in <code>2.2.92</code>;
+  <code>1.9.0</code> and <code>1.10.0</code> in <code>2.3.45</code>).</li>
+<li><strong>Python and Java library upgrades:</strong> Upgraded Python and Java dependencies
+  to address bug fixes and security vulnerabilities. For package-by-package
+  tables of major and minor upgrades in <code>1.2.92</code>, <code>2.2.92</code>, and <code>2.3.45</code>, see
+  <a href="https://docs.cloud.google.com/managed-spark/docs/release-notes/serverless-library-upgrades">Serverless library upgrades</a>.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-01:change:0</id>
+    <published>2026-12-01T00:00:00+00:00</published>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Managed Service for Apache Spark (formerly Google Cloud Serverless for Apache
+Spark): In
+<a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0#unsupported">runtime version 4.0</a>,
+batch workloads and interactive sessions without <code>ttl</code> default to 1 hour.
+Earlier runtimes default to 4 hours for batch workloads (runtimes <code>1.2</code> and
+<code>2.1</code> through <code>3.0</code>) and 24 hours for interactive sessions. Because <code>ttl</code> is
+measured from submission and includes queued provisioning wait time, set <code>ttl</code>
+explicitly for workloads needing more than 1 hour.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-11-27:feature:0</id>
+    <published>2026-11-27T00:00:00+00:00</published>
+    <updated>2026-11-27T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Private Preview: Managed Service for Apache Spark on GKE v2</strong></p>
+<p>Run fully managed Apache Spark workloads natively on your Standard GKE clusters with the next-generation Managed Service for Apache Spark on GKE.</p>
+<p>To enroll in the preview and get projects allowlisted, reach out to dataproc-previews@google.com.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-11-23:announcement:0</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following <strong>Managed Service for Apache Spark</strong>
+(formerly Google Cloud Serverless for Apache Spark) subminor
+<a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions">runtime versions</a>
+are available:</p>
+<ul>
+<li>1.2.91</li>
+<li>2.2.91</li>
+<li>2.3.44</li>
+<li>3.0.19</li>
+<li>4.0.1</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-11-23:announcement:1</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists#supported-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a>:</p>
+<ul>
+<li>2.2.90-debian12, 2.2.90-rocky9, 2.2.90-ubuntu22, 2.2.90-ubuntu22-arm</li>
+<li>2.3.39-debian12, 2.3.39-ml-ubuntu22, 2.3.39-rocky9, 2.3.39-ubuntu22, 2.3.39-ubuntu22-arm</li>
+<li>3.0.5-debian13, 3.0.5-ml-ubuntu24, 3.0.5-rocky9, 3.0.5-ubuntu24</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-11-23:security:2</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) image
+versions <code>2.2.90</code>, <code>2.3.39</code>, and <code>3.0.5</code>, and <strong>Serverless Spark</strong> runtime
+versions <code>1.2.91</code>, <code>2.2.91</code>, <code>2.3.44</code>, <code>3.0.19</code>, and <code>4.0.1</code> address the OpenJDK
+vulnerability
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-114938">CVE-2026-114938</a>
+(Java4Shell). For more information, see security bulletin
+<a href="https://docs.cloud.google.com/support/bulletins#gcp-2026-082">GCP-2026-082</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-11-19:announcement:0</id>
+    <published>2026-11-19T00:00:00+00:00</published>
+    <updated>2026-11-19T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Managed Service for Apache Spark (formerly Dataproc on Compute Engine): cluster
+<a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-4.0">image version 4.0</a>
+is generally available
+(<a href="https://cloud.google.com/products#product-launch-stages">GA</a>) with the
+following image versions:</p>
+<ul>
+<li>
+<p><code>4.0.0-debian13</code>, <code>4.0.0-ml-ubuntu24</code>, <code>4.0.0-rocky9</code>, and <code>4.0.0-ubuntu24</code></p>
+</li>
+<li>
+<p>The <code>4.0.0-ml-ubuntu24</code> image extends the <code>4.0</code> base image with machine
+    learning libraries and GPU support.</p>
+</li>
+</ul>
+<p>Image version <code>4.0</code> is a lightweight image that contains the following
+pre-installed components, reducing exposure to Common Vulnerabilities and
+Exposures (CVEs):</p>
+<ul>
+<li>Apache Gluten 1.6</li>
+<li>Apache Hadoop 3.5.0</li>
+<li>Apache Hive 4.2.0</li>
+<li>Apache Iceberg 1.12.0 (pre-installed optional component)</li>
+<li>Apache Spark 4.2.0</li>
+<li>Apache Tez 0.10.5</li>
+<li>Cloud Storage Connector 4.0.7</li>
+<li>Conscrypt 2.6</li>
+<li>Delta Lake 4.4.0 (pre-installed optional component)</li>
+<li>Java 25 for Spark workloads, with Java 21 for backward compatibility</li>
+<li>Python 3.13 with Pixi 0.76.0</li>
+<li>R 4.5</li>
+<li>Scala 2.13.17</li>
+<li>Spark-BigQuery Connector 0.46.0</li>
+</ul>
+<p>You can activate the pre-installed Apache Iceberg and Delta Lake components, or
+install additional
+<a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-4.0">optional components</a>,
+when you create a <code>4.0</code> cluster.</p>
+<p><strong>Recommendation</strong>: Use image version <code>2.3</code> or later when creating a Managed
+Service for Apache Spark cluster to meet security compliance requirements.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-11-09:announcement:0</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Managed Service for Apache Spark (formerly Google Cloud Serverless for Apache Spark):
+<a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0">Runtime version 4.0</a>
+is generally available
+(<a href="https://cloud.google.com/products#product-launch-stages">GA</a>).
+This version includes the following components:</p>
+<ul>
+<li>Apache Spark 4.2.0</li>
+<li>BigQuery Connector 0.46.0</li>
+<li>Cloud Storage Connector 4.0.7</li>
+<li>Java 25</li>
+<li>Python 3.13</li>
+<li>Scala 2.13.17</li>
+</ul>
+<p>Runtime 4.0 also introduces the following changes:</p>
+<ul>
+<li>Batch workloads run in the <a href="https://docs.cloud.google.com/managed-spark/docs/tiers">premium tier</a> and use
+  <a href="https://docs.cloud.google.com/managed-spark/docs/guides/lightning-engine-serverless">Lightning Engine</a>
+  by default.</li>
+<li><a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0#memory-shapes">Memory shapes</a>
+  determine the memory of drivers and executors. The default <code>highmem</code> memory
+  shape provides 7.75 GiB of memory per vCPU.</li>
+<li>Premium tier workloads that use the default driver configuration are
+  eligible to run the driver on a
+  <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0#fast-startup-driver">fast-startup VM</a>,
+  which reduces startup time.</li>
+<li>The <a href="https://docs.cloud.google.com/managed-spark/docs/guides/create-lakehouse#default-catalog">Lakehouse runtime catalog</a>
+  is the default Spark catalog for batch workloads and interactive sessions.</li>
+<li>Workloads that don't use GPUs consume the
+  <a href="https://docs.cloud.google.com/managed-spark/quotas-serverless#dataproc-serverless-dcu-quota">Data Compute Units quota</a>
+  instead of Compute Engine CPU and disk quotas.</li>
+</ul>
+<p>Runtime 4.0 doesn't support some features of earlier runtimes, such as SparkR
+batches, Jupyter sessions, and the Persistent History Server. For more
+information, see
+<a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0#unsupported">Unsupported functionality and behavior changes</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

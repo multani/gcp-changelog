@@ -1,5 +1,15 @@
 # Google Cloud Armor
 
+## 2026-11-16
+
+### Feature
+
+Cloud Armor supports Autonomous System Numbers (ASNs), Network Threat
+Intelligence (NTI), and HTTP filtering in [globally scoped edge security
+policies](https://docs.cloud.google.com/armor/docs/security-policy-overview#expandable-1) for Cloud CDN edge
+cache services in Preview.
+
+---
 ## 2026-10-27
 
 ### Feature

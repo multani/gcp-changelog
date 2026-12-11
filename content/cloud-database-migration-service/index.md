@@ -1,5 +1,15 @@
 # Cloud Database Migration Service
 
+## 2026-12-04
+
+### Feature
+
+You can now use Database Migration Service to migrate your external MySQL 8.4
+databases into Cloud SQL for MySQL by using Percona XtraBackup physical files.
+For more information, see
+[Migrate your databases by using a Percona XtraBackup physical file](https://docs.cloud.google.com/database-migration/docs/mysql/migrate-with-physical-xtrabackup).
+
+---
 ## 2026-10-28
 
 ### Feature

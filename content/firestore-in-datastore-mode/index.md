@@ -1,5 +1,16 @@
 # Firestore in Datastore mode
 
+## 2026-12-09
+
+### Feature
+
+You can search for and manage your Datastore resources by using
+Knowledge Catalog. This feature is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)). For more
+information, see [View Knowledge Catalog
+insights](https://docs.cloud.google.com/datastore/docs/knowledge-catalog).
+
+---
 ## 2026-08-11
 
 ### Feature

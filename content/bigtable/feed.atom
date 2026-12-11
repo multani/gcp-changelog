@@ -2,9 +2,131 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Bigtable</title>
   <subtitle>Changelog for Google Cloud product: Bigtable</subtitle>
-  <updated>2026-11-04T00:00:00+00:00</updated>
+  <updated>2026-12-07T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:bigtable</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/bigtable/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigtable:2026-12-07:feature:0</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Bigtable supports up to 25 continuous materialized views per table, increased
+from 5. For more information, see
+<a href="https://docs.cloud.google.com/bigtable/docs/continuous-materialized-views#limitations">Continuous materialized views</a>
+and <a href="https://docs.cloud.google.com/bigtable/quotas#limits-materialized-views">Quotas and limits</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigtable:2026-11-16:feature:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can monitor <a href="https://docs.cloud.google.com/bigtable/docs/in-memory-overview">in-memory tier</a> performance,
+capacity, and request eligibility in the Google Cloud console, with charts
+grouped by cluster or instance. This feature is in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a> for
+instances in the Enterprise Plus <a href="https://docs.cloud.google.com/bigtable/docs/editions-overview">edition</a>.
+For more information, see
+<a href="https://docs.cloud.google.com/bigtable/docs/monitoring-instance#console-monitoring">Monitor performance over time</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigtable:2026-11-16:feature:1</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can use the
+<a href="https://github.com/GoogleCloudPlatform/cloud-bigtable-ecosystem/tree/main/skills/bigtable-migration">Bigtable migration agent skill</a>
+with your coding agent to plan and run Apache HBase to Bigtable migrations,
+including cluster assessment, schema and capacity planning, offline or online
+data migration, and data validation. This feature is in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>. For more
+information, see
+<a href="https://docs.cloud.google.com/bigtable/docs/migrate#migrate-hbase">Migrate data to Bigtable</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigtable:2026-11-16:libraries:2</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h3>Java</h3>
+<h4><a href="https://github.com/googleapis/google-cloud-java/compare/v1.96.0...v1.97.0">1.97.0</a> (2026-11-12)</h4>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>bigtable:</strong> avoid triggering per-RPC credential session fallback on default call context (<a href="https://github.com/googleapis/google-cloud-java/issues/14961">#14961</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/eb06d2c9b501b4207f50e4a1c5c54aad140325b6">eb06d2c</a>)</li>
+<li><strong>bigtable:</strong> copy Metadata per GetClientConfiguration call (<a href="https://github.com/googleapis/google-cloud-java/issues/14950">#14950</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/278fe2fb46c565534a6063d424ad7636f739a81d">278fe2f</a>)</li>
+<li><strong>bigtable:</strong> disable SwitchingChannelPool when ChannelPoolConfiguration is empty (<a href="https://github.com/googleapis/google-cloud-java/issues/14911">#14911</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/fa24702a94afc4df290a5f62d515e52ac5474952">fa24702</a>)</li>
+<li><strong>bigtable:</strong> handle empty SessionPoolConfiguration in SessionPoolImpl and PoolSizer (<a href="https://github.com/googleapis/google-cloud-java/issues/14912">#14912</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/cc7b235981eb0ce4cc4bcbc42ede60ea8417ac87">cc7b235</a>)</li>
+<li><strong>bigtable:</strong> replace SessionPoolImpl Watchdog with per-session closeTimeout (<a href="https://github.com/googleapis/google-cloud-java/issues/14977">#14977</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/a15acfbdb465123da685797b83f1040b54a972c8">a15acfb</a>)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigtable:2026-11-13:feature:0</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can use the Google Cloud console to view and analyze read and write access
+patterns for your Bigtable instances and clusters, including request volume,
+latency, bandwidth, and row scan metrics broken down by query type. This feature
+is <a href="https://cloud.google.com/products#product-launch-stages">generally available (GA)</a>.
+For more information, see
+<a href="https://docs.cloud.google.com/bigtable/docs/access-patterns">Analyze access patterns</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigtable:2026-11-09:feature:0</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can use the Google Cloud console to create and manage Apache Avro schema
+bundles for your Bigtable tables. You can also view Avro schema bundle
+definitions in Bigtable Studio. This feature is in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>. For more
+information, see
+<a href="https://docs.cloud.google.com/bigtable/docs/create-manage-avro-schemas">Create and manage Avro schemas</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigtable:2026-11-09:libraries:1</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h3>Java</h3>
+<h4><a href="https://github.com/googleapis/google-cloud-java/compare/v1.94.0...v1.95.0">1.95.0</a> (2026-11-02)</h4>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>bigtable:</strong> avoid mutating Query in-place in createPointReadCallable (<a href="https://github.com/googleapis/google-cloud-java/issues/14797">#14797</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/1b1c6a72fb29dd7a8e04b6ddb2e402603ad6ac90">1b1c6a7</a>)</li>
+<li><strong>bigtable:</strong> check isOk and getRejected first in RetryingVRpc.shouldRetry (<a href="https://github.com/googleapis/google-cloud-java/issues/14795">#14795</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/d821bd3e81aacea3b8aeb7adf471b88e47cb3764">d821bd3</a>)</li>
+<li><strong>bigtable:</strong> check remaining deadline on client-initiated retries in RetryingVRpc (<a href="https://github.com/googleapis/google-cloud-java/issues/14796">#14796</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/a04e24c1beb3558a6c7f93aab6293beb0c4428c9">a04e24c</a>)</li>
+<li><strong>bigtable:</strong> Fix empty RowResult semantics in TestProxy. (<a href="https://github.com/googleapis/google-cloud-java/issues/14810">#14810</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/1d2fb9a698f0c3eae14f8c0d06afea2440d5aca0">1d2fb9a</a>)</li>
+<li><strong>bigtable:</strong> include reversed in Query equals, hashCode, and toString (<a href="https://github.com/googleapis/google-cloud-java/issues/14799">#14799</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/fe9232bb7fa3debbafe067e453a156a5dd8fbd2a">fe9232b</a>)</li>
+<li><strong>bigtable:</strong> pass cell value size to RowBuilder.startCell in RowBuilderShim (<a href="https://github.com/googleapis/google-cloud-java/issues/14800">#14800</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/cfa7949755b23c7e86acb798d87ff6a11a426d7f">cfa7949</a>)</li>
+<li><strong>bigtable:</strong> reject empty split points in RowSetUtil and clarify QueryPaginator Javadoc (<a href="https://github.com/googleapis/google-cloud-java/issues/14811">#14811</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/1bc507f80adc6b85af4761420f5408cb6acb15f7">1bc507f</a>)</li>
+<li><strong>bigtable:</strong> remove legacy PollingConfiguration migration in ClientConfigurationManager (<a href="https://github.com/googleapis/google-cloud-java/issues/14822">#14822</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/95ead459480137a07d5b62ad75ff9978ecb8099a">95ead45</a>)</li>
+<li><strong>bigtable:</strong> resolve session diversion through a single shared rule (<a href="https://github.com/googleapis/google-cloud-java/issues/14738">#14738</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/00f7bea135eb77de710e71c97ae5be3a2829886d">00f7bea</a>)</li>
+<li><strong>bigtable:</strong> respect query limit smaller than pageSize and avoid mutating Query in QueryPaginator (<a href="https://github.com/googleapis/google-cloud-java/issues/14821">#14821</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/cecd09e27d3511de8def4983a94cf7823a248af3">cecd09e</a>)</li>
+</ul>
+<h5>Documentation</h5>
+<ul>
+<li><strong>bigtable:</strong> document that skipped large rows count towards row limit (<a href="https://github.com/googleapis/google-cloud-java/issues/14801">#14801</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/91d60e05e5c81d47288c53f55e25961169c2b3c5">91d60e0</a>)</li>
+</ul>
+<h3>Java</h3>
+<h4><a href="https://github.com/googleapis/google-cloud-java/compare/v1.95.0...v1.96.0">1.96.0</a> (2026-11-05)</h4>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>bigtable:</strong> allow non-default service accounts for session DirectAccess (<a href="https://github.com/googleapis/google-cloud-java/issues/14926">#14926</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/9f4a76acfb576048729c2f35a768531eba1dad5c">9f4a76a</a>)</li>
+</ul>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

@@ -2,9 +2,43 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Resource Manager</title>
   <subtitle>Changelog for Google Cloud product: Resource Manager</subtitle>
-  <updated>2026-10-30T00:00:00+00:00</updated>
+  <updated>2026-12-02T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:resource-manager</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/resource-manager/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:resource-manager:2026-12-02:feature:0</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>IAM policy tools (<code>get_*_iam_policy</code> and <code>set_*_iam_policy</code>) and toolset
+endpoints (<code>/mcp/projects</code>, <code>/mcp/folders</code>, and <code>/mcp/organizations</code>) for the
+Resource Manager remote MCP server are available in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>. These tools
+let AI agents retrieve and update IAM policies across Google Cloud projects,
+folders, and organizations.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/resource-manager/docs/use-resourcemanager-mcp">Use the Resource Manager remote MCP server</a>
+and the <a href="https://docs.cloud.google.com/resource-manager/reference/mcp">Resource Manager MCP reference</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:resource-manager:2026-11-13:change:0</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Essential Contacts write operations (<code>CreateContact</code>,
+<code>UpdateContact</code>, <code>DeleteContact</code>, and <code>SendTestMessage</code>) in the <code>v1</code> API now
+generate <a href="https://docs.cloud.google.com/logging/docs/audit#admin-activity">Admin Activity audit logs</a>
+(<code>ADMIN_WRITE</code>) in addition to Data Access audit logs (<code>DATA_WRITE</code>). If you
+have Data Access audit logs enabled for Essential Contacts,
+these operations generate both an Admin Activity log entry and a Data Access
+log entry.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/resource-manager/docs/essential-contacts-audit-logging#admin-activity-write-logs">Essential Contacts audit logging</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

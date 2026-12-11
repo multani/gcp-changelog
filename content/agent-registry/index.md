@@ -1,5 +1,35 @@
 # Agent Registry
 
+## 2026-12-07
+
+### Feature
+
+Customer-managed encryption keys (CMEK) for standalone skills in Agent Registry
+are
+[generally available (GA)](https://cloud.google.com/products#product-launch-stages).
+You can protect skill payloads at rest in the `us` and `eu` locations with a
+Cloud KMS key that you manage, and enforce CMEK protection by using
+Organization Policy constraints.
+
+For more information, see
+[Configure CMEK for skills](https://docs.cloud.google.com/agent-registry/register-skills#configure-cmek) and
+[Customer-managed encryption keys (CMEK)](https://docs.cloud.google.com/agent-registry/skills-architecture#cmek).
+
+---
+## 2026-11-19
+
+### Feature
+
+Agent Registry supports Model Context Protocol (MCP) tool protocol-level
+metadata, including Identity-Aware Proxy (IAP) policy hints for tool enablement
+and human-in-the-loop (HITL) controls, as well as provider metadata attributes
+([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+For more information, see
+[MCP server specifications](https://docs.cloud.google.com/agent-registry/json-schemas#mcp-server) and
+[Resource attributes](https://docs.cloud.google.com/agent-registry/data-model#resource-attributes).
+
+---
 ## 2026-10-30
 
 ### Feature

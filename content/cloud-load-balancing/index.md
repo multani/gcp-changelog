@@ -1,5 +1,160 @@
 # Cloud Load Balancing
 
+## 2026-12-08
+
+### Breaking
+
+Google Cloud is enforcing a 180 KiB maximum combined size for client
+request `Cookie` headers in HTTP/2 requests to the following services:
+
+* Regional external Application Load Balancer
+* Regional internal Application Load Balancer
+* Cross-region internal Application Load Balancer
+* Secure Web Proxy
+
+Global external Application Load Balancers and classic Application Load Balancers aren't affected.
+
+The limit applies to incoming requests as follows:
+
+* HTTP/2 `cookie` request headers: Clients can send cookies in a single `cookie`
+  header field or across multiple `cookie` header fields. The load balancer or
+  proxy limits the combined size of all `cookie` request headers to
+  180 KiB, while the request URL and all other HTTP/2 request headers
+  remain limited to 60 KiB combined. When an HTTP/2 request's combined
+  `cookie` headers exceed 180 KiB, the load balancer or proxy now rejects
+  the request by resetting the stream with an HTTP/2 `RST_STREAM` frame or by
+  returning an HTTP `431 Request Header Fields Too Large` status code.
+* Response headers: Backend `Set-Cookie` response headers aren't affected by
+  this change.
+* HTTP/1.1 requests: This change doesn't affect HTTP/1.1 traffic. For HTTP/1.1
+  requests, the combined size of the request URL and all request headers
+  (including `Cookie` headers) remains limited to 60 KiB.
+
+**What you should do:** Review your client request patterns to stay within
+HTTP/2 header limits:
+
+* Verify that the combined size of all `cookie` headers in any HTTP/2 request
+  doesn't exceed 180 KiB.
+* Keep the total header size under 60 KiB where possible.
+* Audit applications that set large or accumulating session, SSO, or
+  identity-token cookies (such as OAuth or OIDC state cookies or JWTs). Where
+  possible, move large state into server-side storage and store only a
+  reference ID in the cookie.
+
+For more information, see [Header size for
+Application Load Balancers](https://docs.cloud.google.com/load-balancing/docs/quotas#https-lb-header-limits).
+
+---
+## 2026-12-07
+
+### Feature
+
+Using a regional external Application Load Balancer or a regional internal
+Application Load Balancer as an Agent Gateway is available in
+[Preview](https://cloud.google.com/products#product-launch-stages) in
+`europe-west1` and `us-central1`.
+
+As part of the Gemini platform governance solution, [Agent
+Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview)
+defines customizable authentication and authorization, extensible policies,
+credential management, AI security guardrails, and observability. With a
+regional Application Load Balancer, you can apply these capabilities to govern
+client interactions with AI agents and Model Context Protocol (MCP) servers.
+
+You can route traffic to AI agents and MCP servers on Cloud Run by using
+serverless network endpoint groups (NEGs), or to AI agents in Agent Runtime
+by using regional Private Service Connect NEGs.
+
+For more information, see the following documentation:
+
+* [Application Load Balancer as an Agent Gateway](https://docs.cloud.google.com/load-balancing/docs/agent-gateway)
+* [Govern internet client access with a regional external Application Load Balancer](https://docs.cloud.google.com/load-balancing/docs/set-up-ext-alb-agent-gateway)
+* [Govern private VPC client access with a regional internal Application Load Balancer](https://docs.cloud.google.com/load-balancing/docs/set-up-int-alb-agent-gateway)
+
+---
+## 2026-11-23
+
+### Feature
+
+Support for IPv6-only backends is available in
+[Preview](https://cloud.google.com/products#product-launch-stages) for global,
+regional, and cross-region Application Load Balancers and proxy Network Load
+Balancers (excluding classic load balancers).
+
+You can route client IPv4 or IPv6 traffic over IPv6 to IPv6-only VM instance
+group backends and zonal network endpoint group (NEG) backends with
+`GCE_VM_IP_PORT` endpoints. To use IPv6-only backends, set the backend service's
+IP address selection policy (`ipAddressSelectionPolicy`) to `IPV6_ONLY`.
+Regional and cross-region load balancers require a dual-stack (`IPV4_IPV6`)
+proxy-only subnet.
+
+For more information, see the following documentation:
+
+* [IPv6 for Application Load Balancers and proxy Network Load Balancers](https://docs.cloud.google.com/load-balancing/docs/ipv6)
+* [Backend services overview](https://docs.cloud.google.com/load-balancing/docs/backend-service#supported-backends-scheme)
+* [Proxy-only subnets for Envoy-based load balancers](https://docs.cloud.google.com/load-balancing/docs/proxy-only-subnets#dual_stack_proxy_only)
+
+---
+## 2026-11-19
+
+### Feature
+
+The `DENY_BY_DEFAULT` action for authorization policies is
+generally available (GA) for regional external Application Load Balancers, regional internal Application Load Balancers,
+and cross-region internal Application Load Balancers.
+
+Attaching a `DENY_BY_DEFAULT` authorization policy to a load balancer's
+forwarding rule establishes a deny-by-default security baseline that blocks all
+requests unless they are explicitly permitted by a separate `ALLOW` or `CUSTOM`
+authorization policy.
+
+For more information, see the following documentation:
+\* [Authorization policy overview](https://docs.cloud.google.com/load-balancing/docs/auth-policy/auth-policy-overview)
+\* [Set up authorization policies for Application Load Balancers](https://docs.cloud.google.com/load-balancing/docs/auth-policy/set-up-auth-policy-app-lb#deny-by-default)
+
+---
+## 2026-11-16
+
+### Feature
+
+Cloud Load Balancing has entered Phase 2 of the rollout for TLS post-quantum
+key exchange support across Application Load Balancers and external proxy Network Load Balancers.
+
+In Phase 2 (October 2026 through October 2027), TLS post-quantum
+key exchange is enabled by default. If you require additional testing or
+encounter issues with client and intermediate network device negotiation,
+you can elect to defer (opt out) by configuring SSL policies.
+
+The following is the rollout summary:
+
+* Phase 1 (Until October 2026): Post-quantum key exchange was available
+  as an opt-in feature configured by using an SSL policy.
+* Phase 2 (October 2026 – October 2027): Enabled by default,
+  with an option for customers to defer if necessary by using an SSL policy.
+* Phase 3 (After October 2027): Post-quantum key exchange will be enabled
+  always, and deferral options will no longer be effective.
+
+For more information, see [Post-quantum key exchange](https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls#post-quantum-key-exchange).
+
+---
+## 2026-11-09
+
+### Feature
+
+Server Name Indication (SNI)-based routing with TLS routes for
+Proxy Network Load Balancers is now in **General Availability**.
+
+You can route TLS traffic to backend services based on SNI hostnames by using
+the `TLSRoute` API resource. This provides TLS passthrough without terminating
+the connection at the load balancer.
+
+For more information, see the following documentation:
+
+* [SNI-based routing with TLS routes](https://docs.cloud.google.com/load-balancing/docs/tcp#sni-based-routing)
+* [Routing configuration size and quota units](https://docs.cloud.google.com/load-balancing/docs/routing-config-size-quota)
+* [Quotas and limits](https://docs.cloud.google.com/load-balancing/docs/quotas#config-size-limits)
+
+---
 ## 2026-11-02
 
 ### Feature

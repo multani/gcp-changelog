@@ -1,5 +1,99 @@
 # Dataflow
 
+## 2026-12-08
+
+### Feature
+
+Dataflow Auto VM Selection now lets you restrict worker VMs to specific
+Compute Engine machine families and set their priority order. To choose
+the machine families, set the `auto_vm_selection_machine_families`
+[service option](https://docs.cloud.google.com/dataflow/docs/reference/service-options).
+
+For more information, see
+[Specify machine families](https://docs.cloud.google.com/dataflow/docs/guides/auto-vm-selection#machine-families).
+
+---
+## 2026-11-20
+
+### Security
+
+As of November 20, 2026, Dataflow has released a service-side security update
+and patched OpenJDK in Apache Beam 2.78.0 worker images for jobs that don't use
+the Portable Runner to address
+[CVE-2026-114938](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114938).
+For affected configurations, pipeline mitigation options, and required actions
+for existing streaming jobs and custom containers, see the
+[GCP-2026-082 security bulletin](https://docs.cloud.google.com/dataflow/docs/security-bulletins#gcp-2026-082).
+
+---
+## 2026-11-19
+
+### Feature
+
+Dataflow Auto VM Selection now supports cross-generation worker pools
+for batch jobs ([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+When you enable the `enable_cross_gen_auto_vm`
+[service option](https://docs.cloud.google.com/dataflow/docs/reference/service-options), your job prefers
+4th-generation worker VMs. If 4th-generation VMs are unavailable at any point
+during the job, Dataflow will fall back to 2nd-generation VMs within
+the same worker pool.
+
+For more information, see
+[Cross-generation Auto VM Selection](https://docs.cloud.google.com/dataflow/docs/guides/auto-vm-selection#cross-generation).
+
+---
+## 2026-11-18
+
+### Feature
+
+Dataflow now has a
+[remote MCP server](https://docs.cloud.google.com/dataflow/docs/guides/use-dataflow-mcp) (Preview) that is
+also integrated into [Data Agent Kit](https://docs.cloud.google.com/data-agent-kit/index).
+
+The remote MCP server has the following tools:
+
+* `get_job`: Returns the metadata of a single Dataflow job.
+* `list_jobs`: Returns summary metadata of all Dataflow jobs in the region.
+* `list_job_steps`: Returns the steps that make up the graph of a Dataflow job.
+
+For example prompts, see
+[example use cases](https://docs.cloud.google.com/dataflow/docs/guides/use-dataflow-mcp#example-use-cases).
+
+---
+## 2026-11-17
+
+### Feature
+
+Dataflow supports Apache Beam SDK version 2.78.0 for Java, Python,
+and Go ([SDK version support status](https://docs.cloud.google.com/dataflow/docs/support/sdk-version-support-status)).
+This version offers new features such as:
+
+* BigQuery API quota and billing project attribution across the Java,
+  Python, and Go SDKs
+* Managed I/O support for Apache Iceberg `AddFiles` in Java and Python,
+  and dynamic multi-table file registration in Java
+* Write ramp-up throttling opt-out for Java `FirestoreIO`
+* `SplunkIO` write support in Beam YAML, and full source metadata support
+  for `DebeziumIO`
+* Secret Manager resolution for AWS credentials in Python pipelines
+
+For more information, see the
+[Apache Beam SDK release notes](https://github.com/apache/beam/releases/tag/v2.78.0).
+
+### Feature
+
+Eager watermark advancement is generally available (GA) for
+[Streaming Engine](https://docs.cloud.google.com/dataflow/docs/streaming-engine) jobs. When you enable eager
+watermark advancement, records that arrive behind the current watermark no
+longer stall the watermark, so windowed results and event-time timers run on
+schedule. Delayed records are still processed concurrently with on-time data.
+If your pipeline uses windowed aggregations or stateful processing, configure
+allowed lateness to cover expected delays before you enable this feature. For
+more information, see
+[Eager watermark advancement](https://docs.cloud.google.com/dataflow/docs/guides/eager-watermark-advancement).
+
+---
 ## 2026-10-29
 
 ### Feature

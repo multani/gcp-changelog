@@ -2,9 +2,114 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: AI Hypercomputer</title>
   <subtitle>Changelog for Google Cloud product: AI Hypercomputer</subtitle>
-  <updated>2026-10-06T00:00:00+00:00</updated>
+  <updated>2026-11-09T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:ai-hypercomputer</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/ai-hypercomputer/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:ai-hypercomputer:2026-11-09:feature:0</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Generally available</strong>:
+<a href="https://docs.cloud.google.com/ai-hypercomputer/docs/workloads/pathways-on-cloud/pathways-intro">Pathways on Cloud</a>
+is now generally available on Google Kubernetes Engine (GKE). Major features include
+the following:</p>
+<ul>
+<li><strong>Single-controller execution model</strong>: Coordinate multi-slice and multi-host
+  Cloud TPU workloads from a single Python client process. Pathways uses
+  asynchronous dispatch and centralized scheduling to support both Single
+  Program, Multiple Data (SPMD) and Multiple Program, Multiple Data (MPMD)
+  workloads. For example, training and reinforcement learning (RL) loops.</li>
+<li><strong>Resilient and elastic training</strong>: Keep training jobs running across hardware
+  interruptions with
+  <a href="https://docs.cloud.google.com/ai-hypercomputer/docs/workloads/pathways-on-cloud/resilient-training">resilient training</a>,
+  including the following capabilities:</li>
+<li><strong><a href="https://docs.cloud.google.com/ai-hypercomputer/docs/workloads/pathways-on-cloud/resilient-training#elastic-training">Elastic training</a></strong>:
+    Dynamically scale down to healthy Cloud TPU slices during unplanned
+    hardware failures and scale back up when replacement slices rejoin without
+    restarting the entire job.</li>
+<li><strong>Suspend-resume</strong>: Automatically save and restore high-bandwidth memory
+    (HBM) state to Cloud Storage during planned GKE preemption
+    events.</li>
+<li><strong>Hot-swapping</strong>: Remap interrupted workloads onto standby or lower-priority
+    Cloud TPU slices.</li>
+<li><strong><a href="https://docs.cloud.google.com/ai-hypercomputer/docs/workloads/pathways-on-cloud/porting-jax-workloads#colocated-python">Colocated Python sidecar containers</a></strong>:
+  Run custom Python code directly on Cloud TPU host VMs alongside
+  Pathways workers. For example, multi-host data loading with
+  <a href="https://github.com/google/grain">Grain</a> or <code>RemoteIterator</code>, and distributed
+  asynchronous checkpointing with <a href="https://github.com/google/orbax">Orbax</a>.</li>
+<li><strong>Interactive mode and Shared Pathways Service</strong>: Run, inspect, and debug JAX
+  workloads interactively from a notebook or terminal using
+  <a href="https://docs.cloud.google.com/ai-hypercomputer/docs/workloads/pathways-on-cloud/pathways-interactive-mode">interactive mode</a>,
+  or share a long-running pool of Cloud TPU slices on demand across
+  multiple users and jobs with the
+  <a href="https://github.com/AI-Hypercomputer/pathways-utils/tree/main/pathwaysutils/experimental/shared_pathways_service">Shared Pathways Service</a>.</li>
+<li><strong>Cluster Director, Cluster Toolkit, and GKE integration</strong>:
+  Launch JAX workloads on the Pathways runtime using
+  <a href="https://docs.cloud.google.com/cluster-director/docs/overview">Cluster Director</a> or
+  <a href="https://docs.cloud.google.com/cluster-toolkit/docs/deploy/gke/run-workloads-pathways">Cluster Toolkit</a>
+  (<code>gcluster</code> with <code>--pathways</code> and <code>--pathways-headless</code>), or by deploying
+  Kubernetes JobSet manifests on GKE.</li>
+<li><strong><code>pathwaysutils</code> utility package</strong>: Use the
+  <a href="https://github.com/AI-Hypercomputer/pathways-utils"><code>pathwaysutils</code></a> Python
+  package for advanced features such as the Shared Pathways Service,
+  <a href="https://docs.cloud.google.com/ai-hypercomputer/docs/workloads/pathways-on-cloud/resilient-training#elastic-training">elasticity</a>,
+  and
+  <a href="https://github.com/AI-Hypercomputer/pathways-utils/blob/main/pathwaysutils/experimental/reshard.py"><code>experimental.reshard</code></a>
+  for device-side data transfers across hosts over Inter-Chip Interconnect (ICI)
+  or Data Center Network (DCN).</li>
+<li><strong>Standard <code>libtpu.so</code> layering and custom <code>libtpu.so</code> support</strong>: Pathways is
+  layered over the standard <code>libtpu.so</code> shared library and provides a way to
+  dynamically link in a user-provided <code>libtpu.so</code> at runtime using
+  <a href="https://github.com/AI-Hypercomputer/pathways-utils/tree/main/pathwaysutils/experimental/gke"><code>PathwaysJobSet.with_custom_libtpu</code></a>
+  in <code>pathwaysutils</code>.</li>
+<li><strong>Single-process profiling, observability, and compilation cache</strong>: Capture
+  end-to-end JAX profiler traces across the client, proxy, resource manager, and
+  Cloud TPU hosts from a single process. Reuse compiled XLA modules
+  with a persistent compilation cache on Cloud Storage, and view
+  Pathways control and data plane metrics in Cloud Monitoring.</li>
+<li><strong>Agentic workload debugging</strong>: Troubleshoot failed, crashing, or stalled
+  Pathways workloads on GKE using the
+  <a href="https://github.com/google/skills/tree/main/skills/cloud/pathways-workload"><code>pathways-workload</code> agent skill</a>.
+  With this skill, AI agents can inspect Cloud Logging container logs, node
+  kernel logs, and GKE events to help identify root causes and
+  fixes.</li>
+<li><strong>Supported Cloud TPU versions, JAX versions, and container images</strong>:
+  Supports TPU7x (Ironwood), TPU v6e (Trillium), TPU v5p, and TPU v5e for JAX
+  versions 0.12.0.1, 0.12.0, 0.11.2, 0.11.1, 0.11.0, 0.10.2, and 0.10.1, with
+  container images published in Artifact Registry:</li>
+<li><strong>Image locations</strong>:<ul>
+<li><strong>Pathways resource manager and worker</strong>:
+  <code>us-docker.pkg.dev/cloud-tpu-v2-images/cloud-pathways/server:TAG</code></li>
+<li><strong>IFRT proxy server</strong>:
+  <code>us-docker.pkg.dev/cloud-tpu-v2-images/cloud-pathways/proxy_server:TAG</code></li>
+<li><strong>Colocated Python sidecar</strong>:
+  <code>us-docker.pkg.dev/cloud-tpu-v2-images/cloud-pathways/colocated_python_sidecar:TAG</code></li>
+</ul>
+</li>
+<li><strong>Image tags</strong>: Replace <code>TAG</code> with one of the
+    following tags, which are created automatically when a Pathways build
+    passes qualification tests and is promoted to production:<ul>
+<li><code>YYYYMMDD-jax_JAX_VERSION</code>:
+  Pinned tag created by combining the UTC promotion date
+  (<code>YYYYMMDD</code>) with <code>-jax_</code> and the verified
+  JAX version (<code>JAX_VERSION</code>) after
+  per-version qualification tests pass. For example,
+  <code>20261108-jax_0.12.0.1</code>.</li>
+<li><code>jax-JAX_VERSION</code>: Rolling tag updated
+  after per-version qualification tests pass to point to the most recent
+  verified image for that JAX release. For example, <code>jax-0.12.0.1</code> or
+  <code>jax-0.12.0</code>.</li>
+<li><code>latest</code>: Rolling tag updated when a build passes qualification tests
+  against the most recent supported JAX release.</li>
+</ul>
+</li>
+</ul>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/ai-hypercomputer/docs/workloads/pathways-on-cloud/pathways-intro">Introduction to Pathways on Cloud</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

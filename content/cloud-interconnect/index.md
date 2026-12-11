@@ -1,5 +1,14 @@
 # Cloud Interconnect
 
+## 2026-11-16
+
+### Feature
+
+[Partner Cross-Cloud Interconnect for Microsoft Azure](https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-cci-for-csp-overview) is available in [public preview](https://cloud.google.com/products#product-launch-stages).
+
+For available locations, see [Choose a paired location](https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/partner-cci-for-csp/paired-locations).
+
+---
 ## 2026-09-29
 
 ### Feature

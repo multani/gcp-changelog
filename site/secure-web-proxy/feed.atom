@@ -2,9 +2,98 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Secure Web Proxy</title>
   <subtitle>Changelog for Google Cloud product: Secure Web Proxy</subtitle>
-  <updated>2026-10-14T00:00:00+00:00</updated>
+  <updated>2026-12-08T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:secure-web-proxy</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/secure-web-proxy/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:secure-web-proxy:2026-12-08:feature:0</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Token management policies are available in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a> when Secure
+Web Proxy is deployed as an Agent Gateway. Configure token aggregation policies
+and token budget policies in Gemini platform to monitor large language model
+token consumption and enforce shared budgets. For more information, see
+<a href="https://docs.cloud.google.com/secure-web-proxy/docs/deploy-swp-as-agent-gateway">Deploy Secure Web Proxy as an Agent Gateway</a>
+and
+<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/token-management-overview">Token management policies overview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:secure-web-proxy:2026-12-08:breaking:1</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Secure Web Proxy is enforcing a 180 KiB maximum combined size for client
+request <code>Cookie</code> headers in HTTP/2 requests.</p>
+<p>The limit applies to incoming requests as follows:</p>
+<ul>
+<li>HTTP/2 <code>cookie</code> request headers: Clients can send cookies in a single <code>cookie</code>
+  header field or across multiple <code>cookie</code> header fields. The proxy limits the
+  combined size of all <code>cookie</code> request headers to 180 KiB, while the
+  request URL and all other HTTP/2 request headers remain limited to 60 KiB
+  combined. When an HTTP/2 request's combined <code>cookie</code> headers exceed
+  180 KiB, the proxy rejects the request by resetting the stream with an
+  HTTP/2 <code>RST_STREAM</code> frame or by returning an HTTP <code>431 Request Header Fields
+  Too Large</code> status code.</li>
+<li>Response headers: Backend <code>Set-Cookie</code> response headers aren't affected by
+  this change.</li>
+<li>HTTP/1.1 requests: This change doesn't affect HTTP/1.1 traffic. For HTTP/1.1
+  requests, the combined size of the request URL and all request headers
+  (including <code>Cookie</code> headers) remains limited to 60 KiB.</li>
+</ul>
+<p><strong>What you should do:</strong> Review your client request patterns to stay within
+HTTP/2 header limits:</p>
+<ul>
+<li>Verify that the combined size of all <code>cookie</code> headers in any HTTP/2 request
+  doesn't exceed 180 KiB.</li>
+<li>Keep the total header size under 60 KiB where possible.</li>
+<li>Audit applications that set large or accumulating session, SSO, or
+  identity-token cookies (such as OAuth or OIDC state cookies or JWTs). Where
+  possible, move large state into server-side storage and store only a
+  reference ID in the cookie.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:secure-web-proxy:2026-11-25:feature:0</id>
+    <published>2026-11-25T00:00:00+00:00</published>
+    <updated>2026-11-25T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Secure Web Proxy supports the <code>DENY_BY_DEFAULT</code> action for <a href="https://docs.cloud.google.com/secure-web-proxy/docs/policies-and-rules-overview#authorization-policies">authorization
+policies</a>.
+When you attach a <code>DENY_BY_DEFAULT</code> authorization policy to a Secure Web Proxy
+gateway, the gateway denies all traffic that isn't explicitly permitted by a
+separate <code>ALLOW</code> or <code>CUSTOM</code> authorization policy, which helps you establish a
+secure-by-default posture for outbound web traffic. For more information, see
+<a href="https://docs.cloud.google.com/secure-web-proxy/docs/setup-authz-policies#deny-by-default">Deny-by-default authorization
+policy</a>.</p>
+<p>This feature is available in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:secure-web-proxy:2026-11-12:feature:0</id>
+    <published>2026-11-12T00:00:00+00:00</published>
+    <updated>2026-11-12T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can deploy Secure Web Proxy as an <a href="https://docs.cloud.google.com/secure-web-proxy/docs/overview#swp-with-agent-gateway">Agent
+Gateway</a> to centrally
+secure, govern, and monitor outbound traffic from AI agents that run on Google
+Kubernetes Engine (GKE) and Cloud Run. Use this feature to control how your
+agents interact with <em>large language models</em> (<em>LLMs</em>), <em>Model Context Protocol</em>
+(<em>MCP</em>) tools, remote agents, and external APIs in your Virtual Private Cloud
+(VPC) network. For more information, see <a href="https://docs.cloud.google.com/secure-web-proxy/docs/deploy-swp-as-agent-gateway">Deploy Secure Web Proxy as an Agent
+Gateway</a>.</p>
+<p>This feature is available in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

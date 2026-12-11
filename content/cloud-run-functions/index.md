@@ -1,5 +1,60 @@
 # Cloud Run functions
 
+## 2026-11-23
+
+### Feature
+
+Support for the [Node.js 26 runtime](https://docs.cloud.google.com/functions/docs/concepts/execution-environment#node.js) is in [General Availability (GA)](https://cloud.google.com/products#product-launch-stages).
+
+### Feature
+
+Support for the [Python 3.15 runtime](https://docs.cloud.google.com/functions/docs/concepts/execution-environment#python) is in
+[General Availability (GA)](https://cloud.google.com/products#product-launch-stages).
+This runtime is only available for Cloud Run functions and isn't supported on
+[Cloud Run functions (1st gen)](https://docs.cloud.google.com/functions/1stgendocs/runtime-support#python).
+
+---
+## 2026-11-21
+
+### Security
+
+The following runtime language contains important security updates:
+
+* [PHP 8.2 and later](https://docs.cloud.google.com/functions/docs/runtime-support#php): `8.2.36`, `8.3.37`, `8.4.28`, `8.5.13`
+
+Functions with automatic base image updates enabled receive the patched runtime
+automatically with no action required. To refresh warm instances immediately,
+redeploy your function.
+
+For functions without automatic base image updates, redeploy your functions to
+pick up the patched runtime, and then remove any temporary
+`session.upload_progress.enabled = 0` mitigation settings from the `php.ini`
+file.
+
+For more information, see security bulletin
+[GCP-2026-090](https://docs.cloud.google.com/support/bulletins#gcp-2026-090).
+
+---
+## 2026-11-20
+
+### Security
+
+The following runtime language contains important security updates:
+
+* [Java 17 and later](https://docs.cloud.google.com/functions/docs/runtime-support#java): `17.0.21.1+2`, `21.0.13.1+2`, `25.0.5.1+2`
+
+Functions with automatic base image updates enabled receive the patched runtime
+automatically with no action required. To refresh warm instances immediately,
+redeploy your function.
+
+For functions without automatic base image updates, redeploy your functions to
+pick up the patched runtime, and then remove any temporary `JDK_JAVA_OPTIONS`
+mitigation flags.
+
+For more information, see security bulletin
+[GCP-2026-082](https://docs.cloud.google.com/support/bulletins#gcp-2026-082).
+
+---
 ## 2026-11-02
 
 ### Feature

@@ -2,9 +2,38 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Filestore</title>
   <subtitle>Changelog for Google Cloud product: Filestore</subtitle>
-  <updated>2026-09-16T00:00:00+00:00</updated>
+  <updated>2026-11-30T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:filestore</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/filestore/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:filestore:2026-11-30:change:0</id>
+    <published>2026-11-30T00:00:00+00:00</published>
+    <updated>2026-11-30T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Filestore enforces server-side validation for snapshot IDs on snapshot creation
+requests across all service tiers that support snapshots. Snapshot IDs must use
+allowed characters, be 1 to 64 characters long, and stay within the 77-character
+combined maximum with the file share name.</p>
+<p>For more information about snapshot ID naming requirements, see
+<a href="https://docs.cloud.google.com/filestore/docs/snapshots">Snapshots overview</a> and
+<a href="https://docs.cloud.google.com/filestore/docs/create-snapshots">Create a snapshot</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:filestore:2026-11-23:feature:0</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Small capacity Filestore instances for the zonal service tier are generally
+available (<a href="https://cloud.google.com/products#product-launch-stages">GA</a>).
+You can create zonal instances starting at 100 GiB and scale capacity in
+1 GiB increments up to 10,239 GiB.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/filestore/docs/service-tiers#small-instances">Small capacity instances</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

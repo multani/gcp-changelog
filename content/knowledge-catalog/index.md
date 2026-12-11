@@ -1,5 +1,126 @@
 # Knowledge Catalog
 
+## 2026-12-10
+
+### Feature
+
+Data products in Knowledge Catalog now support catalog entries in custom entry
+groups (such as custom entries or connector entries like Databricks) as data
+assets.
+
+For more information, see
+[About data products](https://docs.cloud.google.com/knowledge-catalog/docs/data-products-overview#assets-supported).
+
+---
+## 2026-12-09
+
+### Feature
+
+Data Cloud personalization with Knowledge Catalog in Gemini Enterprise is
+available in
+[Preview](https://cloud.google.com/products#product-launch-stages). The feature
+applies when Knowledge Catalog and personalization are turned on for a Gemini
+Enterprise app with a supported Data Cloud connector (BigQuery, Cloud SQL,
+Spanner, or AlloyDB). The app uses enriched catalog metadata alongside each
+user's recent BigQuery query history and catalog activity to prioritize relevant
+data assets and personalize query generation.
+
+For more information, see the following resources:
+
+* [About data context in Knowledge Catalog](https://docs.cloud.google.com/knowledge-catalog/docs/about-context)
+* [Connect to Knowledge Catalog](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog)
+* [Configure personalization and memory](https://docs.cloud.google.com/gemini/enterprise/docs/configure-personalization)
+
+---
+## 2026-11-30
+
+### Feature
+
+Entry link types and entry links in Knowledge Catalog are generally available
+([GA](https://cloud.google.com/products#product-launch-stages)). You can use the
+Dataplex API to define custom relationship templates with directionality,
+allowed entry types, required aspects, and authorization rules. You can also
+create and manage entry links to connect related data and AI assets across your
+catalog.
+
+For more information, see
+[About entry link types and entry links](https://docs.cloud.google.com/knowledge-catalog/docs/entries-relationship),
+[Create and manage entry link types](https://docs.cloud.google.com/knowledge-catalog/docs/manage-entry-link-types),
+and [Create and manage entry links](https://docs.cloud.google.com/knowledge-catalog/docs/manage-entry-links).
+
+### Change
+
+Default permissions for Knowledge Catalog roles have been updated to remove the
+`dataplex.entries.getData` permission from the `roles/viewer` role. For more
+information about the permissions required to manage data aspects, see
+[Manage aspects and enrich metadata](https://docs.cloud.google.com/knowledge-catalog/docs/enrich-entries-metadata#required-roles).
+
+---
+## 2026-11-27
+
+### Feature
+
+Knowledge Catalog lets you view data products other users shared directly with
+you across the organization.
+
+For more information, see
+[View data products shared with you](https://docs.cloud.google.com/knowledge-catalog/docs/use-data-products#view-shared-with-me)
+and [About data products](https://docs.cloud.google.com/knowledge-catalog/docs/data-products-overview).
+
+---
+## 2026-11-24
+
+### Feature
+
+The `curate-context` skill in Google Cloud Data Agent Kit is available in
+[Preview](https://cloud.google.com/products#product-launch-stages). In a
+supported coding agent, you can create, import, edit, and validate Knowledge
+Catalog context sets locally as Open Knowledge Format (OKF v0.2) Markdown
+bundles. You can publish those bundles using the `kcmd` CLI and test context
+set retrieval using the `discover-assets` skill.
+
+For more information, see
+[Curate context sets with Data Agent Kit](https://docs.cloud.google.com/knowledge-catalog/docs/curate-context-sets-data-agent-kit)
+and [Context sets overview](https://docs.cloud.google.com/knowledge-catalog/docs/context-sets).
+
+---
+## 2026-11-12
+
+### Feature
+
+Data lineage in Knowledge Catalog supports Dataform workflows and BigQuery
+pipelines. This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages).
+
+From the lineage graph, you can do the following:
+
+* Track table-level data lineage for Dataform and BigQuery pipeline actions.
+* View Dataform process and run details.
+* Open the underlying Dataform repository or BigQuery pipeline.
+
+For more information, see
+[Track data lineage in Knowledge Catalog](https://docs.cloud.google.com/dataform/docs/use-dataplex#data-lineage),
+[Track data lineage for BigQuery pipelines](https://docs.cloud.google.com/bigquery/docs/manage-pipelines#data-lineage),
+and [About data lineage](https://docs.cloud.google.com/knowledge-catalog/docs/about-data-lineage#other).
+
+---
+## 2026-11-09
+
+### Feature
+
+Filtering and highlighting data lineage views in the **Lineage explorer** panel
+in Knowledge Catalog is
+[generally available](https://cloud.google.com/products#product-launch-stages).
+You can filter and highlight table-level and column-level lineage graphs and
+list views by project, system, entity name, subtype, column name, direction,
+time range, and dependency type, and visualize lineage paths between selected
+assets.
+
+For more information, see
+[Filter and highlight data lineage views](https://docs.cloud.google.com/knowledge-catalog/docs/lineage-views#lineage-filtered-view)
+and [Refine the lineage visualization](https://docs.cloud.google.com/knowledge-catalog/docs/use-lineage#refine-lineage).
+
+---
 ## 2026-11-03
 
 ### Feature

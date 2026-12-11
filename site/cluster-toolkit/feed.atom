@@ -2,9 +2,152 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Cluster Toolkit</title>
   <subtitle>Changelog for Google Cloud product: Cluster Toolkit</subtitle>
-  <updated>2026-10-13T00:00:00+00:00</updated>
+  <updated>2026-12-02T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:cluster-toolkit</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/cluster-toolkit/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cluster-toolkit:2026-12-02:breaking:0</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Cluster Toolkit v1.110.0 introduces the following breaking changes:</p>
+<ul>
+<li>
+<p>Migrates default operating system (OS) images to
+  <a href="https://docs.cloud.google.com/compute/docs/images/workload/aci-images">Advanced Compute Images (ACI)</a>,
+  published in the <code>advanced-compute-images</code> project. If you redeploy an
+  existing cluster with v1.110.0, then Cluster Toolkit deletes and recreates
+  virtual machines (VMs) that use a default image, and you lose all data on
+  their boot disks. This migration introduces the following changes:</p>
+</li>
+<li>
+<p>The <a href="https://docs.cloud.google.com/cluster-toolkit/docs/modules/vm-instances"><code>vm-instance</code></a>,
+    <a href="https://github.com/GoogleCloudPlatform/cluster-toolkit/tree/main/community/modules/file-system/nfs-server"><code>nfs-server</code></a>,
+    <a href="https://docs.cloud.google.com/cluster-toolkit/docs/modules/batch-job-template"><code>batch-job-template</code></a>,
+    <a href="https://github.com/GoogleCloudPlatform/cluster-toolkit/tree/main/community/modules/remote-desktop/novnc-desktop"><code>novnc-desktop</code></a>,
+    and
+    <a href="https://github.com/GoogleCloudPlatform/cluster-toolkit/tree/main/community/modules/scheduler">HTCondor</a>
+    modules default to ACI Rocky Linux 9.</p>
+</li>
+<li>The
+    <a href="https://github.com/GoogleCloudPlatform/cluster-toolkit/tree/main/community/modules/remote-desktop/chrome-remote-desktop"><code>chrome-remote-desktop</code> module</a>
+    defaults to public Ubuntu 24.04 instead of Debian 12.</li>
+<li>GPU image builds for Slurm on
+    <a href="https://docs.cloud.google.com/cluster-toolkit/docs/deploy/slurm/deploy-a3-mega-cluster">A3 Mega</a>,
+    <a href="https://github.com/GoogleCloudPlatform/cluster-toolkit/blob/main/examples/ml-slurm-g4.yaml">G4</a>,
+    and in the
+    <a href="https://github.com/GoogleCloudPlatform/cluster-toolkit/tree/main/examples/machine-learning/build-service-images"><code>build-service-images</code> directory</a>
+    use ACI Ubuntu 24.04 with NVIDIA driver 595 and CUDA 13.2.</li>
+<li>Cluster Toolkit removes four example blueprints; <code>ml-slurm</code>,
+    <code>hpc-slurm-ubuntu2204</code>, <code>tutorial-starccm-slurm</code>, and
+    <code>a3mega-slurm-gcsfuse-lssd</code>. The <code>a3mega-slurm-gcsfuse-lssd</code> blueprint has
+    been merged into the
+    <a href="https://github.com/GoogleCloudPlatform/cluster-toolkit/blob/main/examples/machine-learning/a3-megagpu-8g/a3mega-slurm-blueprint.yaml"><code>a3mega-slurm-blueprint.yaml</code> file</a>.</li>
+<li>Debian 12 and Ubuntu 22.04 are no longer used as default images, except for
+    <a href="https://docs.cloud.google.com/cluster-toolkit/docs/deploy/slurm/create-a3-high-cluster">A3 High</a>, which
+    uses ACI Ubuntu 22.04.</li>
+</ul>
+<p>For more information, see the
+  <a href="https://github.com/GoogleCloudPlatform/cluster-toolkit/discussions/6806">ACI migration announcement for v1.110.0 on GitHub</a>.
+* Removes the <code>schedmd-slurm-gcp-v6-nodeset-tpu</code> module for Cloud TPU v4 and
+  earlier (v2 through v4) on Slurm. Before you upgrade to v1.110.0 or later,
+  delete any Cloud TPU v4 or earlier VMs that use this module.
+* Aligns the <code>--build-context</code> flag for Crane to the <code>WORKDIR</code> directory.
+* Enforces public access prevention on Cloud Storage buckets that Cluster
+  Toolkit creates, including in the
+  <a href="https://docs.cloud.google.com/cluster-toolkit/docs/modules/cloud-storage-bucket"><code>cloud-storage-bucket</code> module</a>.
+* Sets the default value of the <code>release_channel</code> variable to <code>REGULAR</code> in the
+  <a href="https://docs.cloud.google.com/cluster-toolkit/docs/modules/gke-cluster"><code>gke-cluster</code> module</a> for Google
+  Kubernetes Engine (GKE).
+* Routes eligible
+  <a href="https://docs.cloud.google.com/cluster-toolkit/docs/slurm/manage-static-nodes">static compute nodes</a> in
+  Slurm to managed instance groups (MIGs) when the <code>provisioning_engine</code>
+  variable in the
+  <a href="https://docs.cloud.google.com/cluster-toolkit/docs/modules/slurm-nodeset"><code>schedmd-slurm-gcp-v6-nodeset</code> module</a>
+  is set to <code>AUTO</code> (the default). To opt out, set <code>provisioning_engine</code> to
+  <code>BULK_INSERT</code> in the module's <code>settings</code> block in your blueprint.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cluster-toolkit:2026-12-02:feature:1</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Cluster Toolkit v1.110.0 is available. This release adds opt-in support to
+export deployments to <a href="https://docs.cloud.google.com/cluster-director/docs/overview">Cluster Director</a> and
+adds support for best-effort provisioning in the
+<a href="https://docs.cloud.google.com/cluster-toolkit/docs/modules/gke-node-pool"><code>gke-node-pool</code> module</a>.</p>
+<p>This release also updates the
+<a href="https://docs.cloud.google.com/cluster-toolkit/docs/modules/kubectl-apply"><code>kubectl-apply</code> module</a> to support
+custom Helm values for Kueue through the <code>kueue.helm_values_path</code> variable and
+optional installation of <code>k8s-aibom</code>, which is disabled by default. The
+<a href="https://docs.cloud.google.com/cluster-toolkit/docs/modules/managed-lustre-instance">Managed Lustre</a> client
+also supports Rocky Linux 9 and Ubuntu 24.04.</p>
+<p>This release improves how the
+<a href="https://docs.cloud.google.com/cluster-toolkit/docs/reference/gcluster-job-submit"><code>gcluster job submit</code> command</a>
+handles <code>kubeconfig</code> contexts and prevents telemetry calls from the CLI in
+air-gapped environments. You can also dynamically provision Cloud TPU slices on
+Kubernetes and push container images to Open Container Initiative (OCI)
+registries outside of Artifact Registry. The command lets you submit jobs
+without Kueue, use <code>nfs://</code> mounts, set the <code>subPath</code> field for
+PersistentVolumeClaims (PVCs), and request fractional resources with the
+<code>--cpu</code> and <code>--memory</code> flags. Preflight checks validate the head node pool for
+<a href="https://docs.cloud.google.com/cluster-toolkit/docs/deploy/gke/run-workloads-pathways">Pathways workloads</a>
+and expose unschedulable Pod events.</p>
+<p>This update also emits machine-readable input constraints in JSON and YAML
+output from the
+<a href="https://docs.cloud.google.com/cluster-toolkit/docs/reference/gcluster-explain"><code>gcluster explain</code> command</a>.
+Cluster Toolkit also keeps the <code>ghpc_creator</code> label stable when you re-render a
+deployment. This stability prevents unintended replacement of immutable
+resources, such as Slurm instance templates, during the
+<a href="https://docs.cloud.google.com/cluster-toolkit/docs/reference/gcluster-create"><code>gcluster create -w</code></a> and
+<a href="https://docs.cloud.google.com/cluster-toolkit/docs/reference/gcluster-deploy"><code>gcluster deploy</code></a> commands.</p>
+<p>For more information, see the <a href="https://github.com/GoogleCloudPlatform/cluster-toolkit/discussions/6800">v1.110.0 release announcement on
+GitHub</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cluster-toolkit:2026-11-16:breaking:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Cluster Toolkit v1.109.0 disables the <code>hostNetwork</code> setting on Cloud TPU
+workloads and <a href="https://docs.cloud.google.com/cluster-toolkit/docs/deploy/gke/run-workloads-pathways">Pathways
+workloads</a> when you
+pass the <code>--service-account</code> flag to the <code>gcluster job submit</code> command.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cluster-toolkit:2026-11-16:feature:1</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Cluster Toolkit v1.109.0 is available. This release introduces browser-based
+noVNC desktops for
+<a href="https://docs.cloud.google.com/cluster-toolkit/docs/quickstarts/slurm-cluster">Slurm clusters</a> and adds
+blueprint support for <a href="https://docs.cloud.google.com/compute/docs/instances/bare-metal-instances#a5x-metal">A5X bare metal
+instances</a> on Google
+Kubernetes Engine (GKE).</p>
+<p>This release also adds sidecar containers for the ML Diagnostics collector,
+flags for telemetry ports, and the <code>--pathways-run-sps-workload</code> flag to the
+<a href="https://docs.cloud.google.com/cluster-toolkit/docs/reference/gcluster-job-submit"><code>gcluster job submit</code>
+command</a>. The
+<code>gcluster job submit</code> command also automatically discovers
+<code>kubernetes.io/dockerconfigjson</code> secrets in the target namespace to pull
+container images.</p>
+<p>This release lets you use custom service accounts with Compute Engine instance
+templates in the <a href="https://docs.cloud.google.com/cluster-toolkit/docs/modules/batch-job-template"><code>batch-job-template</code>
+module</a>, and validates
+partition names for Slurm in the <code>job_submit.lua</code> script to help prevent command
+injection.</p>
+<p>For more information, see the <a href="https://github.com/GoogleCloudPlatform/cluster-toolkit/discussions/6696">v1.109.0 release announcement on
+GitHub</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

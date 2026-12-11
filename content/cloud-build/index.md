@@ -1,5 +1,14 @@
 # Cloud Build
 
+## 2026-11-11
+
+### Change
+
+When storing build logs in Cloud Storage, a
+[user-owned, regional bucket](https://docs.cloud.google.com/build/docs/securing-builds/store-manage-build-logs#store_build_logs_in_a_user-owned_and_regionalized_bucket)
+is now used by default.
+
+---
 ## 2026-10-12
 
 ### Announcement

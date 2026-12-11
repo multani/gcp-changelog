@@ -1,5 +1,61 @@
 # Application Integration
 
+## 2026-12-07
+
+### Announcement
+
+**Template share, unshare, and use permissions require an editor role**
+
+Starting December 7, 2026, the following roles no longer include the
+`integrations.templates.share`, `integrations.templates.unshare`, and
+`integrations.templates.use` permissions:
+
+* Viewer (`roles/viewer`)
+* Reader (`roles/reader`)
+* Integrations Viewer (`roles/integrations.viewer`)
+* Support User (`roles/iam.supportUser`)
+
+Principals with only these roles receive a `PERMISSION_DENIED` error when
+performing these actions.
+
+To share or unshare a template, create an integration from a template, or
+import a template into an existing integration, you need a role that includes
+these permissions, such as Application Integration Editor
+(`roles/integrations.integrationEditor`), Application Integration Admin
+(`roles/integrations.integrationAdmin`), Integrations Admin
+(`roles/integrations.admin`), Editor (`roles/editor`), or Owner
+(`roles/owner`).
+
+For more information, see
+[Share templates](https://docs.cloud.google.com/application-integration/docs/share-templates),
+[Create an integration from a template](https://docs.cloud.google.com/application-integration/docs/create-integration-from-templates),
+and
+[`projects.locations.templates.import`](https://docs.cloud.google.com/application-integration/docs/reference/rest/v1/projects.locations.templates/import).
+
+---
+## 2026-11-18
+
+### Change
+
+**Mask config variables in logs**
+
+You can now mask config variables in integration execution logs. To mask a
+config variable, select **Mask the variable in logs** when you create or edit
+it, and enable masking for the integration and the region.
+
+For more information, see
+[Mask sensitive data in logs](https://docs.cloud.google.com/application-integration/docs/mask-sensitive-data-logs).
+
+### Security
+
+A Deserialization of Untrusted Data vulnerability was discovered
+in integration execution parameter handling in Application Integration
+versions prior to September 22, 2026.
+For more information, see the
+[GCP-2026-083](https://docs.cloud.google.com/application-integration/docs/security-bulletins#gcp-2026-083)
+security bulletin.
+
+---
 ## 2026-10-28
 
 ### Security

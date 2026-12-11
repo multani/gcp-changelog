@@ -1,6 +1,27 @@
 {
   "name": "Buildpacks",
   "entries": {
+    "2026-11-23": [
+      {
+        "kind": "Feature",
+        "content": "Support for the\n[Static 24 (`static24`)](https://docs.cloud.google.com/docs/buildpacks/runtime-support#static) runtime is in\n[Preview](https://cloud.google.com/products#product-launch-stages). The\nStatic runtime lets you deploy static websites, single-page applications\n(SPAs), and static site generator outputs (HTML, CSS, and JavaScript) directly\nfrom source using a preconfigured Nginx web server, without a Dockerfile. For\nmore information, see [Configure the Static runtime](https://docs.cloud.google.com/docs/buildpacks/static).",
+        "summary": null
+      }
+    ],
+    "2026-11-21": [
+      {
+        "kind": "Security",
+        "content": "The following runtime language contains important security updates:\n\n* [PHP 8.2 and later](https://docs.cloud.google.com/docs/buildpacks/runtime-support#php): `8.2.36`, `8.3.37`, `8.4.28`, `8.5.13`\n\nTake immediate action by rebuilding and redeploying your applications to pick up\nthe patched PHP runtime, and then remove any temporary\n`session.upload_progress.enabled = 0` mitigation settings from the `php.ini`\nfile.\n\nFor more information, see security bulletin\n[GCP-2026-090](https://docs.cloud.google.com/support/bulletins#gcp-2026-090).",
+        "summary": null
+      }
+    ],
+    "2026-11-20": [
+      {
+        "kind": "Security",
+        "content": "The following runtime language contains important security updates:\n\n* [Java 17 and later](https://docs.cloud.google.com/docs/buildpacks/runtime-support#java): `17.0.21.1+2`, `21.0.13.1+2`, `25.0.5.1+2`\n\nTake immediate action by rebuilding and redeploying your applications to pick up\nthe patched Java runtime, and then remove any temporary `JDK_JAVA_OPTIONS`\nmitigation flags.\n\nFor more information, see security bulletin\n[GCP-2026-082](https://docs.cloud.google.com/support/bulletins#gcp-2026-082).",
+        "summary": null
+      }
+    ],
     "2026-10-24": [
       {
         "kind": "Security",

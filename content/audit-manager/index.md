@@ -1,5 +1,13 @@
 # Audit Manager
 
+## 2026-11-11
+
+### Feature
+
+Audit Manager supports the [FedRAMP 20x Class C](https://docs.cloud.google.com/assured-workloads/docs/framework-reference#fedramp-20x-class-c)
+framework for auditing in [Preview](https://cloud.google.com/products#product-launch-stages).
+
+---
 ## 2026-10-22
 
 ### Feature

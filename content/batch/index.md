@@ -1,5 +1,40 @@
 # Batch
 
+## 2026-11-16
+
+### Feature
+
+[Instance flexibility](https://docs.cloud.google.com/batch/docs/create-run-job-instance-flexibility) is
+[generally available](https://cloud.google.com/products#product-launch-stages).
+Instance flexibility lets you allow a job to run on multiple machine types that
+you specify and can optionally rank. Use instance flexibility to improve
+*obtainability*—the probability that resources are available to run your
+job. For example, by allowing multiple machine types, you can reduce the
+probability of resource availability errors and try to obtain Spot VMs
+that are less likely to be preempted.
+
+To get started, see [Improve resource obtainability for jobs](https://docs.cloud.google.com/batch/docs/improve-obtainability-overview).
+
+### Feature
+
+You can use the Google Cloud console to [create jobs that use instance flexibility](https://docs.cloud.google.com/batch/docs/create-run-job-instance-flexibility).
+
+---
+## 2026-11-12
+
+### Feature
+
+Jobs that use TPUs are
+[generally available](https://cloud.google.com/products#product-launch-stages).
+You can use Tensor Processing Units (TPUs) to accelerate machine learning (ML)
+and artificial intelligence (AI) workloads. Support includes independent TPU VMs
+(*single-host TPU slices*) for machine types TPU7x (`tpu7x-*`), v6e (`ct6e-*`),
+and v5p (`ct5p-*`).
+
+For more information, see
+[Create and run a job that uses TPUs](https://docs.cloud.google.com/batch/docs/create-run-job-tpus).
+
+---
 ## 2026-09-15
 
 ### Issue

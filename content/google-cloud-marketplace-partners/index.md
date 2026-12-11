@@ -1,5 +1,16 @@
 # Google Cloud Marketplace Partners
 
+## 2026-11-08
+
+### Feature
+
+You can now create reseller private offer plans to amend existing public orders
+and existing private offers created through the [private offer flow](https://docs.cloud.google.com/marketplace/docs/partners/offers).
+
+For more information, see
+[reseller private offer plans](https://docs.cloud.google.com/marketplace/docs/partners/resell/reseller-private-offer-plans).
+
+---
 ## 2026-07-30
 
 ### Change

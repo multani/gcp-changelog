@@ -1,5 +1,16 @@
 # Access Context Manager
 
+## 2026-11-17
+
+### Feature
+
+Extended session length for Workforce Identity Federation is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA) for OAuth apps owned by Google Cloud projects. You can configure sessions
+that last up to 90 days by using project scopes. For more information, see
+[Configure extended session length for Workforce Identity Federation](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation).
+
+---
 ## 2026-09-21
 
 ### Feature

@@ -1,5 +1,12 @@
 # Confidential Space
 
+## 2026-11-16
+
+### Announcement
+
+A new Confidential Space image (261100) is available.
+
+---
 ## 2026-10-28
 
 ### Announcement

@@ -1,5 +1,29 @@
 # App Engine flexible environment PHP
 
+## 2026-11-21
+
+### Security
+
+The following runtime language contains important security updates:
+
+* [PHP 8.2 and later](https://docs.cloud.google.com/appengine/docs/flexible/lifecycle/support-schedule#php): `8.2.36`, `8.3.37`, `8.4.28`, `8.5.13`
+
+Take immediate action by rebuilding and redeploying your applications to pick up
+the patched PHP runtime, and then remove any temporary
+`session.upload_progress.enabled = 0` mitigation settings from the `php.ini`
+file.
+
+For more information, see security bulletin
+[GCP-2026-090](https://docs.cloud.google.com/support/bulletins#gcp-2026-090).
+
+---
+## 2026-11-11
+
+### Feature
+
+The App Engine Migration hub lets you check compatibility and migrate services in the App Engine flexible environment to Cloud Run. For more information, see [Deploy an App Engine app in the flexible environment to Cloud Run](https://docs.cloud.google.com/appengine/migration-center/run/migrate-app-engine-flexible-to-run) ([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+---
 ## 2026-10-24
 
 ### Security

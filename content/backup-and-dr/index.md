@@ -1,5 +1,137 @@
 # Backup and DR
 
+## 2026-12-07
+
+### Security
+
+These updates are only available in Backup and DR version 11.0.17.520 and later.
+To get these updates, upgrade your backup/recovery appliance and Backup and DR
+agent to version 11.0.17.520 or later.
+
+The following security updates are available for the backup/recovery appliance:
+
+* Applied security mitigations for Java runtime services on the appliance.
+* Hardened authentication handling and input validation on the appliance.
+* Enhanced input validation and query safety across backend services on the
+  appliance.
+* Hardened configuration and data parsing across Java services on the appliance.
+* Strengthened network validation, internal service isolation, and file handling
+  across management services on the appliance.
+* Updated root certificate authority (CA) bundles on the appliance image.
+
+The following security updates are available for the Backup and DR agent:
+
+* Hardened database connectors and scripts for the Backup and DR agent on Linux
+  and Windows. This update improves input validation, file handling, and
+  credential protection across supported database workloads.
+* Applied additional security hardening and stability improvements to components
+  of the Backup and DR agent on Linux and Windows.
+
+The following library updates are available for the backup/recovery appliance:
+
+* Upgraded Java application libraries on the appliance, including Eclipse Jetty,
+  Apache Tomcat, Jackson, Google Guava, and Bouncy Castle, to remediate
+  reported security vulnerabilities.
+* Upgraded the Go runtime, gRPC libraries, the Google Cloud CLI, and Ops Agent
+  packages across storage and management services on the appliance to address
+  reported vulnerabilities.
+* Updated the Linux kernel and base operating system packages on the appliance
+  to address reported security vulnerabilities.
+
+For upgrade instructions, see
+[Update backup/recovery appliances](https://docs.cloud.google.com/backup-disaster-recovery/management-console/configuration/update-appliance)
+and
+[Upgrade Backup and DR agent](https://docs.cloud.google.com/backup-disaster-recovery/management-console/configuration/manage-agent#upgrade-agent).
+
+### Fixed
+
+These fixes are only available in Backup and DR version 11.0.17.520 and later.
+To get these fixes, upgrade your backup/recovery appliance and Backup and DR
+agent to version 11.0.17.520 or later.
+
+The following fixes are available for the backup/recovery appliance:
+
+* Fixed log cleanup on the appliance to reliably remove expired log, core, and
+  staged diagnostic files from the dumps partition before disk usage reaches the
+  80% alert threshold.
+* Added batched daily cleanup of orphaned metadata records for virtual disks to
+  help prevent database lock timeouts and write-ahead log (WAL) spikes on
+  appliances with large backlogs.
+* Improved stability and reliability across storage, scheduling, and discovery
+  services on the appliance, including handling for expanded volumes.
+
+The following fixes are available for the Backup and DR agent:
+
+* For Oracle, fixed backups of the `spfile` parameter file for remote Real
+  Application Clusters (RAC) during Automatic Storage Management (ASM) clone
+  operations. This update added support for symlinked Oracle Home and Grid Home
+  paths in clone and Pluggable Database (PDB) refresh workflows. The update also
+  fixed parsing of process headers on Red Hat Enterprise Linux (RHEL) 7 during
+  application mounts.
+* For IBM Db2, updated how the agent resolves instance home directories to use
+  system directory lookups with the `getent` command. This fix improves
+  reliability during backup, post-backup, and cancellation operations for
+  accounts managed by Lightweight Directory Access Protocol (LDAP), System
+  Security Services Daemon (SSSD), Active Directory, and Network Information
+  Service (NIS).
+* For MariaDB and MySQL, fixed resolution of symlinked base directories,
+  propagation of job identifiers during backup freezes, and discovery of binary
+  logs for point-in-time recovery (PITR).
+* For SAP MaxDB, fixed parsing of interactive output from the `dbmcli` utility
+  and path resolution for the `xinstinfo` command. This update also fixed retry
+  handling for no-recovery mounts and for bringing databases online.
+* For SAP IQ (formerly Sybase IQ), fixed permissions for temporary job
+  directories during Changed Block Tracking (CBT) restores and application-aware
+  mounts.
+* For SAP ASE (formerly Sybase ASE), fixed pattern matching for striped dump
+  filenames and hyphenated database names.
+
+For upgrade instructions, see
+[Update backup/recovery appliances](https://docs.cloud.google.com/backup-disaster-recovery/management-console/configuration/update-appliance)
+and
+[Upgrade Backup and DR agent](https://docs.cloud.google.com/backup-disaster-recovery/management-console/configuration/manage-agent#upgrade-agent).
+
+### Feature
+
+This update is only available in Backup and DR version 11.0.17.520 and later. To
+get this update, upgrade your backup/recovery appliance and Backup and DR agent
+to version 11.0.17.520 or later.
+
+The Backup and DR agent expands Linux Changed Block Tracking (CBT) support to 88
+additional qualified kernels on Red Hat Enterprise Linux (RHEL) 8, RHEL 9,
+RHEL 10, and Rocky Linux. These kernel updates cover RHEL 8.8 SAP, RHEL and
+Rocky Linux 8.10, RHEL 9.2 SAP, RHEL 9.4 SAP, RHEL 9.6 SAP, RHEL and
+Rocky Linux 9.8, and RHEL 10.2. For more information, see
+[Backup and DR supported operating systems and kernels](https://docs.cloud.google.com/backup-disaster-recovery/docs/reference/backupdr-supported-os-kernels),
+[Update backup/recovery appliances](https://docs.cloud.google.com/backup-disaster-recovery/management-console/configuration/update-appliance),
+and
+[Upgrade Backup and DR agent](https://docs.cloud.google.com/backup-disaster-recovery/management-console/configuration/manage-agent#upgrade-agent).
+
+---
+## 2026-11-17
+
+### Feature
+
+Support for automating resource protection for Compute Engine instances and
+disks at scale in Backup and DR is generally available (GA). By using
+auto-protection policies and resource labels, you can automatically assign a
+backup plan to qualifying resources across projects based on user-defined
+labels. For more information, see
+[Automate resource protection](https://docs.cloud.google.com/backup-disaster-recovery/docs/protect/automate-protection).
+
+---
+## 2026-11-11
+
+### Announcement
+
+Documentation for Backup and DR for the management console uses a
+dedicated navigation structure to separate appliance management console
+guides from Google Cloud console documentation. For more information, see
+[About Backup and DR for the management console](https://docs.cloud.google.com/backup-disaster-recovery/docs/concepts/management-console)
+and
+[Backup and DR for the management console overview](https://docs.cloud.google.com/backup-disaster-recovery/management-console/concepts/backupdr-for-workloads).
+
+---
 ## 2026-11-02
 
 ### Feature

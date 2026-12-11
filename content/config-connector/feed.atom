@@ -2,9 +2,275 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Config Connector</title>
   <subtitle>Changelog for Google Cloud product: Config Connector</subtitle>
-  <updated>2026-10-27T00:00:00+00:00</updated>
+  <updated>2026-11-20T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:config-connector</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/config-connector/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-20:announcement:0</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Config Connector version 1.162.0 is now available.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-20:feature:1</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New Alpha Resources (Direct Reconciler):</p>
+<ul>
+<li><code>AIPlatformContext</code>: <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.metadataStores.contexts">Gemini Enterprise Agent Platform metadata contexts</a> for grouping lineage and metadata artifacts in metadata stores.</li>
+<li><code>APIHubAPI</code>: <a href="https://docs.cloud.google.com/apigee/docs/reference/apis/apihub/rest/v1/projects.locations.apis">Apigee API hub APIs</a> for registering and tracking APIs in API hub.</li>
+<li><code>APIHubAttribute</code>: <a href="https://docs.cloud.google.com/apigee/docs/reference/apis/apihub/rest/v1/projects.locations.attributes">Apigee API hub attributes</a> for defining custom metadata attributes and attaching them to resources in API hub.</li>
+<li><code>APIHubCuration</code>: <a href="https://docs.cloud.google.com/apigee/docs/reference/apis/apihub/rest/v1/projects.locations.curations">Apigee API hub curations</a> for configuring curation endpoints that process API metadata.</li>
+<li><code>BigQueryReservationReservationGroup</code>: <a href="https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservationGroups">BigQuery reservation groups</a> for grouping and organizing BigQuery reservations.</li>
+<li><code>CCInsightsPhraseMatcher</code>: <a href="https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rest/v1/projects.locations.phraseMatchers">Customer Experience Insights phrase matchers</a> for matching phrases and words in conversation transcripts.</li>
+<li><code>CCInsightsQAScorecard</code>: <a href="https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rest/v1/projects.locations.qaScorecards">Customer Experience Insights QA scorecards</a> for defining collections of questions to score conversations during quality analysis.</li>
+<li><code>CloudBuildConnection</code>: <a href="https://docs.cloud.google.com/build/docs/api/reference/rest/v2/projects.locations.connections">Cloud Build connections</a> for connecting source code management systems such as GitHub, GitLab, and Bitbucket.</li>
+<li><code>ConfigDeliveryFleetPackage</code>: <a href="https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/rest/v1/projects.locations.fleetPackages">Config Sync fleet packages</a> for packaging and deploying Kubernetes configurations across fleets of clusters.</li>
+<li><code>DatabaseMigrationConversionWorkspace</code>: <a href="https://docs.cloud.google.com/database-migration/docs/reference/rest/v1/projects.locations.conversionWorkspaces">Database Migration Service conversion workspaces</a> for converting database schemas and code during migrations.</li>
+<li><code>DataformFolder</code>: <a href="https://docs.cloud.google.com/dataform/reference/rest/v1/projects.locations.folders">Dataform folders</a> for organizing files and folders with hierarchical access controls.</li>
+<li><code>DataformReleaseConfig</code>: <a href="https://docs.cloud.google.com/dataform/reference/rest/v1/projects.locations.repositories.releaseConfigs">Dataform release configurations</a> for compiling Dataform repositories into release compilation results.</li>
+<li><code>DataformTeamFolder</code>: <a href="https://docs.cloud.google.com/dataform/reference/rest/v1/projects.locations.teamFolders">Dataform team folders</a> for organizing Dataform repositories and folders at the project level with hierarchical access controls.</li>
+<li><code>DataformWorkflowConfig</code>: <a href="https://docs.cloud.google.com/dataform/reference/rest/v1/projects.locations.repositories.workflowConfigs">Dataform workflow configurations</a> for scheduling and executing Dataform workflow invocations.</li>
+<li><code>DataplexAsset</code>: <a href="https://docs.cloud.google.com/knowledge-catalog/docs/reference/rest/v1/projects.locations.lakes.zones.assets">Knowledge Catalog assets</a> for managing Cloud Storage buckets and BigQuery datasets within zones in a lake.</li>
+<li><code>DataplexDataAsset</code>: <a href="https://docs.cloud.google.com/knowledge-catalog/docs/reference/rest/v1/projects.locations.dataProducts.dataAssets">Knowledge Catalog data assets</a> for packaging and sharing BigQuery datasets and tables in data products.</li>
+<li><code>DataplexDataScan</code>: <a href="https://docs.cloud.google.com/knowledge-catalog/docs/reference/rest/v1/projects.locations.dataScans">Knowledge Catalog data scans</a> for running data quality checks and data profiling jobs on data sources.</li>
+<li><code>DataplexGlossary</code>: <a href="https://docs.cloud.google.com/knowledge-catalog/docs/reference/rest/v1/projects.locations.glossaries">Knowledge Catalog glossaries</a> for organizing business glossary categories and terms.</li>
+<li><code>DevConnectAccountConnector</code>: <a href="https://docs.cloud.google.com/developer-connect/docs/api/reference/rest/v1/projects.locations.accountConnectors">Developer Connect account connectors</a> for configuring OAuth provider connections to external developer tools.</li>
+<li><code>DeviceStreamingSession</code>: <a href="https://docs.cloud.google.com/device-streaming/docs/reference/rest/v1/projects.deviceSessions">Device Streaming device sessions</a> for allocating remote physical Android devices for interactive streaming.</li>
+<li><code>DialogflowConversationDataset</code>: <a href="https://docs.cloud.google.com/dialogflow/es/docs/reference/rest/v2/projects.locations.conversationDatasets">Dialogflow ES conversation datasets</a> for importing conversation data to train conversation models.</li>
+<li><code>DiscoveryEngineControl</code>: <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/reference/rest/v1/projects.locations.collections.dataStores.controls">Agent Search controls</a> for conditioning search and recommendation serving behavior.</li>
+<li><code>DiscoveryEngineSampleQuerySet</code>: <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/reference/rest/v1beta/projects.locations.sampleQuerySets">Agent Search sample query sets</a> for grouping sample queries used to evaluate search quality.</li>
+<li><code>NetworkSecurityAddressGroup</code>: <a href="https://docs.cloud.google.com/firewall/docs/reference/network-security/rest/v1/projects.locations.addressGroups">Cloud Next Generation Firewall address groups</a> for defining reusable IP address and domain collections in firewall policies.</li>
+<li><code>NetworkSecurityBackendAuthenticationConfig</code>: <a href="https://docs.cloud.google.com/load-balancing/docs/reference/network-security/rest/v1/projects.locations.backendAuthenticationConfigs">Cloud Load Balancing backend authentication configurations</a> for configuring TLS trust and backend authentication settings on load balancers.</li>
+<li><code>NetworkSecurityGatewaySecurityPolicy</code>: <a href="https://docs.cloud.google.com/secure-web-proxy/docs/reference/network-security/rest/v1/projects.locations.gatewaySecurityPolicies">Secure Web Proxy gateway security policies</a> for defining security policy rules on Secure Web Proxy gateways.</li>
+<li><code>NetworkSecurityInterceptDeployment</code>: <a href="https://docs.cloud.google.com/network-security-integration/docs/reference/rest/v1/projects.locations.interceptDeployments">Network Security Integration intercept deployments</a> for deploying zonal packet-intercept backends for network traffic inspection.</li>
+<li><code>SaaSServiceMgmtUnitKind</code>: <a href="https://docs.cloud.google.com/app-lifecycle-manager/reference/rest/v1/projects.locations.unitKinds">App Lifecycle Manager unit kinds</a> for defining shared release models and rollout templates for SaaS deployment units.</li>
+<li><code>VertexAIFeatureOnlineStore</code>: <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores">Feature Store on Gemini Enterprise Agent Platform feature online stores</a> for serving machine learning features and embedding indexes at low latency.</li>
+<li><code>WebSecurityScannerScanConfig</code>: <a href="https://docs.cloud.google.com/security-command-center/docs/reference/web-security-scanner/rest/v1/projects.scanConfigs">Security Command Center Web Security Scanner scan configurations</a> for configuring automated vulnerability scans of web applications.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-20:feature:2</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New Fields:</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/memorystore/memorystoreinstance"><code>MemorystoreInstance</code></a> (<a href="https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/15095">#15095</a>)</li>
+<li>Added support for the <code>spec.endpoints[].connections[].pscAutoConnection.ipVersion</code> and <code>status.observedState.endpoints[].connections[].pscAutoConnection.ipVersion</code> fields.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-20:change:3</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Reconciliation Improvements:</p>
+<p>Added support for direct reconciliation to an additional resource, with opt-in behavior. The API is unchanged. To use the direct reconciler, add the <code>alpha.cnrm.cloud.google.com/reconciler: direct</code> annotation to the corresponding Config Connector object. The following resource now has direct reconciliation support:</p>
+<ul>
+<li><code>DialogflowCXAgent</code></li>
+</ul>
+<p>The following resources now use the direct reconciler by default:</p>
+<ul>
+<li><code>AccessContextManagerGCPUserAccessBinding</code></li>
+<li><code>ApigeeAddonsConfig</code></li>
+<li><code>ApigeeNATAddress</code></li>
+<li><code>ApigeeSyncAuthorization</code></li>
+<li><code>AppEngineFirewallRule</code></li>
+<li><code>AppEngineFlexibleAppVersion</code></li>
+<li><code>AppEngineServiceSplitTraffic</code></li>
+<li><code>AppEngineStandardAppVersion</code></li>
+<li><code>BigQueryDatasetAccess</code></li>
+<li><code>ComputeMachineImage</code></li>
+<li><code>ComputeNetworkEndpoint</code></li>
+<li><code>ComputeRegionPerInstanceConfig</code></li>
+<li><code>DocumentAIProcessorDefaultVersion</code></li>
+<li><code>FirebaseProject</code></li>
+<li><code>HealthcareConsentStore</code></li>
+<li><code>KMSCryptoKeyVersion</code></li>
+<li><code>KMSKeyRingImportJob</code></li>
+<li><code>KMSSecretCiphertext</code></li>
+<li><code>NetworkServicesEdgeCacheService</code></li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-20:feature:4</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New Features:</p>
+<ul>
+<li>Configured the controller manager to fail closed at startup when <code>--leader-election-type=multicluster</code> is enabled and no <code>spec.experiments.multiClusterLease</code> configuration is found on the <code>ConfigConnector</code> object.</li>
+<li>Updated Config Connector container images to build with Go 1.26.11 (and Go 1.27.4 for the operator) and upgraded dependencies (<a href="https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/15447">#15447</a>).</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-20:fixed:5</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Bug Fixes:</p>
+<ul>
+<li>
+<p><a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/compute/computeforwardingrule"><code>ComputeForwardingRule</code></a> (<a href="https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/14421">#14421</a>)</p>
+</li>
+<li>
+<p>Fixed Private Service Connect forwarding rules so <code>spec.ipAddress.addressRef</code> resolves to the <a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/compute/computeaddress"><code>ComputeAddress</code></a> <code>selfLink</code> instead of the IP literal, and when omitted, <code>spec.loadBalancingScheme</code> defaults to <code>""</code> instead of <code>"EXTERNAL"</code>.</p>
+</li>
+<li>Fixed a proto comparison issue where direct reconcilers could be continuously invoked due to output-only or unmapped fields on resources including <a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/orgpolicy/orgpolicypolicy"><code>OrgPolicyPolicy</code></a>, <a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/cloudquota/apiquotapreference"><code>APIQuotaPreference</code></a>, <code>GKEBackupBackupPlan</code>, <code>MetastoreService</code>, <code>DataCatalogTag</code>, and <a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/dataform/dataformrepository"><code>DataformRepository</code></a> (<a href="https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/15233">#15233</a>).</li>
+<li>Fixed an issue where dynamic CRD schema updates were not propagated to running Terraform- and DCL-backed resource controllers until <code>cnrm-controller-manager</code> Pods were restarted (<a href="https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/15034">#15034</a>).</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-16:announcement:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Config Connector version 1.161.0 is now available.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-16:feature:1</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New Alpha Resources (Direct Reconciler):</p>
+<p>Added the following Alpha resources (direct reconciler):</p>
+<ul>
+<li><code>AIPlatformCustomJob</code>: <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.customJobs">Gemini Enterprise Agent Platform custom jobs</a> for running custom machine learning training workloads.</li>
+<li><code>AIPlatformFeatureView</code>: <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews">Feature Store on Gemini Enterprise Agent Platform feature views</a> for defining a logical collection of features synced to an online store for serving.</li>
+<li><code>BigQueryAnalyticsHubQueryTemplate</code>: <a href="https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges.queryTemplates">BigQuery sharing query templates</a> for sharing reusable SQL queries in data clean rooms.</li>
+<li><code>ComposerUserWorkloadsConfigMap</code>: <a href="https://docs.cloud.google.com/composer/docs/reference/rest/v1/projects.locations.environments.userWorkloadsConfigMaps">Managed Service for Apache Airflow user workloads ConfigMaps</a> for supplying configuration data to Airflow tasks.</li>
+<li><code>ComposerUserWorkloadsSecret</code>: <a href="https://docs.cloud.google.com/composer/docs/reference/rest/v1/projects.locations.environments.userWorkloadsSecrets">Managed Service for Apache Airflow user workloads Secrets</a> for passing sensitive data to Airflow tasks.</li>
+<li><code>ConfigDeliveryRelease</code>: <a href="https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/rest/v1/projects.locations.resourceBundles.releases">Config Sync resource bundle releases</a> for managing versioned configuration releases for fleet deployment.</li>
+<li><code>DataplexEntry</code>: <a href="https://docs.cloud.google.com/knowledge-catalog/docs/reference/rest/v1/projects.locations.entryGroups.entries">Knowledge Catalog entries</a> for cataloging metadata items in entry groups.</li>
+<li><code>LoggingLogScope</code>: <a href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.locations.logScopes">Cloud Logging log scopes</a> for defining a group of resources to view or analyze log entries from.</li>
+<li><code>ManagedKafkaACL</code>: <a href="https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/reference/rest/v1/projects.locations.clusters.acls">Managed Service for Apache Kafka ACLs</a> for controlling access permissions on Apache Kafka topics and consumer groups.</li>
+<li><code>SecureSourceManagerBranchRule</code>: <a href="https://docs.cloud.google.com/secure-source-manager/docs/reference/rest/v1/projects.locations.repositories.branchRules">Secure Source Manager branch rules</a> for enforcing branch protection policies on repositories.</li>
+<li><code>VectorsearchIndex</code>: <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/reference/rest/v1/projects.locations.collections.indexes">Agent Retrieval collection indexes</a> for serving large-scale vector similarity search over collections.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-16:feature:2</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New Fields:</p>
+<ul>
+<li>
+<p><a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/bigqueryreservation/bigqueryreservationreservation"><code>BigQueryReservationReservation</code></a></p>
+</li>
+<li>
+<p>Added support for the <code>spec.schedulingPolicy</code> and <code>spec.reservationGroupRef</code> fields.</p>
+</li>
+<li>
+<p><a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/compute/computemanagedsslcertificate"><code>ComputeManagedSSLCertificate</code></a> (<a href="https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/14720">#14720</a>)</p>
+</li>
+<li>
+<p>Added support for the <code>status.observedState.managed.status</code> and <code>status.observedState.managed.domainStatus</code> fields in the direct controller.</p>
+</li>
+<li>
+<p><code>DiscoveryEngineDataStore</code></p>
+</li>
+<li>
+<p>Added support for the <code>spec.skipDefaultSchemaCreation</code> field.</p>
+</li>
+<li>
+<p><a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/sql/sqlinstance"><code>SQLInstance</code></a></p>
+</li>
+<li>
+<p>Added support for the <code>spec.settings.ipConfiguration.serverCAMode</code>, <code>spec.settings.ipConfiguration.serverCAPoolRef</code>, and <code>spec.settings.ipConfiguration.customSubjectAlternativeNames</code> fields.</p>
+</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-16:change:3</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Reconciliation Improvements:</p>
+<p>Added support for direct reconciliation to more resources, with opt-in behavior. The API is unchanged. To use the direct reconciler, add the <code>alpha.cnrm.cloud.google.com/reconciler: direct</code> annotation to the corresponding Config Connector object. The following resource now has direct reconciliation support:</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/container/containernodepool"><code>ContainerNodePool</code></a></li>
+</ul>
+<p>The following resources now use the direct reconciler by default:</p>
+<ul>
+<li><code>APIKeysKey</code></li>
+<li><code>BigQueryReservationCapacityCommitment</code></li>
+<li><code>ComputeAutoscaler</code></li>
+<li><code>ComputeBackendServiceSignedURLKey</code></li>
+<li><code>ComputeDiskResourcePolicyAttachment</code></li>
+<li><code>DNSResponsePolicy</code></li>
+<li><code>FirebaseHostingSite</code></li>
+<li><code>OSLoginSSHPublicKey</code></li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-16:feature:4</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>New Features:</p>
+<ul>
+<li>Added support for multi-architecture (<code>amd64</code> and <code>arm64</code>) container image builds.</li>
+<li>Updated Config Connector container images to build with Go 1.26.10 (and Go 1.27.3 for the operator), which distrusts certificate chains issued through compromised eMudhra and emSign intermediate CAs (<a href="https://github.com/golang/go/issues/82345">golang/go#82345</a>).</li>
+<li>Added the experimental <code>spec.experiments.maxConcurrentReconcilesOverrides</code> field to <code>ConfigConnector</code> and <code>ConfigConnectorContext</code> for configuring per-resource maximum concurrent reconciles.</li>
+<li>Added <a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/iam/iampolicymember"><code>IAMPolicyMember</code></a> support for <a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/logging/logginglogview"><code>LoggingLogView</code></a>.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:config-connector:2026-11-16:fixed:5</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Bug Fixes:</p>
+<ul>
+<li>
+<p><a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/compute/computereservation"><code>ComputeReservation</code></a> (<a href="https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/14007">#14007</a>)</p>
+</li>
+<li>
+<p>Fixed an issue where the <code>ComputeReservation</code> direct controller failed reconciliation when optional immutable fields (such as <code>description</code> or <code>minCpuPlatform</code>) were set in Google Cloud but omitted from <code>spec</code>.</p>
+</li>
+<li>
+<p><a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/compute/computeurlmap"><code>ComputeURLMap</code></a> (<a href="https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/13343">#13343</a>)</p>
+</li>
+<li>
+<p>Fixed an issue that prevented switching between mutually exclusive fields (<code>defaultService</code>, <code>defaultUrlRedirect</code>, and <code>defaultRouteAction</code>) on <code>ComputeURLMap</code>.</p>
+</li>
+<li>
+<p><a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/storage/storageanywherecache"><code>StorageAnywhereCache</code></a> (<a href="https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/14012">#14012</a>)</p>
+</li>
+<li>
+<p>Fixed repeated update loops when <code>admissionPolicy</code> is set to <code>admit-on-second-miss</code> by treating it as <code>admit-on-first-miss</code> to match the Cloud Storage API, and updated <code>desiredState: paused</code> (no longer supported by the Cloud Storage API) to report a clear error instead of calling the removed pause API.</p>
+</li>
+<li>Fixed an issue where the <a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/bigqueryanalyticshub/bigqueryanalyticshubdataexchange"><code>BigQueryAnalyticsHubDataExchange</code></a>, <a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/vertexai/vertexaidataset"><code>VertexAIDataset</code></a>, and <a href="https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/vertexai/vertexaiendpoint"><code>VertexAIEndpoint</code></a> CRDs were excluded from release bundles (<a href="https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/14120">#14120</a>).</li>
+</ul>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

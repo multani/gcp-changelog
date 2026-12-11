@@ -1,5 +1,50 @@
 # Cloud Trace
 
+## 2026-12-07
+
+### Feature
+
+Google Cloud Observability documentation includes guidance for centralizing
+storage, access governance, and cross-project queries for your log, metric,
+and trace data.
+
+For more information, see the following guides:
+
+* [Centralized observability best practices](https://docs.cloud.google.com/stackdriver/docs/observability/best-practices-centralized-observability)
+* [Centralize log data](https://docs.cloud.google.com/stackdriver/docs/observability/centralize-log-data)
+* [Centralize metric data](https://docs.cloud.google.com/stackdriver/docs/observability/centralize-metric-data)
+* [Centralize trace data](https://docs.cloud.google.com/stackdriver/docs/observability/centralize-trace-data)
+
+---
+## 2026-11-16
+
+### Feature
+
+Cloud Trace supports 200 views per trace scope. Although the configuration
+interfaces require that you specify projects, Google Cloud Observability maps a project
+to the project's default trace view. This view, named `_AllSpans`, includes
+all trace data that the project stores.
+
+For more information, see the following:
+
+* [Create and manage trace scopes](https://docs.cloud.google.com/trace/docs/trace-scope/create-and-manage)
+* [Limits on trace scopes](https://docs.cloud.google.com/trace/docs/quotas#scope-limits)
+
+---
+## 2026-11-12
+
+### Feature
+
+Creating SQL-based alerting policies to monitor your Observability Analytics
+query results in Cloud Monitoring is
+[generally available (GA)](https://docs.cloud.google.com/products#product-launch-stages). You can create
+SQL-based alerting policies by using the Google Cloud console or the
+Cloud Monitoring API.
+
+For more information, see
+[Monitor your SQL query results with an alerting policy](https://docs.cloud.google.com/trace/docs/sql-in-alerting).
+
+---
 ## 2026-09-23
 
 ### Feature

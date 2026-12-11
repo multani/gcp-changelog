@@ -1,5 +1,33 @@
 # Cloud Workstations
 
+## 2026-12-09
+
+### Feature
+
+Cloud Workstations supports the **Disable Creation of Public Workstation
+Clusters** (`constraints/workstations.managed.disablePublicClusters`) managed
+organization policy constraint in
+[general availability](https://cloud.google.com/products#product-launch-stages).
+When enforced, this constraint prevents the creation of workstation clusters
+that use a public gateway. For more information, see
+[Configure VPC Service Controls and private clusters](https://docs.cloud.google.com/workstations/docs/configure-vpc-service-controls-private-clusters#create_a_private_cluster)
+and
+[Organization policy constraints](https://docs.cloud.google.com/organization-policy/reference/org-policy-constraints).
+
+---
+## 2026-12-08
+
+### Feature
+
+Automatic failover for
+[boost configurations](https://docs.cloud.google.com/workstations/docs/boost-workstation#automatic-failover)
+is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)) in Cloud
+Workstations. When you enable automatic failover, Cloud Workstations
+automatically provisions a workstation VM using an eligible boost configuration
+if Compute Engine lacks capacity for the default machine type during startup.
+
+---
 ## 2026-10-27
 
 ### Feature

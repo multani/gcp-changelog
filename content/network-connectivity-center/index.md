@@ -1,5 +1,20 @@
 # Network Connectivity Center
 
+## 2026-12-10
+
+### Feature
+
+Network Connectivity Center supports [hybrid spokes in a different project from the hub's project](https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview#hybrid_spokes) in [Preview](https://cloud.google.com/products#product-launch-stages).
+
+### Fixed
+
+A Network Connectivity Center hub supports multiple routing VPC networks.
+To make propagated Private Service Connect
+connections available to on-premises networks connected by using hybrid spokes,
+the [routing VPC network](https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/dynamic-route-exchange-with-vpc-spokes#routing-vpc) that contains the
+hybrid spokes must also be a VPC spoke.
+
+---
 ## 2026-10-12
 
 ### Fixed

@@ -1,6 +1,25 @@
 {
   "name": "Application Integration",
   "entries": {
+    "2026-12-07": [
+      {
+        "kind": "Announcement",
+        "content": "**Template share, unshare, and use permissions require an editor role**\n\nStarting December 7, 2026, the following roles no longer include the\n`integrations.templates.share`, `integrations.templates.unshare`, and\n`integrations.templates.use` permissions:\n\n* Viewer (`roles/viewer`)\n* Reader (`roles/reader`)\n* Integrations Viewer (`roles/integrations.viewer`)\n* Support User (`roles/iam.supportUser`)\n\nPrincipals with only these roles receive a `PERMISSION_DENIED` error when\nperforming these actions.\n\nTo share or unshare a template, create an integration from a template, or\nimport a template into an existing integration, you need a role that includes\nthese permissions, such as Application Integration Editor\n(`roles/integrations.integrationEditor`), Application Integration Admin\n(`roles/integrations.integrationAdmin`), Integrations Admin\n(`roles/integrations.admin`), Editor (`roles/editor`), or Owner\n(`roles/owner`).\n\nFor more information, see\n[Share templates](https://docs.cloud.google.com/application-integration/docs/share-templates),\n[Create an integration from a template](https://docs.cloud.google.com/application-integration/docs/create-integration-from-templates),\nand\n[`projects.locations.templates.import`](https://docs.cloud.google.com/application-integration/docs/reference/rest/v1/projects.locations.templates/import).",
+        "summary": null
+      }
+    ],
+    "2026-11-18": [
+      {
+        "kind": "Change",
+        "content": "**Mask config variables in logs**\n\nYou can now mask config variables in integration execution logs. To mask a\nconfig variable, select **Mask the variable in logs** when you create or edit\nit, and enable masking for the integration and the region.\n\nFor more information, see\n[Mask sensitive data in logs](https://docs.cloud.google.com/application-integration/docs/mask-sensitive-data-logs).",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "A Deserialization of Untrusted Data vulnerability was discovered\nin integration execution parameter handling in Application Integration\nversions prior to September 22, 2026.\nFor more information, see the\n[GCP-2026-083](https://docs.cloud.google.com/application-integration/docs/security-bulletins#gcp-2026-083)\nsecurity bulletin.",
+        "summary": null
+      }
+    ],
     "2026-10-28": [
       {
         "kind": "Security",

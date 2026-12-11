@@ -1,5 +1,64 @@
 # API Gateway
 
+## 2026-12-02
+
+### Feature
+
+**API Gateway agent skills**
+
+API Gateway agent skills are available in the public
+[`google/skills`](https://github.com/google/skills) repository:
+`api-gateway-openapi-spec-authoring`,
+`api-gateway-backend-security-and-rate-limiting`, `api-gateway-mcp-server`, and
+`api-gateway-troubleshooting`. AI coding agents that use these skills can help
+you write OpenAPI documents for API Gateway, require API keys or JSON Web Tokens
+(JWTs), set quotas, expose your REST APIs as Model Context Protocol (MCP) tools
+(Preview), and troubleshoot failed requests. For more information, see
+[API Gateway agent skills](https://docs.cloud.google.com/api-gateway/docs/agent-skills-overview).
+
+---
+## 2026-11-18
+
+### Feature
+
+**Model routers can route to Google API endpoints on different hosts**
+
+A model router can now reference Google API backends on different hosts, for
+example the global `aiplatform.googleapis.com` endpoint and a
+regional endpoint such as `us-central1-aiplatform.googleapis.com`,
+and in different projects. Previously, every backend referenced by a router had
+to share one hostname.
+
+Every backend referenced by a router must use `https`. Creating an
+API config with a router that uses `http` for any of its backends now
+fails; existing deployed gateways aren't affected.
+
+For more information, see [Configure model routing](https://docs.cloud.google.com/api-gateway/docs/model-routing-configure#backend-hosts-and-schemes).
+
+---
+## 2026-11-10
+
+### Feature
+
+**MCP method and tool name in request logs**
+
+API Gateway request logs now include the Model Context Protocol (MCP) method of
+each MCP request, and the tool name of each `tools/call` request, in
+the `jsonPayload.mcp` field. You can use this field to find MCP
+traffic and the calls to a specific tool.
+
+For more information, see
+[Configure Model Context Protocol](https://docs.cloud.google.com/api-gateway/docs/mcp-configure#observability).
+
+### Feature
+
+**TLS 1.3 for connections to backends**
+
+API Gateway is rolling out support for TLS 1.3 on connections to backend
+services. Once the rollout reaches a gateway, it uses TLS 1.3 with backends
+that support it. No configuration is required.
+
+---
 ## 2026-11-04
 
 ### Announcement

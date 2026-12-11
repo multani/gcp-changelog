@@ -1,5 +1,32 @@
 # Filestore
 
+## 2026-11-30
+
+### Change
+
+Filestore enforces server-side validation for snapshot IDs on snapshot creation
+requests across all service tiers that support snapshots. Snapshot IDs must use
+allowed characters, be 1 to 64 characters long, and stay within the 77-character
+combined maximum with the file share name.
+
+For more information about snapshot ID naming requirements, see
+[Snapshots overview](https://docs.cloud.google.com/filestore/docs/snapshots) and
+[Create a snapshot](https://docs.cloud.google.com/filestore/docs/create-snapshots).
+
+---
+## 2026-11-23
+
+### Feature
+
+Small capacity Filestore instances for the zonal service tier are generally
+available ([GA](https://cloud.google.com/products#product-launch-stages)).
+You can create zonal instances starting at 100 GiB and scale capacity in
+1 GiB increments up to 10,239 GiB.
+
+For more information, see
+[Small capacity instances](https://docs.cloud.google.com/filestore/docs/service-tiers#small-instances).
+
+---
 ## 2026-09-16
 
 ### Feature

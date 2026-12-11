@@ -1,6 +1,37 @@
 {
   "name": "Security Command Center",
   "entries": {
+    "2026-12-10": [
+      {
+        "kind": "Feature",
+        "content": "Risk Engine detects\n[toxic combinations](https://docs.cloud.google.com/security-command-center/docs/toxic-combinations-overview)\nfor Gemini platform that expose models to unauthorized\ninference attacks. These findings cover compromised identities, leaked\nuser-managed service account keys, API keys bound to service accounts, and\npublic Identity and Access Management (IAM) bindings.\n\nFor more information, see\n[Risk Engine feature support](https://docs.cloud.google.com/security-command-center/docs/attack-exposure-supported-features).",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Security Command Center External Exposure is available in [General\nAvailability (GA)](https://cloud.google.com/products#product-launch-stages) for\nthe Security Command Center Premium and Enterprise tiers.\n\nThis GA release includes the following updates:\n\n* **Default enablement**: Enabled by default for new Security Command Center\n  Premium and Enterprise activations.\n* **New finding categories**: Detects unrestricted VM egress, exposed\n  serverless Agent Runtime on Gemini Enterprise Agent Platform instances, and exposed\n  Model Context Protocol (MCP) servers.\n* **Dynamic finding severity**: Calculates severity based on validated\n  exploitability, resource type, and active Google Cloud protections.\n* **Cloud Run enrichment**: Adds Cloud Run revision\n  metadata to findings.\n\nFor more information, see\n[Detect exposed resources with External Exposure](https://docs.cloud.google.com/security-command-center/docs/detect-external-exposure)\nand [External Exposure\nfindings](https://docs.cloud.google.com/security-command-center/docs/concepts-vulnerabilities-findings#external-exposure-findings).",
+        "summary": null
+      }
+    ],
+    "2026-12-08": [
+      {
+        "kind": "Change",
+        "content": "The following Privileged Access Manager features\n([Preview](https://cloud.google.com/products#product-launch-stages)) no longer\nrequire the Security Command Center Premium or Enterprise tier:\n\n* [Multi-level and multi-party approvals](https://docs.cloud.google.com/iam/docs/pam-overview#mp-approvals)\n* [Scope customization](https://docs.cloud.google.com/iam/docs/pam-overview#customize-scope)\n\nFor more information, see\n[Privileged Access Manager overview](https://docs.cloud.google.com/iam/docs/pam-overview) and\n[Security Command Center service\ntiers](https://docs.cloud.google.com/security-command-center/docs/service-tiers).",
+        "summary": null
+      }
+    ],
+    "2026-11-09": [
+      {
+        "kind": "Feature",
+        "content": "Security Command Center predefined roles are modified. For information about the\nchanges and how to migrate your custom roles, see\n[Migrating custom roles](https://docs.cloud.google.com/security-command-center/docs/access-control#migration-custom-roles).",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "**Preview**: Security Command Center Vulnerability Assessment for Google Cloud helps you detect vulnerabilities and exposed\nsecrets in the container images of your Cloud Run services, jobs, and\nworker pools with\n[Vulnerability Assessment for Cloud Run](https://docs.cloud.google.com/run/docs/securing/cloud-run-vulnerability-scanning)\n([Preview](https://cloud.google.com/products#product-launch-stages)).\n\nFor more information, see\n[Enable and use Vulnerability Assessment for Google Cloud](https://docs.cloud.google.com/security-command-center/docs/vulnerability-assessment-google-cloud).",
+        "summary": null
+      }
+    ],
     "2026-11-05": [
       {
         "kind": "Deprecated",

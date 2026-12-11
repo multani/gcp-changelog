@@ -1,5 +1,355 @@
 # Apigee X
 
+## 2026-12-08
+
+### Announcement
+
+**Apigee Emulator**
+
+### Apigee Emulator v2.0.4
+
+On December 8, 2026, we released Apigee Emulator version 2.0.4.
+
+This release upgrades the embedded Apache Cassandra from `4.0.19` to `5.0.7`
+and addresses 31 container security vulnerabilities across the embedded Go
+standard library, Jackson, SnakeYAML, Logback, and Google Guava.
+
+The emulator image is available at
+[Artifact Registry](https://console.cloud.google.com/artifacts/docker/apigee-release/us/gcr.io/hybrid%2Fapigee-emulator).
+
+To upgrade, update the emulator version in your Cloud Code for VS Code settings
+to `2.0.4`. See
+[Manage the Apigee Emulator](https://docs.cloud.google.com/apigee/docs/api-platform/local-development/vscode/manage-apigee-emulator#choose_the_emulator_version)
+for details.
+
+**Note:** Emulator versions 2.0.3 and earlier can't read emulator data written by
+version 2.0.4, and they fail to start on a volume that version 2.0.4 used. To go
+back to an earlier version, first remove the emulator's Cassandra data volume
+(mounted at `/opt/apigee/apigee-cassandra`), or start the earlier version on a
+fresh volume.
+
+### Feature
+
+**Apigee Emulator**
+
+#### Changed in this release
+
+* Upgraded the embedded Apache Cassandra to `5.0.7` (from `4.0.19`).
+* Cassandra inside the emulator now runs on Java 17 (Eclipse Temurin) instead
+  of Java 8. The emulator process itself is unchanged and still runs on
+  Java 21.
+
+**Note:** The container memory requirement is unchanged. The emulator container
+needs at least 3.5 GB of memory.
+
+### Security
+
+**Apigee Emulator**
+
+#### Security
+
+This release addresses 31 container security vulnerabilities across the embedded
+Go standard library, Jackson, SnakeYAML, Logback, and Google Guava:
+
+| CVE / Advisory | Component |
+| --- | --- |
+| [CVE-2026-97033](https://nvd.nist.gov/vuln/detail/CVE-2026-97033) | Go standard library |
+| [CVE-2026-97034](https://nvd.nist.gov/vuln/detail/CVE-2026-97034) | Go standard library |
+| [CVE-2026-97035](https://nvd.nist.gov/vuln/detail/CVE-2026-97035) | Go standard library |
+| [CVE-2026-97036](https://nvd.nist.gov/vuln/detail/CVE-2026-97036) | Go standard library |
+| [CVE-2026-97037](https://nvd.nist.gov/vuln/detail/CVE-2026-97037) | Go standard library |
+| [CVE-2026-97038](https://nvd.nist.gov/vuln/detail/CVE-2026-97038) | Go standard library |
+| [CVE-2026-97039](https://nvd.nist.gov/vuln/detail/CVE-2026-97039) | Go standard library |
+| [CVE-2026-97040](https://nvd.nist.gov/vuln/detail/CVE-2026-97040) | Go standard library |
+| [CVE-2026-97041](https://nvd.nist.gov/vuln/detail/CVE-2026-97041) | Go standard library |
+| [CVE-2026-97042](https://nvd.nist.gov/vuln/detail/CVE-2026-97042) | Go standard library |
+| [CVE-2026-97043](https://nvd.nist.gov/vuln/detail/CVE-2026-97043) | Go standard library |
+| [CVE-2026-97054](https://nvd.nist.gov/vuln/detail/CVE-2026-97054) | Go standard library |
+| [CVE-2026-19032](https://nvd.nist.gov/vuln/detail/CVE-2026-19032) | Jackson (`jackson-core` / `jackson-databind`) |
+| [CVE-2026-68497](https://nvd.nist.gov/vuln/detail/CVE-2026-68497) | Jackson (`jackson-core` / `jackson-databind`) |
+| [CVE-2026-83557](https://nvd.nist.gov/vuln/detail/CVE-2026-83557) | Jackson (`jackson-core` / `jackson-databind`) |
+| [CVE-2026-89407](https://nvd.nist.gov/vuln/detail/CVE-2026-89407) | Jackson (`jackson-core` / `jackson-databind`) |
+| [CVE-2026-89425](https://nvd.nist.gov/vuln/detail/CVE-2026-89425) | Jackson (`jackson-core` / `jackson-databind`) |
+| [CVE-2026-91776](https://nvd.nist.gov/vuln/detail/CVE-2026-91776) | Jackson (`jackson-core` / `jackson-databind`) |
+| [CVE-2026-91777](https://nvd.nist.gov/vuln/detail/CVE-2026-91777) | Jackson (`jackson-core` / `jackson-databind`) |
+| [CVE-2022-1471](https://nvd.nist.gov/vuln/detail/CVE-2022-1471) | SnakeYAML |
+| [CVE-2022-25857](https://nvd.nist.gov/vuln/detail/CVE-2022-25857) | SnakeYAML |
+| [CVE-2022-38749](https://nvd.nist.gov/vuln/detail/CVE-2022-38749) | SnakeYAML |
+| [CVE-2022-38750](https://nvd.nist.gov/vuln/detail/CVE-2022-38750) | SnakeYAML |
+| [CVE-2022-38751](https://nvd.nist.gov/vuln/detail/CVE-2022-38751) | SnakeYAML |
+| [CVE-2022-38752](https://nvd.nist.gov/vuln/detail/CVE-2022-38752) | SnakeYAML |
+| [CVE-2022-41854](https://nvd.nist.gov/vuln/detail/CVE-2022-41854) | SnakeYAML |
+| [CVE-2023-6378](https://nvd.nist.gov/vuln/detail/CVE-2023-6378) | Logback |
+| [CVE-2024-12798](https://nvd.nist.gov/vuln/detail/CVE-2024-12798) | Logback |
+| [CVE-2024-12801](https://nvd.nist.gov/vuln/detail/CVE-2024-12801) | Logback |
+| [CVE-2020-8908](https://nvd.nist.gov/vuln/detail/CVE-2020-8908) | Google Guava |
+| [CVE-2023-2976](https://nvd.nist.gov/vuln/detail/CVE-2023-2976) | Google Guava |
+
+**Note:** The Apigee Emulator v2.0.3 release notes previously listed seven Jackson
+vulnerabilities as fixed. Version 2.0.3 didn't include those fixes. Version
+2.0.4 fixes them, and they're listed in the preceding table. The v2.0.3 release
+notes are now corrected.
+
+---
+## 2026-12-07
+
+### Feature
+
+**Expanded Model Context Protocol (MCP) tool capacity**
+
+This change applies to Apigee X in all supported regions (not Apigee
+hybrid).
+
+MCP tool capacity per organization in Apigee X is now bounded by size
+rather than the previous fixed 1,000-tool limit. Three size limits bound this
+capacity: OpenAPI specification file size, MCP proxy bundle size, and
+`tools/list` response size per hostname. Actual capacity varies with
+OpenAPI specification shape, including parameter counts, request-body
+properties, and description lengths.
+
+You don't need to modify MCP clients. Existing deployed MCP proxies retain
+their previous configuration until you deploy a new proxy revision.
+
+For more information, see
+[Limitations](https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/apigee-mcp-overview#limitations)
+and [MCP in
+Apigee limits](https://docs.cloud.google.com/apigee/docs/api-platform/reference/limits#mcp).
+
+---
+## 2026-12-03
+
+### Announcement
+
+On December 3, 2026, we released an updated version of Apigee (1-18-0-apigee-11).
+
+**Note:** Rollouts of this release began today and can take four or more business
+days to complete across all Google Cloud zones. Your instances might not have
+the features and fixes available until the rollout is complete.
+
+### Feature
+
+**LLM API proxies**
+
+Available in Apigee `1-18-0-apigee-11` and later, Apigee provides native support
+for API proxies that front a large language model (LLM). You can apply Apigee AI
+gateway, security, quota, and analytics controls to agent-to-model traffic. This
+release adds the following capabilities:
+
+* **Proxy operation mode.** Set `<ProxyOperationMode>LLM</ProxyOperationMode>` on
+  the proxy bundle's `<APIProxy>` root element to identify a proxy as an LLM proxy
+  and enable LLM-specific behavior. Use the optional `defaultFormat` attribute to
+  format request-path faults or to set the response envelope for dynamic or custom
+  target URLs. For more information, see
+  [The ProxyOperationMode element](https://docs.cloud.google.com/apigee/docs/api-platform/develop/llm-proxies-overview#proxyoperationmode)
+  and the
+  [API proxy configuration reference](https://docs.cloud.google.com/apigee/docs/api-platform/reference/api-proxy-configuration-reference#baseconfiguration-baseconfigurationelements).
+* **Provider-native response formatting.** Apigee automatically formats
+  gateway-generated responses (such as policy faults, upstream errors, and custom
+  messages) into the LLM provider's native format: OpenAI, Gemini, or Anthropic.
+  Agents, SDKs, and frameworks can parse these responses without gateway-specific
+  error handling. You can also author provider-native custom responses by adding
+  the
+  [`<LLMResponse>`](https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/assign-message-policy#llmresponse)
+  element to an AssignMessage policy. For more information, see
+  [Format Apigee responses for an LLM proxy](https://docs.cloud.google.com/apigee/docs/api-platform/develop/create-llm-proxy#format-responses).
+* **Token usage in Analytics.** An LLM proxy captures token usage from model
+  responses and reports it to Apigee Analytics, so you can monitor token
+  consumption across your LLM traffic.
+* **Proxy creation wizard.** When you create a proxy from the **LLM** template in
+  the proxy creation wizard, Apigee declares it as an LLM proxy by adding
+  `<ProxyOperationMode>LLM</ProxyOperationMode>` to the bundle, in addition to
+  configuring request routing and authentication for your selected provider and
+  model.
+
+This feature is generally available to all Apigee X customers. For more
+information, see
+[About LLM API proxies](https://docs.cloud.google.com/apigee/docs/api-platform/develop/llm-proxies-overview)
+and [Create an LLM API proxy](https://docs.cloud.google.com/apigee/docs/api-platform/develop/create-llm-proxy).
+
+### Security
+
+| Bug ID | Description |
+| --- | --- |
+| **586999708** | **Security fix for Apigee.** Mitigates [CVE-2026-114938](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114938) in the Semantic Governance runtime by disabling the HotSpot Base64 intrinsic. |
+| **579642568** | **Security fix for Apigee.** Hardened `<JythonURL>` Python policy deployment and child classloader confinement with bytecode verification and restricted `python:*` grants. Java callouts that run work on shared JDK pools (for example, `CompletableFuture.supplyAsync` or `parallelStream`) are evaluated against the global security policy, and creating platform threads directly or from shared-pool workers is blocked. |
+| **579641399** | **Security fix for Apigee.** TLS certificate and hostname verification is now enforced in the internal HTTP client when `trustAllTLS` is false, and JWKS HTTPS fetches fail closed on TLS errors by default. |
+| **585459687** | **Security fix for Apigee.** Upgraded the ingress gateway to patch security vulnerabilities. |
+| **N/A** | **Security fix for Apigee infrastructure.** |
+
+### Fixed
+
+| Bug ID | Description |
+| --- | --- |
+| **565812002** | The SemanticCacheLookup and SemanticCachePopulate policies support a configurable composite `CacheKey` that isolates cache partitions across tenants, users, and models. |
+| **584176622** | The Message Processor now blocks outbound HTTP from API proxies (TargetEndpoint, ServiceCallout, and the JavaScript `httpClient`) to Kubernetes-internal hostnames under `cluster.local`, including short service names that resolve through the pod's DNS search domains. |
+| **585349502** | GenerateJWS and GenerateJWT no longer fail when the `AdditionalHeaders` variable is unset and `IgnoreUnresolvedVariables` is true. The token is issued without the headers that the variable would have supplied. |
+| **581399859** | A WebSocket connection that carried a frame larger than 512 bytes is now closed by the gateway after both peers send a Close frame, and pending data, including the Close frame, is written to each peer before the connection is closed. |
+| **489829192** | Apigee runtime queue wait-time metrics (`main_task_wait_time`, `netty_task_wait_time`, and `nio_task_wait_time`) now report 0 when fewer than 10 tasks ran in the 60-second interval, so a few heavy tasks at pod startup no longer drive autoscaling. |
+| **567830531** | A remotely executed policy that modifies a binary request or response body no longer has that change silently dropped when the modified body differs from the original only in bytes that are not valid UTF-8. |
+| **587374496** | TargetServer `<SSLInfo><CommonName>` validation is now enforced on forward-proxy CONNECT tunnel connections before the request is sent, and TLS tunnels where a forward proxy sends unexpected data after its CONNECT 200 response are rejected. |
+| **585662384, 472237693** | The OASValidation policy now supports OpenAPI 3.1 in runtime. |
+| **436647780** | Fixed a bug where `Unable to align timeouts` warning log entries with `ClassCastException` stack traces were emitted on every request that parsed a payload through a blocking output channel, such as a Java callout. Message flow was not affected. |
+| **378607157** | Analytics `request_processing_latency`, `response_processing_latency`, and `total_response_time` are now reported as zero instead of negative values for streamed requests and responses, and a missing target timestamp no longer produces a very large latency. |
+| **427930029** | SemanticCacheLookup no longer hangs a request when its cache does not exist; the request continues to the target as on a cache miss. |
+| **544820285** | Added the Message Processor property `proxy.operation.mode.processing.enabled` (default true); set it to false to disable LLM and MCP `ProxyOperationMode` handling. |
+| **567966477** | The Semantic Governance runtime now reports per-policy dry-run evaluations to the `aiplatform.googleapis.com/semantic_governance/evaluation_count` metric with the boolean `policy_dry_run=true` label. The `final_verdict` values `DROPPED` and `FAILED` mark samples the dry-run pool never evaluated and evaluations that reached no verdict. |
+| **434379645** | HTTP `User-Agent` values longer than 256 characters are truncated before analytics User-Agent parsing, preventing high Message Processor CPU utilization from regex backtracking. |
+| **546595182** | The `x-goog-sgp-verdict` header is no longer set on streamed (server-sent events) model responses, which Semantic Governance does not evaluate. |
+| **574548069** | The HTTP health monitor now uses the runtime HTTP client, for behavior consistent with runtime traffic. |
+| **436041866** | Fixed an issue where runtime NIO client error logs (such as `eof unexpected` and `onConnectTimeout`) were missing `messageId` and `trackingId`. |
+| **573312848** | VerifyAPIKey and VerifyAccessToken no longer fail with an internal error when a request matches an LLM operation that has no model in the API product; the `apiproduct.operation.llmTokenQuota.model` flow variable is not set in that case. |
+| **586905643** | Fixed an issue where Java callouts could loop on `getContentAsStream()` reads. |
+| **586922223** | ParsePayload with `Protocol=MCP` now accepts the MCP `server/discover` and `notifications/roots/list_changed` methods in addition to the methods it already accepted, so proxies with ParsePayload in PreFlow no longer reject these requests before they reach the MCP data plane. |
+| **578163993** | Semantic Governance policy-sync status records are now written to the `semantic-governance-policy-status` log, and a verdict record that stopped the call (an enforced `DENY` or `ERROR`) is written at WARNING severity. |
+| **578163535** | Semantic Governance verdict logs now include `messageId`, enabling correlation between enforcing and dry-run records. |
+| **584406721** | Debug traces of EventFlow (SSE) proxies show the step that ends each event pass as `EventFlowPause` instead of a generated lambda class name. |
+| **582789138** | EventFlow responses accept an `<ErrorEvent>` element whose text is sent as the final SSE event when the upstream fails or times out mid-stream or an EventFlow policy faults, and can send SSE keep-alives during upstream silence with `<KeepAlive interval="N">text</KeepAlive>` in `<EventFlow><Response>`; `response.event.stream.keepalive.count` reports how many were sent. EventFlow configurations are validated at deployment, and a misplaced or invalid `<KeepAlive>` element is rejected. |
+| **568096524** | `check_jvm` now detects the JDK version correctly when `JAVA_TOOL_OPTIONS`, `_JAVA_OPTIONS`, or `JDK_JAVA_OPTIONS` is set, restoring the JDK 17+ launch flags and Metaspace sizing that were silently dropped. |
+| **578163256** | Enforcing Semantic Governance verdict records now carry `sgpDryRunPolicyEvaluation=false`, so queries can exclude dry-run records with `NOT sgpDryRunPolicyEvaluation=true`. |
+| **585134138** | SetDialogflowResponse no longer evaluates message templates in values taken from `JSONPath`, `Header`, or `Ref` elements; text such as `{variable}` in those values is returned verbatim. Templates in the `Value` element are still evaluated. |
+| **582789558** | WS-Security validation reports accurate errors for a missing serial number, unresolvable references, and missing signed elements, and matches `accept_subject_cns` case-insensitively. |
+| **591152099** | Fixed an issue where the `apigee-valkey-envoy-readiness` init container of the runtime pod ignored the configured image hub and URL and used a default image. |
+| **443636823** | Fixed an issue where `apigee-redis-envoy` wrote unstructured INFO logs to stderr, causing them to be ingested with ERROR severity in Cloud Logging. |
+| **N/A** | Updates to infrastructure and libraries. |
+
+---
+## 2026-11-17
+
+### Announcement
+
+On November 17, 2026, we released an updated version of Apigee (1-18-0-apigee-10).
+This release is a security update that addresses the vulnerability described in
+security bulletin [GCP-2026-082](https://docs.cloud.google.com/apigee/docs/security-bulletins/security-bulletins#gcp-2026-082).
+
+**Note:** Rollouts of this release began today. Because this is a security update,
+instances running an affected version are patched on an expedited schedule,
+including instances with maintenance windows configured. See the security
+bulletin for rollout details and for how to check your instance version.
+
+### Security
+
+| Bug ID | Description |
+| --- | --- |
+| **586658318** | **Security fix for Apigee.** Mitigates [CVE-2026-114938](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114938) in the Apigee runtime, including customer-supplied Java code run by the JavaCallout policy. Customers don't need to change their callouts. |
+
+**Security bulletin published: [GCP-2026-082](https://docs.cloud.google.com/apigee/docs/security-bulletins/security-bulletins#gcp-2026-082)**
+
+---
+## 2026-11-16
+
+### Announcement
+
+**Apigee Emulator**
+
+### Apigee Emulator v2.0.3
+
+On November 16, 2026, we released Apigee Emulator version 2.0.3.
+
+This release refreshes the Apigee Emulator runtime and embedded Apache Cassandra
+base image from the latest Apigee runtime baseline, upgrades Google Guava to
+`33.7.2-jre`, hardens policy execution sandboxes, and addresses 15 container
+security vulnerabilities in the embedded Cassandra Go standard library
+health-check binary.
+
+The emulator image is available at
+[Artifact Registry](https://console.cloud.google.com/artifacts/docker/apigee-release/us/gcr.io/hybrid%2Fapigee-emulator).
+
+To upgrade, update the emulator version in your Cloud Code for VS Code settings
+to `2.0.3`. See
+[Manage the Apigee Emulator](https://docs.cloud.google.com/apigee/docs/api-platform/local-development/vscode/manage-apigee-emulator#choose_the_emulator_version)
+for details.
+
+### Feature
+
+**Apigee Emulator**
+
+#### Changed in this release
+
+* Refreshed the embedded Apache Cassandra (`4.0.19`) base image to pick up Go
+  standard library `1.27.3` (from `1.27.0`) in the `/opt/apigee/ready`
+  health-check binary.
+* Upgraded Google Guava across the emulator runtime, `ConfigUtil.jar`, and
+  `graphql-java` to `33.7.2-jre` (from `33.5.0-jre`), and removed shaded
+  `auto-value` JARs from the emulator distribution.
+* Hardened the `JavaCallout`, `Script`, `JavaScript`, and Python (`Jython`)
+  policy sandboxes, and enforced strict OAuth 2.0 `redirect_uri` sub-resource
+  matching and `<EnforceStrictCallbackURI>` validation on
+  `GenerateAuthorizationCode` policies.
+* Incorporated Apigee runtime fixes and policy enhancements through
+  `1-18-0-apigee-9`, including Server-Sent Events (SSE) `EventFlow` lifecycle
+  flow variables (`response.event.stream.state` and
+  `response.event.stream.content.length`), `<ProxyOperationMode>MCP` proxy
+  recognition, `LLMTokenQuota` semantic-cache-hit exclusion,
+  `SanitizeUserPrompt` and `SanitizeModelResponse` `MA-Client-Correlation-Id`
+  header forwarding, and `OASValidation` compiled specification caching.
+
+### Security
+
+**Apigee Emulator**
+
+#### Security
+
+This release addresses 15 container security vulnerabilities in the embedded Go
+standard library:
+
+| CVE / Advisory | Component |
+| --- | --- |
+| [CVE-2026-56857](https://nvd.nist.gov/vuln/detail/CVE-2026-56857) | Go standard library |
+| [CVE-2026-56866](https://nvd.nist.gov/vuln/detail/CVE-2026-56866) | Go standard library |
+| [CVE-2026-78659](https://nvd.nist.gov/vuln/detail/CVE-2026-78659) | Go standard library |
+| [CVE-2026-78660](https://nvd.nist.gov/vuln/detail/CVE-2026-78660) | Go standard library |
+| [CVE-2026-78663](https://nvd.nist.gov/vuln/detail/CVE-2026-78663) | Go standard library |
+| [CVE-2026-78667](https://nvd.nist.gov/vuln/detail/CVE-2026-78667) | Go standard library |
+| [CVE-2026-78669](https://nvd.nist.gov/vuln/detail/CVE-2026-78669) | Go standard library |
+| [CVE-2026-94439](https://nvd.nist.gov/vuln/detail/CVE-2026-94439) | Go standard library |
+| [CVE-2026-94440](https://nvd.nist.gov/vuln/detail/CVE-2026-94440) | Go standard library |
+| [CVE-2026-94444](https://nvd.nist.gov/vuln/detail/CVE-2026-94444) | Go standard library |
+| [CVE-2026-94447](https://nvd.nist.gov/vuln/detail/CVE-2026-94447) | Go standard library |
+| [CVE-2026-94448](https://nvd.nist.gov/vuln/detail/CVE-2026-94448) | Go standard library |
+| [CVE-2026-97030](https://nvd.nist.gov/vuln/detail/CVE-2026-97030) | Go standard library |
+| [CVE-2026-97031](https://nvd.nist.gov/vuln/detail/CVE-2026-97031) | Go standard library |
+| [CVE-2026-97032](https://nvd.nist.gov/vuln/detail/CVE-2026-97032) | Go standard library |
+
+---
+## 2026-11-13
+
+### Announcement
+
+On November 13, 2026, we released an updated version of Apigee (1-18-0-apigee-9).
+
+**Note:** Rollouts of this release began today and can take four or more business
+days to complete across all Google Cloud zones. Your instances might not have
+the features and fixes available until the rollout is complete.
+
+### Security
+
+| Bug ID | Description |
+| --- | --- |
+| **579640924** | **Security fix for Apigee.** Hardened the JavaCallout, Script, and JavaScript policy sandboxes. |
+| **579642864** | **Security fix for Apigee.** Fixed an OAuth 2.0 `redirect_uri` validation bypass in non-strict sub-resource matching and enforced `<EnforceStrictCallbackURI>` on GenerateAuthorizationCode policies. |
+| **579642568** | **Security fix for Apigee.** Fixed a Jython sandbox escape where user-supplied `<JythonURL>` JARs defining `org.python.core.PyReflected` classes received the unrestricted `pythonns:` protection domain. |
+| **582347995, 577964152** | **Security fix for Apigee.** Upgraded the ingress gateway to patch security vulnerabilities. |
+| **N/A** | **Security fix for Apigee infrastructure.** |
+
+### Fixed
+
+| Bug ID | Description |
+| --- | --- |
+| **582789138** | Added the `response.event.stream.state` and `response.event.stream.content.length` flow variables on SSE EventFlow responses, readable in PostClientFlow so a MessageLogging step can distinguish COMPLETE, UPSTREAM\_ABORT, DOWNSTREAM\_ABORT, and TIMEOUT terminations and log bytes sent. Use with `response.event.processed.count` for the per-stream event count. |
+| **582791025** | WS-Security signing with SignatureConfirmation values no longer duplicates or fails, and signed confirmations and other signed elements now validate. |
+| **582790275** | WS-Security signature validation with `max_lifetime` no longer rejects every document. |
+| **582790249** | Debug traces no longer drop the Execution entry of a policy that fails with an exception that has no message. |
+| **582790971** | Debug sessions no longer show unmasked payloads, query parameters, headers, or flow variables when another session or a masking error intervenes. |
+| **582790557** | Management API paths now match registered base paths on whole path segments only; for example, `/optimizer` no longer routes to the `/o` resource. |
+| **583643203** | The SanitizeUserPrompt and SanitizeModelResponse policies now forward the `MA-Client-Correlation-Id` header to Model Armor. |
+| **579213551** | Fixed Message Processor memory leaks during proxy deployment and environment reload. Compiled OASValidation specifications are shared by content hash, and resources of superseded or failed environment loads are released. |
+| **583672651** | Fixed a connection count leak in the runtime HTTP server on management ports (for example, 8843) that could inflate the autoscaling metric and pin runtime replicas at the maximum, exhausting cluster CPU. |
+| **568062600** | Semantic Governance traces now record the LLM family and model of each request, including requests it skips. |
+| **576448578** | Fixed an issue where streamed target responses lasting longer than the inbound connection timeout (120s) could be truncated when the proxy endpoint buffered a large request body. |
+| **572000222** | Apigee distributed-trace spans on the Envoy ext\_proc path now continue the caller's inbound W3C or B3 trace context instead of starting a new trace. |
+| **N/A** | Updates to infrastructure and libraries. |
+
+---
 ## 2026-11-03
 
 ### Announcement

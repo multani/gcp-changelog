@@ -1,5 +1,14 @@
 # Oracle Database@Google Cloud
 
+## 2026-11-11
+
+### Feature
+
+For Exadata VM Clusters and Exascale VM Clusters, you can now choose to create a cluster without an Identity Connector, and enable or disable the Identity Connector after the cluster is created by using the Google Cloud console, the gcloud CLI, or the API. For more information, see [Enable and disable Identity Connector](https://docs.cloud.google.com/oracle/database/docs/enable-disable-identity-connector).
+
+This feature is [generally available (GA)](https://cloud.google.com/products#product-launch-stages).
+
+---
 ## 2026-11-03
 
 ### Feature

@@ -1,5 +1,42 @@
 # Cloud SQL for SQL Server
 
+## 2026-11-09
+
+### Feature
+
+Starting November 9, 2026, newly created Cloud SQL for SQL Server instances
+send metadata and schema updates to
+[Knowledge Catalog (formerly Dataplex Universal Catalog)](https://docs.cloud.google.com/sql/docs/sqlserver/dataplex-catalog-integration)
+in [near real-time](https://docs.cloud.google.com/sql/docs/sqlserver/dataplex-catalog-integration#near-real-time).
+
+Integration with Knowledge Catalog is enabled by default for newly created
+instances. You can [verify](https://docs.cloud.google.com/sql/docs/sqlserver/dataplex-catalog-integration#verify-dataplex-catalog)
+or [update the integration](https://docs.cloud.google.com/sql/docs/sqlserver/dataplex-catalog-integration#deactivate-dataplex-catalog)
+at any time.
+
+### Feature
+
+The [C4D machine series](https://docs.cloud.google.com/sql/docs/sqlserver/machine-series-overview#c4d) is
+available for Cloud SQL for SQL Server Enterprise Plus instances in the
+following regions:
+
+* `africa-south1` — Johannesburg
+* `asia-northeast1` — Tokyo
+* `europe-west1` — Belgium
+* `europe-west2` — London
+* `europe-west3` — Frankfurt
+* `europe-west4` — Netherlands
+* `europe-west9` — Paris
+* `us-east1` — South Carolina
+* `us-east4` — Northern Virginia
+
+The C4D machine series provides the following benefits:
+
+* Runs on 5th Generation AMD EPYC processors (Turin) and Google Titanium.
+* Uses Hyperdisk Balanced storage with customizable IOPS and throughput.
+* Delivers consistent, predictable high performance for demanding workloads.
+
+---
 ## 2026-11-04
 
 ### Feature

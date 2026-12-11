@@ -1,5 +1,17 @@
 # Cloud Scheduler
 
+## 2026-11-20
+
+### Feature
+
+Cloud Scheduler support for
+[customer-managed encryption keys (CMEK)](https://docs.cloud.google.com/scheduler/docs/use-cmek) is
+generally available
+([GA](https://cloud.google.com/products#product-launch-stages)). You can use
+symmetric keys that you manage in Cloud Key Management Service (Cloud KMS) to
+protect HTTP and Pub/Sub job data at rest.
+
+---
 ## 2026-09-24
 
 ### Change

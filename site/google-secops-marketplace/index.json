@@ -1,6 +1,176 @@
 {
   "name": "Google SecOps Marketplace",
   "entries": {
+    "2026-12-09": [
+      {
+        "kind": "Feature",
+        "content": "**SentinelOneV2**: Version 53.0\n\n* The following new action has been added:\n\n  + **Acquire File**\n* Added a predefined widget for the following action:\n\n  + **Acquire File**",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "**Google Chronicle**: Version 100.0\n\n* The following new action has been added:\n\n  + **Remove Rows From Data Table Async**",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "**Microsoft Defender ATP**: Version 36.0\n\n* The following new action has been added:\n\n  + **Acquire File**\n* Added a predefined widget for the following action:\n\n  + **Acquire File**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Case Federation**: Version 12.0\n\n* **Integration**: Added support for Google Cloud service account authentication\n  for syncing federated cases between unified Google SecOps instances. Added the\n  **Verify SSL** integration parameter, and made the **Target Platform** and\n  **API Key** parameters optional when using service account authentication.\n* Added the **Chronicle API URL** and **Verify SSL** parameters to support\n  service account authentication in the following job:\n\n  + **Case Federation Sync Job**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Wiz**: Version 13.0\n\n* Updated threat ID extraction to support the alert source grouping identifier\n  in the following job:\n\n  + **Wiz and Google SecOps Bi-directional Sync Job**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**AWS Identity and Access Management (IAM)**: Version 15.0\n\n* **Integration**: Updated third-party dependencies.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**FireEye HX**: Version 29.0\n\n* **Integration**: Updated third-party dependencies to address security\n  vulnerabilities.\n* Updated the output messages and action descriptions for the following actions:\n\n  + **Create Bulk Acquisition**\n  + **Delete Bulk Acquisition**\n  + **Get Bulk Acquisition**\n  + **Stop Bulk Acquisition**\n* Improved logging and updated the JSON result structure for the following\n  actions:\n\n  + **Cancel Host Contain**\n  + **Check Containment Status**\n  + **Contain Host**\n  + **Get File**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Palo Alto Wildfire**: Version 12.0\n\n* **Integration**: Added support for Palo Alto Networks Strata Cloud Manager\n  (SCM) OAuth 2.0 authentication (**Client ID**, **Client Secret**, and **TSG ID**\n  parameters), made **Api Key** optional, and updated action output messages,\n  error handling, and descriptions.\n* Added the **File Hash** parameter for sample file acquisition and exposed\n  `download_path` in the JSON result in the following action:\n\n  + **Get File**\n* Added the **File Hash** parameter for report acquisition in the following\n  action:\n\n  + **Get Report**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Microsoft Defender ATP**: Version 36.0\n\n* Added support for the **Machine ID** parameter and improved logging in the\n  following actions:\n\n  + **Create Isolate Machine Task**\n  + **Create Unisolate Machine Task**\n  + **Enrich Entities**\n* Added machine isolation status information to the JSON result and entity\n  enrichment in the following action:\n\n  + **Enrich Entities**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Proofpoint Email Protection**: Version 14.0\n\n* Updated the predefined widget in the following action:\n\n  + **Search Quarantined Emails**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**SentinelOne Singularity Operations Center**: Version 4.0\n\n* Added the **Padding Period** parameter to fetch alerts that SentinelOne\n  indexes with a delay, added the **Status Filter** parameter (defaulting to `New`\n  and `In Progress`), improved alert deduplication, and excluded alert updates\n  from counting toward the overflow threshold in the following connector:\n\n  + **SentinelOne Singularity Operations Center - Unified Alerts Connector**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Palo Alto Cortex XDR**: Version 36.0\n\n* Added support for the optional **Agent ID** parameter in the following action:\n\n  + **Enrich Entities**\n* Improved logging for the following actions:\n\n  + **Download File**\n  + **Enrich Entities**\n  + **Isolate Endpoint**\n  + **Unisolate Endpoint**\n* Updated the JSON result structure to include per-entity failure entries and\n  error types in the following action:\n\n  + **Download File**\n* Updated event processing logic in the following connector:\n\n  + **Palo Alto Cortex XDR Connector**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Siemplify**: Version 115.0\n\n* Fixed handling of case wall comments, added archive compression, and increased\n  the Case Wall archive size limit to 50 MB in the following action:\n\n  + **Export Case**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated predefined widgets to improve security in the following integrations:\n\n* **Atlassian Confluence Server**: Version 8.0\n* **Azure Active Directory**: Version 32.0\n* **Azure AD Identity Protection**: Version 12.0\n* **Azure API**: Version 7.0\n* **CSV**: Version 44.0\n* **CyberArk Credential Provider**: Version 7.0\n* **ElasticSearch**: Version 47.0\n* **ElasticSearchV7**: Version 25.0\n* **HTTP V2**: Version 18.0\n* **Mandiant**: Version 14.0\n* **Mandiant Digital Threat Monitoring**: Version 9.0\n* **Mandiant Threat Intelligence**: Version 21.0\n* **Microsoft 365 Defender**: Version 36.0\n* **Microsoft Graph Security**: Version 32.0\n* **NessusScanner**: Version 15.0\n* **Nmap**: Version 7.0\n* **ReversingLabs Titanium**: Version 15.0\n* **ThreatQ**: Version 22.0\n* **Trend Micro DDAN**: Version 10.0\n* **UrlScan.io**: Version 34.0\n* **VMware Carbon Black Cloud**: Version 41.0",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Google Threat Intelligence**: Version 26.0\n\n* Added the optional **Extract Widget** parameter to allow disabling widget\n  generation in the following actions:\n\n  + **Enrich Entities**\n  + **Enrich IOCs**\n* Added support for retrieving URL Scanning 2.0 dynamic execution telemetry,\n  historical analysis reports, and screenshots for URL entities, and improved\n  asynchronous entity scope and error handling logic in the following action:\n\n  + **Enrich Entities**\n* Added support for retrieving URL Scanning 2.0 dynamic execution telemetry and\n  historical analysis reports for URL entities in the following action:\n\n  + **Private Submit URL**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**SentinelOneV2**: Version 53.0\n\n* **Integration**: Updated agent lookup handling.\n* Added support for the optional **Agent ID** parameter, improved error\n  handling, and improved logging in the following actions:\n\n  + **Disconnect Agent From Network**\n  + **Enrich Endpoint**\n  + **Reconnect Agent To The Network**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Salesforce**: Version 23.0\n\n* (REGRESSIVE) Added the **Max Records To Return** parameter. By default, the\n  action now returns the 50 most recent cases (up to 1,000) instead of all cases\n  in the following action:\n\n  + **List Cases**\n* Improved the connectivity test to prevent timeouts in the following action:\n\n  + **Ping**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**CrowdStrike Falcon**: Version 84.0\n\n* **Integration**: Improved error handling for API authorization errors.\n* Improved logging for the following actions:\n\n  + **Contain Endpoint**\n  + **Download File**\n  + **Get Host Information**\n  + **Lift Contained Endpoint**\n* Updated the JSON result structure to include structured per-host error details\n  in the following action:\n\n  + **Download File**\n* Updated scan status handling and empty entity scope validation to prevent\n  returning empty JSON results with a successful action status in the following\n  action:\n\n  + **On-Demand Scan**\n* Improved error handling for HTTP 403 Forbidden responses and updated the\n  action description with required NGSIEM permissions in the following action:\n\n  + **Search Events**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Source code is now publicly available on [GitHub](https://github.com/chronicle/content-hub)\nfor the following integrations:\n\n* **Akamai**: Version 8.0\n* **Anomali ThreatStream**: Version 19.0\n* **Automox**: Version 10.0\n* **BitSight**: Version 14.0\n* **Cisco Vulnerability Management**: Version 5.0\n* **ConnectWise**: Version 25.0\n* **Extrahop**: Version 10.0\n* **FortiAnalyzer**: Version 14.0\n* **Google BigQuery**: Version 19.0\n* **Google Cloud Armor**: Version 7.0\n* **Google Cloud Asset Inventory**: Version 16.0\n* **Google Cloud IAM**: Version 22.0\n* **Google Cloud Policy Intelligence**: Version 9.0\n* **Google Forms**: Version 5.0\n* **Google Kubernetes Engine**: Version 11.0\n* **GSuite**: Version 28.0\n* **HashiCorp Vault**: Version 8.0\n* **Intezer**: Version 16.0\n* **Mandiant Managed Defense**: Version 6.0\n* **Microsoft Intune**: Version 10.0\n* **MySQL**: Version 8.0\n* **Netskope**: Version 19.0\n* **Okta**: Version 20.0\n* **OpenSearch**: Version 5.0\n* **Palo Alto Next Gen Firewall**: Version 31.0\n* **Proofpoint Cloud Threat Response**: Version 6.0\n* **ProofPoint TAP**: Version 16.0\n* **Proofpoint Threat Protection**: Version 5.0\n* **Protectwise**: Version 9.0\n* **Pub/Sub**: Version 5.0\n* **SCC Enterprise**: Version 24.0\n* **ScreenshotMachine**: Version 17.0\n* **ServiceDesk PlusV3**: Version 12.0\n* **Slack**: Version 32.0\n* **Splunk**: Version 69.0\n* **Symantec Endpoint Security Complete Cloud**: Version 11.0\n* **Tanium**: Version 22.0\n* **Vertex AI**: Version 10.0\n* **Web Risk**: Version 6.0\n* **Zerofox**: Version 6.0\n* **Zoho Desk**: Version 13.0",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Google Chronicle**: Version 100.0\n\n* Added support for removing all matching rows, up to 30,000 rows per execution,\n  in the following action:\n\n  + **Remove Rows From Data Table**\n* Fixed an issue where environment aliases extracted from alert events were\n  ignored in favor of the default environment, and updated severity mapping logic\n  for GCTI curated detection alerts in the following connector:\n\n  + **Google Chronicle - Chronicle Alerts Connector**",
+        "summary": null
+      }
+    ],
+    "2026-12-03": [
+      {
+        "kind": "Change",
+        "content": "Updated third-party dependencies to address security vulnerabilities in the\nfollowing integrations:\n\n* **Active Directory**: Version 47.0\n* **Akeyless Security**: Version 3.0\n* **Alexa**: Version 13.0\n* **AlgoSec**: Version 11.0\n* **AlienVault USM Anywhere**: Version 39.0\n* **AlienVault USM Appliance**: Version 32.0\n* **AlienVaultTI**: Version 18.0\n* **Amazon Macie**: Version 14.0\n* **Anomali**: Version 19.0\n* **Anomali Staxx**: Version 8.0\n* **APIVoid**: Version 18.0\n* **AppSheet**: Version 9.0\n* **Arcsight**: Version 49.0\n* **ArcSight Logger**: Version 15.0\n* **Area1**: Version 13.0\n* **Armis**: Version 19.0\n* **Attivo**: Version 14.0\n* **AWS Cloud Trail**: Version 9.0\n* **AWS CloudWatch**: Version 13.0\n* **AWS GuardDuty**: Version 17.0\n* **AWS IAM Access Analyzer**: Version 13.0\n* **AWS Identity and Access Management (IAM)**: Version 14.0\n* **AWS S3**: Version 11.0\n* **AWS Security Hub**: Version 14.0\n* **AWS WAF**: Version 16.0\n* **Axonius**: Version 11.0\n* **Azure API**: Version 6.0\n* **Azure Monitor**: Version 8.0\n* **Azure Security Center**: Version 19.0\n* **BlueLiv**: Version 17.0\n* **BMC Helix Remedyforce**: Version 21.0\n* **BMC Remedy ITSM**: Version 16.0\n* **BulkWhoIs**: Version 22.0\n* **CA Service Desk Manager**: Version 30.0\n* **Carbon Black Defense**: Version 16.0\n* **Carbon Black Protection**: Version 17.0\n* **Carbon Black Response**: Version 43.0\n* **Case Federation**: Version 11.0\n* **Certly**: Version 8.0\n* **Check Point CloudGuard**: Version 9.0\n* **Check Point Firewall**: Version 19.0\n* **Check Point SandBlast**: Version 12.0\n* **CheckPoint Threat Reputation**: Version 12.0\n* **Cisco AMP**: Version 27.0\n* **Cisco Firepower Management Center**: Version 11.0\n* **Cisco IronPort**: Version 19.0\n* **Cisco ISE**: Version 20.0\n* **Cisco Orbital**: Version 13.0\n* **Cisco Threat Grid**: Version 22.0\n* **Cloud Identity**: Version 4.0\n* **Cloud Logging**: Version 9.0\n* **Cloudflare**: Version 12.0\n* **Cofense Triage**: Version 25.0\n* **Cuckoo**: Version 18.0\n* **CyberArk PAM**: Version 15.0\n* **CyberArkVault**: Version 10.0\n* **Cybereason**: Version 29.0\n* **Cyberint**: Version 9.0\n* **CyberX**: Version 9.0\n* **Cylance**: Version 23.0\n* **Cynet**: Version 17.0\n* **DeepSight**: Version 15.0\n* **Devo**: Version 15.0\n* **DigitalShadows**: Version 16.0\n* **DShield**: Version 12.0\n* **EasyVista**: Version 11.0\n* **Elastic Search**: Version 46.0\n* **Elastica Cloud SOC**: Version 12.0\n* **ElasticSearchv7**: Version 24.0\n* **Exchange Extension Pack**: Version 17.0\n* **F5 Big IQ**: Version 12.0\n* **F5 BIG-IP Access Policy Manager**: Version 11.0\n* **F5 BIG-IP iControl API**: Version 11.0\n* **Falcon Sandbox**: Version 25.0\n* **FireEye AX**: Version 13.0\n* **FireEye CM**: Version 18.0\n* **FireEye ETP**: Version 12.0\n* **FireEye EX**: Version 18.0\n* **FireEye NX**: Version 15.0\n* **ForeScout CounterACT**: Version 10.0\n* **Forti Manager**: Version 11.0\n* **Fortigate**: Version 23.0\n* **Fortinet FortiSIEM**: Version 14.0\n* **Freshworks Freshservice**: Version 22.0\n* **Google Alert Center**: Version 13.0\n* **Google Chat**: Version 11.0\n* **Google Cloud API**: Version 13.0\n* **Google Cloud Storage**: Version 18.0\n* **Google Rapid Response (GRR)**: Version 15.0\n* **Google Translate**: Version 10.0\n* **Harmony Mobile**: Version 11.0\n* **HaveIBeenPwned**: Version 14.0\n* **HCL BigFix Inventory**: Version 10.0\n* **HTTP Rest API**: Version 20.0\n* **HTTP V2**: Version 17.0\n* **Humio**: Version 12.0\n* **iBoss**: Version 18.0\n* **Illusive Networks**: Version 13.0\n* **Internet Storm Center**: Version 10.0\n* **IntSights**: Version 31.0\n* **IPVoid**: Version 16.0\n* **Iron Scales**: Version 10.0\n* **Ivanti Endpoint Manager**: Version 14.0\n* **JoeSandbox**: Version 15.0\n* **Lastline**: Version 14.0\n* **LogPoint**: Version 23.0\n* **MalShare**: Version 15.0\n* **Malware Domain List**: Version 15.0\n* **Mandiant**: Version 13.0\n* **Mandiant ASM**: Version 17.0\n* **Mandiant Threat Intelligence**: Version 20.0\n* **McAfee Active Response**: Version 13.0\n* **McAfee ATD**: Version 22.0\n* **McAfee Mvision EDR**: Version 16.0\n* **McAfee Mvision EDR V2**: Version 9.0\n* **McAfee Mvision ePO**: Version 15.0\n* **McAfee Mvision ePO V2**: Version 12.0\n* **McAfee TIE**: Version 13.0\n* **McAfee Web Gateway**: Version 12.0\n* **McAfeeEPO**: Version 41.0\n* **McAfeeESM**: Version 50.0\n* **McAfeeNSM**: Version 15.0\n* **Micro Focus ITSMA**: Version 10.0\n* **Microsoft Azure Sentinel**: Version 68.0\n* **Microsoft Graph Security**: Version 31.0\n* **Microsoft Teams**: Version 42.0\n* **MISP**: Version 43.0\n* **MobileIron**: Version 9.0\n* **MongoDB**: Version 13.0\n* **MSSQL**: Version 23.0\n* **MX ToolBox**: Version 18.0\n* **Nozomi Networks**: Version 14.0\n* **ObserveIT**: Version 9.0\n* **Office 365 CloudApp Security**: Version 30.0\n* **Office 365 Management API**: Version 13.0\n* **Opswat Metadefender**: Version 12.0\n* **Outpost24**: Version 13.0\n* **Palo Alto AutoFocus**: Version 16.0\n* **Palo Alto Panorama**: Version 39.0\n* **Palo Alto Prisma Cloud**: Version 10.0\n* **PassiveTotal**: Version 18.0\n* **PhishingInitiative**: Version 16.0\n* **Phishrod**: Version 8.0\n* **Portnox**: Version 12.0\n* **Proofpoint Email Protection**: Version 13.0\n* **Qualys EDR**: Version 7.0\n* **QualysVM**: Version 31.0\n* **Rapid7 InsightIDR**: Version 16.0\n* **Rapid7 InsightVm**: Version 20.0\n* **RecordedFuture**: Version 26.0\n* **Remote Agent Utilities**: Version 11.0\n* **Reversinglabs A1000**: Version 14.0\n* **RSA Archer**: Version 18.0\n* **RSA NetWitness Platform**: Version 21.0\n* **Salesforce**: Version 22.0\n* **SAP ERP**: Version 2.0\n* **SCCM**: Version 26.0\n* **Secret Manager**: Version 4.0\n* **SentinelOne**: Version 7.0\n* **SentinelOne Singularity Operations Center**: Version 3.0\n* **Shodan**: Version 21.0\n* **Siemplify ThreatFuse**: Version 23.0\n* **Site24x7**: Version 11.0\n* **Snowflake**: Version 13.0\n* **SolarWinds Orion**: Version 11.0\n* **SonicWall-Beta**: Version 12.0\n* **Sophos**: Version 25.0\n* **Splash**: Version 12.0\n* **SSL Labs**: Version 15.0\n* **Stealthwatch**: Version 11.0\n* **Stealthwatch V6.10**: Version 8.0\n* **Stellar Cyber Starlight**: Version 22.0\n* **Sumo Logic Cloud SIEM**: Version 17.0\n* **Sumologic**: Version 23.0\n* **Symantec ATP**: Version 16.0\n* **Symantec Blue Coat ProxySG**: Version 11.0\n* **Symantec Content Analysis**: Version 10.0\n* **Symantec Email Security.Cloud**: Version 9.0\n* **Symantec Endpoint Protection 12**: Version 19.0\n* **Symantec Endpoint Protection 14**: Version 25.0\n* **Symantec ICDX**: Version 12.0\n* **SysAid**: Version 9.0\n* **Talos ThreatSource**: Version 24.0\n* **Tenable Security Center**: Version 26.0\n* **Threat Exchange**: Version 8.0\n* **ThreatCrowd**: Version 13.0\n* **Tor**: Version 13.0\n* **Trend Micro Apex Central**: Version 11.0\n* **Trend Micro Cloud App Security**: Version 15.0\n* **Trend Micro DDAN**: Version 9.0\n* **Trend Micro Deep Security**: Version 9.0\n* **Trend Vision One**: Version 14.0\n* **TruSTAR**: Version 13.0\n* **Twilio**: Version 18.0\n* **UnshortenMe**: Version 13.0\n* **UrlScan.io**: Version 33.0\n* **URLVoid**: Version 18.0\n* **Varonis Data Security Platform**: Version 9.0\n* **Vectra**: Version 17.0\n* **VirusTotal**: Version 47.0\n* **VMRay**: Version 23.0\n* **VMware Carbon Black Endpoint Standard Live Response**: Version 14.0\n* **VMware Carbon Black Enterprise EDR**: Version 14.0\n* **Websense**: Version 18.0\n* **Wiz**: Version 12.0\n* **XForce**: Version 23.0\n* **Zabbix**: Version 20.0\n* **Zendesk**: Version 16.0",
+        "summary": null
+      }
+    ],
+    "2026-11-24": [
+      {
+        "kind": "Change",
+        "content": "**Snowflake**: Version 12.0\n\n* Added input validation for the **Table**, **Fields To Return**, **Where Filter**,\n  **Sort Field**, and **Sort Order** parameters to reject statement separators,\n  comment markers, dollar-quoted strings, and unbalanced quotes or parentheses, and\n  limited each request to a single SQL statement in the following action:\n\n  + **Execute Simple Query**",
+        "summary": null
+      }
+    ],
+    "2026-11-20": [
+      {
+        "kind": "Change",
+        "content": "**EmailV2**: Version 44.0\n\n* Updated attachment saving logic to strip directory path components from\n  attachment file names before writing to the target download folder, and improved\n  error handling to log and skip attachments that fail to save instead of stopping\n  execution in the following actions:\n\n  + **Download Email Attachments**\n  + **Save Email Attachments To Case**\n  + **Wait for Email from User**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**SSH**: Version 24.0\n\n* Improved input validation and shell argument escaping for action parameters in\n  the following actions:\n\n  + **Block IP Address in iptables**\n  + **List iptables Rules**\n  + **Logoff User**\n  + **Shutdown Machine**\n  + **Terminate Process**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Google Threat Intelligence**: Version 25.0\n\n* Updated external URL download validation for the **External URLs** parameter to\n  require HTTP or HTTPS URLs that resolve to publicly routable IP addresses,\n  enforce a 60-second download timeout and a maximum of five redirects, and isolate\n  downloads from integration credentials in the following action:\n\n  + **Submit File**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Salesforce**: Version 21.0\n\n* Updated SOQL query formatting to escape the **Case Number** parameter before\n  querying Salesforce in the following actions:\n\n  + **Add Comment**\n  + **Close Case**\n  + **Get Case**\n  + **Update Case**",
+        "summary": null
+      }
+    ],
+    "2026-11-13": [
+      {
+        "kind": "Change",
+        "content": "**Microsoft Graph Mail Delegated**: Version 28.0\n\n* **Integration**: Updated email parsing logic to unfold multi-line email\n  headers and remove raw newline characters (`\\r\\n`) from extracted header values.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Palo Alto Cortex XDR**: Version 35.0\n\n* Fixed an issue where inner archive files failed to extract when the outer\n  archive included directory entries in the following action:\n\n  + **Download File**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Microsoft 365 Defender**: Version 35.0\n\n* Fixed an issue where custom detection alert IDs containing underscores (`_`)\n  were truncated during synchronization and deduplication, preventing dropped and\n  duplicate alerts in the following connector and job:\n\n  + **Microsoft 365 Defender - Incidents Connector**\n  + **Sync Alerts**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Zscaler**: Version 17.0\n\n* Updated URL and domain normalization logic to preserve leading dots (`.`) for\n  wildcard domains in the following actions:\n\n  + **Add To Blacklist**\n  + **Add To Whitelist**\n  + **Lookup Entity**\n  + **Remove From Blacklist**\n  + **Remove From Whitelist**",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "**Microsoft Graph Mail**: Version 51.0\n\n* **Integration**: Updated email parsing logic to unfold multi-line email\n  headers and remove raw newline characters (`\\r\\n`) from extracted header values.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Source code is now publicly available on [GitHub](https://github.com/chronicle/content-hub)\nfor the following integrations:\n\n* **Apache Kafka**: Version 4.0\n* **Atlassian Confluence Server**: Version 7.0\n* **Azure Active Directory**: Version 31.0\n* **Azure AD Identity Protection**: Version 11.0\n* **Azure API**: Version 5.0\n* **CSV**: Version 43.0\n* **CyberArk Credential Provider**: Version 6.0\n* **ElasticSearch**: Version 45.0\n* **ElasticSearchV7**: Version 23.0\n* **HTTP V2**: Version 16.0\n* **Mandiant**: Version 12.0\n* **Mandiant Digital Threat Monitoring**: Version 8.0\n* **Mandiant Threat Intelligence**: Version 19.0\n* **Microsoft 365 Defender**: Version 35.0\n* **Microsoft Defender ATP**: Version 35.0\n* **Microsoft Graph Security**: Version 30.0\n* **NessusScanner**: Version 14.0\n* **Nmap**: Version 6.0\n* **PhishRod**: Version 7.0\n* **ReversingLabs Titanium**: Version 14.0\n* **Sysdig Secure**: Version 4.0\n* **ThreatQ**: Version 21.0\n* **Trend Micro DDAN**: Version 8.0\n* **UrlScan.io**: Version 32.0\n* **VMware Carbon Black Cloud**: Version 40.0",
+        "summary": null
+      }
+    ],
     "2026-10-28": [
       {
         "kind": "Feature",

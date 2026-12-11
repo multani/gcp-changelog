@@ -2,9 +2,69 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Application Integration</title>
   <subtitle>Changelog for Google Cloud product: Application Integration</subtitle>
-  <updated>2026-10-28T00:00:00+00:00</updated>
+  <updated>2026-12-07T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:application-integration</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/application-integration/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:application-integration:2026-12-07:announcement:0</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Template share, unshare, and use permissions require an editor role</strong></p>
+<p>Starting December 7, 2026, the following roles no longer include the
+<code>integrations.templates.share</code>, <code>integrations.templates.unshare</code>, and
+<code>integrations.templates.use</code> permissions:</p>
+<ul>
+<li>Viewer (<code>roles/viewer</code>)</li>
+<li>Reader (<code>roles/reader</code>)</li>
+<li>Integrations Viewer (<code>roles/integrations.viewer</code>)</li>
+<li>Support User (<code>roles/iam.supportUser</code>)</li>
+</ul>
+<p>Principals with only these roles receive a <code>PERMISSION_DENIED</code> error when
+performing these actions.</p>
+<p>To share or unshare a template, create an integration from a template, or
+import a template into an existing integration, you need a role that includes
+these permissions, such as Application Integration Editor
+(<code>roles/integrations.integrationEditor</code>), Application Integration Admin
+(<code>roles/integrations.integrationAdmin</code>), Integrations Admin
+(<code>roles/integrations.admin</code>), Editor (<code>roles/editor</code>), or Owner
+(<code>roles/owner</code>).</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/application-integration/docs/share-templates">Share templates</a>,
+<a href="https://docs.cloud.google.com/application-integration/docs/create-integration-from-templates">Create an integration from a template</a>,
+and
+<a href="https://docs.cloud.google.com/application-integration/docs/reference/rest/v1/projects.locations.templates/import"><code>projects.locations.templates.import</code></a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:application-integration:2026-11-18:change:0</id>
+    <published>2026-11-18T00:00:00+00:00</published>
+    <updated>2026-11-18T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Mask config variables in logs</strong></p>
+<p>You can now mask config variables in integration execution logs. To mask a
+config variable, select <strong>Mask the variable in logs</strong> when you create or edit
+it, and enable masking for the integration and the region.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/application-integration/docs/mask-sensitive-data-logs">Mask sensitive data in logs</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:application-integration:2026-11-18:security:1</id>
+    <published>2026-11-18T00:00:00+00:00</published>
+    <updated>2026-11-18T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>A Deserialization of Untrusted Data vulnerability was discovered
+in integration execution parameter handling in Application Integration
+versions prior to September 22, 2026.
+For more information, see the
+<a href="https://docs.cloud.google.com/application-integration/docs/security-bulletins#gcp-2026-083">GCP-2026-083</a>
+security bulletin.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

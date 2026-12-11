@@ -2,9 +2,76 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Model Armor</title>
   <subtitle>Changelog for Google Cloud product: Model Armor</subtitle>
-  <updated>2026-11-05T00:00:00+00:00</updated>
+  <updated>2026-12-07T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:model-armor</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/model-armor/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:model-armor:2026-12-07:feature:0</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Data residency enforcement in project-level floor settings is generally
+available (<a href="https://cloud.google.com/products#product-launch-stages">GA</a>). By
+default, Model Armor enforces strict in-jurisdiction processing
+for regional and multi-regional traffic, and this setting enforces templates
+created or updated in the project to maintain data residency as well.</p>
+<p>To allow cross-jurisdictional routing when configured filters aren't locally
+available, you can disable data residency enforcement in floor settings. For
+more information, see <a href="https://docs.cloud.google.com/model-armor/configure-data-residency#configure-floor-settings">Configure data residency in floor
+settings</a> and
+<a href="https://docs.cloud.google.com/model-armor/data-residency#integrations-drz-floor-settings">Data residency for Model Armor integrations using floor
+settings</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:model-armor:2026-11-17:feature:0</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can use custom organization policies to ensure that updated
+Model Armor <code>FloorSetting</code> resources enforce required filters, such as
+responsible AI or prompt injection and jailbreak detection. This feature is
+generally available
+(<a href="https://cloud.google.com/products#product-launch-stages">GA</a>). For more
+information, see <a href="https://docs.cloud.google.com/model-armor/access-control/custom-constraints">Use custom organization
+policies</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:model-armor:2026-11-12:feature:0</id>
+    <published>2026-11-12T00:00:00+00:00</published>
+    <updated>2026-11-12T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Filter version <code>v4</code> under the <code>Latest</code> alias includes an updated <a href="https://docs.cloud.google.com/model-armor/overview#ma-prompt-injection">prompt
+injection and jailbreak detection</a>
+filter with the following improvements:</p>
+<ul>
+<li>Higher recall for indirect prompt injection (IPI) and tool calls.</li>
+<li>Higher recall for conversational inputs at a lower false positive rate.</li>
+<li>Higher recall for jailbreak attacks.</li>
+</ul>
+<p>For more information, see <a href="https://docs.cloud.google.com/model-armor/version-history#release-history">Filter version history</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:model-armor:2026-11-10:feature:0</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Model Armor image screening is <a href="https://cloud.google.com/products#product-launch-stages">generally available
+(GA)</a>.</p>
+<p>You can extract and screen images embedded within supported rich text documents
+(PDF, Word, Excel, and PowerPoint). Pricing for image screening is in effect and
+converts processed images into tokens based on image size. For more information,
+see <a href="https://docs.cloud.google.com/model-armor/screen-images">Screen images</a>,
+<a href="https://docs.cloud.google.com/model-armor/overview#pricing">Pricing</a>, and <a href="https://docs.cloud.google.com/model-armor/screen-images#tokens">Token calculation and pricing for
+images</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

@@ -2,9 +2,153 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Cloud Run</title>
   <subtitle>Changelog for Google Cloud product: Cloud Run</subtitle>
-  <updated>2026-11-04T00:00:00+00:00</updated>
+  <updated>2026-11-23T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:cloud-run</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/cloud-run/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-run:2026-11-23:feature:0</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Support for the <a href="https://docs.cloud.google.com/run/docs/runtime-support#python">Python 3.15 runtime</a> is in
+<a href="https://cloud.google.com/products#product-launch-stages">General Availability (GA)</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-run:2026-11-23:feature:1</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Support for the <a href="https://docs.cloud.google.com/run/docs/runtime-support#static">Static 24 (<code>static24</code>)</a>
+runtime is in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>. The Static
+runtime lets you deploy static websites, single-page applications (SPAs), and
+static site generator outputs (HTML, CSS, and JavaScript) directly from source
+using a preconfigured Nginx web server, without a Dockerfile. For more
+information, see <a href="https://docs.cloud.google.com/docs/buildpacks/static">Configure the Static runtime</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-run:2026-11-23:feature:2</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Support for the <a href="https://docs.cloud.google.com/run/docs/runtime-support#node.js">Node.js 26 runtime</a> is in <a href="https://cloud.google.com/products#product-launch-stages">General Availability (GA)</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-run:2026-11-21:security:0</id>
+    <published>2026-11-21T00:00:00+00:00</published>
+    <updated>2026-11-21T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following runtime language contains important security updates:</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/run/docs/runtime-support#php">PHP 8.2 and later</a>: <code>8.2.36</code>, <code>8.3.37</code>, <code>8.4.28</code>, <code>8.5.13</code></li>
+</ul>
+<p>Workloads with automatic base image updates enabled receive the patched runtime
+automatically with no action required. To refresh warm instances immediately,
+redeploy your workload.</p>
+<p>For custom containers, Cloud Run jobs and worker pools, and deployments without
+automatic base image updates, rebuild and redeploy your workloads with a patched
+PHP version or base image, and then remove any temporary
+<code>session.upload_progress.enabled = 0</code> mitigation settings from the <code>php.ini</code>
+file.</p>
+<p>For more information, see security bulletin
+<a href="https://docs.cloud.google.com/support/bulletins#gcp-2026-090">GCP-2026-090</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-run:2026-11-20:security:0</id>
+    <published>2026-11-20T00:00:00+00:00</published>
+    <updated>2026-11-20T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following runtime language contains important security updates:</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/run/docs/runtime-support#java">Java 17 and later</a>: <code>17.0.21.1+2</code>, <code>21.0.13.1+2</code>, <code>25.0.5.1+2</code></li>
+</ul>
+<p>Workloads with automatic base image updates enabled receive the patched runtime
+automatically with no action required. To refresh warm instances immediately,
+redeploy your workload.</p>
+<p>For custom containers, Cloud Run jobs and worker pools, and deployments without
+automatic base image updates, rebuild and redeploy your workloads with a patched
+JDK or base image, and then remove any temporary <code>JDK_JAVA_OPTIONS</code> mitigation
+flags.</p>
+<p>For more information, see security bulletin
+<a href="https://docs.cloud.google.com/support/bulletins#gcp-2026-082">GCP-2026-082</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-run:2026-11-18:feature:0</id>
+    <published>2026-11-18T00:00:00+00:00</published>
+    <updated>2026-11-18T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can configure fractional GPUs (<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>) on NVIDIA RTX PRO 6000 Blackwell for <a href="https://docs.cloud.google.com/run/docs/configuring/services/gpu">services</a>, <a href="https://docs.cloud.google.com/run/docs/configuring/jobs/gpu">jobs</a>, and <a href="https://docs.cloud.google.com/run/docs/configuring/workerpools/gpu">worker pools</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-run:2026-11-18:feature:1</id>
+    <published>2026-11-18T00:00:00+00:00</published>
+    <updated>2026-11-18T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can scale Cloud Run worker pool instances based on average CPU utilization
+using
+<a href="https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling">CPU autoscaling</a>, with
+default or custom CPU targets and instance limits
+(<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-run:2026-11-16:feature:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can launch Cloud Run sandboxes as separate containers with their own images by configuring <a href="https://docs.cloud.google.com/run/docs/code-execution#sandbox-templates">sandbox templates</a>, and dynamically mount in-memory volumes to sandboxes. For more information, see how to configure sandbox templates for your <a href="https://docs.cloud.google.com/run/docs/configuring/services/sandboxes#configure-sandbox-templates">services</a>, <a href="https://docs.cloud.google.com/run/docs/configuring/jobs/sandboxes#configure-sandbox-templates">jobs</a>, <a href="https://docs.cloud.google.com/run/docs/configuring/workerpools/sandboxes#configure-sandbox-templates">worker pools</a>, or <a href="https://docs.cloud.google.com/run/docs/configuring/instances/sandboxes#configure-sandbox-templates">instances</a> (<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-run:2026-11-13:feature:0</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><a href="https://docs.cloud.google.com/run/docs/configuring/ambient-networking">Ambient networking</a> in
+Cloud Run simplifies workload traffic management, security, and observability
+by routing through a fully managed, per-instance Envoy sidecar
+(<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-run:2026-11-13:feature:1</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Use <a href="https://docs.cloud.google.com/run/docs/configuring/express-links">express links</a> with Cloud Run
+<a href="https://docs.cloud.google.com/run/docs/configuring/ambient-networking">ambient networking</a> to connect
+Cloud Run services without writing authentication code or configuring a service
+mesh (<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-run:2026-11-09:feature:0</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Detect vulnerabilities and exposed secrets in the container images
+of your Cloud Run services, jobs, and worker pools with
+<a href="https://docs.cloud.google.com/run/docs/securing/cloud-run-vulnerability-scanning">Vulnerability Assessment for Cloud Run</a>
+(<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>).</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

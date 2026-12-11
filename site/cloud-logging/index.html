@@ -329,6 +329,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          595 0 0  2026 12 08  <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../595-0-0--2026-12-08-/" class="dropdown-item">595.0.0 (2026-12-08)</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Access approval <b class="caret"></b>
                         </a>
 
@@ -1913,6 +1925,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Elastic on google cloud <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../elastic-on-google-cloud/" class="dropdown-item">Elastic on Google Cloud</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Error reporting <b class="caret"></b>
                         </a>
 
@@ -2340,6 +2364,18 @@
                             
   <li>
     <a href="../knowledge-catalog/" class="dropdown-item">Knowledge Catalog</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Lakehouse <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../lakehouse/" class="dropdown-item">Lakehouse</a>
   </li>
                         </ul>
                       </li>
@@ -3036,6 +3072,55 @@
 
 
 <h1 id="cloud-logging">Cloud Logging</h1>
+<h2 id="2026-12-07">2026-12-07</h2>
+<h3 id="feature">Feature</h3>
+<p>Google Cloud Observability documentation includes guidance for centralizing
+storage, access governance, and cross-project queries for your log, metric,
+and trace data.</p>
+<p>For more information, see the following guides:</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/best-practices-centralized-observability">Centralized observability best practices</a></li>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/centralize-log-data">Centralize log data</a></li>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/centralize-metric-data">Centralize metric data</a></li>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/centralize-trace-data">Centralize trace data</a></li>
+</ul>
+<hr />
+<h2 id="2026-11-17">2026-11-17</h2>
+<h3 id="change">Change</h3>
+<p>Ops Agent version 2.72.0 changed the processing of all supported logging
+pipelines from the Logging Agent service to the Metric Agent service.
+When you upgrade from an earlier version of the Ops Agent to version 2.72.0
+or later, you will see duplicated logs for a period, because each service
+maintains its own record of the logs it has processed. This is expected.
+If the duplicated logs are causing problems, then you can temporarily
+reconfigure the agent to continue using the Logging Agent service.
+For more information, see
+<a href="https://docs.cloud.google.com/logging/docs/agent/ops-agent/troubleshoot-run-ingest#upgraded-logging">Upgraded logging pipelines</a>.</p>
+<hr />
+<h2 id="2026-11-12">2026-11-12</h2>
+<h3 id="feature_1">Feature</h3>
+<p>Creating SQL-based alerting policies to monitor your Observability Analytics
+query results in Cloud Monitoring is
+<a href="https://docs.cloud.google.com/products#product-launch-stages">generally available (GA)</a>. You can create
+SQL-based alerting policies by using the Google Cloud console or the
+Cloud Monitoring API.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/logging/docs/analyze/sql-in-alerting">Monitor your SQL query results with an alerting policy</a>.</p>
+<hr />
+<h2 id="2026-11-10">2026-11-10</h2>
+<h3 id="feature_2">Feature</h3>
+<p>VM Extension Manager extension policies for the Ops Agent
+are now available at the folder and organization levels in
+<a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.
+Extension policies provide zonal and global Ops Agent installation,
+version upgrades, and configuration management. For more information, see
+<a href="https://docs.cloud.google.com/logging/docs/agent/ops-agent/agent-vmem-policies">VM Extension Manager policies for the
+Ops Agent</a>.</p>
+<p>In addition, new read-only APIs are available in
+<a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a> for querying the details and
+status of installed VM extensions. For more information, see
+<a href="https://docs.cloud.google.com/logging/docs/agent/ops-agent/view-agent-vmem-extension-state">View extension details and status</a>.</p>
+<hr />
 <h2 id="2026-09-28">2026-09-28</h2>
 <h3 id="fixed">Fixed</h3>
 <p>Ops Agent version 2.73.0 includes patches for a Go vulnerability involving
@@ -3056,7 +3141,7 @@ For more information, see
 <a href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/entries/write"><code>entries.write</code></a>.</p>
 <hr />
 <h2 id="2026-09-14">2026-09-14</h2>
-<h3 id="feature">Feature</h3>
+<h3 id="feature_3">Feature</h3>
 <p>Starting with version 2.71.0, you can use an Ops Agent configuration option
 to export your metrics, logs, and traces by using the OpenTelemetry-based
 <a href="https://docs.cloud.google.com/stackdriver/docs/reference/telemetry/overview">Telemetry API</a> rather than
@@ -3065,7 +3150,7 @@ For more information, see
 <a href="https://docs.cloud.google.com/monitoring/agent/ops-agent/use-telemetry-api">Use the Telemetry API</a>.</p>
 <hr />
 <h2 id="2026-08-26">2026-08-26</h2>
-<h3 id="change">Change</h3>
+<h3 id="change_1">Change</h3>
 <p>VM Extension Manager extension policies for the Ops Agent are
 <a href="https://docs.cloud.google.com/products#product-launch-stages">Generally Available (GA)</a>.
 Extension policies provide zonal and project-wide Ops Agent installation,
@@ -3090,7 +3175,7 @@ messages and recovery options, see
 <a href="https://docs.cloud.google.com/logging/docs/export/troubleshoot#errors_exporting_to_cloud_storage">Errors routing to Cloud Storage</a>.</p>
 <hr />
 <h2 id="2026-06-18">2026-06-18</h2>
-<h3 id="change_1">Change</h3>
+<h3 id="change_2">Change</h3>
 <p>The Cloud Logging API adds support for the <code>ca</code> regional endpoint. For a
 complete list of regional endpoints, see the
 <a href="https://docs.cloud.google.com/logging/docs/reference/v2/rest?rep_location=global">REST reference pages</a>.</p>
@@ -3102,7 +3187,7 @@ Cloud Logging API on the REST reference pages. For an example, see
 <a href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.locations.buckets/list?rep_location=global">Method: projects.locations.buckets.list</a>.</p>
 <hr />
 <h2 id="2026-05-15">2026-05-15</h2>
-<h3 id="feature_1">Feature</h3>
+<h3 id="feature_4">Feature</h3>
 <p>Starting with version 2.66.0, the Ops Agent can export your logs and metrics
 by using the OpenTelemetry-based
 <a href="https://docs.cloud.google.com/stackdriver/docs/reference/telemetry/overview">Telemetry API</a> rather than
@@ -3112,7 +3197,7 @@ the Telemetry API. For more information, see
 <a href="https://docs.cloud.google.com/monitoring/agent/ops-agent/use-telemetry-api">Use the Telemetry API</a>.</p>
 <hr />
 <h2 id="2026-04-22">2026-04-22</h2>
-<h3 id="feature_2">Feature</h3>
+<h3 id="feature_5">Feature</h3>
 <p>The <a href="https://docs.cloud.google.com/logging/docs/reference/v2_mcp/mcp">Cloud Logging API MCP server</a> is
 generally available (GA). To learn about using the Logging MCP server
 to let agents and AI applications interact with your log entries, see
@@ -3129,7 +3214,7 @@ to let agents and AI applications interact with your log entries, see
 <h4 id="v1150-2026-04-09"><a href="https://github.com/googleapis/google-cloud-go/compare/logging/v1.14.0...logging/v1.15.0">v1.15.0</a> (2026-04-09)</h4>
 <hr />
 <h2 id="2026-04-07">2026-04-07</h2>
-<h3 id="feature_3">Feature</h3>
+<h3 id="feature_6">Feature</h3>
 <p>You can now ingest OTLP-formatted logs into Cloud Logging by using an
 OpenTelemetry Collector, an OTLP exporter, and the Telemetry API. For more
 information, see
@@ -3147,13 +3232,13 @@ The Telemetry API for log ingestion is in <a href="https://docs.cloud.google.com
 of supported regions, see <a href="https://docs.cloud.google.com/logging/docs/region-support#bucket-regions">Supported regions</a>.</p>
 <hr />
 <h2 id="2026-04-02">2026-04-02</h2>
-<h3 id="feature_4">Feature</h3>
+<h3 id="feature_7">Feature</h3>
 <p>The filter capabilities for log views have been extended to include support for
 disjunctive clauses, negation statements, and labels. To learn more, see
 <a href="https://docs.cloud.google.com/logging/docs/logs-views#view-filter">Filters for log views</a>.</p>
 <hr />
 <h2 id="2026-03-30">2026-03-30</h2>
-<h3 id="change_2">Change</h3>
+<h3 id="change_3">Change</h3>
 <p>For any new project that is created on or after March 30, 2026, if the
 project enables the
 Cloud Logging API,
@@ -3168,7 +3253,7 @@ initiate the backfill operation, contact
 <a href="https://docs.cloud.google.com/stackdriver/docs/getting-support">Cloud Customer Care</a>.</p>
 <hr />
 <h2 id="2026-02-12">2026-02-12</h2>
-<h3 id="feature_5">Feature</h3>
+<h3 id="feature_8">Feature</h3>
 <p>You no longer need to configure BigQuery reservation assignments
 to create SQL-based alerting policies or run Log Analytics queries on
 BigQuery slots. These queries now use on-demand slots by default
@@ -3180,7 +3265,7 @@ if no BigQuery reservation assignment exists.</p>
 </ul>
 <hr />
 <h2 id="2026-02-09">2026-02-09</h2>
-<h3 id="feature_6">Feature</h3>
+<h3 id="feature_9">Feature</h3>
 <p>You can use the <a href="https://docs.cloud.google.com/logging/docs/reference/v2_mcp/mcp">Cloud Logging API MCP server</a>
 to let agents and AI applications interact with your log entries.
 This feature is in <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.</p>
@@ -3195,7 +3280,7 @@ This feature is in <a href="https://docs.cloud.google.com/products#product-launc
 </ul>
 <hr />
 <h2 id="2026-01-29">2026-01-29</h2>
-<h3 id="feature_7">Feature</h3>
+<h3 id="feature_10">Feature</h3>
 <p>You can now export your Crashlytics data and (optionally) Firebase sessions
 data to Cloud Logging. Once the data is exported, it's also available to
 Cloud Monitoring, so you can filter your logs, build custom dashboards, set
@@ -3208,7 +3293,7 @@ you can use this data, see <a href="https://firebase.google.com/docs/crashlytics
 Cloud Logging</a>.</p>
 <hr />
 <h2 id="2026-01-26">2026-01-26</h2>
-<h3 id="change_3">Change</h3>
+<h3 id="change_4">Change</h3>
 <p>To support correlation between log and trace data, the following changes have
 been made:</p>
 <ul>
@@ -3224,7 +3309,7 @@ been made:</p>
 </ul>
 <p>To learn more about default scopes, see
 <a href="https://docs.cloud.google.com/stackdriver/docs/observability/scopes">Configure observability scopes for multi-project queries</a>.</p>
-<h3 id="feature_8">Feature</h3>
+<h3 id="feature_11">Feature</h3>
 <p>You can now install and manage the Ops Agent on virtual machines across zones in
 your Google Cloud project by using global VM Extension Manager extension
 policies. Global and zonal extension policies can keep the installed version
@@ -3451,12 +3536,12 @@ list of supported regions, see
 </ul>
 <hr />
 <h2 id="2025-12-12">2025-12-12</h2>
-<h3 id="change_4">Change</h3>
+<h3 id="change_5">Change</h3>
 <p>The default setting for the time-range selector for the
 Logs Explorer is now five minutes. The previous default was one hour.</p>
 <hr />
 <h2 id="2025-12-08">2025-12-08</h2>
-<h3 id="feature_9">Feature</h3>
+<h3 id="feature_12">Feature</h3>
 <p>You can now install and manage the Ops Agent on virtual machines in
 a specified zone by using VM Extension Manager extension policies.
 You can use extension policies to keep the installed version of the agent
@@ -3465,7 +3550,7 @@ For more information, see <a href="https://docs.cloud.google.com/logging/docs/ag
 VM Extension Manager policies</a>.</p>
 <hr />
 <h2 id="2025-10-09">2025-10-09</h2>
-<h3 id="feature_10">Feature</h3>
+<h3 id="feature_13">Feature</h3>
 <p>The query builder in the Log Analytics page is
 <a href="https://docs.cloud.google.com/products#product-launch-stages">generally available</a> (GA). For more
 information, see <a href="https://docs.cloud.google.com/logging/docs/analyze/query-and-view#query-builder">Build, edit, and run a query</a>.</p>
@@ -3535,7 +3620,7 @@ information, see <a href="https://docs.cloud.google.com/logging/docs/analyze/que
 <ul>
 <li>Update dependency com.google.cloud:sdk-platform-java-config to v3.50.2 (<a href="https://github.com/googleapis/java-logging/issues/1834">#1834</a>) (<a href="https://github.com/googleapis/java-logging/commit/2e46f6ef44278af5031167106c216dcdb0a16357">2e46f6e</a>)</li>
 </ul>
-<h3 id="feature_11">Feature</h3>
+<h3 id="feature_14">Feature</h3>
 <p>You can now build queries without manually writing SQL in the Log Analytics page by using the query builder. This feature is in Public Preview. For more information, see <a href="https://cloud.google.com/logging/docs/analyze/query-and-view#query-builder">Build and run a SQL query</a>.</p>
 <hr />
 <h2 id="2025-07-14">2025-07-14</h2>
@@ -3589,11 +3674,11 @@ information, see <a href="https://docs.cloud.google.com/logging/docs/analyze/que
 <p>Cloud Logging begins enforcement of the new volume-based regional quotas. For more information, see <a href="https://cloud.google.com/logging/quotas#api-limits">Logging API quotas and limits</a>.</p>
 <hr />
 <h2 id="2025-06-04">2025-06-04</h2>
-<h3 id="feature_12">Feature</h3>
+<h3 id="feature_15">Feature</h3>
 <p>You can now cancel a running query in the Logs Explorer by clicking the <strong>Stop query</strong> button.</p>
 <hr />
 <h2 id="2025-05-29">2025-05-29</h2>
-<h3 id="feature_13">Feature</h3>
+<h3 id="feature_16">Feature</h3>
 <p>You can now configure the observability scope or set the default log scope by using the Google Cloud CLI. You must use version 254.0 or higher. For more information, see <a href="https://cloud.google.com/stackdriver/docs/scopes/configure">Configure observability scopes</a> and <a href="https://cloud.google.com/logging/docs/log-scope/create-and-manage#set-default">Set the default log scope</a>.</p>
 <hr /></div>
         <div class="col-md-3"><div class="navbar-light navbar-expand-md hidden-print sticky-top sticky-offset" role="complementary">
@@ -3606,6 +3691,18 @@ information, see <a href="https://docs.cloud.google.com/logging/docs/analyze/que
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#cloud-logging">Cloud Logging</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-07" class="nav-link">2026-12-07</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-17" class="nav-link">2026-11-17</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-12" class="nav-link">2026-11-12</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-10" class="nav-link">2026-11-10</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-09-28" class="nav-link">2026-09-28</a>
           </li>

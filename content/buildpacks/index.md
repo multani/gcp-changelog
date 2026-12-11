@@ -1,5 +1,51 @@
 # Buildpacks
 
+## 2026-11-23
+
+### Feature
+
+Support for the
+[Static 24 (`static24`)](https://docs.cloud.google.com/docs/buildpacks/runtime-support#static) runtime is in
+[Preview](https://cloud.google.com/products#product-launch-stages). The
+Static runtime lets you deploy static websites, single-page applications
+(SPAs), and static site generator outputs (HTML, CSS, and JavaScript) directly
+from source using a preconfigured Nginx web server, without a Dockerfile. For
+more information, see [Configure the Static runtime](https://docs.cloud.google.com/docs/buildpacks/static).
+
+---
+## 2026-11-21
+
+### Security
+
+The following runtime language contains important security updates:
+
+* [PHP 8.2 and later](https://docs.cloud.google.com/docs/buildpacks/runtime-support#php): `8.2.36`, `8.3.37`, `8.4.28`, `8.5.13`
+
+Take immediate action by rebuilding and redeploying your applications to pick up
+the patched PHP runtime, and then remove any temporary
+`session.upload_progress.enabled = 0` mitigation settings from the `php.ini`
+file.
+
+For more information, see security bulletin
+[GCP-2026-090](https://docs.cloud.google.com/support/bulletins#gcp-2026-090).
+
+---
+## 2026-11-20
+
+### Security
+
+The following runtime language contains important security updates:
+
+* [Java 17 and later](https://docs.cloud.google.com/docs/buildpacks/runtime-support#java): `17.0.21.1+2`, `21.0.13.1+2`, `25.0.5.1+2`
+
+Take immediate action by rebuilding and redeploying your applications to pick up
+the patched Java runtime, and then remove any temporary `JDK_JAVA_OPTIONS`
+mitigation flags.
+
+For more information, see security bulletin
+[GCP-2026-082](https://docs.cloud.google.com/support/bulletins#gcp-2026-082).
+
+---
 ## 2026-10-24
 
 ### Security

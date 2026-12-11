@@ -2,9 +2,174 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Google Distributed Cloud (software only) for VMware</title>
   <subtitle>Changelog for Google Cloud product: Google Distributed Cloud (software only) for VMware</subtitle>
-  <updated>2026-11-04T00:00:00+00:00</updated>
+  <updated>2026-12-10T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:google-distributed-cloud--software-only--for-vmware</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/google-distributed-cloud--software-only--for-vmware/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-distributed-cloud--software-only--for-vmware:2026-12-10:announcement:0</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Google Distributed Cloud (software only) for VMware 1.34.1200-gke.219 is now available
+for download. To upgrade, see <a href="https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/upgrading.md">Upgrade clusters</a>.
+Google Distributed Cloud 1.34.1200-gke.219 runs on Kubernetes v1.34.13-gke.900.</p>
+<p>If you use a third-party storage vendor, check the listing of our
+previously-qualified <a href="https://docs.cloud.google.com/kubernetes-engine/enterprise/docs/resources/partner-storage">storage partners</a>.</p>
+<p>After a release, it takes approximately 7 to 14 days for the version to become
+available for use with GKE On-Prem API clients: the Google Cloud console, the
+gcloud CLI, and Terraform.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-distributed-cloud--software-only--for-vmware:2026-12-10:fixed:1</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following issues were fixed in 1.34.1200-gke.219:</p>
+<ul>
+<li>Fixed vulnerabilities listed in <a href="https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/vulnerabilities">Vulnerability fixes</a>.</li>
+<li>Fixed an issue where deleting a user cluster left an orphaned
+  <code>k8s-health-check-reader-binding-&lt;cluster-namespace&gt;</code> <code>ClusterRoleBinding</code> on
+  the admin cluster. Health check permissions now use a namespaced
+  <code>RoleBinding</code>, and legacy <code>ClusterRoleBinding</code> objects are automatically
+  cleaned up.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-distributed-cloud--software-only--for-vmware:2026-11-16:announcement:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Google Distributed Cloud (software only) for VMware 1.36.300-gke.150 is now available
+for download. To upgrade, see <a href="https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/upgrading.md">Upgrade clusters</a>.
+Google Distributed Cloud 1.36.300-gke.150 runs on Kubernetes v1.36.5-gke.700.</p>
+<p>If you use a third-party storage vendor, check the listing of our
+previously-qualified <a href="https://docs.cloud.google.com/kubernetes-engine/enterprise/docs/resources/partner-storage">storage partners</a>.</p>
+<p>After a release, it takes approximately 7 to 14 days for the version to become
+available for use with GKE On-Prem API clients: the Google Cloud console, the
+gcloud CLI, and Terraform.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-distributed-cloud--software-only--for-vmware:2026-11-16:feature:1</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following changes were added in 1.36.300-gke.150:</p>
+<ul>
+<li>Updated system components and container base images to remove the distrusted
+  eMudhra (emSign) and AAA Certificate Services root CAs and reject compromised
+  eMudhra intermediate CAs.</li>
+<li>Upgraded Container-Optimized OS (COS) to milestone 121
+  (<code>cos-121-18867-652-7</code>), which removes the distrusted eMudhra (emSign) and
+  AAA Certificate Services root CAs.</li>
+<li>Updated the Ubuntu 24.04 node and admin workstation base image to
+  <code>ubuntu-gke-op-2404-1-34-v20261027</code> to remove the distrusted eMudhra
+  (emSign) root CAs (USN-8944-1).</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-distributed-cloud--software-only--for-vmware:2026-11-16:fixed:2</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following issues were fixed in 1.36.300-gke.150:</p>
+<ul>
+<li>Fixed vulnerabilities listed in <a href="https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/vulnerabilities">Vulnerability fixes</a>.</li>
+<li>Fixed an issue where deleting a user cluster left an orphaned
+  <code>k8s-health-check-reader-binding-&lt;cluster-namespace&gt;</code> <code>ClusterRoleBinding</code> on
+  the admin cluster. Health check permissions now use a namespaced
+  <code>RoleBinding</code>, and legacy <code>ClusterRoleBinding</code> objects are automatically
+  cleaned up.</li>
+<li>Fixed an issue where preflight checks erroneously required the control plane
+  VIP (<code>loadBalancer.vips.controlPlaneVIP</code>) to be in the control plane node
+  subnet when the control plane load balancer mode is set to <code>manual</code>.</li>
+<li>Fixed an issue where adding IP addresses to an existing MetalLB address pool
+  of an advanced user cluster left the cluster stuck in the <code>UPDATING</code> state.
+  The update is now rejected during validation; to add IP addresses, add a new
+  address pool instead.</li>
+<li>Fixed an issue where <code>audit-proxy</code> retried audit log exports indefinitely on
+  permanent errors, generating excessive audit logging traffic.</li>
+<li>Fixed an issue where the Kubernetes preflight health check scanned all
+  namespaces in the admin cluster instead of the target cluster's namespace,
+  causing cluster upgrades to fail if an unrelated cluster had stale
+  reconciling resources.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-distributed-cloud--software-only--for-vmware:2026-11-11:announcement:0</id>
+    <published>2026-11-11T00:00:00+00:00</published>
+    <updated>2026-11-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Google Distributed Cloud (software only) for VMware 1.34.1100-gke.125 is now available
+for download. To upgrade, see <a href="https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/upgrading.md">Upgrade clusters</a>.
+Google Distributed Cloud 1.34.1100-gke.125 runs on Kubernetes v1.34.12-gke.500.</p>
+<p>If you use a third-party storage vendor, check the listing of our
+previously-qualified <a href="https://docs.cloud.google.com/kubernetes-engine/enterprise/docs/resources/partner-storage">storage partners</a>.</p>
+<p>After a release, it takes approximately 7 to 14 days for the version to become
+available for use with GKE On-Prem API clients: the Google Cloud console, the
+gcloud CLI, and Terraform.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-distributed-cloud--software-only--for-vmware:2026-11-11:feature:1</id>
+    <published>2026-11-11T00:00:00+00:00</published>
+    <updated>2026-11-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following changes were added in 1.34.1100-gke.125:</p>
+<ul>
+<li>Updated system components and container base images to remove the distrusted
+  eMudhra (emSign) and AAA Certificate Services root CAs and reject compromised
+  eMudhra intermediate CAs.</li>
+<li>Upgraded Container-Optimized OS (COS) to milestone 121
+  (<code>cos-121-18867-652-7</code>), which removes the distrusted eMudhra (emSign) and
+  AAA Certificate Services root CAs.</li>
+<li>Updated the Ubuntu 22.04 node and admin workstation base image to
+  <code>ubuntu-gke-op-2204-1-33-v20261024</code> to remove the distrusted eMudhra
+  (emSign) root CAs (USN-8944-1).</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-distributed-cloud--software-only--for-vmware:2026-11-11:fixed:2</id>
+    <published>2026-11-11T00:00:00+00:00</published>
+    <updated>2026-11-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following issues were fixed in 1.34.1100-gke.125:</p>
+<ul>
+<li>Fixed vulnerabilities listed in <a href="https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/vulnerabilities">Vulnerability fixes</a>.</li>
+<li>Fixed an issue where deleting a user cluster left an orphaned
+  <code>k8s-health-check-reader-binding-&lt;cluster-namespace&gt;</code> <code>ClusterRoleBinding</code> on
+  the admin cluster. Health check permissions now use a namespaced
+  <code>RoleBinding</code>, and legacy <code>ClusterRoleBinding</code> objects are automatically
+  cleaned up.</li>
+<li>Fixed an issue where adding IP addresses to an existing MetalLB address pool
+  of an advanced user cluster left the cluster stuck in the <code>UPDATING</code> state.
+  The update is now rejected during validation; to add IP addresses, add a new
+  address pool instead.</li>
+<li>Fixed an issue where preflight checks erroneously required the control plane
+  VIP (<code>loadBalancer.vips.controlPlaneVIP</code>) to be in the control plane node
+  subnet when the control plane load balancer mode is set to <code>manual</code>.</li>
+<li>Fixed an issue where <code>audit-proxy</code> retried audit log exports indefinitely on
+  permanent errors, generating excessive audit logging traffic.</li>
+<li>Fixed an issue where the Kubernetes preflight health check scanned all
+  namespaces in the admin cluster instead of the target cluster's namespace,
+  causing cluster upgrades to fail if an unrelated cluster had stale
+  reconciling resources.</li>
+</ul>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

@@ -2,9 +2,81 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Guest Environment</title>
   <subtitle>Changelog for Google Cloud product: Guest Environment</subtitle>
-  <updated>2026-10-05T00:00:00+00:00</updated>
+  <updated>2026-12-07T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:guest-environment</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/guest-environment/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:guest-environment:2026-12-07:breaking:0</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Version <code>20261204.00</code> of the <a href="https://docs.cloud.google.com/compute/docs/images/guest-agent">guest agent</a>
+is now available for all supported operating systems. By default, on Windows
+instances configured as Active Directory domain controllers (including read-only
+domain controllers), the guest agent doesn't allow user account modifications,
+such as Windows password resets and metadata-based SSH user provisioning.
+Because accounts created on a domain controller become domain administrators,
+this change helps protect against unintended Active Directory account
+modifications. To allow the guest agent to manage accounts on a domain
+controller, set <code>allow_on_domain_controller = true</code> in the <code>[Accounts]</code> section
+of <code>C:\Program Files\Google\Compute Engine\instance_configs.cfg</code> and restart the
+guest agent. You can't enable this option in project or instance metadata. For
+more information, see
+<a href="https://docs.cloud.google.com/compute/docs/images/manage-guest-agent#accounts">Configure the guest agent</a>,
+<a href="https://docs.cloud.google.com/compute/docs/instances/windows/generating-credentials">Manage accounts and credentials on Windows VMs</a>,
+and <a href="https://docs.cloud.google.com/compute/docs/connect/windows-ssh#enable">Connect to Windows VMs using
+SSH</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:guest-environment:2026-12-07:feature:1</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Version <code>20261204.00</code> of the <a href="https://docs.cloud.google.com/compute/docs/images/guest-agent">guest agent</a>
+is now available for all supported operating systems. This version introduces
+the following features:</p>
+<ul>
+<li>(Linux only) Adds the network telemetry agent (<code>GuestNetTelemetry</code>) plugin to
+  collect networking diagnostics, with support for remote configuration, a
+  local-only listener, per-collector status reporting, and NIC filtering.</li>
+<li>Updates the guest telemetry extension to version 1.3 to cache compiled ISV
+  discovery regular expressions.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:guest-environment:2026-12-07:fixed:2</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Version <code>20261204.00</code> of the <a href="https://docs.cloud.google.com/compute/docs/images/guest-agent">guest agent</a>
+is now available for all supported operating systems. This version introduces
+the following fixes:</p>
+<ul>
+<li>Hardens temporary file writes, archive extraction, Linux SSH key updates, and
+  Linux metadata server mTLS credential directory permissions to help protect
+  against symlink, path traversal, and permission issues.</li>
+<li>Fixes metadata server JSON parsing for <code>universeDomain</code> and
+  <code>identityConfiguration.identityUuid</code> keys, and updates the metadata script
+  runner to use the instance's universe domain (<code>storage.&lt;universe-domain&gt;</code>)
+  for DNS readiness checks and unauthenticated fallback downloads.</li>
+<li>Updates <code>systemd-networkd</code> detection to treat interfaces in the <code>configuring</code>
+  state as managed, avoids writing empty Netplan drop-in files, extends Netplan
+  priority prefix support for Debian 12 and later, and prevents secondary NIC
+  <code>dhclient</code> instances from overwriting guest DNS settings.</li>
+<li>Fixes plugin manager data races, adds backoff polling for Unix domain socket
+  readiness during plugin launch, and sends <code>PLUGIN_CONFIG_REMOVE</code> only when a
+  plugin removal is requested.</li>
+<li>Fixes an issue where the metadata script runner could drop trailing output
+  lines (from both the serial console and Cloud Logging) or stop reading lines
+  longer than 64 KiB when a script exited.</li>
+</ul>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

@@ -1,5 +1,153 @@
 # Cloud Asset Inventory
 
+## 2026-11-19
+
+### Feature
+
+The following resource types are available through the
+[SearchAllResources](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/searchAllResources)
+and
+[SearchAllIamPolicies](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/searchAllIamPolicies)
+APIs.
+
+* Memorystore for Redis
+  + `redis.googleapis.com/Backup`
+  + `redis.googleapis.com/BackupCollection`
+
+---
+## 2026-11-18
+
+### Deprecated
+
+Support for the `dataplex.googleapis.com/Environment` resource type in Cloud
+Asset Inventory is deprecated because Dataplex Explore is deprecated. You can
+migrate interactive analytics workflows to
+[BigQuery Studio](https://docs.cloud.google.com/bigquery/docs/bigquery-web-ui#studio-overview).
+
+---
+## 2026-11-17
+
+### Feature
+
+The following resource types are publicly available through the
+[ExportAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/exportAssets),
+[ListAssets](https://docs.cloud.google.com/asset-inventory/docs/listing-assets),
+[BatchGetAssetsHistory](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/batchGetAssetsHistory),
+[QueryAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/queryAssets),
+and [Feed](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/feeds) APIs.
+
+* Backup for GKE
+  + `gkebackup.googleapis.com/BackupChannel`
+  + `gkebackup.googleapis.com/BackupPlanBinding`
+  + `gkebackup.googleapis.com/RestoreChannel`
+  + `gkebackup.googleapis.com/RestorePlanBinding`
+
+---
+## 2026-11-16
+
+### Feature
+
+The following resource types are publicly available through the
+[ExportAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/exportAssets),
+[ListAssets](https://docs.cloud.google.com/asset-inventory/docs/listing-assets),
+[BatchGetAssetsHistory](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/batchGetAssetsHistory),
+[QueryAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/queryAssets),
+[Feed](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/feeds),
+[SearchAllResources](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/searchAllResources),
+and
+[SearchAllIamPolicies](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/searchAllIamPolicies)
+APIs.
+
+* Application Design Center
+  + `designcenter.googleapis.com/ApplicationTemplate`
+  + `designcenter.googleapis.com/Catalog`
+  + `designcenter.googleapis.com/CatalogTemplate`
+  + `designcenter.googleapis.com/CatalogTemplateRevision`
+  + `designcenter.googleapis.com/Share`
+  + `designcenter.googleapis.com/Space`
+* Network Management API
+  + `networkmanagement.googleapis.com/MonitoringPoint`
+  + `networkmanagement.googleapis.com/NetworkMonitoringProvider`
+  + `networkmanagement.googleapis.com/NetworkPath`
+  + `networkmanagement.googleapis.com/WebPath`
+
+---
+## 2026-11-12
+
+### Feature
+
+The following resource type is publicly available through the
+[ExportAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/exportAssets),
+[ListAssets](https://docs.cloud.google.com/asset-inventory/docs/listing-assets),
+[BatchGetAssetsHistory](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/batchGetAssetsHistory),
+[QueryAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/queryAssets),
+and [Feed](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/feeds) APIs.
+
+* Google Security Operations
+  + `chronicle.googleapis.com/Instance`
+
+---
+## 2026-11-10
+
+### Feature
+
+The following resource type is publicly available through the
+[ExportAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/exportAssets),
+[ListAssets](https://docs.cloud.google.com/asset-inventory/docs/listing-assets),
+[BatchGetAssetsHistory](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/batchGetAssetsHistory),
+[QueryAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/queryAssets),
+and [Feed](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/feeds) APIs.
+
+* Cloud Key Management Service
+  + `cloudkms.googleapis.com/KajPolicyConfig`
+
+---
+## 2026-11-09
+
+### Feature
+
+The following resource type is publicly available through the
+[ExportAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/exportAssets),
+[ListAssets](https://docs.cloud.google.com/asset-inventory/docs/listing-assets),
+[BatchGetAssetsHistory](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/batchGetAssetsHistory),
+[QueryAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/queryAssets),
+[Feed](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/feeds),
+[SearchAllResources](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/searchAllResources),
+and
+[SearchAllIamPolicies](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/searchAllIamPolicies)
+APIs.
+
+* Dataflow
+  + `dataflow.googleapis.com/Snapshot`
+
+### Feature
+
+The following resource types are publicly available through the [ExportAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/exportAssets), [ListAssets](https://docs.cloud.google.com/asset-inventory/docs/listing-assets), [BatchGetAssetsHistory](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/batchGetAssetsHistory), [QueryAssets](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/queryAssets), [Feed](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/feeds), and Search ([SearchAllResources](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/searchAllResources), [SearchAllIamPolicies](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/searchAllIamPolicies)) APIs.
+
+* Apigee
+  + `apigee.googleapis.com/Deployment`
+  + `apigee.googleapis.com/EndpointAttachment`
+  + `apigee.googleapis.com/EnvironmentGroup`
+  + `apigee.googleapis.com/EnvironmentGroupAttachment`
+  + `apigee.googleapis.com/SharedFlow`
+  + `apigee.googleapis.com/SharedFlowRevision`
+  + `apigee.googleapis.com/TargetServer`
+
+---
+## 2026-11-08
+
+### Feature
+
+The following resource type is publicly available through the
+[SearchAllResources](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/searchAllResources)
+and
+[SearchAllIamPolicies](https://docs.cloud.google.com/asset-inventory/docs/reference/rest/v1/TopLevel/searchAllIamPolicies)
+APIs.
+
+* Gemini for Google Cloud
+  + `cloudaicompanion.googleapis.com/Topic`
+
+---
 ## 2026-11-02
 
 ### Feature

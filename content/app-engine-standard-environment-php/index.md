@@ -1,5 +1,47 @@
 # App Engine standard environment PHP
 
+## 2026-11-21
+
+### Security
+
+The following runtime language contains important security updates:
+
+* [PHP 8.2 and later](https://docs.cloud.google.com/appengine/docs/standard/lifecycle/support-schedule#php): `8.2.36`, `8.3.37`, `8.4.28`, `8.5.13`
+
+Applications receive the patched runtime automatically with no action required.
+
+To refresh warm instances immediately, redeploy your application.
+
+If you added a temporary `session.upload_progress.enabled = 0` mitigation
+setting in the `php.ini` file, remove it and redeploy.
+
+For more information, see security bulletin
+[GCP-2026-090](https://docs.cloud.google.com/support/bulletins#gcp-2026-090).
+
+---
+## 2026-11-17
+
+### Feature
+
+Support for migrating your App Engine push queues to Cloud Tasks by updating the
+bundled services SDK is in
+[General Availability (GA)](https://cloud.google.com/products/#product-launch-stages).
+This method lets you upgrade your app without needing to modify your application
+code. For more information on how to migrate, see the
+[push queues migration guide](https://docs.cloud.google.com/appengine/migration-center/standard/php/migrating-push-queues-upgrade-sdk).
+
+---
+## 2026-11-12
+
+### Feature
+
+Support for Direct VPC egress in the App Engine standard environment is in [General Availability (GA)](https://cloud.google.com/products/#product-launch-stages). For more information, see [Configure Direct VPC egress](https://docs.cloud.google.com/appengine/docs/standard/vpc-direct-vpc) and [Best practices for App Engine networking](https://docs.cloud.google.com/appengine/docs/standard/networking-best-practices).
+
+### Feature
+
+You can deploy an active version in the App Engine standard environment to Cloud Run directly from the Migration hub in the Google Cloud console. You don't need access to your source code, and you don't need to rebuild your app. The deployment doesn't affect your live App Engine traffic. For more information, see [Use a previously built image](https://docs.cloud.google.com/appengine/migration-center/run/migrate-app-engine-standard-to-run#existing-app-deploys) ([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+---
 ## 2026-10-24
 
 ### Security

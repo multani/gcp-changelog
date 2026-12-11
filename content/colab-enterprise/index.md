@@ -1,5 +1,25 @@
 # Colab Enterprise
 
+## 2026-12-07
+
+### Security
+
+A Path Traversal vulnerability in Git branch handling was discovered and fixed
+in BigQuery Studio, Colab Enterprise, and Dataform. For more information, see
+the [GCP-2026-092](https://docs.cloud.google.com/support/bulletins#gcp-2026-092) security bulletin.
+
+---
+## 2026-11-09
+
+### Feature
+
+Python 3.13 is now available in Colab Enterprise and is the latest
+Python version. Runtime templates that are configured to use the latest Python
+version, including default runtime templates, now create runtimes that use
+Python 3.13. Existing runtimes keep their current Python version. For more
+information, see [Python versions](https://docs.cloud.google.com/colab/docs/runtimes#python).
+
+---
 ## 2026-07-13
 
 ### Security

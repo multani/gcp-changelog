@@ -1,0 +1,722 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Google Cloud: 595.0.0 (2026-12-08)</title>
+  <subtitle>Changelog for Google Cloud product: 595.0.0 (2026-12-08)</subtitle>
+  <updated>2026-12-08T00:00:00+00:00</updated>
+  <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-</id>
+  <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/595-0-0--2026-12-08-/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:breaking changes:0</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li><strong>(Google Cloud CLI)</strong> Removed the deprecated <code>skaffold</code> and <code>minikube</code> components from the
+  <code>google-cloud-cli</code> Snap package. To keep using them, install Skaffold
+  (<a href="https://skaffold.dev/docs/install/">https://skaffold.dev/docs/install/</a>) and minikube
+  (<a href="https://minikube.sigs.k8s.io/docs/start/">https://minikube.sigs.k8s.io/docs/start/</a>) directly.</li>
+<li><strong>(Cluster Director)</strong> Updated <code>gcloud beta cluster-director clusters import</code> to reject, and
+  <code>gcloud beta cluster-director clusters export</code> to omit,
+  <code>bootDisk.storagePools</code> on Slurm login nodes and node sets, to match the
+  fields supported by <code>gcloud beta cluster-director clusters create</code> and
+  <code>gcloud beta cluster-director clusters update</code>. To import or export
+  <code>bootDisk.storagePools</code>, use <code>gcloud alpha cluster-director clusters import</code>
+  and <code>gcloud alpha cluster-director clusters export</code>.</li>
+<li><strong>(Compute Engine)</strong> Fixed issue where <code>gcloud compute disks update --replace-license</code> reported
+  success when the license to be replaced was not present on the disk, and
+  appended the replacement license instead. The command now returns an error
+  in this case. To add a license without replacing one, use
+  <code>--append-licenses</code>.</li>
+<li><strong>(Notebooks)</strong> Removed <code>gcloud notebooks runtimes</code>, <code>gcloud notebooks instances</code> and
+  <code>gcloud notebooks environments</code> command groups. User-managed and
+  Google-managed notebooks (Notebooks API v1) have reached end of life. Use
+  <code>gcloud workbench instances</code> instead. See
+  <a href="https://cloud.google.com/vertex-ai/docs/workbench/migrate">Migrate to Vertex AI Workbench instances</a>.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:google cloud cli:1</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Added warning message to indicate Python 3.10 support will be deprecated on
+  2026-12-15.</li>
+<li>Updated <code>cryptography</code> to 50.0.2, which bundles OpenSSL 4.0.3, in bundled
+  Python on Linux and 64-bit Windows and in <code>gcloud config virtualenv</code>.</li>
+<li>Added an unbundling warning for the <code>gsutil</code> component in Google Cloud CLI.
+  After March 2027, <code>gsutil</code> will no longer be included in the default Google
+  Cloud CLI installation package. Migrate your workloads to <code>gcloud storage</code>
+  (<a href="https://docs.cloud.google.com/storage/docs/gsutil-transition-to-gcloud">https://docs.cloud.google.com/storage/docs/gsutil-transition-to-gcloud</a>) or
+  install <code>gsutil</code> separately via PyPI
+  (<a href="https://docs.cloud.google.com/storage/docs/gsutil_install">https://docs.cloud.google.com/storage/docs/gsutil_install</a>).</li>
+<li>Updated bundled Python to 3.14.10 on Linux and Windows, updating Python's
+  OpenSSL to 3.5.10 on Linux.</li>
+<li>Released the opt-in Google Cloud CLI (Go-based) Preview for Linux and Windows,
+  a new Go-based engine built to deliver faster startup times and improved CLI
+  performance. In this initial release, only basic commands (<code>help</code> and
+  <code>version</code>) run natively in Go for immediate speedups; all other commands
+  automatically route to the standard runtime and will be migrated incrementally
+  in upcoming releases. For installation and opt-in instructions, see
+  <a href="https://docs.cloud.google.com/sdk/docs/gcloud-go-based-instructions">https://docs.cloud.google.com/sdk/docs/gcloud-go-based-instructions</a>.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:agent identity:2</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Added Regional Endpoints (REP) support for <code>gcloud agent-identity</code> commands.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:alloydb:3</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated AlloyDB Auth Proxy installation instructions in
+  <code>gcloud alloydb connect</code> to download the latest release.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:anthos:4</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated <code>anthoscli</code> to version 0.2.63 with Go 1.26.11 and updated library dependencies.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:apigee:5</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated help text of <code>--from-template</code> flag of <code>gcloud apigee apis import</code>
+  to state that feature file paths in a template are resolved relative to the
+  directory that contains the template, so feature files can be in a
+  subdirectory such as <code>features/</code>. The previous help text said feature files
+  had to be in the same directory as the template.</li>
+<li>Promoted <code>--service-account</code> flag of <code>gcloud apigee apis deploy</code> to GA. The
+  flag sets the service account a deployed proxy runs as, for proxy policies
+  that authenticate to other Google services.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:app engine:6</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated the Java SDK to version 5.2.1 build from the open source project
+  <a href="https://github.com/GoogleCloudPlatform/appengine-java-standard/releases/tag/v5.2.1">https://github.com/GoogleCloudPlatform/appengine-java-standard/releases/tag/v5.2.1</a>.</li>
+<li>Upgraded Jetty 12.1 to 12.1.15.</li>
+<li>Fixed the local development server classpath for the Jetty 12.1.15
+  directory layout.</li>
+<li>Restricted Java exception deserialization in RemoteRpc to allowlisted
+  Throwable types.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:artifact registry:7</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Fixed an issue in <code>gcloud artifacts repositories list</code> where <code>--limit</code> was
+  not applied during API pagination, causing the command to fetch all pages
+  before limiting output.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:assured workloads:8</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Fixed <code>--workload-id</code> placeholder in <code>gcloud assured workloads create</code> help
+  text to display <code>WORKLOAD_ID</code> instead of <code>FLAG_WORKLOAD_ID</code>.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:audit manager:9</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Added <code>--report-export-formats</code> flag to <code>gcloud audit-manager audit-reports
+  generate</code> to also export the audit report in PDF format.</li>
+<li>Added <code>--report-export-formats</code> flag to <code>gcloud audit-manager
+  audit-schedules create</code> to also export each scheduled audit report in PDF
+  format.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:auth login:10</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated <code>gcloud auth login</code> and <code>gcloud auth application-default login</code> to
+  pass the specified account as the <code>login_hint</code> OAuth query parameter during
+  browser-based sign-in to pre-select the account.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:bigquery:11</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated <code>bq</code> to use Google Auth by default for impersonated and Compute Engine service accounts.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud bigtable:12</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Promoted <code>gcloud bigtable memory-layers describe</code>,
+  <code>gcloud bigtable memory-layers list</code>, and
+  <code>gcloud bigtable memory-layers update</code> commands to GA.</li>
+<li>Promoted <code>--use-memory-layer</code> and <code>--no-use-memory-layer</code> flags to GA for
+  <code>gcloud bigtable app-profiles create</code> and
+  <code>gcloud bigtable app-profiles update</code>.</li>
+<li>Added <code>USE_MEMORY_LAYER</code> column to the output of
+  <code>gcloud bigtable app-profiles list</code> and
+  <code>gcloud beta bigtable app-profiles list</code>.</li>
+<li>Rebuilt <code>cbt</code> (1.25.10) with Go 1.26.11 to fix CVE-2026-97033,
+  CVE-2026-97034, CVE-2026-97035, CVE-2026-97036, CVE-2026-97037,
+  CVE-2026-97038, CVE-2026-97039, CVE-2026-97040, CVE-2026-97041,
+  CVE-2026-97042, CVE-2026-97043, CVE-2026-97054, and CVE-2026-111943.</li>
+<li>Updated <code>cbt</code> (1.25.11) with <code>cloud.google.com/go/bigtable</code> v1.58.2 and
+  added <code>universe_domain</code> propagation from the <code>gcloud</code> CLI,
+  <code>-universe-domain</code>, <code>.cbtrc</code>, and <code>GOOGLE_CLOUD_UNIVERSE_DOMAIN</code>.</li>
+<li>Updated <code>cbt</code> (1.25.12) with <code>google.golang.org/api</code> v0.317.0,
+  <code>cloud.google.com/go/auth</code> v0.24.5, and
+  <code>cloud.google.com/go/auth/oauth2adapt</code> v0.3.1 to fix
+  <code>GOOGLE_CLOUD_UNIVERSE_DOMAIN</code> endpoint resolution and DirectPath universe
+  domain checks, fail closed when <code>gcloud</code> CLI credential lookup fails without
+  explicit credentials, and propagate <code>cbt sql</code> query execution errors.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud bigtable emulator:13</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Rebuilt Cloud Bigtable Emulator (<code>cbtemulator</code>) with Go 1.26.11 to fix
+  CVE-2026-97033, CVE-2026-97034, CVE-2026-97035, CVE-2026-97036,
+  CVE-2026-97037, CVE-2026-97038, CVE-2026-97039, CVE-2026-97040,
+  CVE-2026-97041, CVE-2026-97042, CVE-2026-97043, CVE-2026-97054, and
+  CVE-2026-111943.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud composer:14</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated <code>gcloud composer environments create</code> and
+  <code>gcloud composer environments update</code> to include the error message returned
+  by the Cloud Composer API in permission denied (HTTP 403) errors.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud dataflow:15</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Added <code>--cloud-build-worker-pool</code> flag to <code>gcloud beta dataflow
+  flex-template build</code> for specifying a private Cloud Build worker pool to
+  build the template image in. The build runs on the worker release configured
+  on the pool; set one with <code>gcloud builds worker-pools update
+  --worker-release=stable</code> to avoid the legacy release.</li>
+<li>Added <code>--enable</code> and <code>--disable</code> flags to
+  <code>gcloud dataflow config-store-settings create</code> to support creating boolean
+  settings.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud firestore:16</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Promoted <code>--enable-firestore-data-access</code>,
+  <code>--enable-mongodb-compatible-data-access</code>, and <code>--enable-realtime-updates</code>
+  flags on <code>gcloud firestore databases update</code> to beta and GA.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud iam:17</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated <code>gcloud iam workforce-pools create-login-config</code> to include
+  <code>revoke_url</code> in the generated login configuration file.</li>
+<li>Added <code>gcloud iam workforce-pools installed-apps</code> command group to create
+  and manage workforce pool installed apps.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud infrastructure manager:18</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Fixed <code>gcloud infra-manager deployments apply</code> to populate <code>updateMask</code> when
+  updating an existing deployment so <code>--labels=""</code>, <code>--annotations=""</code>, and
+  <code>--input-values=""</code> clear existing entries while unspecified labels,
+  annotations, and partial Git source fields are preserved.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud run:19</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated <code>gcloud beta run worker-pools update</code> to update worker pool scaling
+  mode from manual to automatic in place without creating a new revision.</li>
+<li>Fixed an issue where <code>gcloud run worker-pools update --gpu=0</code> failed with an
+  HTTP 400 error.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud sql:20</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated 'cloud-sql-proxy' packaged component to use 2.28.2 of the Cloud SQL
+  Proxy.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud spanner:21</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Promoted <code>gcloud spanner databases wait-for-reencryption</code> command to beta.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud storage:22</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Rebuilt <code>gcloud-crc32c</code> (1.0.1) with Go 1.27.4 to fix Go standard library
+  and toolchain CVEs.</li>
+<li>Added <code>--storage-class</code> flag to <code>gcloud storage rsync</code> to specify the
+  storage class of destination objects.</li>
+<li>Fixed an issue in <code>gcloud storage cp</code> where a failed sliced download crashed
+  with a <code>TypeError</code> instead of reporting the underlying HTTP error.</li>
+<li>Fixed an issue in <code>gcloud storage</code> where customer-supplied encryption key
+  and <code>accept-encoding: gzip</code> download headers persisted onto subsequent
+  requests on the same thread.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cloud workstations:23</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Added <code>--push-oauth-credentials</code> flag to <code>gcloud beta workstations start</code>,
+  <code>gcloud beta workstations ssh</code>, and
+  <code>gcloud beta workstations start-tcp-tunnel</code> commands to push local OAuth
+  credentials to workstations.</li>
+<li>Promoted <code>--boost-config</code> flag of <code>gcloud workstations configs create</code> and <code>gcloud workstations configs update</code> (including <code>enable-automatic-failover</code>, excluding <code>reservation-affinity</code>) to GA.</li>
+<li>Promoted <code>--boost</code> flag of <code>gcloud workstations start</code> to GA.</li>
+<li>Promoted <code>--console-base-url</code> flag of <code>gcloud workstations clusters create</code>
+  and <code>gcloud workstations clusters update</code> to GA.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:cluster director:24</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Removed <code>additionalDisks</code> key from <code>--update-managed-instance-groups</code> flag
+  of <code>gcloud beta cluster-director clusters update</code> because updating
+  additional disks on existing managed instance groups is not supported. Use
+  <code>--add-managed-instance-groups</code> and <code>--remove-managed-instance-groups</code> to
+  replace a managed instance group with updated additional disks instead.</li>
+<li>Added <code>serviceAccount</code> to <code>--slurm-node-sets</code> and <code>--slurm-login-node</code>
+  flags of <code>gcloud beta cluster-director clusters create</code>, and to
+  <code>--add-slurm-node-sets</code> and <code>--update-slurm-login-node</code> flags of
+  <code>gcloud beta cluster-director clusters update</code>, to attach a custom service
+  account to Slurm login and compute nodes.</li>
+<li>Added <code>serviceAccount</code> to <code>--slurm-node-sets</code> and <code>--slurm-login-node</code>
+  flags of <code>gcloud cluster-director clusters create</code>, and to
+  <code>--add-slurm-node-sets</code> and <code>--update-slurm-login-node</code> flags of
+  <code>gcloud cluster-director clusters update</code>, to attach a custom service
+  account to Slurm login and compute nodes.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:compliance manager:25</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Added <code>gcloud compliance-manager frameworks update</code> to update custom
+  frameworks across organization and project scopes.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:compute engine:26</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Promoted <code>--include-disks</code> and <code>--exclude-disks</code> flags of <code>gcloud compute
+  machine-images create</code> to GA.</li>
+<li>Promoted <code>gcloud compute ssl-policies get-iam-policy</code>,
+  <code>gcloud compute ssl-policies set-iam-policy</code>,
+  <code>gcloud compute ssl-policies add-iam-policy-binding</code>, and
+  <code>gcloud compute ssl-policies remove-iam-policy-binding</code> to GA.</li>
+<li>Promoted new allowed value: <code>CUSTOM_HARDWARE_LINK</code> for <code>--purpose</code> flag of
+  <code>gcloud compute networks subnets create</code> to beta.</li>
+<li>Added <code>SYSTEM_MANAGED</code> as an allowed value for <code>--purpose</code> in
+  <code>gcloud beta compute addresses create</code> to reserve regional internal IP
+  addresses that are managed internally.</li>
+<li>Added <code>gcloud preview compute ha-controllers</code> command group to manage High
+  Availability (HA) Controllers.</li>
+<li>Added <code>gcloud compute interconnects groups test-iam-permissions</code> command to test IAM permissions on an interconnect group in beta, preview, and GA.</li>
+<li>Added <code>gcloud preview compute hosts describe</code>, <code>gcloud preview compute
+  hosts list</code>, <code>gcloud preview compute reservations hosts describe</code>, and
+  <code>gcloud preview compute reservations hosts list</code> commands.</li>
+<li>Fixed an issue where <code>gcloud compute routers upload-route-policy</code> and
+  <code>gcloud compute routers upload-named-set</code> failed with <code>Incorrect padding</code>
+  or sent an incorrect fingerprint when the input file contained a URL-safe
+  base64 <code>fingerprint</code>, such as one written by <code>download-route-policy</code> or
+  <code>download-named-set</code>.</li>
+<li>Promoted <code>--ip-port-dynamic-forwarding</code>,
+  <code>--forward-proxy-direct-forwarding</code>, and <code>--forward-proxy-cloud-run</code> flags
+  of <code>gcloud compute backend-services create|update</code> to GA.</li>
+<li>Added <code>dynamicForwarding</code> support to GA for
+  <code>gcloud compute backend-services import|export</code>.</li>
+<li>Modified <code>gcloud compute disks update --remove-licenses</code> to log a warning
+  for each license that is not present on the disk.</li>
+<li>Added <code>--resource-manager-tags</code> flag to <code>gcloud preview compute
+  target-pools create</code>, <code>gcloud preview compute target-instances create</code>,
+  <code>gcloud preview compute network-edge-security-services create</code>,
+  and <code>gcloud preview compute security-policies create</code> commands.</li>
+<li>Added support for specifying Resource Manager tags via <code>--file-name</code> in
+  <code>gcloud preview compute security-policies create</code>.</li>
+<li>Added <code>--pqc-phase1-mode</code>, <code>--pqc-phase1-key-exchanges</code>,
+  <code>--pqc-phase2-mode</code>, and <code>--pqc-phase2-key-exchanges</code> flags to
+  <code>gcloud preview compute vpn-tunnels create</code> to configure Post-Quantum
+  Cryptography (PQC) key exchanges for IKE Phase 1 and Phase 2.</li>
+<li>Added <code>MANAGED_VPC_ENDPOINT</code> as an allowed value for <code>--purpose</code> flag of
+  <code>gcloud preview compute networks subnets create</code> to create subnetworks
+  reserved for Managed VPC Endpoints.</li>
+<li>Promoted dynamic display of <code>HEALTH_STATE</code>, <code>ACTION</code>, <code>VERSION_NAME</code>, and
+  <code>LAST_ERROR</code> columns for <code>gcloud compute instance-groups managed
+  list-instances</code> to beta, and moved <code>LAST_ERROR</code> to the last column. Use
+  <code>--format</code> to keep fixed columns in scripts.</li>
+<li>Promoted <code>--source-machine-image</code> and
+  <code>--source-machine-image-disk-device-name</code> flags of <code>gcloud compute disks
+  create</code> to GA.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:config connector:27</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated Google Cloud Config Connector to version 1.162.0.
+  See Config Connector Overview for more details <a href="https://cloud.google.com/config-connector/docs/overview">https://cloud.google.com/config-connector/docs/overview</a>.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:device run:28</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Updated <code>gcloud beta device-run devices describe</code> to display <code>lifecycle</code>
+  details.</li>
+<li>Updated <code>gcloud beta device-run devices list</code> to display the <code>STATE</code> column
+  instead of <code>MODEL</code>.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:eventarc:29</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Fixed an issue where no-op label updates (<code>--remove-labels</code>,
+  <code>--clear-labels</code>, or idempotent <code>--update-labels</code>) in
+  <code>gcloud eventarc message-buses update</code> failed with
+  <code>Must specify at least one field to update</code> instead of printing
+  <code>No update to perform</code>.</li>
+<li>Fixed an issue where <code>--avro-message</code> in
+  <code>gcloud eventarc message-buses publish</code> failed validation for base64-encoded
+  Avro binary CloudEvent payloads.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:gke hub:30</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Deprecated <code>gcloud container fleet|hub policycontroller</code>. Policy Controller
+  reaches end of support on 2027-12-31. For migration steps, see
+  <a href="https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller">https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller</a>.</li>
+<li>Promoted
+  <code>gcloud container fleet|hub config-management enable</code> command to GA, including
+  the <code>MembershipSpec</code> API field schema for its <code>--fleet-default-member-config</code>
+  flag.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:kubernetes engine:31</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Fixed an issue where <code>gcloud beta container clusters create</code> with
+  <code>--stack-type=ipv6</code> required <code>--enable-ip-alias</code> for
+  <code>--default-max-pods-per-node</code> and <code>--max-pods-per-node</code>, although IP aliases
+  do not apply to IPv6-only clusters.</li>
+<li>Added <code>--autopilot-cluster-policies</code> flag to <code>gcloud container clusters
+  create</code> and <code>gcloud container clusters update</code>, and
+  <code>--remove-autopilot-cluster-policies</code> flag to <code>gcloud container clusters
+  update</code>. These flags enforce or stop enforcing Autopilot cluster policies,
+  such as <code>no-system-mutation</code> and <code>no-system-impersonation</code>, in Standard
+  clusters.</li>
+<li>Rebuilt default <code>kubectl</code> (<code>1.36.6</code>) and additional <code>kubectl</code> versions to
+  fix CVE-2026-128085:</li>
+<li><code>1.32.13</code></li>
+<li><code>1.33.13</code></li>
+<li><code>1.34.13</code></li>
+<li><code>1.35.10</code></li>
+<li><code>1.36.6</code></li>
+<li><code>1.37.2</code></li>
+<li>Added <code>--enable-granular-nat</code> and <code>--network-suite</code> flags to
+  <code>gcloud container clusters create</code>, <code>gcloud container clusters create-auto</code>,
+  and <code>gcloud container clusters update</code> to configure Granular NAT and the
+  networking suite tier.</li>
+<li>Added <code>net.ipv6.conf.default.forwarding</code> to the list of supported sysctls
+  in <code>--system-config-from-file</code> for <code>gcloud container clusters create</code>,
+  <code>gcloud container node-pools create</code>, and <code>gcloud container node-pools
+  update</code>.</li>
+<li>Updated default <code>kubectl</code> from <code>1.36.6</code> to <code>1.36.7</code>.</li>
+<li>Additional <code>kubectl</code> versions:</li>
+<li><code>1.32.13</code></li>
+<li><code>1.33.13</code></li>
+<li><code>1.34.13</code></li>
+<li><code>1.35.11</code></li>
+<li><code>1.36.7</code></li>
+<li><code>1.37.3</code></li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:model armor:32</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Added <code>--csam-filter-settings-enforcement</code> and
+  <code>--csam-filter-settings-confidence-level</code> flags to
+  <code>gcloud model-armor templates create</code> and
+  <code>gcloud model-armor templates update</code> to configure CSAM filter settings.</li>
+<li>Added <code>--csam-filter-settings-enforcement</code> and
+  <code>--csam-filter-settings-confidence-level</code> flags to
+  <code>gcloud model-armor floorsettings update</code> to configure CSAM filter settings.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:network management:33</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Added <code>--cloud-deployment-type</code> flag to <code>gcloud network-management
+  network-monitoring-providers monitoring-points download-install-script</code> to
+  download Terraform packages for <code>aws-ec2</code> and <code>azure-vm</code> Monitoring Points.</li>
+<li>Updated <code>gcloud network-management network-monitoring-providers
+  monitoring-points download-install-script</code> to validate that <code>--hostname</code>
+  contains only ASCII letters, digits, and hyphens, and that it follows
+  Compute Engine VM and Terraform naming rules for
+  <code>--monitoring-point-type=gce-vm</code>.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:oracle database:34</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Added <code>gcloud oracle-database odb-networks odb-dns-zones update</code> to update labels on an ODB DNS zone.</li>
+<li>Added <code>gcloud oracle-database locations list</code> and <code>gcloud oracle-database locations describe</code> commands to list and describe available Oracle Database locations.</li>
+<li>Added <code>--region</code> flag to <code>gcloud oracle-database odb-networks create</code> and
+  <code>gcloud oracle-database odb-networks update</code> to specify the region of a
+  Private Service Connect interface Network Attachment when providing a short
+  ID to <code>--psc-interface-config-network-attachment</code>.</li>
+<li>Added <code>--clear-psc-interface-config-network-attachment</code> flag to
+  <code>gcloud oracle-database odb-networks update</code> to clear the Private Service
+  Connect interface Network Attachment.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:secure source manager:35</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Promoted the following command groups to GA:</li>
+<li><code>gcloud source-manager branch-rules</code></li>
+<li><code>gcloud source-manager hooks</code></li>
+<li><code>gcloud source-manager issues</code></li>
+<li><code>gcloud source-manager issues comments</code></li>
+<li><code>gcloud source-manager pull-requests</code></li>
+<li><code>gcloud source-manager pull-requests comments</code></li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:sensitive data protection:36</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Added Regional Endpoints (REP) support for <code>gcloud dlp</code> commands.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:service extensions:37</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Promoted <code>--kms-key-name</code> flag of
+  <code>gcloud service-extensions wasm-plugins create</code> and
+  <code>gcloud service-extensions wasm-plugins update</code> to GA to support Cloud KMS
+  customer-managed encryption keys (CMEK).</li>
+<li>Added <code>gcloud beta service-extensions producer-extensions</code> command group to
+  manage Service Extensions producer extensions.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:vector search:38</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Added <code>--force</code> flag to <code>gcloud vector-search collections delete</code> to also
+  delete the collection's indexes and data objects.</li>
+<li>Added <code>gcloud vector-search collections indexes update</code> command to update
+  Vector Search collection indexes.</li>
+<li>Added <code>--included-fields</code> and <code>--excluded-fields</code> flags to
+  <code>gcloud vector-search collections export-data-objects</code> to select which data
+  object fields are exported.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:595-0-0--2026-12-08-:2026-12-08:workload manager:39</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<ul>
+<li>Promoted <code>gcloud workload-manager</code> command group to beta.</li>
+</ul>
+<p>Subscribe to these release notes at <a href="https://groups.google.com/forum/#!forum/google-cloud-sdk-announce">https://groups.google.com/forum/#!forum/google-cloud-sdk-announce</a>.</p>]]></content>
+  </entry>
+</feed>

@@ -1,5 +1,113 @@
 # Compute Engine
 
+## 2026-12-10
+
+### Feature
+
+**Generally available**: The A4 machine series supports Hyperdisk Throughput, offering up
+to 10,000 MiB/s of throughput and 40,000 IOPS.
+
+For more information, see
+[About Hyperdisk Throughput](https://docs.cloud.google.com/compute/docs/disks/hd-types/hyperdisk-throughput)
+and [A4 machine series](https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines#a4-vms).
+
+---
+## 2026-12-02
+
+### Feature
+
+**Preview**: To protect a stateful workload that runs on a single VM against
+zonal disruptions, you can create a high availability controller. When a
+disruption occurs or when you trigger a failover, the controller moves your VM
+to a secondary zone. The controller force-attaches your regional disks in the
+secondary zone, starts the VM with the same configuration, and redirects network
+traffic to it. For more information, see
+[About high availability controllers](https://docs.cloud.google.com/compute/docs/instances/about-ha-controllers).
+
+---
+## 2026-11-25
+
+### Feature
+
+**Generally available**: When you create an on-demand reservation by using the
+Google Cloud console, you can purchase and attach a hardware resource-based
+commitment that matches the numbers and types of the reserved resources. After
+the commitment activates, you receive applicable committed use discounts (CUDs)
+based on your eligible resource usage. For more information, see
+[Purchase a commitment while creating a reservation](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations#purchase-cud-while-creating-reservation).
+
+---
+## 2026-11-18
+
+### Feature
+
+**Preview**: C4D bare metal instances support the creation of up to 10 network
+interfaces per instance.
+
+**Preview**: Two new C4D bare metal machine types are also available. These
+machine types provide 12,000 GiB of Titanium SSD and up to
+200 Gbps network bandwidth with per VM Tier\_1 networking performance:
+
+* `c4d-standard-384-lssd-metal`
+* `c4d-highmem-384-lssd-metal`
+
+For more information, see [C4D machine series](https://docs.cloud.google.com/compute/docs/general-purpose-machines#c4d_series).
+
+---
+## 2026-11-16
+
+### Feature
+
+**Generally available**: You can convert an automatically consumed reservation
+into a specifically targeted reservation, or a specifically targeted reservation
+into an automatically consumed reservation. This modification is useful when the
+consumption needs of your workloads change. For more information, see
+[Modify reservations](https://docs.cloud.google.com/compute/docs/instances/reservations-modify).
+
+---
+## 2026-11-12
+
+### Feature
+
+**Generally available**: In a managed instance group (MIG) with instance
+flexibility, you can override the instance template's disk and minimum CPU
+platform properties per instance selection. Overriding these properties lets you
+combine machine types that require different disk types, boot images, or CPU
+platforms in a single MIG. For more information, see
+[About instance flexibility in MIGs](https://docs.cloud.google.com/compute/docs/instance-groups/about-instance-flexibility).
+
+---
+## 2026-11-10
+
+### Feature
+
+For your regional managed instance groups (MIGs), you can view planned instance
+allocations across zones and machine types, check the number of instances
+waiting for capacity, and configure alerts based on this data. Compute Engine
+records these details in instance distribution logs in Cloud Logging when you
+create a regional MIG or increase its target size. For more information, see
+[View instance distribution logs](https://docs.cloud.google.com/compute/docs/instance-groups/view-instance-distribution-logs).
+
+---
+## 2026-11-09
+
+### Feature
+
+**Preview**: To enforce VM extension configurations across multiple projects, you
+can create and manage global and zonal VM extension policies by using
+VM Extension Manager at the Google Cloud organization and folder levels.
+In addition, VM Extension Manager provides read-only `get` and
+`list` methods that let you view extension policies, supported VM extensions, and the runtime state of installed extensions on each Compute Engine
+instance.
+
+For more information, see the following documentation:
+
+* [About VM Extension Manager](https://docs.cloud.google.com/compute/docs/vm-extensions/about-vm-extension-manager#hierarchy-scopes)
+* [Install VM extensions by creating extension policies](https://docs.cloud.google.com/compute/docs/vm-extensions/create-extension-policy)
+* [Manage VM extensions by using extension policies](https://docs.cloud.google.com/compute/docs/vm-extensions/manage-vm-extensions)
+* [View VM extension details and status](https://docs.cloud.google.com/compute/docs/vm-extensions/view-vm-extension-details)
+
+---
 ## 2026-11-02
 
 ### Feature

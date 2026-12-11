@@ -1,5 +1,35 @@
 # SAP on Google Cloud
 
+## 2026-11-19
+
+### Announcement
+
+**Extended advance notification for emergent host maintenance
+events on X4 and X5 instances**
+
+The advance notification period for emergent host maintenance
+events on Compute Engine X4 and X5 bare metal instances has increased from
+14 days to 28 days. This extended period gives you more time to plan and start
+maintenance at a time that minimizes disruption to your SAP HANA workloads.
+
+For more information, see
+[Manage host maintenance events for bare metal instances that run SAP HANA](https://docs.cloud.google.com/sap/docs/manage-maintenance-events-for-bare-metal-instances).
+
+---
+## 2026-11-09
+
+### Announcement
+
+**Google Cloud's Agent for SAP version 3.16**
+
+Version 3.16 of Google Cloud's Agent for SAP is generally available (GA). This
+version introduces enhancements for the agent's `configureinstance` command,
+support bundle feature, and some framework level updates.
+
+For more information, see
+[What's new with Google Cloud's Agent for SAP](https://docs.cloud.google.com/sap/docs/agent-for-sap/whats-new).
+
+---
 ## 2026-10-30
 
 ### Announcement

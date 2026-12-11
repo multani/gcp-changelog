@@ -1,5 +1,41 @@
 # Virtual Private Cloud
 
+## 2026-12-10
+
+### Feature
+
+**General Availability**: Service producers can enable [VPC-scoped DNS
+resolution](https://docs.cloud.google.com/vpc/docs/about-private-service-connect-interfaces#dns) for Private
+Service Connect interfaces. Producer workloads can resolve records in Cloud DNS
+private zones that are visible to the consumer's VPC network and reach internal
+resources by using their domain names.
+
+---
+## 2026-12-01
+
+### Feature
+
+**General Availability**: Service producers can [reserve static internal IPv4 or
+IPv6 addresses from a network attachment's
+subnet](https://docs.cloud.google.com/vpc/docs/about-private-service-connect-interfaces#static-ip-addresses)
+for Private Service Connect interfaces. Reserved addresses persist when
+producers delete or replace a VM or interface, keeping the IP address available
+for reuse.
+
+---
+## 2026-11-09
+
+### Feature
+
+**General Availability**: You can create an internal range with the
+`INTERNAL_ADDRESS` purpose to allocate global internal IPv4 addresses for
+[Private Service Connect endpoints that access global Google
+APIs](https://docs.cloud.google.com/vpc/docs/about-accessing-google-apis-endpoints).
+
+For more information, see [Internal ranges for Private Service Connect
+endpoints](https://docs.cloud.google.com/vpc/docs/internal-ranges#reserve-for-endpoints).
+
+---
 ## 2026-11-03
 
 ### Feature

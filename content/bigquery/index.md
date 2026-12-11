@@ -1,5 +1,571 @@
 # BigQuery
 
+## 2026-12-10
+
+### Feature
+
+Apache Iceberg V3 tables managed by the Lakehouse runtime catalog support the
+built-in `GEOGRAPHY` data type
+([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+You can create, insert, query, update, delete, and evolve schemas for Iceberg V3
+tables with `GEOGRAPHY` columns with full read and write interoperability across
+BigQuery and open source engines like Apache Spark. For more
+information, see
+[Use the geography data type in Iceberg V3 tables](https://docs.cloud.google.com/lakehouse/docs/use-iceberg-v3-geography-datatype).
+
+### Feature
+
+BigQuery supports reading and writing `GEOGRAPHY` data in
+Apache Iceberg V3 tables managed by the Lakehouse runtime catalog
+([Preview](https://cloud.google.com/products#product-launch-stages)). You can
+use GoogleSQL geography functions, such as `ST_GEOGFROMTEXT`, `ST_DISTANCE`,
+and `ST_DWITHIN`, directly on `GEOGRAPHY` columns in these tables. For more
+information, see
+[Use the geography data type in Iceberg V3 tables](https://docs.cloud.google.com/lakehouse/docs/use-iceberg-v3-geography-datatype).
+
+---
+## 2026-12-09
+
+### Feature
+
+You can now use
+[stream-to-table joins in continuous queries](https://docs.cloud.google.com/bigquery/docs/continuous-query-stream-to-table-joins)
+to analyze data from live event streams against slowly changing dimension tables
+without building lookup caches or restarting queries when data changes.
+
+Additionally, you can now use the `UNION ALL` statement in a single continuous
+query to combine multiple
+[`TUMBLE` aggregation outputs](https://docs.cloud.google.com/bigquery/docs/window-aggregations), even when
+the grouping keys or aggregate functions are different.
+
+Both of these features are in [Preview](https://cloud.google.com/products#product-launch-stages).
+
+### Feature
+
+[Format-preserving encryption (FPE) functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/fpe_functions)
+are now available in BigQuery. These functions enable you to encrypt and decrypt
+data while preserving its original format, which is particularly useful for
+structured data such as credit card numbers, Social Security numbers (SSNs), and
+customer IDs. For more information, see [FPE concepts](https://docs.cloud.google.com/bigquery/docs/fpe-concepts).
+
+The FPE functions are
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+[Conditional reservation assignments and assignment
+precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments)
+are in [Preview](https://cloud.google.com/products#product-launch-stages). You
+can route queries to dedicated or shared reservations by using Common
+Expression Language (CEL) conditions on job labels or job IDs, and use numeric
+precedence to control which assignment applies when multiple rules match.
+
+### Feature
+
+You can pass `BYTES` values to the
+[`BIT_AND`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#bit_and),
+[`BIT_OR`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#bit_or), and
+[`BIT_XOR`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#bit_xor)
+bitwise aggregate functions. This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+---
+## 2026-12-07
+
+### Security
+
+A Path Traversal vulnerability in Git branch handling was discovered and fixed
+in BigQuery Studio, Colab Enterprise, and Dataform. For more information, see
+the [GCP-2026-092](https://docs.cloud.google.com/bigquery/docs/security-bulletins#gcp-2026-092) security
+bulletin.
+
+---
+## 2026-12-03
+
+### Feature
+
+The BigQuery Migration Service interactive SQL translator provides
+[query optimization suggestions](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#optimize-translated-queries)
+in the Google Cloud console to help reduce slot consumption and bytes scanned.
+This feature is in
+[Preview](https://cloud.google.com/products#product-launch-stages).
+
+---
+## 2026-12-02
+
+### Feature
+
+You can view the data products that a Delta Sharing connection catalog has
+published to SAP Business Data Cloud (BDC), and unpublish them, in the Google
+Cloud console or with the `gcloud biglake data-product-sharing unpublish`
+command. Unpublishing deletes the share in SAP BDC and revokes SAP BDC's access
+to the shared Apache Iceberg tables. This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+For more information, see [View and unpublish data
+products](https://docs.cloud.google.com/lakehouse/docs/publish-data-to-sap-bdc#unpublish).
+
+---
+## 2026-12-01
+
+### Feature
+
+You can now use Google Drive objects with
+[`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#create-objectref-drive)
+and the
+[`OBJ.LIST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objlist),
+[`OBJ.MAKE_REF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref),
+and
+[`OBJ.FETCH_METADATA`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objfetch_metadata)
+functions to discover and analyze unstructured data that's stored in Google Drive.
+You can pass Google Drive `ObjectRef` values directly into BigQuery
+[generative AI functions](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data#generative_ai_functions)
+for multimodal analysis using your Google Account user credentials.
+
+This feature is in
+[Preview](https://cloud.google.com/products#product-launch-stages) and requires
+allowlisting. To request access for your project, send an email to
+[bq-objectref-feedback@google.com](mailto:bq-objectref-feedback@google.com)
+with your project ID.
+
+---
+## 2026-11-25
+
+### Feature
+
+You can use [cross-cloud connections](https://docs.cloud.google.com/bigquery/docs/cross-cloud-connections) to
+query data in AWS, Azure, and Salesforce Data 360 from all BigQuery regions with
+more feature availability than standard connections that use BigQuery Omni. This
+feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Deprecated
+
+The BigQuery Storage API v1beta1 is deprecated and will be shut down on August 31, 2027.
+
+Key milestone dates:
+
+* **Nov 20, 2026:** Access to the BigQuery Storage API v1beta1 is restricted to projects that recorded active usage between March 1, 2026, and August 31, 2026.
+* **August 31, 2027:** The BigQuery Storage API v1beta1 will be fully shut down. After this date, calls to the v1beta1 endpoint will fail with a `NOT_FOUND` error.
+
+**What you need to do:**
+
+To prevent service disruption, migrate your workloads from `v1beta1` to the generally available [BigQuery Storage API v1](https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1). The `v1` API is backward-compatible with `v1beta1`.
+
+* **SDKs and connectors:** If you use connectors or client libraries, update them to the latest versions to ensure they default to the `v1` API:
+  + [Simba ODBC/JDBC for BigQuery](https://docs.cloud.google.com/bigquery/docs/reference/odbc-jdbc-drivers)
+  + [Google BigQuery ODBC](https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery) / [JDBC driver](https://docs.cloud.google.com/bigquery/docs/jdbc-for-bigquery)
+  + [Trino BigQuery plugin](https://trino.io/docs/current/connector/bigquery.html)
+  + [Apache Beam BigQuery connector](https://beam.apache.org/documentation/io/built-in/google-bigquery/)
+  + [Spark BigQuery connector](https://github.com/GoogleCloudDataproc/spark-bigquery-connector)
+  + [Scio BigQuery plugin](https://spotify.github.io/scio/io/BigQuery.html)
+* **Custom code:** If your applications call the `v1beta1` API directly (for example, using gRPC), update your code to target the `v1` API endpoint (`google.cloud.bigquery.storage.v1`).
+
+For more information, see the [BigQuery Storage API reference](https://docs.cloud.google.com/bigquery/docs/reference/storage).
+
+If you are using `v1beta1` and have concerns with this deprecation schedule, please contact us via a support case.
+
+---
+## 2026-11-24
+
+### Feature
+
+The following table-valued functions are now
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA) in the query editor and as part of
+[conversational analytics](https://docs.cloud.google.com/bigquery/docs/conversational-analytics#bigquery-ml-support)
+to help you analyze your data:
+
+* [`ML.TREND`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-trend):
+  identify the directional trajectory of your data.
+* [`ML.SEASONALITY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-seasonality):
+  identify repeating patterns in your data.
+* [`ML.DETECT_CHANGE_POINTS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-detect-change-points):
+  identify intervals where structural shifts occur in your data.
+* [`ML.CORRELATION`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-correlation):
+  identify the statistical correlation between a target column and one or more
+  metric columns.
+
+### Feature
+
+The built-in text embedding model `embeddinggemma-300m` in the
+[`AI.EMBED`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed)
+and
+[`AI.SIMILARITY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-similarity)
+functions is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+BigQuery Migration Service supports translating Databricks SQL and Apache
+Spark SQL 3.x and 4.x into GoogleSQL and extracting schema metadata from
+Databricks in
+[Preview](https://cloud.google.com/products#product-launch-stages).
+For more information, see
+[Databricks and Apache Spark SQL translation reference](https://docs.cloud.google.com/bigquery/docs/migration/databricks-sql)
+and
+[Supported SQL dialects](https://docs.cloud.google.com/bigquery/docs/enable-sql-translations#supported_sql_dialects).
+
+---
+## 2026-11-23
+
+### Feature
+
+Version 1.1 of the [TabFM](https://docs.cloud.google.com/bigquery/docs/tabfm-model) model is now available
+as the default model for the
+[`AI.PREDICT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-predict)
+and [`AI.EVALUATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-evaluate)
+functions.
+
+Version 1.1 expands input limits to 80,000 sampled training rows (up
+from 10,000) and 128 feature columns (up from 50). This model reduces latency by
+up to 50x—interactive queries return predictions in around 1 second, and you can
+score millions of rows in a single BigQuery job. This feature is in
+[Preview](https://cloud.google.com/products#product-launch-stages).
+
+### Feature
+
+The `reservation_override_mode` and `disable_on_demand_billing`
+[reservation and billing controls](https://docs.cloud.google.com/bigquery/docs/default-configuration#reservation-controls)
+are
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA). You can use these regional options with the
+[`ALTER PROJECT SET OPTIONS` and `ALTER ORGANIZATION SET OPTIONS` statements](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#project_set_options_list)
+to control whether queries can override assigned reservations to on-demand
+billing or require reservation slots.
+
+### Feature
+
+You can now use the built-in
+[`embeddinggemma-2` model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed#choose_a_model)
+in the
+[`AI.EMBED` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed).
+This model supports an 8,192-token context window and is designed for embedding
+long text and code at scale directly in BigQuery. The charges for this model are
+based on [BigQuery compute pricing](https://docs.cloud.google.com/bigquery/pricing#compute-pricing-models)
+and
+[model input tokens](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed#billing_and_permissions).
+This model is in
+[Preview](https://cloud.google.com/products#product-launch-stages).
+
+---
+## 2026-11-19
+
+### Feature
+
+You can now [enable agent observability with the Data Engineering Agent](https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines#monitor-agent)
+to monitor the agent's token consumption, request volume, and model latency in
+Cloud Monitoring and inspect execution traces and tool calls in Cloud Trace.
+This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+You can now create [AI indexes](https://docs.cloud.google.com/bigquery/docs/ai-index-overview) using the
+[`CREATE AI INDEX` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_ai_index)
+to perform natural language searches across table columns with the
+[`AI.SEARCH` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-search)
+without manually generating embeddings or managing models. To learn how to
+create, monitor, and delete AI indexes, see
+[Use AI indexes](https://docs.cloud.google.com/bigquery/docs/ai-index). This feature is in
+[Preview](https://cloud.google.com/products#product-launch-stages).
+
+### Feature
+
+You can use the
+[validation service](https://docs.cloud.google.com/bigquery/docs/migration/migration-validation) in the
+BigQuery Migration Service to verify that tables migrated from your source data
+warehouse match your target tables in BigQuery across schemas, aggregate
+metrics, and row-level data. This feature is available in
+[Preview](https://cloud.google.com/products#product-launch-stages).
+
+### Security
+
+A path traversal vulnerability in workspace directory handling and Git
+integration was discovered in Dataform, BigQuery Studio, and Colab Enterprise.
+For more information, see the
+[GCP-2026-084](https://docs.cloud.google.com/bigquery/docs/security-bulletins#gcp-2026-084)
+security bulletin.
+
+---
+## 2026-11-18
+
+### Feature
+
+Lakehouse supports BigQuery [row-level security and column-level security with
+dynamic data masking](https://docs.cloud.google.com/lakehouse/docs/fine-grained-access-control) on Apache
+Iceberg tables in the Lakehouse runtime catalog
+([GA](https://cloud.google.com/products#product-launch-stages)). You can
+restrict which rows principals can see and mask sensitive column values by
+managing these policies with GoogleSQL DDL statements in BigQuery. On catalogs that use
+credential vending mode, the Apache Iceberg REST catalog endpoint vends storage
+credentials only to principals that have unmasked access to every protected
+column and, if the table has row-level access policies, unfiltered row access.
+
+### Feature
+
+You can manage and version control SQL scripts and notebooks with
+[BigQuery Studio Git repositories](https://docs.cloud.google.com/bigquery/docs/git-repositories),
+which provide a streamlined, folder-based integration with remote Git
+repositories. This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+You can query the
+[`INFORMATION_SCHEMA.ROW_ACCESS_POLICIES` view](https://docs.cloud.google.com/bigquery/docs/information-schema-row-access-policies)
+to retrieve metadata about active
+[row-level access policies](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro) and inspect
+filter predicates across a dataset or region. This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+---
+## 2026-11-17
+
+### Feature
+
+To reduce LLM token consumption and query latency when processing large
+datasets, enable [optimized mode](https://docs.cloud.google.com/bigquery/docs/optimize-ai-functions)
+using the following [managed AI functions](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview#managed_ai_functions):
+
+* [`AI.IF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-if)
+* [`AI.CLASSIFY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify)
+
+Optimized mode supports the following:
+
+* More types of queries are in scope for optimized mode.
+* Optimized mode supports multi-label classification with `AI.CLASSIFY`.
+* The **Job information** tab in the **Query results** pane shows information
+  about the relative quality of the optimized query results.
+
+This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+You can now use the BigQuery REST API
+([`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert),
+[`datasets.patch`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/patch),
+[`datasets.update`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/update), and
+[`datasets.get`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/get)) to configure
+and monitor [cross-region dataset replication](https://docs.cloud.google.com/bigquery/docs/data-replication)
+and to attach or detach failover reservations for
+[managed disaster recovery](https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery). This
+feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+You can now use the `rerank` option in the
+[`AI.SEARCH` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-search)
+to reorder the results of your search by how
+well the text in the column to search answers the search query. This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+You can now use the
+[`AI.RANK` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-rank)
+to reorder the rows of a table by how
+well the text in a specified column answers a search query. This function is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+---
+## 2026-11-16
+
+### Feature
+
+You can create, manage, and query
+[Apache Iceberg views](https://docs.cloud.google.com/lakehouse/docs/manage-views) in the Lakehouse runtime
+catalog from Iceberg-compatible open source engines such as Apache Spark and
+Trino through the Apache Iceberg REST catalog endpoint
+([Preview](https://cloud.google.com/products#product-launch-stages)). Iceberg
+views are open, non-materialized logical tables defined by SQL that you can use
+to build modular SQL pipelines and expose curated projections over Apache
+Iceberg tables.
+
+---
+## 2026-11-13
+
+### Feature
+
+BigQuery connections to [MySQL](https://docs.cloud.google.com/bigquery/docs/connect-to-mysql),
+[Oracle](https://docs.cloud.google.com/bigquery/docs/connect-to-oracle), and
+[PostgreSQL](https://docs.cloud.google.com/bigquery/docs/connect-to-postgresql) are now available and can be
+used to run [MySQL federated queries](https://docs.cloud.google.com/bigquery/docs/mysql-federated-queries),
+[Oracle federated queries](https://docs.cloud.google.com/bigquery/docs/oracle-federated-queries), and
+[PostgreSQL federated queries](https://docs.cloud.google.com/bigquery/docs/postgresql-federated-queries).
+These features are in [Preview](https://cloud.google.com/products#product-launch-stages).
+
+---
+## 2026-11-12
+
+### Feature
+
+You can track table-level data lineage in Knowledge Catalog for BigQuery
+pipelines. For more information, see
+[Track data lineage](https://docs.cloud.google.com/bigquery/docs/manage-pipelines#data-lineage).
+This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+BigQuery [generative AI functions](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview#locations)
+now support the `gemini-4-hydrogen` model. This model is
+[generally available](https://cloud.google.com/products#product-launch-stages).
+
+---
+## 2026-11-11
+
+### Feature
+
+The LangGraph and LangChain BigQuery callback handler for
+[BigQuery agent analytics](https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics)
+is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA). This callback handler lets you stream agent execution events from
+LangGraph or LangChain agents directly into BigQuery to analyze
+and evaluate agent interactions.
+
+### Feature
+
+[Project caps (also known as scheduling policies)](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#scheduling-policies)
+let you limit maximum slots and concurrency per project within a BigQuery
+reservation. This feature is only supported in the
+[BigQuery Enterprise and Enterprise Plus editions](https://docs.cloud.google.com/bigquery/docs/editions-intro)
+and is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+You can specify an optional `principal` property on
+[BigQuery reservation assignments](https://docs.cloud.google.com/bigquery/docs/reservations-assignments) to
+route queries to specific reservations based on the identity of the user,
+service account, or third-party identity executing the job. This feature is only
+supported in the
+[BigQuery Enterprise and Enterprise Plus editions](https://docs.cloud.google.com/bigquery/docs/editions-intro)
+and is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+You can use the
+[`JSON_FLATTEN` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#json_flatten)
+to extract all non-array values that are either directly in the input `JSON`
+value or children of one or more consecutively nested arrays in the input
+`JSON` value. This function is
+[generally available](https://cloud.google.com/products#product-launch-stages).
+(GA).
+
+---
+## 2026-11-10
+
+### Feature
+
+You can use [graph measures](https://docs.cloud.google.com/bigquery/docs/graph-measures)
+to lock an aggregation to a key in order to perform
+complex aggregations without overcounting.
+[Measure expressions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#measure_type)
+can include the following:
+
+* Aggregate function calls
+* Expressions within aggregate functions
+* Conditional logic within aggregate functions
+* Conditional distinct counting
+* Scalar operations and expressions outside of aggregate functions
+* Combinations of measures wrapped in the `AGG` function
+
+To query measures, you transform
+your graph into a flattened table by using the
+[`GRAPH_EXPAND` TVF](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-sql-queries#graph_expand),
+and then query measures in that table with the
+[`AGG` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#agg).
+The `GRAPH_EXPAND` function now supports multiple fact tables. To view the
+output schema of the `GRAPH_EXPAND` function, use the
+[`BQ.SHOW_GRAPH_EXPAND_SCHEMA` system procedure](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures#bqshow_graph_expand_schema).
+
+You can define
+[extensions](https://docs.cloud.google.com/bigquery/docs/graph-schema-overview#specify_options)
+in the `OPTIONS` clause of the labels and properties in your graphs, which are
+string pairs that represent custom metadata for natural language querying.
+
+Measures and graphs are supported in Data Studio through the
+[BigQuery connector](https://docs.cloud.google.com/data-studio/connect-to-google-bigquery).
+Measures and graphs are also automatically cataloged in Knowledge Catalog, which
+makes them searchable by natural language or domain synonyms.
+
+These features are
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+BigQuery [generative AI functions](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview#locations)
+now support the `gemini-4-carbon` model. This model is
+[generally available](https://cloud.google.com/products#product-launch-stages).
+
+---
+## 2026-11-09
+
+### Feature
+
+To support your FinOps practices, you can now opt in to
+[compute cost attribution](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring#reservation_cost_attribution)
+in BigQuery editions. This feature attributes billed compute charges directly to
+the query projects that use your administration project's reservation capacity.
+Allocating costs based on actual commitment and autoscaling slot usage lets you
+accurately track project-level costs and manage internal chargebacks. This
+feature is available in
+[Preview](https://cloud.google.com/products#product-launch-stages).
+
+### Feature
+
+Query performance troubleshooting and job and system performance comparison in
+the BigQuery jobs explorer are [generally available](https://cloud.google.com/products#product-launch-stages)
+(GA). For more information, see [Troubleshoot job performance](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer#get-job-details)
+and [Diagnose performance regressions by comparing jobs and systems](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer#compare-jobs).
+
+### Feature
+
+When you [create](https://docs.cloud.google.com/bigquery/docs/create-pipelines) or
+[schedule](https://docs.cloud.google.com/bigquery/docs/schedule-pipelines)
+a pipeline, you can specify the maximum number of
+concurrently executed pipeline tasks. This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+### Feature
+
+You can use
+[compression functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/compression-functions)
+in GoogleSQL to compress or decompress
+bytes or string values by using the Zstandard (Zstd) lossless data compression
+algorithm. The following functions are supported:
+
+* [`ZSTD_COMPRESS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/compression-functions#zstd_compress)
+* [`ZSTD_DECOMPRESS_TO_BYTES`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/compression-functions#zstd_decompress_to_bytes)
+* [`ZSTD_DECOMPRESS_TO_STRING`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/compression-functions#zstd_decompress_to_string)
+
+These functions are in
+[Preview](https://cloud.google.com/products/#product-launch-stages).
+
+---
 ## 2026-11-05
 
 ### Change

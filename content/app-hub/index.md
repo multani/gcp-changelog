@@ -1,5 +1,16 @@
 # App Hub
 
+## 2026-11-16
+
+### Feature
+
+App Hub now supports multi-regional applications in the `us` and `eu`
+multi-regions, letting you group multi-regional and regional resources across
+regions within a single geographic boundary. For more information, see
+[Global, multi-regional, and regional applications](https://docs.cloud.google.com/app-hub/docs/global-regional-applications)
+and [App Hub locations](https://docs.cloud.google.com/app-hub/docs/locations).
+
+---
 ## 2026-06-08
 
 ### Feature

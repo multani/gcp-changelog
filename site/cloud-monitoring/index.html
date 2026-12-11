@@ -329,6 +329,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          595 0 0  2026 12 08  <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../595-0-0--2026-12-08-/" class="dropdown-item">595.0.0 (2026-12-08)</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Access approval <b class="caret"></b>
                         </a>
 
@@ -1913,6 +1925,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Elastic on google cloud <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../elastic-on-google-cloud/" class="dropdown-item">Elastic on Google Cloud</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Error reporting <b class="caret"></b>
                         </a>
 
@@ -2340,6 +2364,18 @@
                             
   <li>
     <a href="../knowledge-catalog/" class="dropdown-item">Knowledge Catalog</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Lakehouse <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../lakehouse/" class="dropdown-item">Lakehouse</a>
   </li>
                         </ul>
                       </li>
@@ -3036,6 +3072,66 @@
 
 
 <h1 id="cloud-monitoring">Cloud Monitoring</h1>
+<h2 id="2026-12-07">2026-12-07</h2>
+<h3 id="feature">Feature</h3>
+<p>Google Cloud Observability documentation includes guidance for centralizing
+storage, access governance, and cross-project queries for your log, metric,
+and trace data.</p>
+<p>For more information, see the following guides:</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/best-practices-centralized-observability">Centralized observability best practices</a></li>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/centralize-log-data">Centralize log data</a></li>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/centralize-metric-data">Centralize metric data</a></li>
+<li><a href="https://docs.cloud.google.com/stackdriver/docs/observability/centralize-trace-data">Centralize trace data</a></li>
+</ul>
+<hr />
+<h2 id="2026-12-04">2026-12-04</h2>
+<h3 id="feature_1">Feature</h3>
+<p>Cloud Monitoring automatically synchronizes a management project's metrics scope
+with its member projects, provided quota is available.
+This feature is in <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.
+For more information, see
+<a href="https://docs.cloud.google.com/monitoring/settings/metrics-scope-for-management-projects">Metrics scopes for management projects</a>.</p>
+<hr />
+<h2 id="2026-11-17">2026-11-17</h2>
+<h3 id="change">Change</h3>
+<p>Ops Agent version 2.72.0 changed the processing of all supported logging
+pipelines from the Logging Agent service to the Metric Agent service.
+When you upgrade from an earlier version of the Ops Agent to version 2.72.0
+or later, you will see duplicated logs for a period, because each service
+maintains its own record of the logs it has processed. This is expected.
+If the duplicated logs are causing problems, then you can temporarily
+reconfigure the agent to continue using the Logging Agent service.
+For more information, see
+<a href="https://docs.cloud.google.com/monitoring/agent/ops-agent/troubleshoot-run-ingest#upgraded-logging">Upgraded logging pipelines</a>.</p>
+<hr />
+<h2 id="2026-11-12">2026-11-12</h2>
+<h3 id="feature_2">Feature</h3>
+<p>Creating SQL-based alerting policies to monitor your Observability Analytics
+query results in Cloud Monitoring is
+<a href="https://docs.cloud.google.com/products#product-launch-stages">generally available (GA)</a>. You can create
+SQL-based alerting policies by using the Google Cloud console or the
+Cloud Monitoring API.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/logging/docs/analyze/sql-in-alerting">Cloud Logging: Monitor your SQL query results with an alerting
+policy</a> and
+<a href="https://docs.cloud.google.com/trace/docs/sql-in-alerting">Cloud Trace: Monitor your SQL query results with an alerting
+policy</a>.</p>
+<hr />
+<h2 id="2026-11-10">2026-11-10</h2>
+<h3 id="feature_3">Feature</h3>
+<p>VM Extension Manager extension policies for the Ops Agent
+are now available at the folder and organization levels in
+<a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.
+Extension policies provide zonal and global Ops Agent installation,
+version upgrades, and configuration management. For more information, see
+<a href="https://docs.cloud.google.com/monitoring/agent/ops-agent/agent-vmem-policies">VM Extension Manager policies for the
+Ops Agent</a>.</p>
+<p>In addition, new read-only APIs are available in
+<a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a> for querying the details and
+status of installed VM extensions. For more information, see
+<a href="https://docs.cloud.google.com/monitoring/agent/ops-agent/view-agent-vmem-extension-state">View extension details and status</a>.</p>
+<hr />
 <h2 id="2026-10-23">2026-10-23</h2>
 <h3 id="fixed">Fixed</h3>
 <p>Ops Agent version 2.73.0 includes patches for a Go vulnerability involving
@@ -3044,7 +3140,7 @@ system root certificates,
 information, see <a href="https://github.com/GoogleCloudPlatform/ops-agent/releases/tag/2.73.0">Ops Agent 2.73.0 notes</a>.</p>
 <hr />
 <h2 id="2026-10-06">2026-10-06</h2>
-<h3 id="feature">Feature</h3>
+<h3 id="feature_4">Feature</h3>
 <p>Bulk registration of discovered services and workloads to an App Hub
 application is <a href="https://docs.cloud.google.com/products#product-launch-stages">generally available (GA)</a>.
 For more information, see
@@ -3068,7 +3164,7 @@ deprecation, see <a href="https://docs.cloud.google.com/stackdriver/docs/depreca
 support</a>.</p>
 <hr />
 <h2 id="2026-09-14">2026-09-14</h2>
-<h3 id="feature_1">Feature</h3>
+<h3 id="feature_5">Feature</h3>
 <p>Starting with version 2.71.0, you can use an Ops Agent configuration option
 to export your metrics, logs, and traces by using the OpenTelemetry-based
 <a href="https://docs.cloud.google.com/stackdriver/docs/reference/telemetry/overview">Telemetry API</a> rather than
@@ -3077,7 +3173,7 @@ For more information, see
 <a href="https://docs.cloud.google.com/monitoring/agent/ops-agent/use-telemetry-api">Use the Telemetry API</a>.</p>
 <hr />
 <h2 id="2026-09-09">2026-09-09</h2>
-<h3 id="feature_2">Feature</h3>
+<h3 id="feature_6">Feature</h3>
 <p>A chart on a dashboard can override the dashboard's time-range setting. This
 feature lets you view trends over a long period or metric data with low
 sampling rates alongside charts that show only recent data, and is
@@ -3089,14 +3185,14 @@ sampling rates alongside charts that show only recent data, and is
 </ul>
 <hr />
 <h2 id="2026-09-01">2026-09-01</h2>
-<h3 id="feature_3">Feature</h3>
+<h3 id="feature_7">Feature</h3>
 <p>You can opt out of alert notifications from an SMS notification channel by
 sending a text message to the phone number associated with the notification
 channel. For more information, see
 <a href="monitoring/alerts/sms-opt-out">Opt out of SMS notifications</a>.</p>
 <hr />
 <h2 id="2026-08-26">2026-08-26</h2>
-<h3 id="change">Change</h3>
+<h3 id="change_1">Change</h3>
 <p>VM Extension Manager extension policies for the Ops Agent are
 <a href="https://docs.cloud.google.com/products#product-launch-stages">Generally Available (GA)</a>.
 Extension policies provide zonal and project-wide Ops Agent installation,
@@ -3114,14 +3210,14 @@ information, see
 <a href="https://docs.cloud.google.com/stackdriver/docs/otlp-metrics/overview">OTLP metric ingestion overview</a>.</p>
 <hr />
 <h2 id="2026-06-29">2026-06-29</h2>
-<h3 id="feature_4">Feature</h3>
+<h3 id="feature_8">Feature</h3>
 <p>Alerting policies based on PromQL queries can now operate over more than
 25 hours of data. For more information, see
 <a href="https://docs.cloud.google.com/monitoring/alerts/using-promql#promql-2years">Query over 2 years of metric data</a>
 and <a href="https://docs.cloud.google.com/monitoring/quotas#alerting_uptime_limits">Limits for alerting</a>.</p>
 <hr />
 <h2 id="2026-06-25">2026-06-25</h2>
-<h3 id="feature_5">Feature</h3>
+<h3 id="feature_9">Feature</h3>
 <p>Support for applying role-based access controls (RBAC) to
 Cloud Monitoring dashboards and alerting policies using Tags is
 <a href="https://docs.cloud.google.com/products#product-launch-stages">generally available</a>.</p>
@@ -3131,7 +3227,7 @@ information, see
 <a href="https://docs.cloud.google.com/monitoring/docs/access-control-with-tags">Use Tags to control access to resources</a>.</p>
 <hr />
 <h2 id="2026-06-22">2026-06-22</h2>
-<h3 id="feature_6">Feature</h3>
+<h3 id="feature_10">Feature</h3>
 <p>Metrics Explorer can automatically break down a chart into a series of tiles,
 with each displaying time-series data for a specific label key. This view helps
 you identify spikes, dips, or trends that the aggregation settings might
@@ -3140,12 +3236,12 @@ otherwise hide.</p>
 <a href="https://docs.cloud.google.com/monitoring/charts/breakdown-chart-by-labels">Break down a chart by labels</a>.</p>
 <hr />
 <h2 id="2026-06-12">2026-06-12</h2>
-<h3 id="change_1">Change</h3>
+<h3 id="change_2">Change</h3>
 <p>All <code>agent.googleapis.com/processes</code> metrics are retained for 24 months. For
 more information, see <a href="https://docs.cloud.google.com/monitoring/quotas#data_retention_policy">Data retention</a>.</p>
 <hr />
 <h2 id="2026-06-05">2026-06-05</h2>
-<h3 id="feature_7">Feature</h3>
+<h3 id="feature_11">Feature</h3>
 <p>Custom dashboards can display trace data. You can view individual spans or
 aggregated data. This feature is
 <a href="https://docs.cloud.google.com/products#product-launch-stages">public preview</a>.
@@ -3156,7 +3252,7 @@ For more information, see the following:</p>
 </ul>
 <hr />
 <h2 id="2026-06-02">2026-06-02</h2>
-<h3 id="feature_8">Feature</h3>
+<h3 id="feature_12">Feature</h3>
 <p>Support for <strong>Histogram</strong> widgets on custom dashboards is
 <a href="https://docs.cloud.google.com/products#product-launch-stages">generally available</a>. These widgets extract
 the most recent value from each time series, group those values into ranges,
@@ -3171,7 +3267,7 @@ most recent values. For more information, see the following documents:</p>
 </ul>
 <hr />
 <h2 id="2026-06-01">2026-06-01</h2>
-<h3 id="feature_9">Feature</h3>
+<h3 id="feature_13">Feature</h3>
 <p>The details page for a span can display the call hierarchy of a trace by using a
 directed acyclic graph (DAG). If you view an Application Monitoring dashboard
 and explore the trace data that it displays, the flyout supports the DAG option.
@@ -3184,7 +3280,7 @@ also available.</p>
 </ul>
 <hr />
 <h2 id="2026-05-15">2026-05-15</h2>
-<h3 id="feature_10">Feature</h3>
+<h3 id="feature_14">Feature</h3>
 <p>Starting with version 2.66.0, the Ops Agent can export your metrics and logs
 by using the OpenTelemetry-based
 <a href="https://docs.cloud.google.com/stackdriver/docs/reference/telemetry/overview">Telemetry API</a> rather than
@@ -3194,14 +3290,14 @@ the Telemetry API. For more information, see
 <a href="https://docs.cloud.google.com/monitoring/agent/ops-agent/use-telemetry-api">Use the Telemetry API</a>.</p>
 <hr />
 <h2 id="2026-04-23">2026-04-23</h2>
-<h3 id="feature_11">Feature</h3>
+<h3 id="feature_15">Feature</h3>
 <p>The <a href="https://docs.cloud.google.com/monitoring/api/ref_v3_mcp/mcp">Cloud Monitoring API MCP server</a> is
 generally available (GA). To learn about using the Monitoring MCP server
 to let agents and AI applications interact with your metrics data, see
 <a href="https://docs.cloud.google.com/monitoring/docs/use-monitoring-mcp">Use the Cloud Monitoring remote MCP server</a>.</p>
 <hr />
 <h2 id="2026-04-22">2026-04-22</h2>
-<h3 id="feature_12">Feature</h3>
+<h3 id="feature_16">Feature</h3>
 <p>Application Monitoring in Google Cloud provides both agent observability and
 application observability. Your Application Monitoring dashboards display
 performance metrics, including the error rates and token usage of your
@@ -3216,7 +3312,7 @@ of your AI resources.</p>
 </ul>
 <hr />
 <h2 id="2026-04-13">2026-04-13</h2>
-<h3 id="feature_13">Feature</h3>
+<h3 id="feature_17">Feature</h3>
 <p>Application Monitoring can display a single, dynamic topology map showing your
 App Hub applications and your registered and discovered services and
 workloads. This interactive map identifies services and workloads that have open
@@ -3230,7 +3326,7 @@ services and workloads.</p>
 </ul>
 <hr />
 <h2 id="2026-04-03">2026-04-03</h2>
-<h3 id="feature_14">Feature</h3>
+<h3 id="feature_18">Feature</h3>
 <p>Application Monitoring has added a <strong>Services and Workloads</strong> tab, which
 lists your registered and discovered services and workloads. From this tab,
 you can do the following:</p>
@@ -3251,7 +3347,7 @@ you can do the following:</p>
 </ul>
 <hr />
 <h2 id="2026-04-02">2026-04-02</h2>
-<h3 id="feature_15">Feature</h3>
+<h3 id="feature_19">Feature</h3>
 <p>Application Monitoring has added support for the following resources:</p>
 <ul>
 <li>Vertex AI Workbench</li>
@@ -3264,26 +3360,26 @@ metrics, when both are available. For more information, see
 <a href="https://docs.cloud.google.com/monitoring/docs/application-monitoring-services">Application Monitoring supported infrastructure</a>.</p>
 <hr />
 <h2 id="2026-03-30">2026-03-30</h2>
-<h3 id="change_2">Change</h3>
+<h3 id="change_3">Change</h3>
 <p>For any new project that is created on or after March 30, 2026, if the
 project enables the
 Cloud Monitoring API,
 <a href="https://docs.cloud.google.com/stackdriver/docs/reference/telemetry/overview">Telemetry API</a>.</p>
 <hr />
 <h2 id="2026-03-24">2026-03-24</h2>
-<h3 id="feature_16">Feature</h3>
+<h3 id="feature_20">Feature</h3>
 <p>The Telemetry API's supports up to 60,000 metric-ingestion requests per minute
 per region. The regional quota replaces the global quota. To learn more, see
 <a href="https://docs.cloud.google.com/monitoring/quotas#telemetry-api-metric-limits">Telemetry API quotas and limits for metric ingestion</a>.</p>
 <hr />
 <h2 id="2026-03-09">2026-03-09</h2>
-<h3 id="feature_17">Feature</h3>
+<h3 id="feature_21">Feature</h3>
 <p>You can configure legend templates for PromQL-formatted charts.
 To learn more, see
 <a href="https://docs.cloud.google.com/monitoring/charts/working-with-legends#descr_template">Configure the name of a legend column</a>.</p>
 <hr />
 <h2 id="2026-03-02">2026-03-02</h2>
-<h3 id="feature_18">Feature</h3>
+<h3 id="feature_22">Feature</h3>
 <p>The SQL queries issued by <strong>Observability Analytics</strong> can now use a
 system-defined variable which resolves to the project ID. If a dashboard
 template uses the project ID variable, then you don't need to update
@@ -3295,19 +3391,19 @@ the SQL query after installing the template.</p>
 </ul>
 <hr />
 <h2 id="2026-02-06">2026-02-06</h2>
-<h3 id="feature_19">Feature</h3>
+<h3 id="feature_23">Feature</h3>
 <p>You can now ingest OTLP metrics into Cloud Monitoring by using an
 OpenTelemetry Collector, an OTLP exporter, and the Telemetry API. For more
 information, see
 <a href="https://docs.cloud.google.com/stackdriver/docs/otlp-metrics/overview">OTLP metric ingestion overview</a>.
 The Telemetry API for metric ingestion is in <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.</p>
-<h3 id="feature_20">Feature</h3>
+<h3 id="feature_24">Feature</h3>
 <p>You can use the <a href="https://docs.cloud.google.com/monitoring/api/ref_v3_mcp/mcp">Cloud Monitoring API MCP server</a>
 to let agents and AI applications interact with your time series data.
 This feature is in <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.</p>
 <hr />
 <h2 id="2026-01-26">2026-01-26</h2>
-<h3 id="feature_21">Feature</h3>
+<h3 id="feature_25">Feature</h3>
 <p>You can now install and manage the Ops Agent on virtual machines across zones in
 your Google Cloud project by using global VM Extension Manager extension
 policies. Global and zonal extension policies can keep the installed version
@@ -3317,7 +3413,7 @@ other tasks. For more information, see
 VM Extension Manager policies</a>.</p>
 <hr />
 <h2 id="2026-01-21">2026-01-21</h2>
-<h3 id="feature_22">Feature</h3>
+<h3 id="feature_26">Feature</h3>
 <p>Your Application Monitoring dashboards now display the trace spans that are
 associated with your registered App Hub applications. The display
 includes annotations that let you identify services and workloads. You can also
@@ -3338,7 +3434,7 @@ registered App Hub applications. Those dashboards don't display
 trace data. To view your trace data, use the Trace Explorer page.</p>
 <hr />
 <h2 id="2025-12-15">2025-12-15</h2>
-<h3 id="feature_23">Feature</h3>
+<h3 id="feature_27">Feature</h3>
 <p>Your Application Monitoring dashboards now display the trace spans that are
 associated with your registered App Hub applications. The display
 includes annotations that let you identify services and workloads. You can also
@@ -3352,21 +3448,21 @@ To learn more, see the following documents:</p>
 </ul>
 <hr />
 <h2 id="2025-12-11">2025-12-11</h2>
-<h3 id="feature_24">Feature</h3>
+<h3 id="feature_28">Feature</h3>
 <p>You can now add a widget to a dashboard that lets you manage the settings for
 a variable. To learn more, see the following documents:</p>
 <ul>
 <li><a href="https://docs.cloud.google.com/monitoring/dashboards/filter-permanent#add-filter-control-widget">Google Cloud console: Add widget to manage the value of a variable</a></li>
 <li><a href="https://docs.cloud.google.com/monitoring/dashboards/api-examples#dashboard_with_filter_control">API: Dashboard with a FilterControl widget</a></li>
 </ul>
-<h3 id="feature_25">Feature</h3>
+<h3 id="feature_29">Feature</h3>
 <p>The Google Cloud CLI (<code>gcloud</code>) commands to manage
 Cloud Monitoring alerting policies are now generally available.
 For more information, see <a href="https://docs.cloud.google.com/sdk/gcloud/reference/monitoring/policies"><code>gcloud monitoring
 policies</code></a>.</p>
 <hr />
 <h2 id="2025-12-08">2025-12-08</h2>
-<h3 id="feature_26">Feature</h3>
+<h3 id="feature_30">Feature</h3>
 <p>You can now install and manage the Ops Agent on virtual machines in
 a specified zone by using VM Extension Manager extension policies.
 You can use extension policies to keep the installed version of the agent
@@ -3375,7 +3471,7 @@ For more information, see <a href="https://docs.cloud.google.com/monitoring/agen
 VM Extension Manager policies</a>.</p>
 <hr />
 <h2 id="2025-11-04">2025-11-04</h2>
-<h3 id="feature_27">Feature</h3>
+<h3 id="feature_31">Feature</h3>
 <p>You can now view the topology for applications that you register with
 App Hub. The topology map provides a graphical view of the
 relationships between the services and workloads in your App Hub
@@ -3390,7 +3486,7 @@ This feature is in Public Preview.</p>
 </ul>
 <hr />
 <h2 id="2025-10-23">2025-10-23</h2>
-<h3 id="feature_28">Feature</h3>
+<h3 id="feature_32">Feature</h3>
 <p>You can now use the Google Cloud CLI and the Cloud Monitoring API to list
 incidents and get incident details. This feature is in Public
 Preview. For more information, see the following pages:</p>
@@ -3401,7 +3497,7 @@ Preview. For more information, see the following pages:</p>
 </ul>
 <hr />
 <h2 id="2025-10-02">2025-10-02</h2>
-<h3 id="feature_29">Feature</h3>
+<h3 id="feature_33">Feature</h3>
 <p>Application Monitoring is now
 <a href="https://cloud.google.com/products#product-launch-stages">generally available (GA)</a>.
 Application Monitoring lets you monitor the resources and infrastructure from
@@ -3422,7 +3518,7 @@ you diagnose issues.</p>
 </ul>
 <hr />
 <h2 id="2025-09-15">2025-09-15</h2>
-<h3 id="feature_30">Feature</h3>
+<h3 id="feature_34">Feature</h3>
 <p>When viewing a chart, you can now open a flyout that displays the chart and
 related log entries. To explore your metric and log data in more detail,
 you can then use the toolbars and menus in the flyout. To learn more,
@@ -3433,14 +3529,14 @@ see the following:</p>
 </ul>
 <hr />
 <h2 id="2025-08-25">2025-08-25</h2>
-<h3 id="feature_31">Feature</h3>
+<h3 id="feature_35">Feature</h3>
 <p>Your Application Monitoring dashboards will display latency, error rates, and
 traffic level for workloads deployed on Google Kubernetes Engine, when you
 instrument your application with OpenTelemetry. To learn more, see
 <a href="https://cloud.google.com/monitoring/docs/instrument-for-application-monitoring">Instrument an application for Application Monitoring</a>.</p>
 <hr />
 <h2 id="2025-08-21">2025-08-21</h2>
-<h3 id="feature_32">Feature</h3>
+<h3 id="feature_36">Feature</h3>
 <p>The following infrastructure is now integrated with Application Monitoring,
 which is in public preview.</p>
 <ul>
@@ -3457,7 +3553,7 @@ and
 <a href="https://cloud.google.com/monitoring/docs/application-monitoring-services">Supported infrastructure</a>.</p>
 <hr />
 <h2 id="2025-08-05">2025-08-05</h2>
-<h3 id="feature_33">Feature</h3>
+<h3 id="feature_37">Feature</h3>
 <p>You can now use the <a href="https://cloud.google.com/monitoring/api/metrics_gcp_i_o#monitoring/billing/time_series_billed_for_queries_count"><code>time_series_billed_for_queries_count</code></a>
 metric to estimate charges based on the number of time series that have been
 queried. For more information, see <a href="https://cloud.google.com/stackdriver/estimating-bills#mon-billable-api-reads">View the number of time series billed
@@ -3466,14 +3562,14 @@ for queries</a>.</p>
 more information, see <a href="https://cloud.google.com/stackdriver/pricing#monitoring-pricing-summary">Cloud Monitoring pricing summary</a>.</p>
 <hr />
 <h2 id="2025-07-24">2025-07-24</h2>
-<h3 id="feature_34">Feature</h3>
+<h3 id="feature_38">Feature</h3>
 <p>You can now monitor and understand the costs and utilization of resources in
 your Google Cloud project or App Hub application
 by using the Cost Explorer. This feature is in Public Preview. For more
 information, see <a href="https://cloud.google.com//stackdriver/docs/costs/optimize-costs">Optimize costs with the Cost Explorer</a>.</p>
 <hr />
 <h2 id="2025-07-17">2025-07-17</h2>
-<h3 id="feature_35">Feature</h3>
+<h3 id="feature_39">Feature</h3>
 <p>Application-specific resource attributes are attached to your trace data when
 your App Hub applications use supported Google Cloud resources,
 or when you instrument an application with OpenTelemetry and use the
@@ -3486,7 +3582,7 @@ Google Cloud Telemetry endpoint. To learn more, see the following:</p>
 </ul>
 <hr />
 <h2 id="2025-06-02">2025-06-02</h2>
-<h3 id="feature_36">Feature</h3>
+<h3 id="feature_40">Feature</h3>
 <p>You can now add treemap widgets to your custom dashboards. Treemaps display the
 most recent value of aggregated data as a series of nested rectangles, the
 color saturation of a rectangle is proportional to the represented value.
@@ -3506,6 +3602,21 @@ For more information, see the following:</p>
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#cloud-monitoring">Cloud Monitoring</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-07" class="nav-link">2026-12-07</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-12-04" class="nav-link">2026-12-04</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-17" class="nav-link">2026-11-17</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-12" class="nav-link">2026-11-12</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-10" class="nav-link">2026-11-10</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-10-23" class="nav-link">2026-10-23</a>
           </li>

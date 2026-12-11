@@ -1,5 +1,38 @@
 # Gemini
 
+## 2026-11-26
+
+### Other
+
+
+
+### Bug fixes in VS Code
+
+Various bug fixes and minor product enhancements.
+
+---
+## 2026-11-19
+
+### Other
+
+
+
+### Bug fixes in VS Code
+
+Various bug fixes and minor product enhancements.
+
+---
+## 2026-11-11
+
+### Other
+
+
+
+### Bug fixes in IntelliJ
+
+Various bug fixes and minor product enhancements.
+
+---
 ## 2026-10-29
 
 ### Other

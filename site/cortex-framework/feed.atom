@@ -2,9 +2,221 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Cortex Framework</title>
   <subtitle>Changelog for Google Cloud product: Cortex Framework</subtitle>
-  <updated>2026-09-02T00:00:00+00:00</updated>
+  <updated>2026-11-30T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:cortex-framework</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/cortex-framework/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cortex-framework:2026-11-30:feature:0</id>
+    <published>2026-11-30T00:00:00+00:00</published>
+    <updated>2026-11-30T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cortex-framework:2026-11-30:release 7.1.0:1</id>
+    <published>2026-11-30T00:00:00+00:00</published>
+    <updated>2026-11-30T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>For upgrade instructions and breaking change details, see
+<a href="https://docs.cloud.google.com/cortex/docs/upgrade/v7-1">Upgrade to version 7.1</a>.</p>
+<p>Version 7.1 introduces the following new features:</p>
+<p><strong>New agentic capabilities</strong></p>
+<ul>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/agentic-skills-for-data-product-building">Enhanced agentic data product builder skills</a></strong>:</li>
+<li>Use new agent skills to configure deployments and build, extend, and
+    validate data products across expanded data sources—including SAP,
+    Salesforce, and external catalogs—in natural language.</li>
+<li>Use <a href="https://docs.cloud.google.com/cortex/docs/uv-run-cortex-metadata">local metadata discovery</a> to
+    inspect schemas, trace column-level lineage, and generate
+    entity-relationship diagrams, and run
+    <a href="https://docs.cloud.google.com/cortex/docs/uv-run-cortex-compile">offline compilation checks</a> to
+    validate Dataform builds locally.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/conversational-analytics">Prebuilt and configurable BigQuery conversational data agents</a></strong>:
+  Provision data agents on deployed data products using
+  <a href="https://docs.cloud.google.com/cortex/docs/conversational-analytics#prebuilt-agent-templates">prebuilt templates</a>
+  for financial analysis, inbound logistics risk, and sales performance and
+  revenue forecast, or define and synchronize custom data agents through
+  configuration files.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/gemini">Automated publishing to Gemini</a></strong>:
+  Register deployed BigQuery conversational analytics data agents directly in
+  Gemini for governed, organization-wide discovery and chat access.</li>
+</ul>
+<p><strong>New data integration</strong></p>
+<ul>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/source-system-integration/analytics-hub">BigQuery sharing integration</a></strong>:
+  Register and use subscribed datasets from Google, such as WeatherNext, and
+  third-party provider data without copying data.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/source-system-integration/salesforce">Salesforce Sales and Service Cloud integration</a></strong>:
+  Replicate data to BigQuery using BigQuery Data Transfer Service or federate
+  with
+  <a href="https://docs.cloud.google.com/cortex/docs/source-system-integration/salesforce-data-cloud">Salesforce Data 360</a>,
+  and deploy
+  <a href="https://docs.cloud.google.com/cortex/docs/data-product#data-products-for-salesforce">data products</a> on
+  top.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/source-system-integration/sap-bdc">Enhanced hybrid SAP Business Data Cloud (SAP BDC) integration</a></strong>:
+  Combine zero-copy SAP BDC Delta Share data products (including standard and
+  custom shares) with replicated SAP ERP, Salesforce, and BigQuery sharing
+  sources in unified models, with multi-share schema disambiguation and
+  catalog table filtering.</li>
+</ul>
+<p><strong>New data products</strong></p>
+<ul>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/data-product#data-products-for-salesforce">Salesforce Sales and Service Cloud data products</a></strong>:
+  Deploy new source-aligned and consumption data products, including lead
+  capture and conversion, opportunity pipelines, sales activities, and case
+  management.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/data-product#data-products-for-sap">Expanded finance data products for SAP ERP data</a></strong>:
+  Deploy new consumption data products in BigQuery, including financial
+  statements, accounts payable, and accounts receivable.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/solution-samples/overview">Expanded supply chain solution sample data products for SAP BDC data</a></strong>:
+  Deploy new solution samples for
+  <a href="https://docs.cloud.google.com/cortex/docs/solution-samples/supplier-plant-weather-risk-insights">Supplier and Plant Weather Risk Insights</a>
+  and
+  <a href="https://docs.cloud.google.com/cortex/docs/solution-samples/supplier-inbound-delivery-weather-risk-insights">Supplier Inbound Delivery Weather Risk Insights</a>,
+  combining SAP BDC zero-copy data products with non-SAP data.</li>
+</ul>
+<p><strong>New governance and extensibility capabilities</strong></p>
+<ul>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/row-and-column-security">Declarative row and column-level security</a></strong>:
+  Enforce fine-grained access control and data masking across foundations and
+  data products using three-tier configuration rules for BigQuery row access
+  policies and Data Catalog policy tags, with zero-fail-open table refreshes
+  and post-execution policy reconciliation using
+  <a href="https://docs.cloud.google.com/cortex/docs/uv-run-cortex-apply-security"><code>uv run cortex-apply-security</code></a>.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/data-quality-assertions">Declarative data quality assertions</a></strong>:
+  Validate pipeline accuracy and block defective records from downstream
+  reports using <a href="https://docs.cloud.google.com/cortex/docs/data-quality-assertions#sap-blueprints">SAP</a> and
+  <a href="https://docs.cloud.google.com/cortex/docs/data-quality-assertions#salesforce-blueprints">Salesforce</a>
+  validation blueprints with transactional SAP rollback protection.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/deployment#git-deployment">Git deployment target</a></strong>:
+  Push compiled Dataform artifacts to GitHub, GitLab, Bitbucket, Azure Repos,
+  or local repositories for automated CI/CD delivery.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/deployment-configuration#config-table-settings-yaml">Inline table settings</a></strong>:
+  Override foundation, data product, and catalog table settings directly
+  inside the main deployment configuration file without separate files.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/extensibility-guide">Extensibility framework and custom namespaces</a></strong>:
+  Package and share custom foundations, data products, and catalogs using
+  <a href="https://docs.cloud.google.com/cortex/docs/extensibility-guide-namespaces">custom namespace packaging</a>.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/demo-deployment">Expanded demo deployment options</a></strong>:
+  Evaluate SAP ERP, Salesforce, or combined workloads in a standalone demo
+  environment.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cortex-framework:2026-11-30:change:2</id>
+    <published>2026-11-30T00:00:00+00:00</published>
+    <updated>2026-11-30T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Version 7.1 includes updates to governance, data foundations, data products,
+and extensibility:</p>
+<ul>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/knowledge-catalog">Standardized governance labels and preserved custom labels</a></strong>:
+  Aligned governance labels across BigQuery and Knowledge Catalog, and updated
+  <a href="https://docs.cloud.google.com/cortex/docs/uv-run-cortex-create-kc-data-products">catalog synchronization</a>
+  to preserve customer-added labels across updates.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/data-foundation">Enriched SAP business metadata</a></strong>:
+  Expanded business descriptions across SAP data foundation and
+  <a href="https://docs.cloud.google.com/cortex/docs/data-product#data-products-for-sap">data product</a> metadata for
+  business intelligence tools and AI agents, with stricter build-time
+  validation.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/data-product#data-products-for-sap">Added <code>MATDOC</code> fields and vendor invoice company code</a></strong>:
+  Added <code>company_code_bukrs</code> to <code>vendor_invoices</code> (<code>vendor_invoice_headers</code>
+  and <code>vendor_invoice_items</code>), and added 13 S/4HANA <code>MATDOC</code> stock columns to
+  <code>material_documents</code> while expanding its <code>uniqueKey</code> with
+  <code>material_document_record_type</code>. If you're upgrading from version 7.0.x, run
+  a one-time full refresh on S/4HANA <code>material_documents</code> before or on the
+  first version 7.1 incremental run; see
+  <a href="https://docs.cloud.google.com/cortex/docs/upgrade/v7-1#additional-full-refresh">Upgrade to version 7.1</a>.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/extensibility-guide">Unified extensibility builders and public Python plugin SDK</a></strong>:
+  Consolidated <a href="https://docs.cloud.google.com/cortex/docs/data-foundation">data foundation</a> and
+  <a href="https://docs.cloud.google.com/cortex/docs/extensibility-guide-data-product#create-manifest">data product</a>
+  builders onto <code>common.sdk</code> with shared quality and security gating and
+  configurable
+  <a href="https://docs.cloud.google.com/cortex/docs/extensibility-guide-data-foundation#step-6-custom-foundation-builder">custom foundation</a>
+  watermarks. To migrate custom version 7.0 Python builders, see
+  <a href="https://docs.cloud.google.com/cortex/docs/upgrade/v7-1#custom-python-builders">Upgrade to version 7.1</a>.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/deployment-configuration#partitioning-details">Standardized time partitioning configuration</a></strong>:
+  Updated table settings to use consistent time and data type settings across
+  foundations and data products.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cortex-framework:2026-11-30:fixed:3</id>
+    <published>2026-11-30T00:00:00+00:00</published>
+    <updated>2026-11-30T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Version 7.1 resolves the following issues:</p>
+<ul>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/data-product#data-products-for-sap">SAP currency decimal scaling</a></strong>:
+  Corrected currency decimal scaling across accounts payable, accounts
+  receivable, asset documents (S/4HANA), and purchasing so non-two-decimal
+  currencies such as JPY and KRW report accurate amounts.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/v6-compatibility">SAP version 6 compatibility reporting accuracy</a></strong>:
+  Fixed calculation accuracy, null handling, and financial statement
+  hierarchy handling across sales, finance, and inventory models, completed
+  table and column annotations across all six compatibility products, and
+  preserved table names with
+  <a href="https://docs.cloud.google.com/cortex/docs/data-quality-assertions">data quality assertions</a>. If you're
+  upgrading a version 7.0 deployment, the first incremental run automatically
+  triggers a full historical rebuild of the weekly and monthly
+  <a href="https://docs.cloud.google.com/cortex/docs/v6-compatibility#inventory-snapshots">inventory snapshots</a>
+  tables (or you can optionally run them once with full refresh).</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/data-product#data-products-for-sap">Unbilled outbound deliveries in sales reporting</a></strong>:
+  Updated SAP sales document models so outbound deliveries remain visible
+  before billing documents are created, changing the default
+  <code>materializationType</code> on <code>sales_document_flow</code> from <code>incremental</code> to
+  <code>table</code>. If you're upgrading from version 7.0, remove any custom
+  <code>materializationType: incremental</code> override on <code>sales_document_flow</code> so
+  Dataform compilation succeeds, because incremental models without
+  <code>uniqueKeys</code> fail closed.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/data-product#data-products-for-sap">SAP customer, vendor, address, and subledger incremental key matching</a></strong>:
+  Improved address deduplication, validity date handling, and key matching
+  across customer, vendor, and solution sample models, and restricted
+  incremental <code>uniqueKey</code> definitions on SAP ECC subledger items and vendor
+  invoice account assignments to non-null SAP primary keys. If you're
+  upgrading a version 7.0.x incremental deployment, see
+  <a href="https://docs.cloud.google.com/cortex/docs/upgrade/v7-1#additional-full-refresh">Upgrade to version 7.1</a>
+  for the full list of incremental tables recommended for a one-time full
+  refresh.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/upgrade/v7-1#sap-column-changes">Aligned SAP Data Dictionary (DDIC) column names and removed IS-Fashion add-on columns</a></strong>:
+  Aligned column suffixes to exact SAP DDIC field names and removed non-core
+  SAP IS-Fashion (<code>*_fsh_*</code>) columns across 23 incremental SAP data product
+  tables. Upgrading deployments must run a one-time full refresh on affected
+  tables and update downstream queries that reference earlier column names.
+  For the complete column mapping and refresh steps, see
+  <a href="https://docs.cloud.google.com/cortex/docs/upgrade/v7-1#sap-column-changes">Upgrade to version 7.1</a>.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cortex-framework:2026-11-30:deprecated:4</id>
+    <published>2026-11-30T00:00:00+00:00</published>
+    <updated>2026-11-30T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Version 7.1 deprecates the following command and legacy configuration options:</p>
+<ul>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/uv-run-cortex-create-kc-data-products">Renamed Knowledge Catalog synchronization command</a></strong>:
+  The <code>uv run cortex-kc-sync</code> command is deprecated. Update deployment scripts
+  and automation pipelines to use the
+  <a href="https://docs.cloud.google.com/cortex/docs/uv-run-cortex-create-kc-data-products"><code>uv run cortex-create-kc-data-products</code> command</a>.</li>
+<li><strong><a href="https://docs.cloud.google.com/cortex/docs/deprecations#v7-1-deprecations">Legacy configuration fields, flags, and builder aliases</a></strong>:
+  Legacy configuration fields, command-line flags, builder aliases, and
+  partitioning values are deprecated in favor of standardized
+  <a href="https://docs.cloud.google.com/cortex/docs/deployment-configuration#partitioning-details">deployment configuration</a>
+  and <a href="https://docs.cloud.google.com/cortex/docs/extensibility-guide">extensibility</a> patterns. For the
+  complete list of replacements and migration guidance, see
+  <a href="https://docs.cloud.google.com/cortex/docs/deprecations#v7-1-deprecations">Cortex Framework deprecations</a>.</li>
+</ul>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

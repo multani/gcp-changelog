@@ -329,6 +329,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          595 0 0  2026 12 08  <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../595-0-0--2026-12-08-/" class="dropdown-item">595.0.0 (2026-12-08)</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Access approval <b class="caret"></b>
                         </a>
 
@@ -1913,6 +1925,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Elastic on google cloud <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../elastic-on-google-cloud/" class="dropdown-item">Elastic on Google Cloud</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Error reporting <b class="caret"></b>
                         </a>
 
@@ -2340,6 +2364,18 @@
                             
   <li>
     <a href="../knowledge-catalog/" class="dropdown-item">Knowledge Catalog</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Lakehouse <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../lakehouse/" class="dropdown-item">Lakehouse</a>
   </li>
                         </ul>
                       </li>
@@ -3036,78 +3072,347 @@
 
 
 <h1 id="agent-platform-workbench">Agent Platform Workbench</h1>
-<h2 id="2026-11-02">2026-11-02</h2>
+<h2 id="2026-12-03">2026-12-03</h2>
+<h3 id="deprecated">Deprecated</h3>
+<p><strong>Gemini CLI removed from Agent Platform Workbench images</strong></p>
+<p>The legacy Gemini CLI and its JupyterLab launcher extension have been removed
+from new Agent Platform Workbench VM and custom container images. Use the
+Antigravity CLI instead on Debian 12 (<code>workbench-instances-2603</code>) or later
+images. For more information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/antigravity-cli">Use the Antigravity
+CLI</a>.</p>
+<hr />
+<h2 id="2026-12-02">2026-12-02</h2>
 <h3 id="change">Change</h3>
-<h3 id="2026110100_p0-release">20261101.00_p0 Release</h3>
+<h3 id="2026113000_p0-release">20261130.00_p0 Release</h3>
 <h3 id="change_1">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
+<h3 id="deprecated_1">Deprecated</h3>
+<p>Removed the legacy Gemini CLI and its JupyterLab launcher extension.</p>
 <h3 id="security">Security</h3>
-<p>Upgraded the container host to the latest Container-Optimized OS LTS release, rebasing onto the newest operating system, Go, and containerd security fixes.</p>
-<h3 id="security_1">Security</h3>
-<p>Updated the CA certificate configuration.</p>
+<p>Addressed reported security vulnerabilities in bundled packages. The slim images no longer install the mupdf-tools package (mutool).</p>
 <h3 id="change_2">Change</h3>
-<h3 id="2026110100_p0-release_1">20261101.00_p0 Release</h3>
+<h3 id="2026120100_p0-release">20261201.00_p0 Release</h3>
 <h3 id="change_3">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_4">Change</h3>
+<p>Updated the Antigravity CLI to version 1.5.14 (and Antigravity Hub on Debian 12 VMs).</p>
+<h3 id="feature">Feature</h3>
+<p>Updated the pre-installed Antigravity CLI to v1.5.21.</p>
+<h3 id="breaking">Breaking</h3>
+<p>To address reported security vulnerabilities, the image no longer includes Emacs, the operating system's pip, wheel, and setuptools packages for Python, or Ray's Java and cross-language worker support. pip in the preinstalled environments is unchanged. virtualenv no longer creates environments for Python 3.9 unless --no-seed is passed.</p>
+<h3 id="deprecated_2">Deprecated</h3>
+<p>Removed the legacy Gemini CLI and its JupyterLab launcher extension.</p>
+<h3 id="security_1">Security</h3>
+<p>Removed the HAProxy binary bundled by the ray-haproxy wheel from the base environment to clear HAProxy CVE findings. Ray Serve's default Python proxy is unaffected; the opt-in HAProxy proxy (RAY_SERVE_ENABLE_HA_PROXY=1) now needs a user-provided haproxy binary on PATH or via RAY_SERVE_HAPROXY_BINARY_PATH.</p>
+<h3 id="fixed">Fixed</h3>
+<p>The system Python 3 is installed using the latest upstream pip release. The <code>pip</code> command on the default path is unchanged.</p>
 <h3 id="security_2">Security</h3>
-<p>Upgraded the container host to the latest Container-Optimized OS LTS release, rebasing onto the newest operating system, Go, and containerd security fixes.</p>
+<p>Addressed reported security vulnerabilities in bundled packages.</p>
+<h3 id="change_5">Change</h3>
+<p>Updated the Agent Platform Workbench JupyterLab extension.</p>
+<h3 id="change_6">Change</h3>
+<p>The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.</p>
+<hr />
+<h2 id="2026-12-01">2026-12-01</h2>
+<h3 id="change_7">Change</h3>
+<h3 id="20261201-2230-rc0-release">20261201-2230-rc0 Release</h3>
+<h3 id="change_8">Change</h3>
+<h3 id="20261201-2230-rc0-release_1">20261201-2230-rc0 Release</h3>
+<h3 id="change_9">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_10">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_11">Change</h3>
+<p>Updated the Vertex AI Workbench JupyterLab extension.</p>
+<h3 id="deprecated_3">Deprecated</h3>
+<p>Removed the legacy Gemini CLI and its JupyterLab launcher extension.</p>
 <h3 id="security_3">Security</h3>
+<p>Removed the HAProxy binary bundled by the ray-haproxy wheel from the base environment to clear HAProxy CVE findings. Ray Serve's default Python proxy is unaffected; the opt-in HAProxy proxy (RAY_SERVE_ENABLE_HA_PROXY=1) now needs a user-provided haproxy binary on PATH or via RAY_SERVE_HAPROXY_BINARY_PATH.</p>
+<h3 id="security_4">Security</h3>
+<p>Addressed reported security vulnerabilities in bundled packages.</p>
+<h3 id="change_12">Change</h3>
+<p>The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.</p>
+<h3 id="deprecated_4">Deprecated</h3>
+<p>Removed the legacy Gemini CLI and its JupyterLab launcher extension.</p>
+<h3 id="security_5">Security</h3>
+<p>Addressed reported security vulnerabilities in bundled packages. The slim images no longer install the mupdf-tools package (mutool).</p>
+<h3 id="change_13">Change</h3>
+<h3 id="m158-release">M158 Release</h3>
+<h3 id="change_14">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_15">Change</h3>
+<p>Updated the Agent Platform Workbench JupyterLab extension.</p>
+<h3 id="change_16">Change</h3>
+<p>The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.</p>
+<h3 id="fixed_1">Fixed</h3>
+<p>Removed an unused uv.lock file from the
+Gemini CLI Vertex AI extension.</p>
+<h3 id="deprecated_5">Deprecated</h3>
+<p>Removed the legacy Gemini CLI and its JupyterLab launcher extension.</p>
+<hr />
+<h2 id="2026-11-30">2026-11-30</h2>
+<h3 id="change_17">Change</h3>
+<h3 id="20261130-2130-rc0-release">20261130-2130-rc0 Release</h3>
+<h3 id="change_18">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_19">Change</h3>
+<p>The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.</p>
+<h3 id="change_20">Change</h3>
+<p>Updated the Antigravity CLI to version 1.5.14 (and Antigravity Hub on Debian 12 VMs).</p>
+<h3 id="fixed_2">Fixed</h3>
+<p>Idle shutdown no longer stops an instance while an Antigravity Hub agent task runs, for up to 24 hours.</p>
+<h3 id="security_6">Security</h3>
+<p>Removed the HAProxy binary bundled by the ray-haproxy wheel from the base environment to clear HAProxy CVE findings. Ray Serve's default Python proxy is unaffected; the opt-in HAProxy proxy (RAY_SERVE_ENABLE_HA_PROXY=1) now needs a user-provided haproxy binary on PATH or via RAY_SERVE_HAPROXY_BINARY_PATH.</p>
+<h3 id="deprecated_6">Deprecated</h3>
+<p>Removed OpenCode from Workbench instances. After an upgrade, instances remove the OpenCode launcher tiles at the next start. Your OpenCode data in your home directory is not deleted.</p>
+<h3 id="deprecated_7">Deprecated</h3>
+<p>Removed the legacy Gemini CLI and its JupyterLab launcher extension.</p>
+<h3 id="fixed_3">Fixed</h3>
+<p>Removed an unused uv.lock file from the
+Gemini CLI Vertex AI extension.</p>
+<h3 id="change_21">Change</h3>
+<p>Updated the Agent Platform Workbench JupyterLab extension.</p>
+<h3 id="deprecated_8">Deprecated</h3>
+<p><strong>End of support for Python 3.10 (legacy) Agent Platform Workbench images</strong></p>
+<p>Python 3.10 (legacy) Agent Platform Workbench images will reach end of support on
+December 15, 2026. After this date, the following image families stop receiving
+new versions, security updates (CVEs), and bug fixes:</p>
+<ul>
+<li><code>workbench-instances</code> (Debian 11, Python 3.10) VM image</li>
+<li><code>workbench-container</code> (Python 3.10) custom container base image</li>
+<li><code>workbench-container-slim</code> (Python 3.10) custom container base image</li>
+</ul>
+<p>Existing instances continue to run, and you can still create an instance from a
+specific image name in these families, but this isn't recommended. To continue
+receiving security and bug fixes, upgrade to an actively supported image family,
+such as <code>workbench-instances-2603</code> (Debian 12, Python 3.12) for VM images or
+<code>workbench-container-2606</code> (Python 3.12) for custom containers. For more
+information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning">Image versioning and
+lifecycle</a>
+and <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-image-versions">Manage image
+versions</a>.</p>
+<h3 id="feature_1">Feature</h3>
+<p><strong>Antigravity CLI in Agent Platform Workbench instances is generally available</strong></p>
+<p>The Antigravity CLI is now generally available
+(<a href="https://cloud.google.com/products#product-launch-stages">GA</a>) in Agent
+Platform Workbench instances that use a Debian 12 (<code>workbench-instances-2603</code>)
+or later image. New instances have it turned on by default. In a JupyterLab
+terminal, you can use it to create, explain, edit, check, and run notebooks.
+You can also create Jupyter kernels and run shell or Google Cloud commands.
+To turn it off for an instance, set the <code>enable-antigravity</code> metadata key to
+<code>false</code>. For more information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/antigravity-cli">Use the Antigravity
+CLI</a>.</p>
+<h3 id="deprecated_9">Deprecated</h3>
+<h3 id="end-of-support-december-15-2026">End of support: December 15, 2026</h3>
+<p>The <code>workbench-instances</code> (Debian 11, Python 3.10) image family
+will reach end of support on December 15, 2026. After this date,
+it will stop receiving new image versions, security updates
+(CVEs), and bug fixes.</p>
+<p>Existing instances will continue to run, and previously published
+<code>workbench-instances</code> images will remain available. You can still
+create instances from a specific image version in this family,
+though doing so isn't recommended because those images won't
+receive future security or bug fixes.</p>
+<p>To continue receiving security updates and bug fixes, create new
+instances using an actively supported image family—such as
+<code>workbench-instances-2603</code> (Debian 12, Python 3.12). For more
+information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning">Image versioning and
+lifecycle</a>.</p>
+<h3 id="deprecated_10">Deprecated</h3>
+<h3 id="end-of-support-december-15-2026_1">End of support: December 15, 2026</h3>
+<p>The <code>workbench-container</code> (Python 3.10) custom container
+base image family will reach end of support on December 15, 2026.
+After this date, it will stop receiving new image versions,
+security updates (CVEs), and bug fixes.</p>
+<p>Existing instances will continue to run, and previously published
+<code>workbench-container</code> image tags will remain available in
+Artifact Registry. You can still build custom containers from
+an existing image tag, though doing so isn't recommended because
+those images won't receive future security or bug fixes.</p>
+<p>To continue receiving security updates and bug fixes, update your
+derivative container's <code>FROM</code> statement to an actively supported
+base image family—such as <code>workbench-container-2606</code>
+(Python 3.12)—and rebuild your custom container. For more
+information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning">Image versioning and
+lifecycle</a>.</p>
+<h3 id="deprecated_11">Deprecated</h3>
+<h3 id="end-of-support-december-15-2026_2">End of support: December 15, 2026</h3>
+<p>The <code>workbench-container-slim</code> (Python 3.10) custom container
+base image family will reach end of support on December 15, 2026.
+After this date, it will stop receiving new image versions,
+security updates (CVEs), and bug fixes.</p>
+<p>Existing instances will continue to run, and previously published
+<code>workbench-container-slim</code> image tags will remain available in
+Artifact Registry. You can still build custom containers from
+an existing image tag, though doing so isn't recommended because
+those images won't receive future security or bug fixes.</p>
+<p>To continue receiving security updates and bug fixes, update your
+derivative container's <code>FROM</code> statement to an actively supported
+base image family—such as <code>workbench-container-slim-2606</code>
+(Python 3.12)—and rebuild your custom container. For more
+information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning">Image versioning and
+lifecycle</a>.</p>
+<hr />
+<h2 id="2026-11-16">2026-11-16</h2>
+<h3 id="change_22">Change</h3>
+<h3 id="2026111500_p0-release">20261115.00_p0 Release</h3>
+<h3 id="change_23">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_24">Change</h3>
+<p>JupyterLab extension settings are now prepared when the image is built, so Workbench instances that use an unmodified container image with JupyterLab 4 (the default) restart faster.</p>
+<h3 id="change_25">Change</h3>
+<h3 id="2026111500_p0-release_1">20261115.00_p0 Release</h3>
+<h3 id="change_26">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_27">Change</h3>
+<p>JupyterLab extension settings are now prepared when the image is built, so Workbench instances that use an unmodified container image with JupyterLab 4 (the default) restart faster.</p>
+<h3 id="feature_2">Feature</h3>
+<p><strong>Upgrade and roll back Secure Boot instances that use Container-Optimized OS custom containers</strong></p>
+<p>You can now upgrade and roll back Agent Platform Workbench instances that have
+Secure Boot enabled and use a custom container that runs on <a href="https://docs.cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits">Container-Optimized
+OS</a> (COS). Agent
+Platform Workbench replaces the VM during these operations. The instance keeps
+its name, data disk, and reserved IP addresses, and gets a new Compute Engine
+VM ID and new ephemeral IP addresses. If the replacement VM can't be created,
+the instance enters the
+<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/rest/v2/projects.locations.instances#State"><code>ORPHANED</code></a>
+state. To recover the instance, retry the upgrade or roll back. For
+instructions, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/upgrade">Upgrade the environment of an
+instance</a>.</p>
+<hr />
+<h2 id="2026-11-15">2026-11-15</h2>
+<h3 id="change_28">Change</h3>
+<h3 id="20261115-2230-rc0-release">20261115-2230-rc0 Release</h3>
+<h3 id="change_29">Change</h3>
+<h3 id="20261115-2230-rc0-release_1">20261115-2230-rc0 Release</h3>
+<h3 id="change_30">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_31">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_32">Change</h3>
+<p>JupyterLab extension settings are now prepared when the image is built, so Workbench instances that use an unmodified container image with JupyterLab 4 (the default) restart faster.</p>
+<h3 id="change_33">Change</h3>
+<p>JupyterLab extension settings are now prepared when the image is built, so Workbench instances that use an unmodified container image with JupyterLab 4 (the default) restart faster.</p>
+<h3 id="change_34">Change</h3>
+<h3 id="m157-release">M157 Release</h3>
+<h3 id="change_35">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="deprecated_12">Deprecated</h3>
+<p>Removed the
+deprecated open-source inverting proxy agent image
+(gcr.io/inverting-proxy/agent). Instances always run the current Agent Platform
+Workbench proxy agent, and the new-proxy-agent-enabled metadata key no longer
+has any effect.</p>
+<hr />
+<h2 id="2026-11-14">2026-11-14</h2>
+<h3 id="change_36">Change</h3>
+<h3 id="20261114-2130-rc0-release">20261114-2130-rc0 Release</h3>
+<h3 id="change_37">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="deprecated_13">Deprecated</h3>
+<p>Removed the
+deprecated open-source inverting proxy agent image
+(gcr.io/inverting-proxy/agent). Instances always run the current Agent Platform
+Workbench proxy agent, and the new-proxy-agent-enabled metadata key no longer
+has any effect.</p>
+<h3 id="security_7">Security</h3>
+<p>Updated the Java CA certificate store.</p>
+<h3 id="fixed_4">Fixed</h3>
+<p>Instances that change from a pre-Turing GPU, such as NVIDIA V100, to a Turing or newer GPU, such as NVIDIA T4, now switch back to CUDA 13 and the CUDA 13 builds of PyTorch, torchvision, and CuPy at boot. This boot takes longer and needs internet access.</p>
+<hr />
+<h2 id="2026-11-10">2026-11-10</h2>
+<h3 id="feature_3">Feature</h3>
+<p><strong>Antigravity CLI in Agent Platform Workbench instances</strong></p>
+<p><a href="https://cloud.google.com/products#product-launch-stages">Preview</a>: The
+Antigravity CLI is available in Agent Platform Workbench instances that use a
+Debian 12 (<code>workbench-instances-2603</code>) or later image. The Antigravity CLI is
+the terminal surface of Google Antigravity, an AI agent that works in a
+terminal. New instances have it turned on by default. You can use the
+Antigravity CLI to do tasks like the following:</p>
+<ul>
+<li>Create, explain, edit, check, and run notebooks.</li>
+<li>Create a Jupyter kernel with the packages that you need.</li>
+<li>Run shell commands and Google Cloud commands, such as <code>gcloud</code> and <code>bq</code>.</li>
+<li>Write the code for a notebook cell from a description, with the <code>%%agy</code> cell
+  magic.</li>
+</ul>
+<p>The Antigravity CLI asks for your approval before it edits a file or runs a
+command. To turn it off for an instance, set the <code>enable-antigravity</code> metadata
+key to <code>false</code>. To get started, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/antigravity-cli">Use the Antigravity
+CLI</a>.</p>
+<hr />
+<h2 id="2026-11-02">2026-11-02</h2>
+<h3 id="change_38">Change</h3>
+<h3 id="2026110100_p0-release">20261101.00_p0 Release</h3>
+<h3 id="change_39">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="security_8">Security</h3>
+<p>Upgraded the container host to the latest Container-Optimized OS LTS release, rebasing onto the newest operating system, Go, and containerd security fixes.</p>
+<h3 id="security_9">Security</h3>
+<p>Updated the CA certificate configuration.</p>
+<h3 id="change_40">Change</h3>
+<h3 id="2026110100_p0-release_1">20261101.00_p0 Release</h3>
+<h3 id="change_41">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="security_10">Security</h3>
+<p>Upgraded the container host to the latest Container-Optimized OS LTS release, rebasing onto the newest operating system, Go, and containerd security fixes.</p>
+<h3 id="security_11">Security</h3>
 <p>Updated the CA certificate configuration.</p>
 <hr />
 <h2 id="2026-11-01">2026-11-01</h2>
-<h3 id="change_4">Change</h3>
+<h3 id="change_42">Change</h3>
 <h3 id="20261101-2230-rc0-release">20261101-2230-rc0 Release</h3>
-<h3 id="change_5">Change</h3>
+<h3 id="change_43">Change</h3>
 <h3 id="20261101-2230-rc0-release_1">20261101-2230-rc0 Release</h3>
-<h3 id="change_6">Change</h3>
+<h3 id="change_44">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_7">Change</h3>
+<h3 id="change_45">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="security_4">Security</h3>
+<h3 id="security_12">Security</h3>
 <p>Updated the CA certificate configuration.</p>
-<h3 id="security_5">Security</h3>
+<h3 id="security_13">Security</h3>
 <p>Upgraded the container host to the latest Container-Optimized OS LTS release, rebasing onto the newest operating system, Go, and containerd security fixes.</p>
-<h3 id="security_6">Security</h3>
+<h3 id="security_14">Security</h3>
 <p>Updated the CA certificate configuration.</p>
-<h3 id="security_7">Security</h3>
+<h3 id="security_15">Security</h3>
 <p>Upgraded the container host to the latest Container-Optimized OS LTS release, rebasing onto the newest operating system, Go, and containerd security fixes.</p>
-<h3 id="change_8">Change</h3>
+<h3 id="change_46">Change</h3>
 <h3 id="20261101-2130-rc0-release">20261101-2130-rc0 Release</h3>
-<h3 id="change_9">Change</h3>
+<h3 id="change_47">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="security_8">Security</h3>
+<h3 id="security_16">Security</h3>
 <p>Updated the CA certificate configuration.</p>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed_5">Fixed</h3>
 <p>Changes to the idle shutdown timeout now take effect on running instances without a restart. Previously, an instance could still be stopped after the old timeout until it was restarted.</p>
-<h3 id="fixed_1">Fixed</h3>
+<h3 id="fixed_6">Fixed</h3>
 <p>Fixed an issue where temporary metadata server errors could delay idle shutdown or stop it from working until the instance was restarted.</p>
-<h3 id="change_10">Change</h3>
+<h3 id="change_48">Change</h3>
 <h3 id="m155-release">M155 Release</h3>
-<h3 id="change_11">Change</h3>
+<h3 id="change_49">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="security_9">Security</h3>
+<h3 id="security_17">Security</h3>
 <p>Updated the CA certificate configuration.</p>
-<h3 id="fixed_2">Fixed</h3>
+<h3 id="fixed_7">Fixed</h3>
 <p>Changes to the idle shutdown timeout now take effect on running instances without a restart. Previously, an instance could still be stopped after the old timeout until it was restarted.</p>
-<h3 id="fixed_3">Fixed</h3>
+<h3 id="fixed_8">Fixed</h3>
 <p>Fixed an issue where temporary metadata server errors could delay idle shutdown or stop it from working until the instance was restarted.</p>
 <hr />
 <h2 id="2026-10-26">2026-10-26</h2>
-<h3 id="change_12">Change</h3>
+<h3 id="change_50">Change</h3>
 <h3 id="2026102500_p0-release">20261025.00_p0 Release</h3>
-<h3 id="change_13">Change</h3>
+<h3 id="change_51">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="security_10">Security</h3>
+<h3 id="security_18">Security</h3>
 <p>Updated certifi, pip, and conda ca-certificates to the latest versions.</p>
-<h3 id="change_14">Change</h3>
+<h3 id="change_52">Change</h3>
 <h3 id="2026102500_p0-release_1">20261025.00_p0 Release</h3>
-<h3 id="change_15">Change</h3>
+<h3 id="change_53">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="security_11">Security</h3>
+<h3 id="security_19">Security</h3>
 <p>Addressed multiple reported security vulnerabilities in bundled packages.</p>
-<h3 id="security_12">Security</h3>
+<h3 id="security_20">Security</h3>
 <p>Updated certifi, pip, and conda ca-certificates to the latest versions.</p>
-<h3 id="feature">Feature</h3>
+<h3 id="feature_4">Feature</h3>
 <p><strong>Custom organization policies for Agent Platform Workbench instances</strong></p>
 <p>You can now use custom organization policies to allow or deny the creation and
 update of Agent Platform Workbench instances based on their configuration. Custom
@@ -3119,268 +3424,268 @@ information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-
 constraints</a>.</p>
 <hr />
 <h2 id="2026-10-25">2026-10-25</h2>
-<h3 id="change_16">Change</h3>
+<h3 id="change_54">Change</h3>
 <h3 id="20261025-2230-rc0-release">20261025-2230-rc0 Release</h3>
-<h3 id="change_17">Change</h3>
+<h3 id="change_55">Change</h3>
 <h3 id="20261025-2230-rc0-release_1">20261025-2230-rc0 Release</h3>
-<h3 id="change_18">Change</h3>
+<h3 id="change_56">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_19">Change</h3>
+<h3 id="change_57">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="security_13">Security</h3>
+<h3 id="security_21">Security</h3>
 <p>Updated certifi, pip, and conda ca-certificates to the latest versions.</p>
-<h3 id="fixed_4">Fixed</h3>
+<h3 id="fixed_9">Fixed</h3>
 <p>Fixed dataset and table search in the BigQuery panel, which sometimes failed to return results. Root cause is due to Datacatalog API being sunsetted in favor of Dataplex API.</p>
-<h3 id="fixed_5">Fixed</h3>
+<h3 id="fixed_10">Fixed</h3>
 <p>Fixed an issue where Jupyter Server terminal configuration could overwrite the Dataproc plugin server extension setting or fail to apply the terminal disable setting on container startup.</p>
-<h3 id="security_14">Security</h3>
+<h3 id="security_22">Security</h3>
 <p>Addressed multiple reported security vulnerabilities in bundled packages.</p>
-<h3 id="security_15">Security</h3>
+<h3 id="security_23">Security</h3>
 <p>Updated certifi, pip, and conda ca-certificates to the latest versions.</p>
-<h3 id="fixed_6">Fixed</h3>
+<h3 id="fixed_11">Fixed</h3>
 <p>Fixed an issue where Jupyter Server terminal configuration could overwrite the Dataproc plugin server extension setting or fail to apply the terminal disable setting on container startup.</p>
-<h3 id="security_16">Security</h3>
+<h3 id="security_24">Security</h3>
 <p>Addressed multiple reported security vulnerabilities in bundled packages.</p>
-<h3 id="change_20">Change</h3>
+<h3 id="change_58">Change</h3>
 <h3 id="20261025-2130-rc0-release">20261025-2130-rc0 Release</h3>
-<h3 id="change_21">Change</h3>
+<h3 id="change_59">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
 <hr />
 <h2 id="2026-10-20">2026-10-20</h2>
-<h3 id="change_22">Change</h3>
+<h3 id="change_60">Change</h3>
 <h3 id="m154-release">M154 Release</h3>
-<h3 id="change_23">Change</h3>
+<h3 id="change_61">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_7">Fixed</h3>
+<h3 id="fixed_12">Fixed</h3>
 <p>Fixed dataset and table search in the BigQuery panel, which sometimes failed to return results. Root cause is due to Datacatalog API being sunsetted in favor of Dataplex API.</p>
 <hr />
 <h2 id="2026-10-19">2026-10-19</h2>
-<h3 id="change_24">Change</h3>
+<h3 id="change_62">Change</h3>
 <h3 id="2026101800_p0-release">20261018.00_p0 Release</h3>
-<h3 id="change_25">Change</h3>
+<h3 id="change_63">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_8">Fixed</h3>
+<h3 id="fixed_13">Fixed</h3>
 <p>Fixed an issue where Jupyter Server terminal configuration could overwrite the Dataproc plugin server extension setting or fail to apply the terminal disable setting on container startup.</p>
-<h3 id="change_26">Change</h3>
+<h3 id="change_64">Change</h3>
 <h3 id="2026101800_p0-release_1">20261018.00_p0 Release</h3>
-<h3 id="change_27">Change</h3>
+<h3 id="change_65">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_9">Fixed</h3>
+<h3 id="fixed_14">Fixed</h3>
 <p>Fixed an issue where Jupyter Server terminal configuration could overwrite the Dataproc plugin server extension setting or fail to apply the terminal disable setting on container startup.</p>
 <hr />
 <h2 id="2026-10-13">2026-10-13</h2>
-<h3 id="change_28">Change</h3>
+<h3 id="change_66">Change</h3>
 <h3 id="20261013-2230-rc0-release">20261013-2230-rc0 Release</h3>
-<h3 id="change_29">Change</h3>
+<h3 id="change_67">Change</h3>
 <h3 id="20261013-2230-rc0-release_1">20261013-2230-rc0 Release</h3>
-<h3 id="change_30">Change</h3>
+<h3 id="change_68">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_31">Change</h3>
+<h3 id="change_69">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
 <hr />
 <h2 id="2026-10-12">2026-10-12</h2>
-<h3 id="change_32">Change</h3>
+<h3 id="change_70">Change</h3>
 <h3 id="2026101100_p0-release">20261011.00_p0 Release</h3>
-<h3 id="change_33">Change</h3>
+<h3 id="change_71">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_10">Fixed</h3>
+<h3 id="fixed_15">Fixed</h3>
 <p>Fixed an issue where gcloud and gsutil failed to load with an AttributeError in OpenSSL.crypto due to a version mismatch between pyOpenSSL and cryptography.</p>
-<h3 id="change_34">Change</h3>
+<h3 id="change_72">Change</h3>
 <h3 id="2026101100_p0-release_1">20261011.00_p0 Release</h3>
-<h3 id="change_35">Change</h3>
+<h3 id="change_73">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_11">Fixed</h3>
+<h3 id="fixed_16">Fixed</h3>
 <p>Fixed an issue where gcloud and gsutil failed to load with an AttributeError in OpenSSL.crypto due to a version mismatch between pyOpenSSL and cryptography.</p>
 <hr />
 <h2 id="2026-10-11">2026-10-11</h2>
-<h3 id="change_36">Change</h3>
+<h3 id="change_74">Change</h3>
 <h3 id="20261011-2230-rc0-release">20261011-2230-rc0 Release</h3>
-<h3 id="change_37">Change</h3>
+<h3 id="change_75">Change</h3>
 <h3 id="20261011-2230-rc0-release_1">20261011-2230-rc0 Release</h3>
-<h3 id="change_38">Change</h3>
+<h3 id="change_76">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_39">Change</h3>
+<h3 id="change_77">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_12">Fixed</h3>
+<h3 id="fixed_17">Fixed</h3>
 <p>Fixed an issue where gcloud and gsutil failed to load with an AttributeError in OpenSSL.crypto due to a version mismatch between pyOpenSSL and cryptography.</p>
-<h3 id="fixed_13">Fixed</h3>
+<h3 id="fixed_18">Fixed</h3>
 <p>Fixed an issue where gcloud and gsutil failed to load with an AttributeError in OpenSSL.crypto due to a version mismatch between pyOpenSSL and cryptography.</p>
-<h3 id="change_40">Change</h3>
+<h3 id="change_78">Change</h3>
 <h3 id="20261011-2130-rc0-release">20261011-2130-rc0 Release</h3>
-<h3 id="change_41">Change</h3>
+<h3 id="change_79">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
 <hr />
 <h2 id="2026-10-06">2026-10-06</h2>
-<h3 id="change_42">Change</h3>
+<h3 id="change_80">Change</h3>
 <h3 id="m153-release">M153 Release</h3>
-<h3 id="change_43">Change</h3>
+<h3 id="change_81">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
 <hr />
 <h2 id="2026-10-05">2026-10-05</h2>
-<h3 id="change_44">Change</h3>
+<h3 id="change_82">Change</h3>
 <h3 id="2026100400_p0-release">20261004.00_p0 Release</h3>
-<h3 id="change_45">Change</h3>
+<h3 id="change_83">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_46">Change</h3>
+<h3 id="change_84">Change</h3>
 <p>The BigQuery JupyterLab plugin is now enabled independently of the Dataproc plugin: it is enabled by default and can be turned off with the new disable-bigquery instance metadata key, while disable-mixer now controls only the Dataproc plugin.</p>
-<h3 id="change_47">Change</h3>
+<h3 id="change_85">Change</h3>
 <h3 id="2026100400_p0-release_1">20261004.00_p0 Release</h3>
-<h3 id="change_48">Change</h3>
+<h3 id="change_86">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
 <hr />
 <h2 id="2026-10-04">2026-10-04</h2>
-<h3 id="change_49">Change</h3>
-<h3 id="20261004-2230-rc0-release">20261004-2230-rc0 Release</h3>
-<h3 id="change_50">Change</h3>
-<h3 id="20261004-2230-rc0-release_1">20261004-2230-rc0 Release</h3>
-<h3 id="change_51">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_52">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_53">Change</h3>
-<p>The BigQuery JupyterLab plugin is now enabled independently of the Dataproc plugin: it is enabled by default and can be turned off with the new disable-bigquery instance metadata key, while disable-mixer now controls only the Dataproc plugin.</p>
-<h3 id="security_17">Security</h3>
-<p>Bulk security patch remediating Critical and High-severity CVEs in the Agent Platform Workbench custom container images.</p>
-<h3 id="security_18">Security</h3>
-<p>Bulk security patch remediating Critical and High-severity CVEs in the Agent Platform Workbench custom container images.</p>
-<h3 id="change_54">Change</h3>
-<h3 id="20261004-2157-rc0-release">20261004-2157-rc0 Release</h3>
-<h3 id="change_55">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_14">Fixed</h3>
-<p>Preinstall CUDA drivers for Pre-Turing GPUs such as V100s.</p>
-<h3 id="change_56">Change</h3>
-<p>The BigQuery JupyterLab plugin is now enabled independently of the Dataproc plugin: it is enabled by default and can be turned off with the new disable-bigquery instance metadata key, while disable-mixer now controls only the Dataproc plugin.</p>
-<h3 id="change_57">Change</h3>
-<h3 id="m152-release">M152 Release</h3>
-<h3 id="change_58">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_59">Change</h3>
-<p>The BigQuery JupyterLab plugin is now enabled independently of the Dataproc plugin: it is enabled by default and can be turned off with the new disable-bigquery instance metadata key, while disable-mixer now controls only the Dataproc plugin.</p>
-<hr />
-<h2 id="2026-09-28">2026-09-28</h2>
-<h3 id="change_60">Change</h3>
-<h3 id="2026092700_p0-release">20260927.00_p0 Release</h3>
-<h3 id="change_61">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="security_19">Security</h3>
-<p>Bulk security patch remediating Critical and High-severity CVEs in the Workbench custom container images.</p>
-<h3 id="change_62">Change</h3>
-<h3 id="2026092700_p0-release_1">20260927.00_p0 Release</h3>
-<h3 id="change_63">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="security_20">Security</h3>
-<p>Bulk security patch remediating Critical and High-severity CVEs in the Workbench custom container images.</p>
-<hr />
-<h2 id="2026-09-27">2026-09-27</h2>
-<h3 id="change_64">Change</h3>
-<h3 id="20260927-2130-rc0-release">20260927-2130-rc0 Release</h3>
-<h3 id="change_65">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_66">Change</h3>
-<h3 id="m151-release">M151 Release</h3>
-<h3 id="change_67">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="feature_1">Feature</h3>
-<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
-<h3 id="change_68">Change</h3>
-<h3 id="20260927-1408-rc0-release">20260927-1408-rc0 Release</h3>
-<h3 id="change_69">Change</h3>
-<h3 id="20260927-1408-rc0-release_1">20260927-1408-rc0 Release</h3>
-<h3 id="change_70">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_71">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<hr />
-<h2 id="2026-09-21">2026-09-21</h2>
-<h3 id="change_72">Change</h3>
-<h3 id="2026092000_p0-release">20260920.00_p0 Release</h3>
-<h3 id="change_73">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="feature_2">Feature</h3>
-<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
-<h3 id="change_74">Change</h3>
-<h3 id="2026092000_p0-release_1">20260920.00_p0 Release</h3>
-<h3 id="change_75">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="feature_3">Feature</h3>
-<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
-<hr />
-<h2 id="2026-09-18">2026-09-18</h2>
-<h3 id="change_76">Change</h3>
-<h3 id="20260918-2230-rc0-release">20260918-2230-rc0 Release</h3>
-<h3 id="change_77">Change</h3>
-<h3 id="20260918-2230-rc0-release_1">20260918-2230-rc0 Release</h3>
-<h3 id="change_78">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_79">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="feature_4">Feature</h3>
-<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
-<h3 id="feature_5">Feature</h3>
-<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
-<h3 id="change_80">Change</h3>
-<h3 id="20260918-2130-rc0-release">20260918-2130-rc0 Release</h3>
-<h3 id="change_81">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="feature_6">Feature</h3>
-<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
-<hr />
-<h2 id="2026-09-14">2026-09-14</h2>
-<h3 id="change_82">Change</h3>
-<h3 id="m150-release">M150 Release</h3>
-<h3 id="change_83">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<hr />
-<h2 id="2026-09-13">2026-09-13</h2>
-<h3 id="change_84">Change</h3>
-<h3 id="2026091100_p0-release">20260911.00_p0 Release</h3>
-<h3 id="change_85">Change</h3>
-<h3 id="2026091300_p0-release">20260913.00_p0 Release</h3>
-<h3 id="change_86">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
 <h3 id="change_87">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_15">Fixed</h3>
-<p>Fixed the %%bigquery notebook cell magic, which returned an error instead of query results in JupyterLab 4.</p>
-<h3 id="fixed_16">Fixed</h3>
-<p>Fixed the %%bigquery notebook cell magic, which returned an error instead of query results in JupyterLab 4.</p>
+<h3 id="20261004-2230-rc0-release">20261004-2230-rc0 Release</h3>
 <h3 id="change_88">Change</h3>
-<h3 id="20260913-2230-rc0-release">20260913-2230-rc0 Release</h3>
+<h3 id="20261004-2230-rc0-release_1">20261004-2230-rc0 Release</h3>
 <h3 id="change_89">Change</h3>
-<h3 id="20260913-2230-rc0-release_1">20260913-2230-rc0 Release</h3>
+<p>Installed latest packages from upstream dependencies.</p>
 <h3 id="change_90">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
 <h3 id="change_91">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_17">Fixed</h3>
-<p>Fixed an issue where the <code>notebook-disable-nbconvert</code> metadata flag was ignored in custom containers.</p>
+<p>The BigQuery JupyterLab plugin is now enabled independently of the Dataproc plugin: it is enabled by default and can be turned off with the new disable-bigquery instance metadata key, while disable-mixer now controls only the Dataproc plugin.</p>
+<h3 id="security_25">Security</h3>
+<p>Bulk security patch remediating Critical and High-severity CVEs in the Agent Platform Workbench custom container images.</p>
+<h3 id="security_26">Security</h3>
+<p>Bulk security patch remediating Critical and High-severity CVEs in the Agent Platform Workbench custom container images.</p>
 <h3 id="change_92">Change</h3>
+<h3 id="20261004-2157-rc0-release">20261004-2157-rc0 Release</h3>
+<h3 id="change_93">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="fixed_19">Fixed</h3>
+<p>Preinstall CUDA drivers for Pre-Turing GPUs such as V100s.</p>
+<h3 id="change_94">Change</h3>
+<p>The BigQuery JupyterLab plugin is now enabled independently of the Dataproc plugin: it is enabled by default and can be turned off with the new disable-bigquery instance metadata key, while disable-mixer now controls only the Dataproc plugin.</p>
+<h3 id="change_95">Change</h3>
+<h3 id="m152-release">M152 Release</h3>
+<h3 id="change_96">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_97">Change</h3>
+<p>The BigQuery JupyterLab plugin is now enabled independently of the Dataproc plugin: it is enabled by default and can be turned off with the new disable-bigquery instance metadata key, while disable-mixer now controls only the Dataproc plugin.</p>
+<hr />
+<h2 id="2026-09-28">2026-09-28</h2>
+<h3 id="change_98">Change</h3>
+<h3 id="2026092700_p0-release">20260927.00_p0 Release</h3>
+<h3 id="change_99">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="security_27">Security</h3>
+<p>Bulk security patch remediating Critical and High-severity CVEs in the Workbench custom container images.</p>
+<h3 id="change_100">Change</h3>
+<h3 id="2026092700_p0-release_1">20260927.00_p0 Release</h3>
+<h3 id="change_101">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="security_28">Security</h3>
+<p>Bulk security patch remediating Critical and High-severity CVEs in the Workbench custom container images.</p>
+<hr />
+<h2 id="2026-09-27">2026-09-27</h2>
+<h3 id="change_102">Change</h3>
+<h3 id="20260927-2130-rc0-release">20260927-2130-rc0 Release</h3>
+<h3 id="change_103">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_104">Change</h3>
+<h3 id="m151-release">M151 Release</h3>
+<h3 id="change_105">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="feature_5">Feature</h3>
+<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
+<h3 id="change_106">Change</h3>
+<h3 id="20260927-1408-rc0-release">20260927-1408-rc0 Release</h3>
+<h3 id="change_107">Change</h3>
+<h3 id="20260927-1408-rc0-release_1">20260927-1408-rc0 Release</h3>
+<h3 id="change_108">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_109">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<hr />
+<h2 id="2026-09-21">2026-09-21</h2>
+<h3 id="change_110">Change</h3>
+<h3 id="2026092000_p0-release">20260920.00_p0 Release</h3>
+<h3 id="change_111">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="feature_6">Feature</h3>
+<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
+<h3 id="change_112">Change</h3>
+<h3 id="2026092000_p0-release_1">20260920.00_p0 Release</h3>
+<h3 id="change_113">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="feature_7">Feature</h3>
+<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
+<hr />
+<h2 id="2026-09-18">2026-09-18</h2>
+<h3 id="change_114">Change</h3>
+<h3 id="20260918-2230-rc0-release">20260918-2230-rc0 Release</h3>
+<h3 id="change_115">Change</h3>
+<h3 id="20260918-2230-rc0-release_1">20260918-2230-rc0 Release</h3>
+<h3 id="change_116">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_117">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="feature_8">Feature</h3>
+<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
+<h3 id="feature_9">Feature</h3>
+<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
+<h3 id="change_118">Change</h3>
+<h3 id="20260918-2130-rc0-release">20260918-2130-rc0 Release</h3>
+<h3 id="change_119">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="feature_10">Feature</h3>
+<p>JupyterLab now forwards client-side logs (console errors, uncaught exceptions, unhandled promise rejections, and failed network requests) to the instance backend, where they surface in Cloud Logging for easier debugging.</p>
+<hr />
+<h2 id="2026-09-14">2026-09-14</h2>
+<h3 id="change_120">Change</h3>
+<h3 id="m150-release">M150 Release</h3>
+<h3 id="change_121">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<hr />
+<h2 id="2026-09-13">2026-09-13</h2>
+<h3 id="change_122">Change</h3>
+<h3 id="2026091100_p0-release">20260911.00_p0 Release</h3>
+<h3 id="change_123">Change</h3>
+<h3 id="2026091300_p0-release">20260913.00_p0 Release</h3>
+<h3 id="change_124">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_125">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="fixed_20">Fixed</h3>
+<p>Fixed the %%bigquery notebook cell magic, which returned an error instead of query results in JupyterLab 4.</p>
+<h3 id="fixed_21">Fixed</h3>
+<p>Fixed the %%bigquery notebook cell magic, which returned an error instead of query results in JupyterLab 4.</p>
+<h3 id="change_126">Change</h3>
+<h3 id="20260913-2230-rc0-release">20260913-2230-rc0 Release</h3>
+<h3 id="change_127">Change</h3>
+<h3 id="20260913-2230-rc0-release_1">20260913-2230-rc0 Release</h3>
+<h3 id="change_128">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_129">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="fixed_22">Fixed</h3>
+<p>Fixed an issue where the <code>notebook-disable-nbconvert</code> metadata flag was ignored in custom containers.</p>
+<h3 id="change_130">Change</h3>
 <p>The obsolete
 <code>google-cloud-sdk</code> transitional package is no longer installed. The Google Cloud
 CLI itself is unchanged; it was already provided by the <code>google-cloud-cli</code>
 package.</p>
-<h3 id="fixed_18">Fixed</h3>
+<h3 id="fixed_23">Fixed</h3>
 <p>Fixed the %%bigquery notebook cell magic, which returned an error instead of query results in JupyterLab 4.</p>
-<h3 id="fixed_19">Fixed</h3>
+<h3 id="fixed_24">Fixed</h3>
 <p>Fixed an issue where the <code>notebook-disable-nbconvert</code> metadata flag was ignored in custom containers.</p>
-<h3 id="fixed_20">Fixed</h3>
+<h3 id="fixed_25">Fixed</h3>
 <p>Fixed the %%bigquery notebook cell magic, which returned an error instead of query results in JupyterLab 4.</p>
-<h3 id="change_93">Change</h3>
+<h3 id="change_131">Change</h3>
 <h3 id="20260913-2130-rc0-release">20260913-2130-rc0 Release</h3>
-<h3 id="change_94">Change</h3>
+<h3 id="change_132">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_21">Fixed</h3>
+<h3 id="fixed_26">Fixed</h3>
 <p>Fixed the %%bigquery notebook cell magic, which returned an error instead of query results in JupyterLab 4.</p>
-<h3 id="change_95">Change</h3>
+<h3 id="change_133">Change</h3>
 <h3 id="m149-release">M149 Release</h3>
-<h3 id="change_96">Change</h3>
+<h3 id="change_134">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_22">Fixed</h3>
+<h3 id="fixed_27">Fixed</h3>
 <p>Fixed the %%bigquery notebook cell magic, which returned an error instead of query results in JupyterLab 4.</p>
 <hr />
 <h2 id="2026-09-09">2026-09-09</h2>
-<h3 id="feature_7">Feature</h3>
+<h3 id="feature_11">Feature</h3>
 <p><strong>New configuration options for scheduled notebook runs</strong></p>
 <p>When you schedule a notebook run from an Agent Platform Workbench instance, you
 can now configure the following:</p>
@@ -3404,7 +3709,7 @@ features to be accessible. For more information, see <a href="https://docs.cloud
 run</a>.</p>
 <hr />
 <h2 id="2026-09-08">2026-09-08</h2>
-<h3 id="fixed_23">Fixed</h3>
+<h3 id="fixed_28">Fixed</h3>
 <p><strong>Scheduled upgrade metadata is validated</strong></p>
 <p>The value of the <code>notebook-upgrade-schedule</code> metadata key is now validated when
 you create or update an Agent Platform Workbench instance. The value must be a
@@ -3414,236 +3719,236 @@ information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-
 metadata</a>.</p>
 <hr />
 <h2 id="2026-08-30">2026-08-30</h2>
-<h3 id="change_97">Change</h3>
+<h3 id="change_135">Change</h3>
 <h3 id="20260830-2330-rc0-release">20260830-2330-rc0 Release</h3>
-<h3 id="change_98">Change</h3>
+<h3 id="change_136">Change</h3>
 <h3 id="2026083101_p0-release">20260831.01_p0 Release</h3>
-<h3 id="change_99">Change</h3>
+<h3 id="change_137">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_100">Change</h3>
+<h3 id="change_138">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_24">Fixed</h3>
+<h3 id="fixed_29">Fixed</h3>
 <p>The terminal and file browser are now more responsive when working in a Cloud Storage bucket that is mounted through the file browser. Frequent background checks for non-existent files are now cached instead of repeatedly querying Cloud Storage, which previously could make actions such as listing files or running terminal commands take several seconds.</p>
-<h3 id="fixed_25">Fixed</h3>
+<h3 id="fixed_30">Fixed</h3>
 <p>Cloud Storage buckets that you mount through the file browser are now automatically re-mounted after the instance is restarted or is stopped and started. Previously the mounted folder could be left behind as an empty, unusable directory that had to be manually removed and re-mounted.</p>
-<h3 id="change_101">Change</h3>
+<h3 id="change_139">Change</h3>
 <p>The obsolete
 google-cloud-sdk transitional package is no longer installed. The Google Cloud
 CLI itself is unchanged; it was already provided by the google-cloud-cli
 package.</p>
-<h3 id="change_102">Change</h3>
+<h3 id="change_140">Change</h3>
 <h3 id="20260830-2230-rc0-release">20260830-2230-rc0 Release</h3>
-<h3 id="change_103">Change</h3>
+<h3 id="change_141">Change</h3>
 <h3 id="20260830-2230-rc0-release_1">20260830-2230-rc0 Release</h3>
-<h3 id="change_104">Change</h3>
+<h3 id="change_142">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_105">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_26">Fixed</h3>
-<p>Cloud Storage buckets that you mount through the file browser are now automatically re-mounted after the instance is restarted or is stopped and started. Previously the mounted folder could be left behind as an empty, unusable directory that had to be manually removed and re-mounted.</p>
-<h3 id="fixed_27">Fixed</h3>
-<p>The terminal and file browser are now more responsive when working in a Cloud Storage bucket that is mounted through the file browser. Frequent background checks for non-existent files are now cached instead of repeatedly querying Cloud Storage, which previously could make actions such as listing files or running terminal commands take several seconds.</p>
-<h3 id="change_106">Change</h3>
-<h3 id="20260830-2154-rc1-release">20260830-2154-rc1 Release</h3>
-<h3 id="change_107">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_28">Fixed</h3>
-<p>Fixed an issue where a notebook's cells and their outputs could be unexpectedly erased. The automatic reload of an open notebook (which keeps it in sync with changes made to its file on disk) is now restricted to run only while the Gemini CLI is in use, so notebooks are no longer overwritten at other times.</p>
-<h3 id="fixed_29">Fixed</h3>
-<p>Cloud Storage buckets that you mount through the file browser are now automatically re-mounted after the instance is restarted or is stopped and started. Previously the mounted folder could be left behind as an empty, unusable directory that had to be manually removed and re-mounted.</p>
-<h3 id="fixed_30">Fixed</h3>
-<p>The terminal and file browser are now more responsive when working in a Cloud Storage bucket that is mounted through the file browser. Frequent background checks for non-existent files are now cached instead of repeatedly querying Cloud Storage, which previously could make actions such as listing files or running terminal commands take several seconds.</p>
-<h3 id="change_108">Change</h3>
-<p>Agent Platform Workbench instances internal agents now honor custom CA certificates installed on the host OS (e.g. via a custom VM image), fixing TLS certificate verification failures when Google API traffic is routed through a customer-managed proxy.</p>
-<h3 id="change_109">Change</h3>
-<h3 id="m148-release">M148 Release</h3>
-<h3 id="change_110">Change</h3>
+<h3 id="change_143">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
 <h3 id="fixed_31">Fixed</h3>
-<p>Fixed an issue where a notebook's cells and their outputs could be unexpectedly erased. The automatic reload of an open notebook (which keeps it in sync with changes made to its file on disk) is now restricted to run only while the Gemini CLI is in use, so notebooks are no longer overwritten at other times.</p>
+<p>Cloud Storage buckets that you mount through the file browser are now automatically re-mounted after the instance is restarted or is stopped and started. Previously the mounted folder could be left behind as an empty, unusable directory that had to be manually removed and re-mounted.</p>
 <h3 id="fixed_32">Fixed</h3>
 <p>The terminal and file browser are now more responsive when working in a Cloud Storage bucket that is mounted through the file browser. Frequent background checks for non-existent files are now cached instead of repeatedly querying Cloud Storage, which previously could make actions such as listing files or running terminal commands take several seconds.</p>
+<h3 id="change_144">Change</h3>
+<h3 id="20260830-2154-rc1-release">20260830-2154-rc1 Release</h3>
+<h3 id="change_145">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
 <h3 id="fixed_33">Fixed</h3>
+<p>Fixed an issue where a notebook's cells and their outputs could be unexpectedly erased. The automatic reload of an open notebook (which keeps it in sync with changes made to its file on disk) is now restricted to run only while the Gemini CLI is in use, so notebooks are no longer overwritten at other times.</p>
+<h3 id="fixed_34">Fixed</h3>
 <p>Cloud Storage buckets that you mount through the file browser are now automatically re-mounted after the instance is restarted or is stopped and started. Previously the mounted folder could be left behind as an empty, unusable directory that had to be manually removed and re-mounted.</p>
-<h3 id="change_111">Change</h3>
+<h3 id="fixed_35">Fixed</h3>
+<p>The terminal and file browser are now more responsive when working in a Cloud Storage bucket that is mounted through the file browser. Frequent background checks for non-existent files are now cached instead of repeatedly querying Cloud Storage, which previously could make actions such as listing files or running terminal commands take several seconds.</p>
+<h3 id="change_146">Change</h3>
+<p>Agent Platform Workbench instances internal agents now honor custom CA certificates installed on the host OS (e.g. via a custom VM image), fixing TLS certificate verification failures when Google API traffic is routed through a customer-managed proxy.</p>
+<h3 id="change_147">Change</h3>
+<h3 id="m148-release">M148 Release</h3>
+<h3 id="change_148">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="fixed_36">Fixed</h3>
+<p>Fixed an issue where a notebook's cells and their outputs could be unexpectedly erased. The automatic reload of an open notebook (which keeps it in sync with changes made to its file on disk) is now restricted to run only while the Gemini CLI is in use, so notebooks are no longer overwritten at other times.</p>
+<h3 id="fixed_37">Fixed</h3>
+<p>The terminal and file browser are now more responsive when working in a Cloud Storage bucket that is mounted through the file browser. Frequent background checks for non-existent files are now cached instead of repeatedly querying Cloud Storage, which previously could make actions such as listing files or running terminal commands take several seconds.</p>
+<h3 id="fixed_38">Fixed</h3>
+<p>Cloud Storage buckets that you mount through the file browser are now automatically re-mounted after the instance is restarted or is stopped and started. Previously the mounted folder could be left behind as an empty, unusable directory that had to be manually removed and re-mounted.</p>
+<h3 id="change_149">Change</h3>
 <p>Agent Platform Workbench instances internal agents now honor custom CA certificates installed on the host OS (e.g. via a custom VM image), fixing TLS certificate verification failures when Google API traffic is routed through a customer-managed proxy.</p>
 <hr />
 <h2 id="2026-08-23">2026-08-23</h2>
-<h3 id="change_112">Change</h3>
+<h3 id="change_150">Change</h3>
 <h3 id="20260823-2330-rc0-release">20260823-2330-rc0 Release</h3>
-<h3 id="change_113">Change</h3>
+<h3 id="change_151">Change</h3>
 <h3 id="20260823-2330-rc0-release_1">20260823-2330-rc0 Release</h3>
-<h3 id="change_114">Change</h3>
+<h3 id="change_152">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_115">Change</h3>
+<h3 id="change_153">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_116">Change</h3>
+<h3 id="change_154">Change</h3>
 <h3 id="20260823-2230-rc0-release">20260823-2230-rc0 Release</h3>
-<h3 id="change_117">Change</h3>
+<h3 id="change_155">Change</h3>
 <h3 id="20260823-2230-rc0-release_1">20260823-2230-rc0 Release</h3>
-<h3 id="change_118">Change</h3>
+<h3 id="change_156">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_119">Change</h3>
+<h3 id="change_157">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_120">Change</h3>
+<h3 id="change_158">Change</h3>
 <h3 id="20260823-2130-rc0-release">20260823-2130-rc0 Release</h3>
-<h3 id="fixed_34">Fixed</h3>
+<h3 id="fixed_39">Fixed</h3>
 <p>Scheduled notebook executions now report their final status when the execution user's credentials stop working part way through a run, instead of continuing until the execution timeout.</p>
-<h3 id="change_121">Change</h3>
+<h3 id="change_159">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_122">Change</h3>
+<h3 id="change_160">Change</h3>
 <h3 id="m147-release">M147 Release</h3>
-<h3 id="fixed_35">Fixed</h3>
+<h3 id="fixed_40">Fixed</h3>
 <p>Scheduled notebook executions now report their final status when the execution user's credentials stop working part way through a run, instead of continuing until the execution timeout.</p>
-<h3 id="change_123">Change</h3>
+<h3 id="change_161">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
 <hr />
 <h2 id="2026-08-16">2026-08-16</h2>
-<h3 id="change_124">Change</h3>
+<h3 id="change_162">Change</h3>
 <h3 id="20260816-2330-rc0-release">20260816-2330-rc0 Release</h3>
-<h3 id="change_125">Change</h3>
+<h3 id="change_163">Change</h3>
 <h3 id="20260816-2330-rc0-release_1">20260816-2330-rc0 Release</h3>
-<h3 id="security_21">Security</h3>
+<h3 id="security_29">Security</h3>
 <p>Updated the bundled Ruby gems rexml and net-imap to patched versions, addressing known vulnerabilities.</p>
-<h3 id="security_22">Security</h3>
+<h3 id="security_30">Security</h3>
 <p>Updated aiohttp, joblib and cryptography to patched versions, addressing known vulnerabilities including CVE-2022-21797 and CVE-2025-69223.</p>
-<h3 id="change_126">Change</h3>
+<h3 id="change_164">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_127">Change</h3>
+<h3 id="change_165">Change</h3>
 <p>Updated the CUDA base image from 12.8.1 to 12.9.2 (CUDA 12.9, cuDNN 9.10). This is a minor CUDA 12 update, binary compatible with the previous image, and also addresses known vulnerabilities in a bundled NVIDIA profiler component.</p>
-<h3 id="security_23">Security</h3>
+<h3 id="security_31">Security</h3>
 <p>Updated the bundled Ruby gems rexml and net-imap to patched versions, addressing known vulnerabilities.</p>
-<h3 id="deprecated">Deprecated</h3>
+<h3 id="deprecated_14">Deprecated</h3>
 <p>Removed the JupyterLab 3 environment from the Python 3.12 custom container; JupyterLab 4 is now the only JupyterLab environment and is always used. The Python 3.10 images are unaffected.</p>
-<h3 id="security_24">Security</h3>
+<h3 id="security_32">Security</h3>
 <p>Updated aiohttp, joblib and cryptography to patched versions, addressing known vulnerabilities including CVE-2022-21797 and CVE-2025-69223.</p>
-<h3 id="change_128">Change</h3>
+<h3 id="change_166">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_129">Change</h3>
+<h3 id="change_167">Change</h3>
 <h3 id="20260816-2230-rc0-release">20260816-2230-rc0 Release</h3>
-<h3 id="change_130">Change</h3>
+<h3 id="change_168">Change</h3>
 <h3 id="20260816-2230-rc0-release_1">20260816-2230-rc0 Release</h3>
-<h3 id="change_131">Change</h3>
+<h3 id="change_169">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_132">Change</h3>
+<h3 id="change_170">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_133">Change</h3>
+<h3 id="change_171">Change</h3>
 <h3 id="20260816-2130-rc0-release">20260816-2130-rc0 Release</h3>
-<h3 id="change_134">Change</h3>
+<h3 id="change_172">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_135">Change</h3>
+<h3 id="change_173">Change</h3>
 <h3 id="m146-release">M146 Release</h3>
-<h3 id="change_136">Change</h3>
+<h3 id="change_174">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_36">Fixed</h3>
+<h3 id="fixed_41">Fixed</h3>
 <p>Fixed the Git panel's grayed out buttons, which were disabled due to an issue with the Jupyter Lab's Git plugin introduced in version 0.54.0.</p>
 <hr />
 <h2 id="2026-08-09">2026-08-09</h2>
-<h3 id="change_137">Change</h3>
+<h3 id="change_175">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_138">Change</h3>
+<h3 id="change_176">Change</h3>
 <h3 id="20260809-2330-rc0-release">20260809-2330-rc0 Release</h3>
-<h3 id="change_139">Change</h3>
+<h3 id="change_177">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_140">Change</h3>
+<h3 id="change_178">Change</h3>
 <h3 id="20260809-2330-rc0-release_1">20260809-2330-rc0 Release</h3>
-<h3 id="fixed_37">Fixed</h3>
+<h3 id="fixed_42">Fixed</h3>
 <p>Fixed the Git panel's grayed out buttons which were disabled due to an issue with the Jupyter Lab's Git plugin introduced in version 0.54.0.</p>
-<h3 id="change_141">Change</h3>
+<h3 id="change_179">Change</h3>
 <h3 id="20260809-2230-rc0-release">20260809-2230-rc0 Release</h3>
-<h3 id="change_142">Change</h3>
+<h3 id="change_180">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_38">Fixed</h3>
+<h3 id="fixed_43">Fixed</h3>
 <p>Fixed the Git panel's grayed out buttons which were disabled due to an issue with the Jupyter Lab's Git plugin introduced in version 0.54.0.</p>
-<h3 id="change_143">Change</h3>
+<h3 id="change_181">Change</h3>
 <h3 id="20260809-2230-rc0-release_1">20260809-2230-rc0 Release</h3>
-<h3 id="change_144">Change</h3>
+<h3 id="change_182">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_145">Change</h3>
+<h3 id="change_183">Change</h3>
 <h3 id="20260809-2130-rc0-release">20260809-2130-rc0 Release</h3>
-<h3 id="change_146">Change</h3>
+<h3 id="change_184">Change</h3>
 <p>Updated the NVIDIA GPU driver on Workbench Debian 12 images from 580.65.06 to 580.126.20 for compatibility with the Debian 12 6.1.0-52 kernel.</p>
-<h3 id="change_147">Change</h3>
+<h3 id="change_185">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_39">Fixed</h3>
+<h3 id="fixed_44">Fixed</h3>
 <p>Fixed the Git panel's grayed out buttons which were disabled due to an issue with the Jupyter Lab's Git plugin introduced in version 0.54.0.</p>
 <hr />
 <h2 id="2026-08-02">2026-08-02</h2>
-<h3 id="change_148">Change</h3>
+<h3 id="change_186">Change</h3>
 <h3 id="20260802-2330-rc0-release">20260802-2330-rc0 Release</h3>
-<h3 id="change_149">Change</h3>
+<h3 id="change_187">Change</h3>
 <h3 id="20260802-2330-rc0-release_1">20260802-2330-rc0 Release</h3>
-<h3 id="fixed_40">Fixed</h3>
-<p>Fixed issue with JupyterLab UI silently reverting file changes and interrupting kernels due to Gemini CLI's auto reload extension.</p>
-<h3 id="change_150">Change</h3>
-<p>The JupyterLab last-active and auto-reload extensions are now enabled only when Gemini CLI is configured, preventing them from affecting the native JupyterLab UI otherwise.</p>
-<h3 id="change_151">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_41">Fixed</h3>
-<p>Fixed issue with JupyterLab UI silently reverting file changes and interrupting kernels due to Gemini CLI's auto reload extension.</p>
-<h3 id="change_152">Change</h3>
-<p>The JupyterLab last-active and auto-reload extensions are now enabled only when Gemini CLI is configured, preventing them from affecting the native JupyterLab UI otherwise.</p>
-<h3 id="change_153">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_42">Fixed</h3>
-<p>Fixed an error that could prevent creating new <code>micromamba</code> environments at runtime due to package cache permissions.</p>
-<h3 id="fixed_43">Fixed</h3>
-<p>Fixed an error that could prevent creating new <code>micromamba</code> environments at runtime due to package cache permissions.</p>
-<h3 id="change_154">Change</h3>
-<h3 id="20260802-2230-rc0-release">20260802-2230-rc0 Release</h3>
-<h3 id="change_155">Change</h3>
-<h3 id="20260802-2230-rc0-release_1">20260802-2230-rc0 Release</h3>
-<h3 id="fixed_44">Fixed</h3>
-<p>Fixed issue with JupyterLab UI silently reverting file changes and interrupting kernels due to Gemini CLI's auto reload extension.</p>
-<h3 id="change_156">Change</h3>
-<p>The JupyterLab last-active and auto-reload extensions are now enabled only when Gemini CLI is configured, preventing them from affecting the native JupyterLab UI otherwise.</p>
-<h3 id="change_157">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
 <h3 id="fixed_45">Fixed</h3>
 <p>Fixed issue with JupyterLab UI silently reverting file changes and interrupting kernels due to Gemini CLI's auto reload extension.</p>
-<h3 id="change_158">Change</h3>
+<h3 id="change_188">Change</h3>
 <p>The JupyterLab last-active and auto-reload extensions are now enabled only when Gemini CLI is configured, preventing them from affecting the native JupyterLab UI otherwise.</p>
-<h3 id="change_159">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<hr />
-<h2 id="2026-07-30">2026-07-30</h2>
-<h3 id="change_160">Change</h3>
-<h3 id="m145-release">M145 Release</h3>
-<h3 id="change_161">Change</h3>
-<h3 id="20260730-2130-rc0-release">20260730-2130-rc0 Release</h3>
-<h3 id="change_162">Change</h3>
-<p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_163">Change</h3>
+<h3 id="change_189">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
 <h3 id="fixed_46">Fixed</h3>
 <p>Fixed issue with JupyterLab UI silently reverting file changes and interrupting kernels due to Gemini CLI's auto reload extension.</p>
-<h3 id="change_164">Change</h3>
+<h3 id="change_190">Change</h3>
 <p>The JupyterLab last-active and auto-reload extensions are now enabled only when Gemini CLI is configured, preventing them from affecting the native JupyterLab UI otherwise.</p>
+<h3 id="change_191">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
 <h3 id="fixed_47">Fixed</h3>
-<p>Fixed the JupyterLab Git extension's Pull and Push buttons being disabled by pinning <code>jupyterlab-git</code> to 0.53.0.</p>
+<p>Fixed an error that could prevent creating new <code>micromamba</code> environments at runtime due to package cache permissions.</p>
 <h3 id="fixed_48">Fixed</h3>
-<p>Fixed the JupyterLab Git extension's Pull and Push buttons being disabled by pinning <code>jupyterlab-git</code> to 0.53.0.</p>
+<p>Fixed an error that could prevent creating new <code>micromamba</code> environments at runtime due to package cache permissions.</p>
+<h3 id="change_192">Change</h3>
+<h3 id="20260802-2230-rc0-release">20260802-2230-rc0 Release</h3>
+<h3 id="change_193">Change</h3>
+<h3 id="20260802-2230-rc0-release_1">20260802-2230-rc0 Release</h3>
 <h3 id="fixed_49">Fixed</h3>
-<p>Fixed an error that could prevent creating new <code>micromamba</code> environments at runtime due to package cache permissions.</p>
-<h3 id="fixed_50">Fixed</h3>
-<p>Fixed an error that could prevent creating new <code>micromamba</code> environments at runtime due to package cache permissions.</p>
-<h3 id="fixed_51">Fixed</h3>
-<p>Workbench internal agents now trust custom and enterprise CA certificates installed on the host operating system, fixing TLS certificate verification failures for connections routed through the instance proxy.</p>
-<h3 id="fixed_52">Fixed</h3>
-<p>Workbench internal agents now trust custom and enterprise CA certificates installed on the host operating system, fixing TLS certificate verification failures for connections routed through the instance proxy.</p>
-<h3 id="fixed_53">Fixed</h3>
-<p>Files created by the post-startup script are now owned by the <code>jupyter</code> user, and <code>git safe.directory</code> is configured so that root-owned repositories continue to work.</p>
-<h3 id="fixed_54">Fixed</h3>
-<p>Files created by the post-startup script are now owned by the <code>jupyter</code> user, and <code>git safe.directory</code> is configured so that root-owned repositories continue to work.</p>
-<h3 id="fixed_55">Fixed</h3>
 <p>Fixed issue with JupyterLab UI silently reverting file changes and interrupting kernels due to Gemini CLI's auto reload extension.</p>
-<h3 id="change_165">Change</h3>
+<h3 id="change_194">Change</h3>
 <p>The JupyterLab last-active and auto-reload extensions are now enabled only when Gemini CLI is configured, preventing them from affecting the native JupyterLab UI otherwise.</p>
-<h3 id="change_166">Change</h3>
+<h3 id="change_195">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="fixed_50">Fixed</h3>
+<p>Fixed issue with JupyterLab UI silently reverting file changes and interrupting kernels due to Gemini CLI's auto reload extension.</p>
+<h3 id="change_196">Change</h3>
+<p>The JupyterLab last-active and auto-reload extensions are now enabled only when Gemini CLI is configured, preventing them from affecting the native JupyterLab UI otherwise.</p>
+<h3 id="change_197">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<hr />
+<h2 id="2026-07-30">2026-07-30</h2>
+<h3 id="change_198">Change</h3>
+<h3 id="m145-release">M145 Release</h3>
+<h3 id="change_199">Change</h3>
+<h3 id="20260730-2130-rc0-release">20260730-2130-rc0 Release</h3>
+<h3 id="change_200">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="change_201">Change</h3>
+<p>Installed latest packages from upstream dependencies.</p>
+<h3 id="fixed_51">Fixed</h3>
+<p>Fixed issue with JupyterLab UI silently reverting file changes and interrupting kernels due to Gemini CLI's auto reload extension.</p>
+<h3 id="change_202">Change</h3>
+<p>The JupyterLab last-active and auto-reload extensions are now enabled only when Gemini CLI is configured, preventing them from affecting the native JupyterLab UI otherwise.</p>
+<h3 id="fixed_52">Fixed</h3>
+<p>Fixed the JupyterLab Git extension's Pull and Push buttons being disabled by pinning <code>jupyterlab-git</code> to 0.53.0.</p>
+<h3 id="fixed_53">Fixed</h3>
+<p>Fixed the JupyterLab Git extension's Pull and Push buttons being disabled by pinning <code>jupyterlab-git</code> to 0.53.0.</p>
+<h3 id="fixed_54">Fixed</h3>
+<p>Fixed an error that could prevent creating new <code>micromamba</code> environments at runtime due to package cache permissions.</p>
+<h3 id="fixed_55">Fixed</h3>
+<p>Fixed an error that could prevent creating new <code>micromamba</code> environments at runtime due to package cache permissions.</p>
+<h3 id="fixed_56">Fixed</h3>
+<p>Workbench internal agents now trust custom and enterprise CA certificates installed on the host operating system, fixing TLS certificate verification failures for connections routed through the instance proxy.</p>
+<h3 id="fixed_57">Fixed</h3>
+<p>Workbench internal agents now trust custom and enterprise CA certificates installed on the host operating system, fixing TLS certificate verification failures for connections routed through the instance proxy.</p>
+<h3 id="fixed_58">Fixed</h3>
+<p>Files created by the post-startup script are now owned by the <code>jupyter</code> user, and <code>git safe.directory</code> is configured so that root-owned repositories continue to work.</p>
+<h3 id="fixed_59">Fixed</h3>
+<p>Files created by the post-startup script are now owned by the <code>jupyter</code> user, and <code>git safe.directory</code> is configured so that root-owned repositories continue to work.</p>
+<h3 id="fixed_60">Fixed</h3>
+<p>Fixed issue with JupyterLab UI silently reverting file changes and interrupting kernels due to Gemini CLI's auto reload extension.</p>
+<h3 id="change_203">Change</h3>
+<p>The JupyterLab last-active and auto-reload extensions are now enabled only when Gemini CLI is configured, preventing them from affecting the native JupyterLab UI otherwise.</p>
+<h3 id="change_204">Change</h3>
 <p>The JupyterLab last-active and auto-reload extensions are now enabled only when Gemini CLI is configured, preventing them from affecting the native JupyterLab UI otherwise.</p>
 <hr />
 <h2 id="2026-07-13">2026-07-13</h2>
-<h3 id="feature_8">Feature</h3>
+<h3 id="feature_12">Feature</h3>
 <p><strong>Agent Platform Workbench image release</strong></p>
 <p>The following Agent Platform Workbench instances image releases are available:</p>
 <ul>
@@ -3654,19 +3959,19 @@ package.</p>
 <li>Installed latest packages from upstream dependencies.</li>
 <li>Fixed a race condition that could cause JupyterLab to be unreachable (HTTP 524) on GPU instances.</li>
 </ul>
-<h3 id="change_167">Change</h3>
+<h3 id="change_205">Change</h3>
 <h3 id="m144-release">M144 Release</h3>
-<h3 id="change_168">Change</h3>
+<h3 id="change_206">Change</h3>
 <h3 id="20260712-2130-rc0-release">20260712-2130-rc0 Release</h3>
-<h3 id="change_169">Change</h3>
+<h3 id="change_207">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="change_170">Change</h3>
+<h3 id="change_208">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_56">Fixed</h3>
+<h3 id="fixed_61">Fixed</h3>
 <p>Fixed a race condition that could cause JupyterLab to be unreachable (HTTP 524) on GPU instances.</p>
-<h3 id="fixed_57">Fixed</h3>
+<h3 id="fixed_62">Fixed</h3>
 <p>Fixed broken cupy installation.</p>
-<h3 id="feature_9">Feature</h3>
+<h3 id="feature_13">Feature</h3>
 <p><strong>Secure Boot is compatible with GPUs</strong></p>
 <p>You can now enable Secure Boot on Agent Platform Workbench instances that have a
 GPU attached. Secure Boot with GPUs is supported on the <code>workbench-instances-2603</code>
@@ -3674,7 +3979,7 @@ VM image and the <code>workbench-container-2606</code> custom container, which i
 Secure Boot-signed NVIDIA GPU driver so the driver loads under Secure Boot. For
 more information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create">Create an
 instance</a>.</p>
-<h3 id="feature_10">Feature</h3>
+<h3 id="feature_14">Feature</h3>
 <p><strong>Secure Boot is compatible with GPUs</strong></p>
 <p>You can now enable Secure Boot on Agent Platform Workbench instances that have a
 GPU attached. Secure Boot with GPUs is supported on the <code>workbench-instances-2603</code>
@@ -3682,7 +3987,7 @@ VM image and the <code>workbench-container-2606</code> custom container, which i
 Secure Boot-signed NVIDIA GPU driver so the driver loads under Secure Boot. For
 more information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create">Create an
 instance</a>.</p>
-<h3 id="feature_11">Feature</h3>
+<h3 id="feature_15">Feature</h3>
 <p><strong>Secure Boot is compatible with GPUs</strong></p>
 <p>You can now enable Secure Boot on Agent Platform Workbench instances that have a
 GPU attached. Secure Boot with GPUs is supported on the <code>workbench-instances-2603</code>
@@ -3692,7 +3997,7 @@ more information, see <a href="https://docs.cloud.google.com/gemini-enterprise-a
 instance</a>.</p>
 <hr />
 <h2 id="2026-07-06">2026-07-06</h2>
-<h3 id="feature_12">Feature</h3>
+<h3 id="feature_16">Feature</h3>
 <p><strong>Agent Platform Workbench image release</strong></p>
 <p>The following Agent Platform Workbench instances image release is available:</p>
 <ul>
@@ -3701,17 +4006,17 @@ instance</a>.</p>
 <li>Fixed a race condition that could cause JupyterLab to be unreachable (HTTP 524) on GPU instances.</li>
 <li>Fixed an issue where long-running requests (for example, streaming or long-poll connections) could be terminated after about 60 seconds.</li>
 </ul>
-<h3 id="change_171">Change</h3>
+<h3 id="change_209">Change</h3>
 <h3 id="20260701-2130-rc0-release">20260701-2130-rc0 Release</h3>
-<h3 id="change_172">Change</h3>
+<h3 id="change_210">Change</h3>
 <p>Installed latest packages from upstream dependencies.</p>
-<h3 id="fixed_58">Fixed</h3>
+<h3 id="fixed_63">Fixed</h3>
 <p>Fixed a race condition that could cause JupyterLab to be unreachable (HTTP 524) on GPU instances.</p>
-<h3 id="fixed_59">Fixed</h3>
+<h3 id="fixed_64">Fixed</h3>
 <p>Fixed an issue where long-running requests (for example, streaming or long-poll connections) could be terminated after about 60 seconds.</p>
 <hr />
 <h2 id="2026-06-30">2026-06-30</h2>
-<h3 id="feature_13">Feature</h3>
+<h3 id="feature_17">Feature</h3>
 <p><strong>Python 3.12 base containers for Agent Platform Workbench custom containers</strong></p>
 <p>You can build <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-custom-container">custom containers</a>
 for Agent Platform Workbench instances using Python 3.12 base containers, in addition
@@ -3723,7 +4028,7 @@ base containers are available at the following URIs:</p>
 </ul>
 <hr />
 <h2 id="2026-06-29">2026-06-29</h2>
-<h3 id="feature_14">Feature</h3>
+<h3 id="feature_18">Feature</h3>
 <p><strong>Agent Platform Workbench image release</strong></p>
 <p>The following Agent Platform Workbench instances image release is available:</p>
 <ul>
@@ -3733,7 +4038,7 @@ base containers are available at the following URIs:</p>
 </ul>
 <hr />
 <h2 id="2026-06-24">2026-06-24</h2>
-<h3 id="feature_15">Feature</h3>
+<h3 id="feature_19">Feature</h3>
 <p><strong>Agent Platform Workbench image release</strong></p>
 <p>The following Agent Platform Workbench instances image release is available:</p>
 <ul>
@@ -3743,7 +4048,7 @@ base containers are available at the following URIs:</p>
 </ul>
 <hr />
 <h2 id="2026-06-23">2026-06-23</h2>
-<h3 id="feature_16">Feature</h3>
+<h3 id="feature_20">Feature</h3>
 <p><strong>Agent Platform Workbench image release</strong></p>
 <p>The following Agent Platform Workbench instances image releases are available:</p>
 <ul>
@@ -3764,6 +4069,30 @@ base containers are available at the following URIs:</p>
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#agent-platform-workbench">Agent Platform Workbench</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-03" class="nav-link">2026-12-03</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-12-02" class="nav-link">2026-12-02</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-12-01" class="nav-link">2026-12-01</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-30" class="nav-link">2026-11-30</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-16" class="nav-link">2026-11-16</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-15" class="nav-link">2026-11-15</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-14" class="nav-link">2026-11-14</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-10" class="nav-link">2026-11-10</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-11-02" class="nav-link">2026-11-02</a>
           </li>

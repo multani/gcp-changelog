@@ -2,9 +2,77 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Vertex AI Search</title>
   <subtitle>Changelog for Google Cloud product: Vertex AI Search</subtitle>
-  <updated>2026-10-16T00:00:00+00:00</updated>
+  <updated>2026-12-08T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:vertex-ai-search</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/vertex-ai-search/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:vertex-ai-search:2026-12-08:feature:0</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Agent Search: One-way synonyms serving controls</strong></p>
+<p>You can configure one-way synonyms serving controls for search apps by using
+the Discovery Engine API. A one-way synonyms control expands queries for
+specified terms with synonyms in only one direction. It doesn't expand queries
+for the synonyms with the original terms.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-serving-controls#oneway-synonyms">Create and attach one-way synonyms serving
+controls</a>.
+This feature is generally available (GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:vertex-ai-search:2026-12-07:feature:0</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Agent Search: Enhance queries with Google Knowledge Graph (Preview)</strong></p>
+<p>A custom search app can now use Google's Knowledge Graph to enrich a
+user's search query so that Agent Search returns related documents from
+your data store, even when the user searches for a movie or television
+show that your data store doesn't contain. For example, a video
+streaming data store that doesn't contain the movie <em>Inception</em> can
+still return related films like <em>Interstellar</em> and <em>The Prestige</em> for a
+search on <code>inception</code>. Query knowledge enhancement is available for
+custom search apps with structured data stores.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/enhance-queries-with-knowledge-graph">Enhance queries with Google Knowledge
+Graph</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:vertex-ai-search:2026-11-24:deprecated:0</id>
+    <published>2026-11-24T00:00:00+00:00</published>
+    <updated>2026-11-24T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Agent Search: Stream answers using agentic retrieval is deprecated</strong></p>
+<p>Stream answers using agentic retrieval (GA with allowlist) is deprecated and
+won't be available after January 31, 2027.</p>
+<p>To generate streamed answers, use the <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/stream-answer">streaming answer
+method</a> without agentic
+retrieval.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/agentic-retrieval-stream-answer">Stream answers using agentic
+retrieval</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:vertex-ai-search:2026-11-10:feature:0</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Agent Search: Search-as-you-type for custom search apps (Preview)</strong></p>
+<p>You can configure schema fields to support search-as-you-type in custom search
+apps. Search-as-you-type returns a refreshed set of ranked documents on every
+keystroke before a user finishes typing a full query. Unlike autocomplete,
+which suggests query strings, search-as-you-type returns matching documents so
+that users can browse an updating result list and find the right result
+mid-query.</p>
+<p>This feature is in Public Preview. For more information, see <a href="https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-field-settings">Configure field
+settings</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

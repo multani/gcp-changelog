@@ -2,9 +2,724 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: BigQuery</title>
   <subtitle>Changelog for Google Cloud product: BigQuery</subtitle>
-  <updated>2026-11-05T00:00:00+00:00</updated>
+  <updated>2026-12-10T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:bigquery</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/bigquery/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-12-10:feature:0</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Apache Iceberg V3 tables managed by the Lakehouse runtime catalog support the
+built-in <code>GEOGRAPHY</code> data type
+(<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>).</p>
+<p>You can create, insert, query, update, delete, and evolve schemas for Iceberg V3
+tables with <code>GEOGRAPHY</code> columns with full read and write interoperability across
+BigQuery and open source engines like Apache Spark. For more
+information, see
+<a href="https://docs.cloud.google.com/lakehouse/docs/use-iceberg-v3-geography-datatype">Use the geography data type in Iceberg V3 tables</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-12-10:feature:1</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>BigQuery supports reading and writing <code>GEOGRAPHY</code> data in
+Apache Iceberg V3 tables managed by the Lakehouse runtime catalog
+(<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>). You can
+use GoogleSQL geography functions, such as <code>ST_GEOGFROMTEXT</code>, <code>ST_DISTANCE</code>,
+and <code>ST_DWITHIN</code>, directly on <code>GEOGRAPHY</code> columns in these tables. For more
+information, see
+<a href="https://docs.cloud.google.com/lakehouse/docs/use-iceberg-v3-geography-datatype">Use the geography data type in Iceberg V3 tables</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-12-09:feature:0</id>
+    <published>2026-12-09T00:00:00+00:00</published>
+    <updated>2026-12-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can now use
+<a href="https://docs.cloud.google.com/bigquery/docs/continuous-query-stream-to-table-joins">stream-to-table joins in continuous queries</a>
+to analyze data from live event streams against slowly changing dimension tables
+without building lookup caches or restarting queries when data changes.</p>
+<p>Additionally, you can now use the <code>UNION ALL</code> statement in a single continuous
+query to combine multiple
+<a href="https://docs.cloud.google.com/bigquery/docs/window-aggregations"><code>TUMBLE</code> aggregation outputs</a>, even when
+the grouping keys or aggregate functions are different.</p>
+<p>Both of these features are in <a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-12-09:feature:1</id>
+    <published>2026-12-09T00:00:00+00:00</published>
+    <updated>2026-12-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/fpe_functions">Format-preserving encryption (FPE) functions</a>
+are now available in BigQuery. These functions enable you to encrypt and decrypt
+data while preserving its original format, which is particularly useful for
+structured data such as credit card numbers, Social Security numbers (SSNs), and
+customer IDs. For more information, see <a href="https://docs.cloud.google.com/bigquery/docs/fpe-concepts">FPE concepts</a>.</p>
+<p>The FPE functions are
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-12-09:feature:2</id>
+    <published>2026-12-09T00:00:00+00:00</published>
+    <updated>2026-12-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><a href="https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments">Conditional reservation assignments and assignment
+precedence</a>
+are in <a href="https://cloud.google.com/products#product-launch-stages">Preview</a>. You
+can route queries to dedicated or shared reservations by using Common
+Expression Language (CEL) conditions on job labels or job IDs, and use numeric
+precedence to control which assignment applies when multiple rules match.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-12-09:feature:3</id>
+    <published>2026-12-09T00:00:00+00:00</published>
+    <updated>2026-12-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can pass <code>BYTES</code> values to the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#bit_and"><code>BIT_AND</code></a>,
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#bit_or"><code>BIT_OR</code></a>, and
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#bit_xor"><code>BIT_XOR</code></a>
+bitwise aggregate functions. This feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-12-07:security:0</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>A Path Traversal vulnerability in Git branch handling was discovered and fixed
+in BigQuery Studio, Colab Enterprise, and Dataform. For more information, see
+the <a href="https://docs.cloud.google.com/bigquery/docs/security-bulletins#gcp-2026-092">GCP-2026-092</a> security
+bulletin.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-12-03:feature:0</id>
+    <published>2026-12-03T00:00:00+00:00</published>
+    <updated>2026-12-03T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The BigQuery Migration Service interactive SQL translator provides
+<a href="https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#optimize-translated-queries">query optimization suggestions</a>
+in the Google Cloud console to help reduce slot consumption and bytes scanned.
+This feature is in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-12-02:feature:0</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can view the data products that a Delta Sharing connection catalog has
+published to SAP Business Data Cloud (BDC), and unpublish them, in the Google
+Cloud console or with the <code>gcloud biglake data-product-sharing unpublish</code>
+command. Unpublishing deletes the share in SAP BDC and revokes SAP BDC's access
+to the shared Apache Iceberg tables. This feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/lakehouse/docs/publish-data-to-sap-bdc#unpublish">View and unpublish data
+products</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-12-01:feature:0</id>
+    <published>2026-12-01T00:00:00+00:00</published>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can now use Google Drive objects with
+<a href="https://docs.cloud.google.com/bigquery/docs/work-with-objectref#create-objectref-drive"><code>ObjectRef</code> values</a>
+and the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objlist"><code>OBJ.LIST</code></a>,
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref"><code>OBJ.MAKE_REF</code></a>,
+and
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objfetch_metadata"><code>OBJ.FETCH_METADATA</code></a>
+functions to discover and analyze unstructured data that's stored in Google Drive.
+You can pass Google Drive <code>ObjectRef</code> values directly into BigQuery
+<a href="https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data#generative_ai_functions">generative AI functions</a>
+for multimodal analysis using your Google Account user credentials.</p>
+<p>This feature is in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a> and requires
+allowlisting. To request access for your project, send an email to
+<a href="mailto:bq-objectref-feedback@google.com">bq-objectref-feedback@google.com</a>
+with your project ID.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-25:feature:0</id>
+    <published>2026-11-25T00:00:00+00:00</published>
+    <updated>2026-11-25T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can use <a href="https://docs.cloud.google.com/bigquery/docs/cross-cloud-connections">cross-cloud connections</a> to
+query data in AWS, Azure, and Salesforce Data 360 from all BigQuery regions with
+more feature availability than standard connections that use BigQuery Omni. This
+feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-25:deprecated:1</id>
+    <published>2026-11-25T00:00:00+00:00</published>
+    <updated>2026-11-25T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The BigQuery Storage API v1beta1 is deprecated and will be shut down on August 31, 2027.</p>
+<p>Key milestone dates:</p>
+<ul>
+<li><strong>Nov 20, 2026:</strong> Access to the BigQuery Storage API v1beta1 is restricted to projects that recorded active usage between March 1, 2026, and August 31, 2026.</li>
+<li><strong>August 31, 2027:</strong> The BigQuery Storage API v1beta1 will be fully shut down. After this date, calls to the v1beta1 endpoint will fail with a <code>NOT_FOUND</code> error.</li>
+</ul>
+<p><strong>What you need to do:</strong></p>
+<p>To prevent service disruption, migrate your workloads from <code>v1beta1</code> to the generally available <a href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1">BigQuery Storage API v1</a>. The <code>v1</code> API is backward-compatible with <code>v1beta1</code>.</p>
+<ul>
+<li><strong>SDKs and connectors:</strong> If you use connectors or client libraries, update them to the latest versions to ensure they default to the <code>v1</code> API:</li>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/odbc-jdbc-drivers">Simba ODBC/JDBC for BigQuery</a></li>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery">Google BigQuery ODBC</a> / <a href="https://docs.cloud.google.com/bigquery/docs/jdbc-for-bigquery">JDBC driver</a></li>
+<li><a href="https://trino.io/docs/current/connector/bigquery.html">Trino BigQuery plugin</a></li>
+<li><a href="https://beam.apache.org/documentation/io/built-in/google-bigquery/">Apache Beam BigQuery connector</a></li>
+<li><a href="https://github.com/GoogleCloudDataproc/spark-bigquery-connector">Spark BigQuery connector</a></li>
+<li><a href="https://spotify.github.io/scio/io/BigQuery.html">Scio BigQuery plugin</a></li>
+<li><strong>Custom code:</strong> If your applications call the <code>v1beta1</code> API directly (for example, using gRPC), update your code to target the <code>v1</code> API endpoint (<code>google.cloud.bigquery.storage.v1</code>).</li>
+</ul>
+<p>For more information, see the <a href="https://docs.cloud.google.com/bigquery/docs/reference/storage">BigQuery Storage API reference</a>.</p>
+<p>If you are using <code>v1beta1</code> and have concerns with this deprecation schedule, please contact us via a support case.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-24:feature:0</id>
+    <published>2026-11-24T00:00:00+00:00</published>
+    <updated>2026-11-24T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following table-valued functions are now
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA) in the query editor and as part of
+<a href="https://docs.cloud.google.com/bigquery/docs/conversational-analytics#bigquery-ml-support">conversational analytics</a>
+to help you analyze your data:</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-trend"><code>ML.TREND</code></a>:
+  identify the directional trajectory of your data.</li>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-seasonality"><code>ML.SEASONALITY</code></a>:
+  identify repeating patterns in your data.</li>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-detect-change-points"><code>ML.DETECT_CHANGE_POINTS</code></a>:
+  identify intervals where structural shifts occur in your data.</li>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-correlation"><code>ML.CORRELATION</code></a>:
+  identify the statistical correlation between a target column and one or more
+  metric columns.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-24:feature:1</id>
+    <published>2026-11-24T00:00:00+00:00</published>
+    <updated>2026-11-24T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The built-in text embedding model <code>embeddinggemma-300m</code> in the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed"><code>AI.EMBED</code></a>
+and
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-similarity"><code>AI.SIMILARITY</code></a>
+functions is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-24:feature:2</id>
+    <published>2026-11-24T00:00:00+00:00</published>
+    <updated>2026-11-24T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>BigQuery Migration Service supports translating Databricks SQL and Apache
+Spark SQL 3.x and 4.x into GoogleSQL and extracting schema metadata from
+Databricks in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.
+For more information, see
+<a href="https://docs.cloud.google.com/bigquery/docs/migration/databricks-sql">Databricks and Apache Spark SQL translation reference</a>
+and
+<a href="https://docs.cloud.google.com/bigquery/docs/enable-sql-translations#supported_sql_dialects">Supported SQL dialects</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-23:feature:0</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Version 1.1 of the <a href="https://docs.cloud.google.com/bigquery/docs/tabfm-model">TabFM</a> model is now available
+as the default model for the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-predict"><code>AI.PREDICT</code></a>
+and <a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-evaluate"><code>AI.EVALUATE</code></a>
+functions.</p>
+<p>Version 1.1 expands input limits to 80,000 sampled training rows (up
+from 10,000) and 128 feature columns (up from 50). This model reduces latency by
+up to 50x—interactive queries return predictions in around 1 second, and you can
+score millions of rows in a single BigQuery job. This feature is in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-23:feature:1</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The <code>reservation_override_mode</code> and <code>disable_on_demand_billing</code>
+<a href="https://docs.cloud.google.com/bigquery/docs/default-configuration#reservation-controls">reservation and billing controls</a>
+are
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA). You can use these regional options with the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#project_set_options_list"><code>ALTER PROJECT SET OPTIONS</code> and <code>ALTER ORGANIZATION SET OPTIONS</code> statements</a>
+to control whether queries can override assigned reservations to on-demand
+billing or require reservation slots.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-23:feature:2</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can now use the built-in
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed#choose_a_model"><code>embeddinggemma-2</code> model</a>
+in the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed"><code>AI.EMBED</code> function</a>.
+This model supports an 8,192-token context window and is designed for embedding
+long text and code at scale directly in BigQuery. The charges for this model are
+based on <a href="https://docs.cloud.google.com/bigquery/pricing#compute-pricing-models">BigQuery compute pricing</a>
+and
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed#billing_and_permissions">model input tokens</a>.
+This model is in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-19:feature:0</id>
+    <published>2026-11-19T00:00:00+00:00</published>
+    <updated>2026-11-19T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can now <a href="https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines#monitor-agent">enable agent observability with the Data Engineering Agent</a>
+to monitor the agent's token consumption, request volume, and model latency in
+Cloud Monitoring and inspect execution traces and tool calls in Cloud Trace.
+This feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-19:feature:1</id>
+    <published>2026-11-19T00:00:00+00:00</published>
+    <updated>2026-11-19T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can now create <a href="https://docs.cloud.google.com/bigquery/docs/ai-index-overview">AI indexes</a> using the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_ai_index"><code>CREATE AI INDEX</code> statement</a>
+to perform natural language searches across table columns with the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-search"><code>AI.SEARCH</code> function</a>
+without manually generating embeddings or managing models. To learn how to
+create, monitor, and delete AI indexes, see
+<a href="https://docs.cloud.google.com/bigquery/docs/ai-index">Use AI indexes</a>. This feature is in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-19:feature:2</id>
+    <published>2026-11-19T00:00:00+00:00</published>
+    <updated>2026-11-19T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can use the
+<a href="https://docs.cloud.google.com/bigquery/docs/migration/migration-validation">validation service</a> in the
+BigQuery Migration Service to verify that tables migrated from your source data
+warehouse match your target tables in BigQuery across schemas, aggregate
+metrics, and row-level data. This feature is available in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-19:security:3</id>
+    <published>2026-11-19T00:00:00+00:00</published>
+    <updated>2026-11-19T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>A path traversal vulnerability in workspace directory handling and Git
+integration was discovered in Dataform, BigQuery Studio, and Colab Enterprise.
+For more information, see the
+<a href="https://docs.cloud.google.com/bigquery/docs/security-bulletins#gcp-2026-084">GCP-2026-084</a>
+security bulletin.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-18:feature:0</id>
+    <published>2026-11-18T00:00:00+00:00</published>
+    <updated>2026-11-18T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Lakehouse supports BigQuery <a href="https://docs.cloud.google.com/lakehouse/docs/fine-grained-access-control">row-level security and column-level security with
+dynamic data masking</a> on Apache
+Iceberg tables in the Lakehouse runtime catalog
+(<a href="https://cloud.google.com/products#product-launch-stages">GA</a>). You can
+restrict which rows principals can see and mask sensitive column values by
+managing these policies with GoogleSQL DDL statements in BigQuery. On catalogs that use
+credential vending mode, the Apache Iceberg REST catalog endpoint vends storage
+credentials only to principals that have unmasked access to every protected
+column and, if the table has row-level access policies, unfiltered row access.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-18:feature:1</id>
+    <published>2026-11-18T00:00:00+00:00</published>
+    <updated>2026-11-18T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can manage and version control SQL scripts and notebooks with
+<a href="https://docs.cloud.google.com/bigquery/docs/git-repositories">BigQuery Studio Git repositories</a>,
+which provide a streamlined, folder-based integration with remote Git
+repositories. This feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-18:feature:2</id>
+    <published>2026-11-18T00:00:00+00:00</published>
+    <updated>2026-11-18T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can query the
+<a href="https://docs.cloud.google.com/bigquery/docs/information-schema-row-access-policies"><code>INFORMATION_SCHEMA.ROW_ACCESS_POLICIES</code> view</a>
+to retrieve metadata about active
+<a href="https://docs.cloud.google.com/bigquery/docs/row-level-security-intro">row-level access policies</a> and inspect
+filter predicates across a dataset or region. This feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-17:feature:0</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>To reduce LLM token consumption and query latency when processing large
+datasets, enable <a href="https://docs.cloud.google.com/bigquery/docs/optimize-ai-functions">optimized mode</a>
+using the following <a href="https://docs.cloud.google.com/bigquery/docs/generative-ai-overview#managed_ai_functions">managed AI functions</a>:</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-if"><code>AI.IF</code></a></li>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify"><code>AI.CLASSIFY</code></a></li>
+</ul>
+<p>Optimized mode supports the following:</p>
+<ul>
+<li>More types of queries are in scope for optimized mode.</li>
+<li>Optimized mode supports multi-label classification with <code>AI.CLASSIFY</code>.</li>
+<li>The <strong>Job information</strong> tab in the <strong>Query results</strong> pane shows information
+  about the relative quality of the optimized query results.</li>
+</ul>
+<p>This feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-17:feature:1</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can now use the BigQuery REST API
+(<a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert"><code>datasets.insert</code></a>,
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/patch"><code>datasets.patch</code></a>,
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/update"><code>datasets.update</code></a>, and
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/get"><code>datasets.get</code></a>) to configure
+and monitor <a href="https://docs.cloud.google.com/bigquery/docs/data-replication">cross-region dataset replication</a>
+and to attach or detach failover reservations for
+<a href="https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery">managed disaster recovery</a>. This
+feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-17:feature:2</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can now use the <code>rerank</code> option in the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-search"><code>AI.SEARCH</code> function</a>
+to reorder the results of your search by how
+well the text in the column to search answers the search query. This feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-17:feature:3</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can now use the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-rank"><code>AI.RANK</code> function</a>
+to reorder the rows of a table by how
+well the text in a specified column answers a search query. This function is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-16:feature:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can create, manage, and query
+<a href="https://docs.cloud.google.com/lakehouse/docs/manage-views">Apache Iceberg views</a> in the Lakehouse runtime
+catalog from Iceberg-compatible open source engines such as Apache Spark and
+Trino through the Apache Iceberg REST catalog endpoint
+(<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>). Iceberg
+views are open, non-materialized logical tables defined by SQL that you can use
+to build modular SQL pipelines and expose curated projections over Apache
+Iceberg tables.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-13:feature:0</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>BigQuery connections to <a href="https://docs.cloud.google.com/bigquery/docs/connect-to-mysql">MySQL</a>,
+<a href="https://docs.cloud.google.com/bigquery/docs/connect-to-oracle">Oracle</a>, and
+<a href="https://docs.cloud.google.com/bigquery/docs/connect-to-postgresql">PostgreSQL</a> are now available and can be
+used to run <a href="https://docs.cloud.google.com/bigquery/docs/mysql-federated-queries">MySQL federated queries</a>,
+<a href="https://docs.cloud.google.com/bigquery/docs/oracle-federated-queries">Oracle federated queries</a>, and
+<a href="https://docs.cloud.google.com/bigquery/docs/postgresql-federated-queries">PostgreSQL federated queries</a>.
+These features are in <a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-12:feature:0</id>
+    <published>2026-11-12T00:00:00+00:00</published>
+    <updated>2026-11-12T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can track table-level data lineage in Knowledge Catalog for BigQuery
+pipelines. For more information, see
+<a href="https://docs.cloud.google.com/bigquery/docs/manage-pipelines#data-lineage">Track data lineage</a>.
+This feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-12:feature:1</id>
+    <published>2026-11-12T00:00:00+00:00</published>
+    <updated>2026-11-12T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>BigQuery <a href="https://docs.cloud.google.com/bigquery/docs/generative-ai-overview#locations">generative AI functions</a>
+now support the <code>gemini-4-hydrogen</code> model. This model is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-11:feature:0</id>
+    <published>2026-11-11T00:00:00+00:00</published>
+    <updated>2026-11-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The LangGraph and LangChain BigQuery callback handler for
+<a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">BigQuery agent analytics</a>
+is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA). This callback handler lets you stream agent execution events from
+LangGraph or LangChain agents directly into BigQuery to analyze
+and evaluate agent interactions.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-11:feature:1</id>
+    <published>2026-11-11T00:00:00+00:00</published>
+    <updated>2026-11-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><a href="https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#scheduling-policies">Project caps (also known as scheduling policies)</a>
+let you limit maximum slots and concurrency per project within a BigQuery
+reservation. This feature is only supported in the
+<a href="https://docs.cloud.google.com/bigquery/docs/editions-intro">BigQuery Enterprise and Enterprise Plus editions</a>
+and is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-11:feature:2</id>
+    <published>2026-11-11T00:00:00+00:00</published>
+    <updated>2026-11-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can specify an optional <code>principal</code> property on
+<a href="https://docs.cloud.google.com/bigquery/docs/reservations-assignments">BigQuery reservation assignments</a> to
+route queries to specific reservations based on the identity of the user,
+service account, or third-party identity executing the job. This feature is only
+supported in the
+<a href="https://docs.cloud.google.com/bigquery/docs/editions-intro">BigQuery Enterprise and Enterprise Plus editions</a>
+and is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-11:feature:3</id>
+    <published>2026-11-11T00:00:00+00:00</published>
+    <updated>2026-11-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can use the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#json_flatten"><code>JSON_FLATTEN</code> function</a>
+to extract all non-array values that are either directly in the input <code>JSON</code>
+value or children of one or more consecutively nested arrays in the input
+<code>JSON</code> value. This function is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>.
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-10:feature:0</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can use <a href="https://docs.cloud.google.com/bigquery/docs/graph-measures">graph measures</a>
+to lock an aggregation to a key in order to perform
+complex aggregations without overcounting.
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#measure_type">Measure expressions</a>
+can include the following:</p>
+<ul>
+<li>Aggregate function calls</li>
+<li>Expressions within aggregate functions</li>
+<li>Conditional logic within aggregate functions</li>
+<li>Conditional distinct counting</li>
+<li>Scalar operations and expressions outside of aggregate functions</li>
+<li>Combinations of measures wrapped in the <code>AGG</code> function</li>
+</ul>
+<p>To query measures, you transform
+your graph into a flattened table by using the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-sql-queries#graph_expand"><code>GRAPH_EXPAND</code> TVF</a>,
+and then query measures in that table with the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#agg"><code>AGG</code> function</a>.
+The <code>GRAPH_EXPAND</code> function now supports multiple fact tables. To view the
+output schema of the <code>GRAPH_EXPAND</code> function, use the
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/system-procedures#bqshow_graph_expand_schema"><code>BQ.SHOW_GRAPH_EXPAND_SCHEMA</code> system procedure</a>.</p>
+<p>You can define
+<a href="https://docs.cloud.google.com/bigquery/docs/graph-schema-overview#specify_options">extensions</a>
+in the <code>OPTIONS</code> clause of the labels and properties in your graphs, which are
+string pairs that represent custom metadata for natural language querying.</p>
+<p>Measures and graphs are supported in Data Studio through the
+<a href="https://docs.cloud.google.com/data-studio/connect-to-google-bigquery">BigQuery connector</a>.
+Measures and graphs are also automatically cataloged in Knowledge Catalog, which
+makes them searchable by natural language or domain synonyms.</p>
+<p>These features are
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-10:feature:1</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>BigQuery <a href="https://docs.cloud.google.com/bigquery/docs/generative-ai-overview#locations">generative AI functions</a>
+now support the <code>gemini-4-carbon</code> model. This model is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-09:feature:0</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>To support your FinOps practices, you can now opt in to
+<a href="https://docs.cloud.google.com/bigquery/docs/reservations-monitoring#reservation_cost_attribution">compute cost attribution</a>
+in BigQuery editions. This feature attributes billed compute charges directly to
+the query projects that use your administration project's reservation capacity.
+Allocating costs based on actual commitment and autoscaling slot usage lets you
+accurately track project-level costs and manage internal chargebacks. This
+feature is available in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-09:feature:1</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Query performance troubleshooting and job and system performance comparison in
+the BigQuery jobs explorer are <a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA). For more information, see <a href="https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer#get-job-details">Troubleshoot job performance</a>
+and <a href="https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer#compare-jobs">Diagnose performance regressions by comparing jobs and systems</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-09:feature:2</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>When you <a href="https://docs.cloud.google.com/bigquery/docs/create-pipelines">create</a> or
+<a href="https://docs.cloud.google.com/bigquery/docs/schedule-pipelines">schedule</a>
+a pipeline, you can specify the maximum number of
+concurrently executed pipeline tasks. This feature is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>
+(GA).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:bigquery:2026-11-09:feature:3</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can use
+<a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/compression-functions">compression functions</a>
+in GoogleSQL to compress or decompress
+bytes or string values by using the Zstandard (Zstd) lossless data compression
+algorithm. The following functions are supported:</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/compression-functions#zstd_compress"><code>ZSTD_COMPRESS</code></a></li>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/compression-functions#zstd_decompress_to_bytes"><code>ZSTD_DECOMPRESS_TO_BYTES</code></a></li>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/compression-functions#zstd_decompress_to_string"><code>ZSTD_DECOMPRESS_TO_STRING</code></a></li>
+</ul>
+<p>These functions are in
+<a href="https://cloud.google.com/products/#product-launch-stages">Preview</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

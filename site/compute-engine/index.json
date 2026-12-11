@@ -1,6 +1,62 @@
 {
   "name": "Compute Engine",
   "entries": {
+    "2026-12-10": [
+      {
+        "kind": "Feature",
+        "content": "**Generally available**: The A4 machine series supports Hyperdisk Throughput, offering up\nto 10,000 MiB/s of throughput and 40,000 IOPS.\n\nFor more information, see\n[About Hyperdisk Throughput](https://docs.cloud.google.com/compute/docs/disks/hd-types/hyperdisk-throughput)\nand [A4 machine series](https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines#a4-vms).",
+        "summary": null
+      }
+    ],
+    "2026-12-02": [
+      {
+        "kind": "Feature",
+        "content": "**Preview**: To protect a stateful workload that runs on a single VM against\nzonal disruptions, you can create a high availability controller. When a\ndisruption occurs or when you trigger a failover, the controller moves your VM\nto a secondary zone. The controller force-attaches your regional disks in the\nsecondary zone, starts the VM with the same configuration, and redirects network\ntraffic to it. For more information, see\n[About high availability controllers](https://docs.cloud.google.com/compute/docs/instances/about-ha-controllers).",
+        "summary": null
+      }
+    ],
+    "2026-11-25": [
+      {
+        "kind": "Feature",
+        "content": "**Generally available**: When you create an on-demand reservation by using the\nGoogle Cloud console, you can purchase and attach a hardware resource-based\ncommitment that matches the numbers and types of the reserved resources. After\nthe commitment activates, you receive applicable committed use discounts (CUDs)\nbased on your eligible resource usage. For more information, see\n[Purchase a commitment while creating a reservation](https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations#purchase-cud-while-creating-reservation).",
+        "summary": null
+      }
+    ],
+    "2026-11-18": [
+      {
+        "kind": "Feature",
+        "content": "**Preview**: C4D bare metal instances support the creation of up to 10 network\ninterfaces per instance.\n\n**Preview**: Two new C4D bare metal machine types are also available. These\nmachine types provide 12,000 GiB of Titanium SSD and up to\n200 Gbps network bandwidth with per VM Tier\\_1 networking performance:\n\n* `c4d-standard-384-lssd-metal`\n* `c4d-highmem-384-lssd-metal`\n\nFor more information, see [C4D machine series](https://docs.cloud.google.com/compute/docs/general-purpose-machines#c4d_series).",
+        "summary": null
+      }
+    ],
+    "2026-11-16": [
+      {
+        "kind": "Feature",
+        "content": "**Generally available**: You can convert an automatically consumed reservation\ninto a specifically targeted reservation, or a specifically targeted reservation\ninto an automatically consumed reservation. This modification is useful when the\nconsumption needs of your workloads change. For more information, see\n[Modify reservations](https://docs.cloud.google.com/compute/docs/instances/reservations-modify).",
+        "summary": null
+      }
+    ],
+    "2026-11-12": [
+      {
+        "kind": "Feature",
+        "content": "**Generally available**: In a managed instance group (MIG) with instance\nflexibility, you can override the instance template's disk and minimum CPU\nplatform properties per instance selection. Overriding these properties lets you\ncombine machine types that require different disk types, boot images, or CPU\nplatforms in a single MIG. For more information, see\n[About instance flexibility in MIGs](https://docs.cloud.google.com/compute/docs/instance-groups/about-instance-flexibility).",
+        "summary": null
+      }
+    ],
+    "2026-11-10": [
+      {
+        "kind": "Feature",
+        "content": "For your regional managed instance groups (MIGs), you can view planned instance\nallocations across zones and machine types, check the number of instances\nwaiting for capacity, and configure alerts based on this data. Compute Engine\nrecords these details in instance distribution logs in Cloud Logging when you\ncreate a regional MIG or increase its target size. For more information, see\n[View instance distribution logs](https://docs.cloud.google.com/compute/docs/instance-groups/view-instance-distribution-logs).",
+        "summary": null
+      }
+    ],
+    "2026-11-09": [
+      {
+        "kind": "Feature",
+        "content": "**Preview**: To enforce VM extension configurations across multiple projects, you\ncan create and manage global and zonal VM extension policies by using\nVM Extension Manager at the Google Cloud organization and folder levels.\nIn addition, VM Extension Manager provides read-only `get` and\n`list` methods that let you view extension policies, supported VM extensions, and the runtime state of installed extensions on each Compute Engine\ninstance.\n\nFor more information, see the following documentation:\n\n* [About VM Extension Manager](https://docs.cloud.google.com/compute/docs/vm-extensions/about-vm-extension-manager#hierarchy-scopes)\n* [Install VM extensions by creating extension policies](https://docs.cloud.google.com/compute/docs/vm-extensions/create-extension-policy)\n* [Manage VM extensions by using extension policies](https://docs.cloud.google.com/compute/docs/vm-extensions/manage-vm-extensions)\n* [View VM extension details and status](https://docs.cloud.google.com/compute/docs/vm-extensions/view-vm-extension-details)",
+        "summary": null
+      }
+    ],
     "2026-11-02": [
       {
         "kind": "Feature",

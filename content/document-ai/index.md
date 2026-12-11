@@ -1,5 +1,48 @@
 # Document AI
 
+## 2026-11-30
+
+### Feature
+
+Custom extractor offers configurable processor options for grounding in
+[Preview](https://cloud.google.com/products/#product-launch-stages).
+
+This feature lets you adjust between hard grounding, which requires an exact
+match with OCR text, and OCR relaxed grounding, which allows minor discrepancies
+between LLM output and OCR text.
+
+For more information, see [Configurable processor
+grounding](https://docs.cloud.google.com/document-ai/docs/ce-grounding).
+
+---
+## 2026-11-19
+
+### Feature
+
+[Layout parser](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) model
+`pretrained-layout-parser-v3.5-2026-07-09` powered by Gemini 3.5 Flash
+LLM is available in [General
+Availability](https://cloud.google.com/products/#product-launch-stages).
+
+This model provides hierarchy and heading detection, table and chart parsing,
+and uses multimodal visual and spatial understanding to determine reading order
+across multicolumn documents with magazine and newsletter style layouts. v3.5
+uses Gemini 3.5 Flash to achieve high throughput and low end-to-end
+response times suitable for batch processing and online document workflows.
+
+### Feature
+
+[Custom extractor](https://docs.cloud.google.com/document-ai/docs/ce-with-genai) model
+`pretrained-foundation-model-v3.1-lite-2026-10-08` powered by Gemini 3.1
+Flash Lite LLM is available in [General
+Availability](https://cloud.google.com/products/#product-launch-stages).
+
+This processor version doesn't support fine-tuning.
+
+For more information about available models, see [Custom extractor model
+versions](https://docs.cloud.google.com/document-ai/docs/ce-with-genai#models).
+
+---
 ## 2026-09-21
 
 ### Feature

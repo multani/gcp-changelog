@@ -329,6 +329,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          595 0 0  2026 12 08  <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../595-0-0--2026-12-08-/" class="dropdown-item">595.0.0 (2026-12-08)</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Access approval <b class="caret"></b>
                         </a>
 
@@ -1913,6 +1925,18 @@
                       </li>
                       <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Elastic on google cloud <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../elastic-on-google-cloud/" class="dropdown-item">Elastic on Google Cloud</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           Error reporting <b class="caret"></b>
                         </a>
 
@@ -2340,6 +2364,18 @@
                             
   <li>
     <a href="../knowledge-catalog/" class="dropdown-item">Knowledge Catalog</a>
+  </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Lakehouse <b class="caret"></b>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            
+  <li>
+    <a href="../lakehouse/" class="dropdown-item">Lakehouse</a>
   </li>
                         </ul>
                       </li>
@@ -3036,8 +3072,230 @@
 
 
 <h1 id="spanner">Spanner</h1>
-<h2 id="2026-10-30">2026-10-30</h2>
+<h2 id="2026-12-09">2026-12-09</h2>
 <h3 id="feature">Feature</h3>
+<p>Spanner
+<a href="https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function">remote functions</a>
+are generally available
+(<a href="https://cloud.google.com/products#product-launch-stages">GA</a>). Remote
+functions now also support the PostgreSQL dialect, in addition to
+GoogleSQL.</p>
+<h3 id="feature_1">Feature</h3>
+<p>Spanner supports
+<a href="https://docs.cloud.google.com/spanner/docs/user-defined-functions">User-defined SQL functions (SQL UDFs)</a>
+for both GoogleSQL and PostgreSQL dialects.</p>
+<h3 id="feature_2">Feature</h3>
+<p>QueryData and conversational analytics for Spanner now support <a href="https://docs.cloud.google.com/spanner/docs/postgresql-interface">PostgreSQL
+dialect databases</a>. This feature is
+available in <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>. For more information,
+see <a href="https://docs.cloud.google.com/gemini/data-agents/querydata/spanner/data-agent-overview">QueryData overview</a>
+and <a href="https://docs.cloud.google.com/gemini/data-agents/conversational-analytics/spanner">Conversational analytics for Spanner overview</a>.</p>
+<hr />
+<h2 id="2026-12-07">2026-12-07</h2>
+<h3 id="libraries">Libraries</h3>
+<h3 id="python">Python</h3>
+<h4 id="3722-2026-12-03"><a href="https://github.com/googleapis/google-cloud-python/compare/google-cloud-spanner-v3.72.1...google-cloud-spanner-v3.72.2">3.72.2</a> (2026-12-03)</h4>
+<h5 id="bug-fixes">Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> add checksum iterator and harden DB-API retry error matching (<a href="https://github.com/googleapis/google-cloud-python/issues/19125">#19125</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/f89a5e8a05862ad5165b1f5ef6e92c9a87eb0c99">f89a5e8</a>)</li>
+<li><strong>spanner:</strong> avoid mutating caller RequestOptions in place (<a href="https://github.com/googleapis/google-cloud-python/issues/19187">#19187</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/e281fa26583019abd5e43e31bf401790425742c1">e281fa2</a>)</li>
+<li><strong>spanner:</strong> close underlying stream on streamed result set teardown (<a href="https://github.com/googleapis/google-cloud-python/issues/19156">#19156</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/ea5494c6a9e86ecb02090dfa5b63f29b1a47ae3e">ea5494c</a>)</li>
+<li><strong>spanner:</strong> eliminate silent SQL truncation in DB-API (<a href="https://github.com/googleapis/google-cloud-python/issues/19046">#19046</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8dcaedeac0348bdf9761c006745c9d5e0de71822">8dcaede</a>)</li>
+<li><strong>spanner:</strong> escape identifier delimiters and validate table names (<a href="https://github.com/googleapis/google-cloud-python/issues/19052">#19052</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8dcaedeac0348bdf9761c006745c9d5e0de71822">8dcaede</a>)</li>
+<li><strong>spanner:</strong> forward client_options in spanner_dbapi.connect() (<a href="https://github.com/googleapis/google-cloud-python/issues/19183">#19183</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/9529bf89be84ace6a99bc95a3b4a2ea778819a67">9529bf8</a>)</li>
+<li><strong>spanner:</strong> harden identifier escaping in dbapi driver (<a href="https://github.com/googleapis/google-cloud-python/issues/19054">#19054</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8dcaedeac0348bdf9761c006745c9d5e0de71822">8dcaede</a>)</li>
+<li><strong>spanner:</strong> honor session and pool database_role when creating sessions (<a href="https://github.com/googleapis/google-cloud-python/issues/19273">#19273</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8754c1109d36edf26b96bd539adf3be9f62d838e">8754c11</a>)</li>
+<li><strong>spanner:</strong> preserve client_options, client_info, instance_type, and TLS settings in Client.copy() (<a href="https://github.com/googleapis/google-cloud-python/issues/19193">#19193</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/6a00b4a64500c6cce9b697a88e1f0f26a6d9c535">6a00b4a</a>)</li>
+<li><strong>spanner:</strong> preserve emulator_host and labels in Instance.copy() (<a href="https://github.com/googleapis/google-cloud-python/issues/19302">#19302</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/a601f5feea4b9fc25466559435293bfb07effdc9">a601f5f</a>)</li>
+<li><strong>spanner:</strong> preserve explicit DB-API transactions across retries (<a href="https://github.com/googleapis/google-cloud-python/issues/19289">#19289</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/3c4fc4602310780a4b30bde35aba5f0fc1ed948a">3c4fc46</a>)</li>
+<li><strong>spanner:</strong> propagate mid-stream fetch errors in DB-API cursor (<a href="https://github.com/googleapis/google-cloud-python/issues/19121">#19121</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/624637b1a2cab23f5c3c3cde26464fd9408480fa">624637b</a>), refs <a href="https://github.com/googleapis/google-cloud-python/issues/19079">#19079</a></li>
+<li><strong>spanner:</strong> quote database names when creating databases (<a href="https://github.com/googleapis/google-cloud-python/issues/19053">#19053</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8dcaedeac0348bdf9761c006745c9d5e0de71822">8dcaede</a>)</li>
+<li><strong>spanner:</strong> retry additional transient InternalServerError errors (<a href="https://github.com/googleapis/google-cloud-python/issues/19175">#19175</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/c7c957d6674606972d4653bd393a1363fa6e5483">c7c957d</a>)</li>
+<li><strong>spanner:</strong> support parameters and preserve safety in partitioned DML (<a href="https://github.com/googleapis/google-cloud-python/issues/19035">#19035</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8dcaedeac0348bdf9761c006745c9d5e0de71822">8dcaede</a>)</li>
+</ul>
+<h5 id="documentation">Documentation</h5>
+<ul>
+<li><strong>spanner:</strong> document DB-API partition ID contents and trust model (<a href="https://github.com/googleapis/google-cloud-python/issues/19292">#19292</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/c140818577943a159dcded80c38b2095e32c1c6d">c140818</a>)</li>
+</ul>
+<h3 id="java">Java</h3>
+<h4 id="1980-2026-12-04"><a href="https://github.com/googleapis/google-cloud-java/compare/v1.97.0...v1.98.0">1.98.0</a> (2026-12-04)</h4>
+<h5 id="features">Features</h5>
+<ul>
+<li><strong>spanner:</strong> add BatchWrite timeout configurator, client context support, and retry prerequisites (<a href="https://github.com/googleapis/google-cloud-java/issues/15194">#15194</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/9f21dd0c201e2acfa9bccdc080c3990522515925">9f21dd0</a>)</li>
+<li><strong>spanner:</strong> support per-client built-in Cloud Monitoring metrics (<a href="https://github.com/googleapis/google-cloud-java/issues/15261">#15261</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/e902bb01f8034e57fe547725df07897729567136">e902bb0</a>)</li>
+</ul>
+<h5 id="bug-fixes_1">Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> add read timeout and disconnect to GCE metadata probe (<a href="https://github.com/googleapis/google-cloud-java/issues/15288">#15288</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/0095e08de8c5013cc0024c5c422c04f9f4596b70">0095e08</a>)</li>
+<li><strong>spanner:</strong> avoid writing bound parameter values to SpannerException at FINEST logging (<a href="https://github.com/googleapis/google-cloud-java/issues/15275">#15275</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/ebdb08d6e4f58cd557211040ec84674ac764bc06">ebdb08d</a>)</li>
+<li><strong>spanner:</strong> clear CallCredentialsProvider under usePlainText and emulator mode (<a href="https://github.com/googleapis/google-cloud-java/issues/15276">#15276</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/5db6049522179c0a34132fce447ac574652f9919">5db6049</a>)</li>
+<li><strong>spanner:</strong> disable built-in Cloud Monitoring metrics for custom non-default hosts without an explicit target (<a href="https://github.com/googleapis/google-cloud-java/issues/15252">#15252</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/2c52d5ea1e69b86ca957885f8295fcb6378795d2">2c52d5e</a>)</li>
+<li><strong>spanner:</strong> disable default built-in metrics for non-standard endpoints and custom channel providers (<a href="https://github.com/googleapis/google-cloud-java/issues/15272">#15272</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/3fd923ec4c91e085a2d659bbbb129f0089bb1a48">3fd923e</a>)</li>
+<li><strong>spanner:</strong> dispatch PG SET SPANNER.EXCLUDE_TXN_FROM_CHANGE_STREAMS correctly (<a href="https://github.com/googleapis/google-cloud-java/issues/15282">#15282</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/df5427961a209be887d49dcf495cba6cf5f278c1">df54279</a>)</li>
+<li><strong>spanner:</strong> honor GOOGLE_CLOUD_UNIVERSE_DOMAIN when universe domain is unset (<a href="https://github.com/googleapis/google-cloud-java/issues/15142">#15142</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/f067ab2818ef17328fa7032ca8aaafbaf7fa3485">f067ab2</a>)</li>
+<li><strong>spanner:</strong> include channelProvider in SpannerPoolKey for pool isolation (<a href="https://github.com/googleapis/google-cloud-java/issues/15281">#15281</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/c30ff49b77e6633843bec94f6b337ec0578db2c4">c30ff49</a>)</li>
+<li><strong>spanner:</strong> preserve per-call CallCredentials on DirectPath-to-CloudPath fallback (<a href="https://github.com/googleapis/google-cloud-java/issues/15283">#15283</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/67d14cf0609d81d131d736d531a64d5b47b3a7ce">67d14cf</a>)</li>
+<li><strong>spanner:</strong> recompute default host on toBuilder().setUniverseDomain() (<a href="https://github.com/googleapis/google-cloud-java/issues/15134">#15134</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/0c8bb8327270660be0dd1af8c83e2354fd14e22b">0c8bb83</a>)</li>
+<li><strong>spanner:</strong> reject point-at-infinity and non-canonical EC points in OPAQUE (<a href="https://github.com/googleapis/google-cloud-java/issues/15146">#15146</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/420f49e4b784ec3425f4a5cca84660ae89a7b299">420f49e</a>)</li>
+<li><strong>spanner:</strong> resolve default host from universeDomain in ConnectionOptions.getChannelProvider() (<a href="https://github.com/googleapis/google-cloud-java/issues/15135">#15135</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/17fe76dd22abeace50aff7a75b93446e69546ba8">17fe76d</a>)</li>
+<li><strong>spanner:</strong> skip Cloud Monitoring built-in metrics for unauthenticated clients (<a href="https://github.com/googleapis/google-cloud-java/issues/15259">#15259</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/1c0a358f74be88c913e5ed1cbe59536e284686f3">1c0a358</a>)</li>
+<li><strong>spanner:</strong> unify streaming retry delay sanitization and backoff (<a href="https://github.com/googleapis/google-cloud-java/issues/15271">#15271</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/2c38865247985a6fa48ad6af90df2e629d26f832">2c38865</a>)</li>
+<li><strong>spanner:</strong> validate defaultSequenceKind and databaseName before DDL formatting (<a href="https://github.com/googleapis/google-cloud-java/issues/15280">#15280</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/c86bb3f39643ad60dc065eb86be73074fc00b126">c86bb3f</a>)</li>
+</ul>
+<h5 id="performance-improvements">Performance Improvements</h5>
+<ul>
+<li><strong>spanner:</strong> make async query execution event-driven (<a href="https://github.com/googleapis/google-cloud-java/issues/14933">#14933</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/1413eeb2a54f19a224423be6234369284ee98256">1413eeb</a>)</li>
+</ul>
+<hr />
+<h2 id="2026-12-01">2026-12-01</h2>
+<h3 id="feature_3">Feature</h3>
+<p>Visual graph modeling in Spanner Studio is generally available
+(<a href="https://cloud.google.com/products#product-launch-stages">GA</a>). You can also
+use it to model schemaless property graphs. Visual modeling supports the
+following approaches:</p>
+<ul>
+<li>For schema-based property graphs, you can visually create and modify schemas
+  from scratch, from existing tables, or from a combination of both. Spanner
+  generates DDL statements that follow
+  <a href="https://docs.cloud.google.com/spanner/docs/graph/best-practices-designing-schema">Best practices for designing a Spanner Graph schema</a>.</li>
+<li>For schemaless property graphs, you can use a guided workflow that creates a
+  node table and an edge table, or maps existing tables. The workflow
+  configures
+  <a href="https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data#dynamic-label">dynamic labels</a>
+  and, optionally,
+  <a href="https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data#dynamic-properties">dynamic properties</a>
+  and static properties.</li>
+</ul>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema-visually">Create and manage a Spanner Graph schema visually</a>,
+<a href="https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema-visually#create-schemaless-graph">Create a schemaless graph</a>,
+and <a href="https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data">Manage schemaless data</a>.</p>
+<hr />
+<h2 id="2026-11-30">2026-11-30</h2>
+<h3 id="libraries_1">Libraries</h3>
+<h3 id="nodejs">Node.js</h3>
+<h4 id="911-2026-11-23"><a href="https://github.com/googleapis/google-cloud-node/compare/spanner-v9.1.0...spanner-v9.1.1">9.1.1</a> (2026-11-23)</h4>
+<h5 id="bug-fixes_2">Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> Respect universeDomain and custom endpoints in metrics (<a href="https://github.com/googleapis/google-cloud-node/issues/9957">#9957</a>) (<a href="https://github.com/googleapis/google-cloud-node/issues/9964">#9964</a>) (<a href="https://github.com/googleapis/google-cloud-node/commit/441be8ae6dc8dd0692174ba6cd4251abec522ca1">441be8a</a>)</li>
+</ul>
+<hr />
+<h2 id="2026-11-23">2026-11-23</h2>
+<h3 id="libraries_2">Libraries</h3>
+<h3 id="python_1">Python</h3>
+<h4 id="3721-2026-11-22"><a href="https://github.com/googleapis/google-cloud-python/compare/google-cloud-spanner-v3.72.0...google-cloud-spanner-v3.72.1">3.72.1</a> (2026-11-22)</h4>
+<h5 id="bug-fixes_3">Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> respect universe_domain and client_options in metrics exporter (<a href="https://github.com/googleapis/google-cloud-python/issues/19172">#19172</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/6160b0d0fd6ca20d2481859e9c2035ffab2c60a6">6160b0d</a>)</li>
+</ul>
+<h3 id="go">Go</h3>
+<h4 id="1962-2026-11-22"><a href="https://github.com/googleapis/google-cloud-go/compare/spanner/v1.96.1...spanner/v1.96.2">1.96.2</a> (2026-11-22)</h4>
+<h5 id="bug-fixes_4">Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> Respect universe domain in built-in metrics exporter (<a href="https://github.com/googleapis/google-cloud-go/issues/20953">#20953</a>) (<a href="https://github.com/googleapis/google-cloud-go/issues/20956">#20956</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/45a2d87ef2a7121c6f7bd631e05c06b0458d409a">45a2d87</a>)</li>
+</ul>
+<hr />
+<h2 id="2026-11-18">2026-11-18</h2>
+<h3 id="feature_4">Feature</h3>
+<p>QueryData generates Graph Query Language (GQL) queries from natural language
+questions about your Spanner Graph property graphs. Your AI agent and
+LLM applications can explore connected data without writing GQL. Specify
+<code>graph_ids</code> in your request to generate GQL, and use optional
+<a href="https://docs.cloud.google.com/gemini/data-agents/querydata/spanner-graph/context-sets-overview">context sets</a>
+to improve accuracy.</p>
+<p>This feature is available in <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>. For
+more information, see
+<a href="https://docs.cloud.google.com/gemini/data-agents/querydata/spanner-graph/data-agent-overview">QueryData overview</a>.</p>
+<hr />
+<h2 id="2026-11-16">2026-11-16</h2>
+<h3 id="libraries_3">Libraries</h3>
+<h3 id="java_1">Java</h3>
+<h4 id="1970-2026-11-12"><a href="https://github.com/googleapis/google-cloud-java/compare/v1.96.0...v1.97.0">1.97.0</a> (2026-11-12)</h4>
+<h5 id="bug-fixes_5">Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> fix PG SHOW isolation level statements (<a href="https://github.com/googleapis/google-cloud-java/issues/14904">#14904</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/bc917edc5ea870007c88dd36a8730ae1a068d68d">bc917ed</a>)</li>
+</ul>
+<h5 id="documentation_1">Documentation</h5>
+<ul>
+<li><strong>spanner:</strong> update CHANGELOG.md for java spanner releases (<a href="https://github.com/googleapis/google-cloud-java/issues/14935">#14935</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/956681e6726a99b27fd1b495a3d25217180ebdd2">956681e</a>)</li>
+</ul>
+<h3 id="python_2">Python</h3>
+<h4 id="3720-2026-11-12"><a href="https://github.com/googleapis/google-cloud-python/compare/google-cloud-spanner-v3.71.0...google-cloud-spanner-v3.72.0">3.72.0</a> (2026-11-12)</h4>
+<h5 id="features_1">Features</h5>
+<ul>
+<li><strong>dbapi:</strong> wire timeout parameter through Connection to execute_sql (<a href="https://github.com/googleapis/google-cloud-python/issues/18484">#18484</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/98fc3045ce3e3c5979f7bc7536bc7d0ef8f9a43b">98fc304</a>)</li>
+<li>declare Python3.15 support (<a href="https://github.com/googleapis/google-cloud-python/commit/8775794508e17150023c8e7152543410014458bf">8775794</a>)</li>
+<li><strong>spanner:</strong> auth login support for Spanner Omni endpoints (<a href="https://github.com/googleapis/google-cloud-python/issues/18273">#18273</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/9e0548de1f8292968e0b0047ea5ddda175830908">9e0548d</a>)</li>
+<li>update API sources and regenerate (<a href="https://github.com/googleapis/google-cloud-python/issues/18797">#18797</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/be4d954baf9a27cad04637183047b156afa4784a">be4d954</a>)</li>
+</ul>
+<h5 id="bug-fixes_6">Bug Fixes</h5>
+<ul>
+<li><strong>google-cloud-spanner:</strong> clear buffered DDL statements on rollback and flush on autocommit (<a href="https://github.com/googleapis/google-cloud-python/issues/18636">#18636</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/15d6a2c84ce7303d177e2618284953fcd6aab3b7">15d6a2c</a>)</li>
+<li><strong>google-cloud-spanner:</strong> do not replay DDL statements on transaction retry (<a href="https://github.com/googleapis/google-cloud-python/issues/18625">#18625</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/78b9da2ed66434099f786b6d785d3855e5457075">78b9da2</a>)</li>
+<li><strong>spanner:</strong> correctly wrap async streaming calls in metrics interceptor (<a href="https://github.com/googleapis/google-cloud-python/issues/18581">#18581</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/2d19b0a652cbe79005da2b55b553d2c99fe95da9">2d19b0a</a>)</li>
+<li><strong>spanner:</strong> eliminate duplicate metrics capture and measure full streaming latency (<a href="https://github.com/googleapis/google-cloud-python/issues/18605">#18605</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/a7678fd8c797e20d6f1fe0c8af84e7ded451f923">a7678fd</a>)</li>
+<li><strong>spanner:</strong> record streaming operation completion when stream finishes (<a href="https://github.com/googleapis/google-cloud-python/issues/18704">#18704</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/ddeae47a5e5a18bee826b92eafb2d58d859538ff">ddeae47</a>)</li>
+<li><strong>spanner:</strong> release transaction lock if inline begin fails (<a href="https://github.com/googleapis/google-cloud-python/issues/18409">#18409</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/dd2402999bdaae9b96380486c8bfd7d89c612b31">dd24029</a>)</li>
+<li><strong>spanner:</strong> stop deleting multiplexed sessions on rotation and close (<a href="https://github.com/googleapis/google-cloud-python/issues/18332">#18332</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/c38e960ae0349f9856c012c668c07fac24f8f0dc">c38e960</a>)</li>
+</ul>
+<h5 id="performance-improvements_1">Performance Improvements</h5>
+<ul>
+<li><strong>spanner:</strong> add fast-path for multiplexed session acquisition (<a href="https://github.com/googleapis/google-cloud-python/issues/18317">#18317</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/9569b3989e94de9808c9343039535c2492204a72">9569b39</a>)</li>
+<li><strong>spanner:</strong> avoid allocating empty RequestOptions on read and query paths (<a href="https://github.com/googleapis/google-cloud-python/issues/18422">#18422</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/3743ff0c65044aa204f29ec8b758f3c60ca93737">3743ff0</a>)</li>
+<li><strong>spanner:</strong> build ExecuteSqlRequest on the raw protobuf message (<a href="https://github.com/googleapis/google-cloud-python/issues/18379">#18379</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/6d91fecb4009e6abfe5f114645556c5092b14df2">6d91fec</a>)</li>
+<li><strong>spanner:</strong> eliminate redundant tracing span in run_in_transaction (<a href="https://github.com/googleapis/google-cloud-python/issues/18357">#18357</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/181e26a2475a028b2781caa75c10af0a99256431">181e26a</a>)</li>
+<li><strong>spanner:</strong> optimize built-in metrics hot path and harden concurrency (<a href="https://github.com/googleapis/google-cloud-python/issues/18329">#18329</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/f2a791f3c30d800ebe637e41ba88e99130142a11">f2a791f</a>)</li>
+<li><strong>spanner:</strong> optimize query option merging and prevent in-place mutation (<a href="https://github.com/googleapis/google-cloud-python/issues/18358">#18358</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8cb3c6a6556ccac9cef008bf34aee51aa70d8ead">8cb3c6a</a>)</li>
+<li><strong>spanner:</strong> optimize query parameter encoding with direct type dispatch (<a href="https://github.com/googleapis/google-cloud-python/issues/18359">#18359</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/f06497cdf17f77d87e9f056c428aad20b630b1e1">f06497c</a>)</li>
+<li><strong>spanner:</strong> optimize query result decoding and type resolution (<a href="https://github.com/googleapis/google-cloud-python/issues/18330">#18330</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/ce72986884938bceeabd251bfd0212f1760f83ff">ce72986</a>)</li>
+<li><strong>spanner:</strong> optimize request ID header generation and retry closures (<a href="https://github.com/googleapis/google-cloud-python/issues/18408">#18408</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/ad03b95d16184762176614c5adb556c7f33c654b">ad03b95</a>)</li>
+<li><strong>spanner:</strong> optimize row popping in StreamedResultSet (<a href="https://github.com/googleapis/google-cloud-python/issues/18316">#18316</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/e66103d450af97e8aa51319e1e814e075d3a89c7">e66103d</a>)</li>
+<li><strong>spanner:</strong> optimize single-chunk results and single-row lookups (<a href="https://github.com/googleapis/google-cloud-python/issues/18602">#18602</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/05b37756b0c4cb43ae978c928e90b1ff40a07ccd">05b3775</a>)</li>
+<li><strong>spanner:</strong> prune lock and begin event allocations on single-use snapshots (<a href="https://github.com/googleapis/google-cloud-python/issues/18420">#18420</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/ab564738979f07c29ffb5774cdaa47307540ebe0">ab56473</a>)</li>
+<li><strong>spanner:</strong> short-circuit trace_call when tracing is inactive (<a href="https://github.com/googleapis/google-cloud-python/issues/18356">#18356</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/58031bed73f1d759081dbf9ffbe84fb4955c9ff7">58031be</a>)</li>
+<li><strong>spanner:</strong> support PartialResultSet.last with background stream draining (<a href="https://github.com/googleapis/google-cloud-python/issues/18320">#18320</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/80efd633fde5480d83c6889f8a3bf2e98a73370c">80efd63</a>)</li>
+</ul>
+<h5 id="documentation_2">Documentation</h5>
+<ul>
+<li>fix typos (<a href="https://github.com/googleapis/google-cloud-python/issues/18979">#18979</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/5c8baeb753c29e5bf00428a4471d530179b50649">5c8baeb</a>)</li>
+</ul>
+<hr />
+<h2 id="2026-11-13">2026-11-13</h2>
+<h3 id="feature_5">Feature</h3>
+<p>You can create dual-region Spanner instances in Northern Europe by using the
+<code>dual-region-europe-north1</code> configuration, which replicates data across
+Hamina, Finland (<code>europe-north1</code>) and Stockholm, Sweden (<code>europe-north2</code>).
+This configuration is available in the Spanner Enterprise
+Plus edition. For more information, see
+<a href="https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-region-configurations">Dual-region configurations</a>
+and <a href="https://cloud.google.com/spanner/pricing">Spanner pricing</a>.</p>
+<hr />
+<h2 id="2026-11-10">2026-11-10</h2>
+<h3 id="feature_6">Feature</h3>
+<p>Spanner <a href="https://docs.cloud.google.com/spanner/docs/parameterized-views">parameterized views</a>
+are now generally available (<a href="https://docs.cloud.google.com/products#product-launch-stages">GA</a>).
+Parameterized views let you dynamically
+filter data based on session context parameters passed with queries, helping you
+isolate tenant data and restrict data access in AI agent and LLM applications.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/spanner/docs/create-manage-views#create-parameterized-view">Create a parameterized view</a>
+and <a href="https://docs.cloud.google.com/spanner/docs/use-parameterized-views">Use parameterized views</a>.</p>
+<hr />
+<h2 id="2026-11-09">2026-11-09</h2>
+<h3 id="libraries_4">Libraries</h3>
+<h3 id="java_2">Java</h3>
+<h4 id="1950-2026-11-02"><a href="https://github.com/googleapis/google-cloud-java/compare/v1.94.0...v1.95.0">1.95.0</a> (2026-11-02)</h4>
+<h5 id="bug-fixes_7">Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> attach routing hints to read-write transaction requests (<a href="https://github.com/googleapis/google-cloud-java/issues/14786">#14786</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/54e0585f4bd423f6acff3713f8ff9e1ddff5ad59">54e0585</a>)</li>
+<li><strong>spanner:</strong> cancel queries promptly on close and synchronize error handling (<a href="https://github.com/googleapis/google-cloud-java/issues/14887">#14887</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/323a8f72ae35953022baf146f10c706441c9a9a8">323a8f7</a>)</li>
+<li><strong>spanner:</strong> do not cache retryable errors in AbstractLazyInitializer (<a href="https://github.com/googleapis/google-cloud-java/issues/14752">#14752</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/6a9ac76d47b8e4c26fef3996d9a25dd72b3ea882">6a9ac76</a>)</li>
+<li><strong>spanner:</strong> restore setCall overload for stream test compatibility (<a href="https://github.com/googleapis/google-cloud-java/issues/14885">#14885</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/cfe728e8118a98c9e54aa4080ecc5705202bc562">cfe728e</a>)</li>
+<li><strong>spanner:</strong> synchronize stream lifecycle and retry buffering in ResumableStreamIterator (<a href="https://github.com/googleapis/google-cloud-java/issues/14770">#14770</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/4edefc527a742a9d61ba3c78acf4cf8c9f227ce8">4edefc5</a>)</li>
+<li><strong>spanner:</strong> trigger best-effort rollback on indeterminate commit failures (<a href="https://github.com/googleapis/google-cloud-java/issues/14831">#14831</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/b9d1b95cfefa4b322811e85585d7693363355359">b9d1b95</a>)</li>
+</ul>
+<hr />
+<h2 id="2026-10-30">2026-10-30</h2>
+<h3 id="feature_7">Feature</h3>
 <p>Spanner supports equality and ordering comparisons on JSONB and JSON values.
 You can use these values in <code>GROUP_BY</code> and <code>ORDER BY</code> clauses without first
 converting them to another data type.</p>
@@ -3054,7 +3312,7 @@ and JSON columns and subpaths.</p>
 , <a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_functions#cast_as_json">CAST AS JSON</a>
 , <a href="https://docs.cloud.google.com/spanner/docs/full-text-search/json-indexes">JSON search indexes</a>
 , and <a href="https://docs.cloud.google.com/spanner/docs/working-with-jsonb">Working with JSONB</a>.</p>
-<h3 id="feature_1">Feature</h3>
+<h3 id="feature_8">Feature</h3>
 <p>Spanner Graph supports the following enhancements:</p>
 <ul>
 <li>You can create property graphs from SQL views that call
@@ -3072,7 +3330,7 @@ and JSON columns and subpaths.</p>
 </ul>
 <hr />
 <h2 id="2026-10-27">2026-10-27</h2>
-<h3 id="feature_2">Feature</h3>
+<h3 id="feature_9">Feature</h3>
 <p>Spanner supports the <code>ON DELETE SET NULL</code> foreign key action for GoogleSQL and
 PostgreSQL dialects. Use <code>ON DELETE SET NULL</code> when you delete a referenced row
 to set the referencing columns to <code>NULL</code>.</p>
@@ -3080,7 +3338,7 @@ to set the referencing columns to <code>NULL</code>.</p>
 and <a href="https://docs.cloud.google.com/spanner/docs/foreign-keys/how-to">Create and manage foreign key relationships</a>.</p>
 <hr />
 <h2 id="2026-10-20">2026-10-20</h2>
-<h3 id="feature_3">Feature</h3>
+<h3 id="feature_10">Feature</h3>
 <p>Spanner supports approximate aggregate functions for both GoogleSQL and
 PostgreSQL dialects. These functions produce
 statistical estimates of distinct counts, allowing you to compute results faster
@@ -3092,7 +3350,7 @@ and save resources on large datasets compared to exact aggregation.</p>
 <a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/sketches">Sketches</a>.</p>
 <hr />
 <h2 id="2026-09-18">2026-09-18</h2>
-<h3 id="feature_4">Feature</h3>
+<h3 id="feature_11">Feature</h3>
 <p>Spanner supports automatic parameterization of SQL query literals
 to improve query performance, reduce latency, and lower CPU costs.
 Spanner converts literal values hardcoded in CRUD-style queries, such as
@@ -3104,7 +3362,7 @@ and statement hints (<a href="https://docs.cloud.google.com/spanner/docs/referen
 and <a href="https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#statement-hints">PostgreSQL</a>).</p>
 <hr />
 <h2 id="2026-09-17">2026-09-17</h2>
-<h3 id="feature_5">Feature</h3>
+<h3 id="feature_12">Feature</h3>
 <p>Spanner queues are <a href="https://cloud.google.com/products/#product-launch-stages">generally available (GA)</a>.
 Spanner queues provide transactional messaging to help you
 manage asynchronous work. The feature pairs this capability with the
@@ -3113,7 +3371,7 @@ event-driven applications. For more information, see the <a href="https://docs.c
 queues overview</a>.</p>
 <hr />
 <h2 id="2026-09-11">2026-09-11</h2>
-<h3 id="feature_6">Feature</h3>
+<h3 id="feature_13">Feature</h3>
 <p>Spanner Graph supports the following enhancements for <code>CREATE PROPERTY GRAPH</code>:</p>
 <ul>
 <li><strong>Semantic options for labels and properties</strong>: You can configure <code>OPTIONS</code>
@@ -3129,7 +3387,7 @@ queues overview</a>.</p>
 and <a href="https://docs.cloud.google.com/spanner/docs/graph/graph-with-views-overview#disabled-key-validation">Disabled key validation</a>.</p>
 <hr />
 <h2 id="2026-09-03">2026-09-03</h2>
-<h3 id="feature_7">Feature</h3>
+<h3 id="feature_14">Feature</h3>
 <p>Spanner supports the following PostgreSQL-dialect database operators:</p>
 <ul>
 <li><code>ILIKE</code> (<code>~~*</code>)</li>
@@ -3145,22 +3403,22 @@ and <a href="https://docs.cloud.google.com/spanner/docs/graph/graph-with-views-o
 and <a href="https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions">Functions</a>.</p>
 <hr />
 <h2 id="2026-09-02">2026-09-02</h2>
-<h3 id="feature_8">Feature</h3>
+<h3 id="feature_15">Feature</h3>
 <p>Spanner supports using the <code>TABLESAMPLE</code> operator in PostgreSQL-dialect
 databases to select a random sample of a dataset.</p>
 <p>For more information, see
 <a href="https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#tablesample_operator"><code>TABLESAMPLE</code> operator</a>.</p>
 <hr />
 <h2 id="2026-08-28">2026-08-28</h2>
-<h3 id="feature_9">Feature</h3>
+<h3 id="feature_16">Feature</h3>
 <p>Spanner supports creating secondary indexes based on scalar expressions that apply to one or more table columns. Expression indexes eliminate the need to create and maintain a dedicated generated column in your table for indexing purposes. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/secondary-indexes#expression-index">Create an index based on a scalar expression</a>.</p>
 <hr />
 <h2 id="2026-08-11">2026-08-11</h2>
-<h3 id="feature_10">Feature</h3>
+<h3 id="feature_17">Feature</h3>
 <p>For DML statements, Spanner now enforces the 80,000 mutation limit (including indexes) per statement rather than cumulatively across the transaction. This allows a transaction to execute multiple DML statements that collectively exceed the limit, as long as each individual statement remains under it. For the Mutation API, the 80,000 limit applies to all mutations in the commit. All transactions are still subject to the 100 MiB commit size limit.</p>
 <hr />
 <h2 id="2026-08-10">2026-08-10</h2>
-<h3 id="feature_11">Feature</h3>
+<h3 id="feature_18">Feature</h3>
 <p>Dynamic channel pooling (DCP) for gRPC channels in the Spanner Go and Java client
 libraries is
 generally available (<a href="https://cloud.google.com/products#product-launch-stages">GA</a>).</p>
@@ -3171,14 +3429,14 @@ overhead. DCP is disabled by default.</p>
 <a href="https://docs.cloud.google.com/spanner/docs/sessions#configure_the_number_of_sessions_and_grpc_channels_in_the_pools">Configure the number of sessions and gRPC channels in the pools</a>.</p>
 <hr />
 <h2 id="2026-07-28">2026-07-28</h2>
-<h3 id="feature_12">Feature</h3>
+<h3 id="feature_19">Feature</h3>
 <p>Spanner supports creating tables without defining primary keys.
 When you create a table without a primary key, Spanner creates a
 hidden <code>rowid</code> column that serves as the primary key. For more information, see
 <a href="https://docs.cloud.google.com/spanner/docs/primary-key-default-value#tables-without-primary-keys">Create a table without defining a primary key</a>.</p>
 <hr />
 <h2 id="2026-07-06">2026-07-06</h2>
-<h3 id="feature_13">Feature</h3>
+<h3 id="feature_20">Feature</h3>
 <p>You can use Gemini in Spanner Studio to fix errors in your SQL
 queries. When you run a query that contains an error, you can click <strong>Fix</strong> to
 view a line-by-line comparison of your query and a recommended correction, along
@@ -3186,7 +3444,7 @@ with an explanation of the change. This feature is available in
 <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.</p>
 <hr />
 <h2 id="2026-06-23">2026-06-23</h2>
-<h3 id="feature_14">Feature</h3>
+<h3 id="feature_21">Feature</h3>
 <p>Spanner supports
 <a href="https://docs.cloud.google.com/spanner/docs/latency-points#direct_connectivity">direct connectivity</a>.
 When enabled, your application traffic is routed directly to
@@ -3196,14 +3454,14 @@ Direct connectivity is
 <a href="https://docs.cloud.google.com/products#product-launch-stages">generally available (GA)</a>.</p>
 <hr />
 <h2 id="2026-06-15">2026-06-15</h2>
-<h3 id="feature_15">Feature</h3>
+<h3 id="feature_22">Feature</h3>
 <p>You can publish a <a href="https://docs.cloud.google.com/gemini/data-agents/conversational-analytics/spanner/create-data-agents#publish-agent-gemini-enterprise">Spanner conversational analytics agent in
 Gemini Enterprise</a>.
 This feature is in
 <a href="https://cloud.google.com/products/#product-launch-stages">Preview</a>.</p>
 <hr />
 <h2 id="2026-05-27">2026-05-27</h2>
-<h3 id="feature_16">Feature</h3>
+<h3 id="feature_23">Feature</h3>
 <p>Spanner Graph supports a suite of
 <a href="https://docs.cloud.google.com/spanner/docs/graph/graph-algorithms-overview">graph algorithms</a> covering
 use cases such as fraud detection, entity resolution, and recommendations.
@@ -3212,7 +3470,7 @@ queries. You can save your output to Cloud Storage or Spanner.
 This feature is available in <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.</p>
 <hr />
 <h2 id="2026-05-18">2026-05-18</h2>
-<h3 id="feature_17">Feature</h3>
+<h3 id="feature_24">Feature</h3>
 <p>You can optimize Spanner Graph query performance by using factorized
 execution. If a graph pattern traversal generates duplicate intermediate
 results, add the <code>@{factorize_mode}</code> hint to the pattern traversal or at the
@@ -3221,14 +3479,14 @@ query level to optimize the query.</p>
 <a href="https://docs.cloud.google.com/spanner/docs/graph/best-practices-tuning-queries#use-factorized-execution">Use factorized execution to optimize queries</a>.</p>
 <hr />
 <h2 id="2026-05-15">2026-05-15</h2>
-<h3 id="feature_18">Feature</h3>
+<h3 id="feature_25">Feature</h3>
 <p>Spanner Studio supports query parameters, which let you bind
 literal values to a templated SQL statement at query time in the
 Google Cloud console.
 For more information, see <a href="https://docs.cloud.google.com/spanner/docs/sql-best-practices#query-parameters">query parameters</a>.</p>
 <hr />
 <h2 id="2026-05-14">2026-05-14</h2>
-<h3 id="feature_19">Feature</h3>
+<h3 id="feature_26">Feature</h3>
 <p>Spanner supports the <code>FACTORIZED_MODE</code> join hint. You can control
 which sides of a join to factorize (deduplicate) before executing the join by
 using the <code>FACTORIZE_LEFT</code>, <code>FACTORIZE_RIGHT</code>, or <code>FACTORIZE_BOTH</code> hint values.
@@ -3238,14 +3496,14 @@ For more information, see
 <p>The Spanner change streams default <a href="https://docs.cloud.google.com/spanner/docs/change-streams#data-retention">retention period</a> has been increased from 1 day to 7 days.
 This change affects both new and existing change streams that don't have a retention period explicitly set.
 You can always specify the retention period through <a href="https://docs.cloud.google.com/spanner/docs/change-streams/manage#create">create change stream</a> or <a href="https://docs.cloud.google.com/spanner/docs/change-streams/manage#modify">alter change stream</a> DDL statements to override the default.</p>
-<h3 id="feature_20">Feature</h3>
+<h3 id="feature_27">Feature</h3>
 <p>You can populate new PostgreSQL dialect databases in an existing
 Spanner instance from sample datasets that help you explore
 Spanner capabilities.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/spanner/docs/create-manage-databases#use-datasets">Create and manage databases</a>.</p>
 <hr />
 <h2 id="2026-05-04">2026-05-04</h2>
-<h3 id="feature_21">Feature</h3>
+<h3 id="feature_28">Feature</h3>
 <p>Spanner <a href="https://docs.cloud.google.com/spanner/docs/vector-indexes">vector index</a> and
 <a href="https://docs.cloud.google.com/spanner/docs/find-approximate-nearest-neighbors">approximate nearest neighbor (ANN)</a>
 distance functions are
@@ -3253,25 +3511,25 @@ distance functions are
 (GA) for PostgreSQL databases.</p>
 <hr />
 <h2 id="2026-04-21">2026-04-21</h2>
-<h3 id="feature_22">Feature</h3>
+<h3 id="feature_29">Feature</h3>
 <p>Spanner full-text search supports
 <a href="https://docs.cloud.google.com/spanner/docs/full-text-search/search-query-enhancement#custom-dictionaries">custom dictionaries</a>
 to create custom synonym mappings. You can use custom dictionaries with the
 <code>SEARCH</code>, <code>SCORE</code>, and <code>SNIPPET</code> functions.</p>
 <hr />
 <h2 id="2026-04-20">2026-04-20</h2>
-<h3 id="feature_23">Feature</h3>
+<h3 id="feature_30">Feature</h3>
 <p>The <a href="https://docs.cloud.google.com/spanner/docs/use-spanner-mcp">Spanner remote MCP server</a>
 is generally available (<a href="https://cloud.google.com/products#product-launch-stages">GA</a>).
 The Spanner remote MCP server lets you interact with
 Spanner instances from LLMs, AI applications, and
 AI-enabled development platforms.</p>
-<h3 id="feature_24">Feature</h3>
+<h3 id="feature_31">Feature</h3>
 <p>You can use the
 <a href="https://docs.cloud.google.com/spanner/docs/reference/mcp/databaseinsights/mcp">Database Insights remote MCP server</a>
 to analyze Spanner's performance and system metrics.
 This feature is generally available (<a href="https://cloud.google.com/products#product-launch-stages">GA</a>).</p>
-<h3 id="feature_25">Feature</h3>
+<h3 id="feature_32">Feature</h3>
 <p>You can now use Spanner Studio to
 <a href="https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema-visually">visually create and manage a Spanner Graph schema</a>.
 Visual modeling simplifies graph design by enabling you to map nodes and edges
@@ -3279,19 +3537,19 @@ through an intuitive interface instead of creating manual DDL statements. This
 feature is available in <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.</p>
 <hr />
 <h2 id="2026-04-17">2026-04-17</h2>
-<h3 id="feature_26">Feature</h3>
+<h3 id="feature_33">Feature</h3>
 <p>Repeatable read isolation is <a href="https://docs.cloud.google.com/products#product-launch-stages">generally available</a>.
 You can use it to reduce latency and transaction failure rates for workloads
 that have many reads contending with fewer writes. For more information, see
 <a href="https://docs.cloud.google.com/spanner/docs/isolation-levels#repeatable-read">Repeatable read isolation</a>.</p>
-<h3 id="feature_27">Feature</h3>
+<h3 id="feature_34">Feature</h3>
 <p>Spanner supports Gemini Cloud Assist investigation
 capabilities. You can create, run, and edit
 <a href="https://docs.cloud.google.com/cloud-assist/investigations">Gemini Cloud Assist investigations</a>
 only if you have a <a href="https://cloud.google.com/support/premium">Premium support contract</a>.</p>
 <p>For more information, see
 <a href="https://docs.cloud.google.com/spanner/docs/monitor-troubleshoot-with-ai">monitor and troubleshoot your Spanner instance with AI assistance</a>.</p>
-<h3 id="feature_28">Feature</h3>
+<h3 id="feature_35">Feature</h3>
 <p>Columnar engine for Spanner is now <a href="https://cloud.google.com/products/#product-launch-stages">generally available
 (GA)</a>. Columnar engine
 is a storage technique used with analytical queries to make scans up to 200
@@ -3302,7 +3560,7 @@ This release enables support for Columnar Engine in databases that use the
 <a href="https://docs.cloud.google.com/spanner/docs/configure-columnar-engine#enable-columnar-engine-postgres">Columnar engine for Spanner overview</a>.</p>
 <hr />
 <h2 id="2026-04-13">2026-04-13</h2>
-<h3 id="feature_29">Feature</h3>
+<h3 id="feature_36">Feature</h3>
 <p>Spanner supports importing data from Cloud SQL for MySQL.
 This feature lets you migrate the schema and perform a one-time bulk data load
 to evaluate Spanner for your use case.
@@ -3311,7 +3569,7 @@ For more information, see
 <p>This feature is <a href="https://docs.cloud.google.com/products#product-launch-stages">generally available</a>.</p>
 <hr />
 <h2 id="2026-04-06">2026-04-06</h2>
-<h3 id="feature_30">Feature</h3>
+<h3 id="feature_37">Feature</h3>
 <p>The QueryData tool lets you to query the data in your database using
 conversational language and build data agents. For more information, see
 <a href="https://docs.cloud.google.com/spanner/docs/data-agent-overview">QueryData tool overview</a>.
@@ -3322,7 +3580,7 @@ queries which match values and their context within a database. Value search
 queries trigger automatically.</p>
 <hr />
 <h2 id="2026-03-30">2026-03-30</h2>
-<h3 id="feature_31">Feature</h3>
+<h3 id="feature_38">Feature</h3>
 <p>Spanner offers conversational analytics, which lets users query their
 operational data using natural language. This feature is powered by the
 <a href="https://docs.cloud.google.com/gemini/data-agents/conversational-analytics-api/overview">Conversational Analytics API</a>,
@@ -3330,12 +3588,12 @@ which can help you translate complex human dialog into precise database queries
 to provide actionable insights. This feature is in
 <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>.
 For more information, see <a href="https://docs.cloud.google.com/gemini/data-agents/conversational-analytics/spanner">Conversational analytics for Spanner overview</a>.</p>
-<h3 id="feature_32">Feature</h3>
+<h3 id="feature_39">Feature</h3>
 <p>You can create BigQuery
 <a href="https://docs.cloud.google.com/bigquery/docs/materialized-views-create#spanner">non-incremental materialized views over Spanner data</a>
 to improve query performance by periodically caching results. This feature is
 <a href="https://cloud.google.com/products/#product-launch-stages">generally available</a> (GA).</p>
-<h3 id="feature_33">Feature</h3>
+<h3 id="feature_40">Feature</h3>
 <p>You can use
 <a href="https://docs.cloud.google.com/bigquery/docs/export-to-spanner#export_using_a_cloud_resource_connection">Cloud resource connections with <code>EXPORT DATA</code> statements</a>
 to reverse ETL (extract, transform, load) BigQuery data to
@@ -3343,13 +3601,13 @@ Spanner. This feature is
 <a href="https://cloud.google.com/products/#product-launch-stages">generally available (GA)</a>.</p>
 <hr />
 <h2 id="2026-03-25">2026-03-25</h2>
-<h3 id="feature_34">Feature</h3>
+<h3 id="feature_41">Feature</h3>
 <p>The Spark Spanner connector supports writing a Spark Dataframe to a Spanner
 table using the Spark data source API. For more information, see
 <a href="https://docs.cloud.google.com/dataproc/docs/tutorials/spanner-connector-spark-example#write-spanner-tables">Use the Spark Spanner connector</a>.</p>
 <hr />
 <h2 id="2026-03-19">2026-03-19</h2>
-<h3 id="feature_35">Feature</h3>
+<h3 id="feature_42">Feature</h3>
 <p>Spanner now offers <a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions">AI functions</a>,
 as a part of machine learning functions, that help you perform semantic
 operations using Large Language Models (LLMs) in SQL to classify, evaluate, and
@@ -3364,7 +3622,7 @@ rank your data:</p>
 </ul>
 <hr />
 <h2 id="2026-03-10">2026-03-10</h2>
-<h3 id="feature_36">Feature</h3>
+<h3 id="feature_43">Feature</h3>
 <p>Spanner supports the optimistic concurrency control mode.
 Optimistic concurrency control is suitable for transactional workloads with low
 read-write contention. It assumes that conflicts in transactions are rare. Reads
@@ -3372,14 +3630,14 @@ and queries within a read-write transaction proceed without acquiring
 locks. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/concurrency-control">Concurrency control</a>.</p>
 <hr />
 <h2 id="2026-03-04">2026-03-04</h2>
-<h3 id="feature_37">Feature</h3>
+<h3 id="feature_44">Feature</h3>
 <p>You can use <a href="https://docs.cloud.google.com/bigquery/docs/export-to-spanner#export_continuously">continuous queries to stream BigQuery data to
 Spanner in real
 time</a>. This feature is
 <a href="https://cloud.google.com/products/#product-launch-stages">generally available (GA)</a>.</p>
 <hr />
 <h2 id="2026-03-03">2026-03-03</h2>
-<h3 id="feature_38">Feature</h3>
+<h3 id="feature_45">Feature</h3>
 <p>Spanner supports the <code>ON CONFLICT</code> clause for
 GoogleSQL <code>INSERT</code> statements to handle unique constraint
 violations. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/dml-syntax#insert-on-conflict-do-nothing"><code>ON CONFLICT DO
@@ -3388,7 +3646,7 @@ and <a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/d
 UPDATE</code></a>.</p>
 <hr />
 <h2 id="2026-02-27">2026-02-27</h2>
-<h3 id="feature_39">Feature</h3>
+<h3 id="feature_46">Feature</h3>
 <p>Spanner supports using the pending commit timestamp function
 as a default value and an <code>ON UPDATE</code> expression for column definitions. For
 more information, see the GoogleSQL
@@ -3397,7 +3655,7 @@ and the PostgreSQL
 <a href="https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#postgresql-on-update"><code>ON UPDATE</code> clause</a>.</p>
 <hr />
 <h2 id="2026-02-26">2026-02-26</h2>
-<h3 id="feature_40">Feature</h3>
+<h3 id="feature_47">Feature</h3>
 <p>Spanner provides JSON string versions of the following statistics
 columns for PostgreSQL-dialect databases:</p>
 <ul>
@@ -3414,7 +3672,7 @@ columns for PostgreSQL-dialect databases:</p>
 <code>SPANNER_SYS</code> tables.</p>
 <hr />
 <h2 id="2026-02-25">2026-02-25</h2>
-<h3 id="feature_41">Feature</h3>
+<h3 id="feature_48">Feature</h3>
 <p>Spanner supports the following:</p>
 <ul>
 <li><a href="https://docs.cloud.google.com/spanner/docs/editions-overview#monitor-edition-feature-usage">Monitor the usage of Enterprise edition and
@@ -3427,7 +3685,7 @@ columns for PostgreSQL-dialect databases:</p>
 <li><a href="https://docs.cloud.google.com/spanner/docs/spanner-custom-constraints#google-managed_constraints">Set custom edition constraints within your organization policies</a>,
   limiting the edition of your instance that your users can create.</li>
 </ul>
-<h3 id="feature_42">Feature</h3>
+<h3 id="feature_49">Feature</h3>
 <p>Spanner supports the following <a href="https://docs.cloud.google.com/spanner/docs/managed-autoscaler">managed autoscaler</a>
 features:</p>
 <ul>
@@ -3439,7 +3697,7 @@ features:</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/spanner/docs/managed-autoscaler">Managed autoscaler</a>.</p>
 <hr />
 <h2 id="2026-02-24">2026-02-24</h2>
-<h3 id="feature_43">Feature</h3>
+<h3 id="feature_50">Feature</h3>
 <p>Spanner provides <code>UNSPLITTABLE_REASONS</code> in hotspot insights and
 split statistics views to detect when splits can't be split further.
 Unsplittable reasons can help you identify schema anti-patterns that require
@@ -3469,7 +3727,7 @@ agent design to help you build safer AI applications. For more information, see
 <p>This feature is in <a href="https://cloud.google.com/products/#product-launch-stages">Preview</a>.</p>
 <hr />
 <h2 id="2026-02-10">2026-02-10</h2>
-<h3 id="feature_44">Feature</h3>
+<h3 id="feature_51">Feature</h3>
 <p>You can use the
 <a href="https://docs.cloud.google.com/spanner/docs/use-spanner-mcp">Spanner remote MCP server</a> to
 interact with Spanner instances and databases from agentic AI
@@ -3478,7 +3736,7 @@ mode in Gemini Code Assist, or Claude.ai.</p>
 <p>This feature is in <a href="https://cloud.google.com/products/#product-launch-stages">Preview</a>.</p>
 <hr />
 <h2 id="2026-02-09">2026-02-09</h2>
-<h3 id="feature_45">Feature</h3>
+<h3 id="feature_52">Feature</h3>
 <p>You can right-click a node in a Spanner Graph query
 visualization to access options like expanding or collapsing adjacent nodes,
 highlighting or hiding nodes, and viewing only a node's neighbors.</p>
@@ -3486,7 +3744,7 @@ highlighting or hiding nodes, and viewing only a node's neighbors.</p>
 <a href="https://docs.cloud.google.com/spanner/docs/graph/work-with-visualizations#choose-nodes-to-display">Work with visualizations</a>.</p>
 <hr />
 <h2 id="2026-02-02">2026-02-02</h2>
-<h3 id="feature_46">Feature</h3>
+<h3 id="feature_53">Feature</h3>
 <p>You can create and host
 <a href="https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function">remote functions</a>
 in Cloud Run and call them from Spanner queries
@@ -3494,7 +3752,7 @@ using the GoogleSQL dialect. This feature is in
 <a href="https://cloud.google.com/products/#product-launch-stages">Preview</a>.</p>
 <hr />
 <h2 id="2026-01-30">2026-01-30</h2>
-<h3 id="feature_47">Feature</h3>
+<h3 id="feature_54">Feature</h3>
 <p>Spanner supports the <code>UUID</code> data type for both
 GoogleSQL and PostgreSQL-dialect databases. This
 data type stores universally unique identifiers (UUIDs) as 128-bit values.</p>
@@ -3507,7 +3765,7 @@ function to create UUID values.</p>
 <a href="https://docs.cloud.google.com/spanner/docs/schema-design#uuid_primary_key">Use a universally unique identifier (UUID)</a>.</p>
 <hr />
 <h2 id="2026-01-28">2026-01-28</h2>
-<h3 id="feature_48">Feature</h3>
+<h3 id="feature_55">Feature</h3>
 <p>Spanner supports the following compression functions:</p>
 <ul>
 <li><a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/compression-functions#zstd_compress"><code>ZSTD_COMPRESS</code></a></li>
@@ -3519,7 +3777,7 @@ compress and decompress <code>STRING</code> or <code>BYTES</code> values. For mo
 <a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/compression-functions">Compression functions</a>.</p>
 <hr />
 <h2 id="2026-01-26">2026-01-26</h2>
-<h3 id="feature_49">Feature</h3>
+<h3 id="feature_56">Feature</h3>
 <p>Columnar engine for Spanner is now in <a href="https://cloud.google.com/products#product-launch-stages">Public
 Preview</a>. Columnar
 engine is a storage technique used with analytical queries to speed up scans up
@@ -3535,14 +3793,14 @@ workloads. In databases or tables enabled with columnar engine, this release:</p
 <a href="https://docs.cloud.google.com/spanner/docs/columnar-engine">Columnar engine for Spanner overview</a>.</p>
 <hr />
 <h2 id="2026-01-20">2026-01-20</h2>
-<h3 id="feature_50">Feature</h3>
+<h3 id="feature_57">Feature</h3>
 <p>You can create Spanner <a href="https://docs.cloud.google.com/spanner/docs/instance-configurations#available-configurations-regional">regional instance configurations</a>
 in Bangkok, Thailand (<code>asia-southeast3</code>). For more information, see
 <a href="https://cloud.google.com/about/locations">Google Cloud locations</a> and
 <a href="https://cloud.google.com/spanner/pricing">Spanner pricing</a>.</p>
 <hr />
 <h2 id="2026-01-13">2026-01-13</h2>
-<h3 id="feature_51">Feature</h3>
+<h3 id="feature_58">Feature</h3>
 <p>Several updates have been made to <a href="https://docs.cloud.google.com/spanner/docs/full-text-search">full-text search</a>:</p>
 <ul>
 <li><a href="https://docs.cloud.google.com/spanner/docs/full-text-search/search-indexes#create_and_query_a_search_index_for_a_named_schema">Named schemas</a>
@@ -3559,7 +3817,7 @@ in Bangkok, Thailand (<code>asia-southeast3</code>). For more information, see
 </ul>
 <hr />
 <h2 id="2026-01-05">2026-01-05</h2>
-<h3 id="feature_52">Feature</h3>
+<h3 id="feature_59">Feature</h3>
 <p>You can use <a href="https://docs.cloud.google.com/spanner/docs/views">SQL views</a> to create a graph. For
 requirements, considerations, and the benefits of using SQL views to create a
 graph, see
@@ -3568,26 +3826,26 @@ To learn how to create a graph from views, see
 <a href="https://docs.cloud.google.com/spanner/docs/graph/graph-with-views-how-to">Create a property graph from SQL views</a>.</p>
 <hr />
 <h2 id="2025-12-18">2025-12-18</h2>
-<h3 id="feature_53">Feature</h3>
+<h3 id="feature_60">Feature</h3>
 <p>The GoogleSQL function
 <a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-gql-functions#element_definition_name"><code>ELEMENT_DEFINITION_NAME</code></a>
 is available. <code>ELEMENT_DEFINITION_NAME</code> returns the name of the graph element
 table underlying a graph element.</p>
 <hr />
 <h2 id="2025-12-17">2025-12-17</h2>
-<h3 id="feature_54">Feature</h3>
+<h3 id="feature_61">Feature</h3>
 <p>You can build data agents that interact with the data in your
 database using conversational language. Use these data agents as tools to
 empower your applications. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/data-agent-overview">Data agents overview</a>. This feature is available in <a href="https://cloud.google.com/products#product-launch-stages">Preview</a>, and access to it requires a <a href="https://forms.gle/pJByTWfenZAWbaXo7">sign-up</a>.</p>
 <hr />
 <h2 id="2025-12-12">2025-12-12</h2>
-<h3 id="feature_55">Feature</h3>
+<h3 id="feature_62">Feature</h3>
 <p>Spanner now supports the PostgreSQL <code>generate_series()</code> function. You can use
 this function to create a sequence of numbers. For more information, see
 <a href="https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions#set-returning-functions">Set returning functions</a>.</p>
 <hr />
 <h2 id="2025-12-11">2025-12-11</h2>
-<h3 id="feature_56">Feature</h3>
+<h3 id="feature_63">Feature</h3>
 <p>Spanner <a href="https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview">Data Boost</a> now includes a
 new quota, <a href="https://docs.cloud.google.com/spanner/docs/databoost/databoost-quotas">Data Boost concurrent requests in milli-operations per second per
 region</a>, which applies more
@@ -3597,7 +3855,7 @@ quota under the existing <a href="https://docs.cloud.google.com/spanner/docs/dat
 Data Boost now splits a request at a granularity of 1/1000, allowing for a
 greater number of concurrent requests to make progress. For more information,
 see <a href="https://docs.cloud.google.com/spanner/quotas#data_boost_limits">Quotas and limits</a>.</p>
-<h3 id="feature_57">Feature</h3>
+<h3 id="feature_64">Feature</h3>
 <p>Spanner Graph supports using the
 <a href="https://docs.cloud.google.com/spanner/docs/graph/work-with-paths#any-cheapest"><code>ANY CHEAPEST</code></a> path search
 prefix in a query to return the path with the lowest total compute cost. For
@@ -3607,7 +3865,7 @@ in the <a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sq
 reference.</p>
 <hr />
 <h2 id="2025-12-10">2025-12-10</h2>
-<h3 id="feature_58">Feature</h3>
+<h3 id="feature_65">Feature</h3>
 <p>Spanner now supports the following new columns in the <code>SPANNER_SYS</code>
 <a href="https://docs.cloud.google.com/spanner/docs/introspection/oldest-active-queries">oldest active queries</a>
 table:</p>
@@ -3632,11 +3890,11 @@ string values from other data types. This enhancement is for display purposes
 only and does not affect how data is exported or accessed.</p>
 <hr />
 <h2 id="2025-11-20">2025-11-20</h2>
-<h3 id="feature_59">Feature</h3>
+<h3 id="feature_66">Feature</h3>
 <p>Query optimizer version 8 is now the <a href="https://docs.cloud.google.com/spanner/docs/query-optimizer/versions">default version</a> for Spanner.</p>
 <hr />
 <h2 id="2025-11-11">2025-11-11</h2>
-<h3 id="feature_60">Feature</h3>
+<h3 id="feature_67">Feature</h3>
 <p><a href="https://docs.cloud.google.com/spanner/docs/manage-data-using-console">Spanner Studio</a>
 now supports several new export options for your query results. You can export
 to a CSV or JSON file, Google Sheets, or copy the results to a clipboard. For
@@ -3644,7 +3902,7 @@ more information, see
 <a href="https://docs.cloud.google.com/spanner/docs/manage-data-using-console#create-modify-query-data">Create, modify, and query your data</a>.</p>
 <hr />
 <h2 id="2025-11-10">2025-11-10</h2>
-<h3 id="feature_61">Feature</h3>
+<h3 id="feature_68">Feature</h3>
 <p>Spanner now automatically provides recommendations to apply
 <a href="https://docs.cloud.google.com/spanner/docs/schema-design">schema design best practices</a>
 to your databases. You can view these schema issue recommendations on the
@@ -3653,12 +3911,12 @@ Spanner Studio page for your database. For more information, see
 This feature is in <a href="https://cloud.google.com/products/#product-launch-stages%22%3E">Preview</a>.</p>
 <hr />
 <h2 id="2025-10-31">2025-10-31</h2>
-<h3 id="libraries">Libraries</h3>
+<h3 id="libraries_5">Libraries</h3>
 <p>A monthly digest of client library updates from across the <a href="https://docs.cloud.google.com/sdk">Cloud SDK</a>.</p>
-<h3 id="java">Java</h3>
+<h3 id="java_3">Java</h3>
 <h3 id="changes-for-google-cloud-spanner">Changes for <a href="https://github.com/googleapis/java-spanner">google-cloud-spanner</a></h3>
 <h4 id="61021-2025-10-23"><a href="https://github.com/googleapis/java-spanner/compare/v6.102.0...v6.102.1">6.102.1</a> (2025-10-23)</h4>
-<h5 id="bug-fixes">Bug Fixes</h5>
+<h5 id="bug-fixes_8">Bug Fixes</h5>
 <ul>
 <li><strong>deps:</strong> Update the Java code generator (gapic-generator-java) to 2.63.0 (<a href="https://github.com/googleapis/java-spanner/commit/c1a8238af33a083411f63cf6276eb683ee67ac6a">c1a8238</a>)</li>
 <li>Do a quick check if the application runs on Google Cloud (<a href="https://github.com/googleapis/java-spanner/issues/4163">#4163</a>) (<a href="https://github.com/googleapis/java-spanner/commit/b9d7daf000c0fb8b67142c6161bb578cadf49b18">b9d7daf</a>)</li>
@@ -3673,17 +3931,17 @@ This feature is in <a href="https://cloud.google.com/products/#product-launch-st
 <li>Update dependency net.bytebuddy:byte-buddy-agent to v1.17.8 (<a href="https://github.com/googleapis/java-spanner/issues/4155">#4155</a>) (<a href="https://github.com/googleapis/java-spanner/commit/3075df714b1787512174b3f18cbc802359d442dc">3075df7</a>)</li>
 <li>Update googleapis/sdk-platform-java action to v2.63.0 (<a href="https://github.com/googleapis/java-spanner/issues/4179">#4179</a>) (<a href="https://github.com/googleapis/java-spanner/commit/5f481913d60372fccf399c5c0e168b7d0c553ba0">5f48191</a>)</li>
 </ul>
-<h5 id="documentation">Documentation</h5>
+<h5 id="documentation_3">Documentation</h5>
 <ul>
 <li>Add warning for encoded credential (<a href="https://github.com/googleapis/java-spanner/issues/4182">#4182</a>) (<a href="https://github.com/googleapis/java-spanner/commit/92620f969908a8ba7fcf92d0b350a8c4d05398f8">92620f9</a>)</li>
 </ul>
 <h4 id="61020-2025-10-08"><a href="https://github.com/googleapis/java-spanner/compare/v6.101.1...v6.102.0">6.102.0</a> (2025-10-08)</h4>
-<h5 id="features">Features</h5>
+<h5 id="features_2">Features</h5>
 <ul>
 <li>Add connection property for gRPC interceptor provider (<a href="https://github.com/googleapis/java-spanner/issues/4149">#4149</a>) (<a href="https://github.com/googleapis/java-spanner/commit/deb8dff6c01c37a3158e8f4a28ef5e821d10092a">deb8dff</a>)</li>
 <li>Support statement_timeout in connection url (<a href="https://github.com/googleapis/java-spanner/issues/4103">#4103</a>) (<a href="https://github.com/googleapis/java-spanner/commit/542c6aa63bfdd526070f14cb76921dd34527c1f9">542c6aa</a>)</li>
 </ul>
-<h5 id="bug-fixes_1">Bug Fixes</h5>
+<h5 id="bug-fixes_9">Bug Fixes</h5>
 <ul>
 <li>Automatically set default_sequence_kind for CREATE SEQUENCE (<a href="https://github.com/googleapis/java-spanner/issues/4105">#4105</a>) (<a href="https://github.com/googleapis/java-spanner/commit/3beea6ac4eb53b70db34e0a2d2e33e56f450c88b">3beea6a</a>)</li>
 <li><strong>deps:</strong> Update the Java code generator (gapic-generator-java) to 2.62.3 (<a href="https://github.com/googleapis/java-spanner/commit/7047a3ae31aae51e9e23758fe004b93855a0ee4b">7047a3a</a>)</li>
@@ -3705,79 +3963,79 @@ This feature is in <a href="https://cloud.google.com/products/#product-launch-st
 <li>Update dependency org.json:json to v20250517 (<a href="https://github.com/googleapis/java-spanner/issues/3881">#3881</a>) (<a href="https://github.com/googleapis/java-spanner/commit/5658c8378aa2e8028d4ef7dfaf94b647f33cd812">5658c83</a>)</li>
 <li>Update googleapis/sdk-platform-java action to v2.62.3 (<a href="https://github.com/googleapis/java-spanner/issues/4108">#4108</a>) (<a href="https://github.com/googleapis/java-spanner/commit/65913ec0638fec4ea536cf42f8fe25460133f68e">65913ec</a>)</li>
 </ul>
-<h3 id="nodejs">Node.js</h3>
+<h3 id="nodejs_1">Node.js</h3>
 <h3 id="changes-for-google-cloudspanner">Changes for <a href="https://github.com/googleapis/nodejs-spanner">@google-cloud/spanner</a></h3>
 <h4 id="822-2025-10-07"><a href="https://github.com/googleapis/nodejs-spanner/compare/v8.2.1...v8.2.2">8.2.2</a> (2025-10-07)</h4>
-<h5 id="bug-fixes_2">Bug Fixes</h5>
+<h5 id="bug-fixes_10">Bug Fixes</h5>
 <ul>
 <li>Correctly determine project ID for metrics export (<a href="https://github.com/googleapis/nodejs-spanner/issues/2427">#2427</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/0d633126a87c1274abfd59550cb94052a819fcaa">0d63312</a>)</li>
 <li>Metrics Export Error log (<a href="https://github.com/googleapis/nodejs-spanner/issues/2425">#2425</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/110923ea1dc6f6c891e0f70406b3839224a25b9e">110923e</a>)</li>
 </ul>
-<h3 id="python">Python</h3>
+<h3 id="python_3">Python</h3>
 <h3 id="changes-for-google-cloud-spanner_1">Changes for <a href="https://github.com/googleapis/python-spanner">google-cloud-spanner</a></h3>
 <h4 id="3590-2025-10-18"><a href="https://github.com/googleapis/python-spanner/compare/v3.58.0...v3.59.0">3.59.0</a> (2025-10-18)</h4>
-<h5 id="features_1">Features</h5>
+<h5 id="features_3">Features</h5>
 <ul>
 <li><strong>spanner:</strong> Add lazy decode to partitioned query (<a href="https://github.com/googleapis/python-spanner/issues/1411">#1411</a>) (<a href="https://github.com/googleapis/python-spanner/commit/a09961b381314e3f06f1ff4be7b672cd9da9c64b">a09961b</a>)</li>
 </ul>
-<h5 id="bug-fixes_3">Bug Fixes</h5>
+<h5 id="bug-fixes_11">Bug Fixes</h5>
 <ul>
 <li><strong>spanner:</strong> Resolve TypeError in metrics resource detection (<a href="https://github.com/googleapis/python-spanner/issues/1446">#1446</a>) (<a href="https://github.com/googleapis/python-spanner/commit/7266686d6773f39a30603061ae881e258421d927">7266686</a>)</li>
 </ul>
-<h5 id="documentation_1">Documentation</h5>
+<h5 id="documentation_4">Documentation</h5>
 <ul>
 <li>Add snippet for Repeatable Read configuration at client and transaction (<a href="https://github.com/googleapis/python-spanner/issues/1326">#1326</a>) (<a href="https://github.com/googleapis/python-spanner/commit/58e2406af3c8918e37e0daadefaf537073aed1a4">58e2406</a>)</li>
 </ul>
 <hr />
 <h2 id="2025-10-29">2025-10-29</h2>
-<h3 id="feature_62">Feature</h3>
+<h3 id="feature_69">Feature</h3>
 <p><a href="https://docs.cloud.google.com/spanner/docs/named-schemas">Named schemas</a> are supported in Spanner Graph. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/graph/schema-overview">Spanner Graph schema overview</a>.</p>
 <hr />
 <h2 id="2025-10-21">2025-10-21</h2>
-<h3 id="feature_63">Feature</h3>
+<h3 id="feature_70">Feature</h3>
 <p><a href="https://docs.cloud.google.com/spanner/docs/schema-drop-protection">Schema object drop protection</a> is now generally available. This feature protects schema objects such as tables, indexes, and columns from accidental deletion.</p>
 <hr />
 <h2 id="2025-10-20">2025-10-20</h2>
-<h3 id="feature_64">Feature</h3>
+<h3 id="feature_71">Feature</h3>
 <p>You can now use the GoogleSQL <a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions#mlpredict"><code>ML.PREDICT</code> function</a> to convert your natural language query text into an embedding and perform approximate nearest neighbors (ANN) vector search.</p>
 <hr />
 <h2 id="2025-10-02">2025-10-02</h2>
-<h3 id="feature_65">Feature</h3>
+<h3 id="feature_72">Feature</h3>
 <p>You can now use repeatable read isolation (in <a href="https://cloud.google.com/products#product-launch-stages0">Preview</a>) to reduce latency and transaction abort rates for workloads that have many reads contending with fewer writes. For more information, see <a href="https://cloud.google.com/spanner/docs/isolation-levels#repeatable-read">Repeatable read isolation</a>.</p>
 <hr />
 <h2 id="2025-10-01">2025-10-01</h2>
-<h3 id="feature_66">Feature</h3>
+<h3 id="feature_73">Feature</h3>
 <p>The <a href="https://cloud.google.com/spanner/docs/spanner-cli">Spanner CLI</a> is generally available. Bundled with gcloud, you can use the Spanner command-line interface to open an interactive session or automate SQL executions from the shell or an input file.</p>
 <hr />
 <h2 id="2025-09-30">2025-09-30</h2>
-<h3 id="libraries_1">Libraries</h3>
+<h3 id="libraries_6">Libraries</h3>
 <p>A monthly digest of client library updates from across the <a href="https://cloud.google.com/sdk">Cloud SDK</a>.</p>
-<h3 id="go">Go</h3>
+<h3 id="go_1">Go</h3>
 <h3 id="changes-for-spanneradmindatabaseapiv1">Changes for <a href="https://github.com/googleapis/google-cloud-go/tree/main/spanner/admin/database/apiv1">spanner/admin/database/apiv1</a></h3>
 <h4 id="1860-2025-09-26"><a href="https://github.com/googleapis/google-cloud-go/compare/spanner/v1.85.1...spanner/v1.86.0">1.86.0</a> (2025-09-26)</h4>
-<h5 id="features_2">Features</h5>
+<h5 id="features_4">Features</h5>
 <ul>
 <li><strong>spanner:</strong> Support "readOnly" column tag parsing for Go struct operations (<a href="https://github.com/googleapis/google-cloud-go/issues/12895">#12895</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/003abca9172082ad1f2fbcc9b37639f389ade8ee">003abca</a>)</li>
 </ul>
-<h5 id="bug-fixes_4">Bug Fixes</h5>
+<h5 id="bug-fixes_12">Bug Fixes</h5>
 <ul>
 <li><strong>spanner:</strong> Use fresh context for rollback (<a href="https://github.com/googleapis/google-cloud-go/issues/12897">#12897</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/99c7eeb6ff95af9c967c78764069f752d3c26d34">99c7eeb</a>)</li>
 </ul>
 <h4 id="1850-2025-08-28"><a href="https://github.com/googleapis/google-cloud-go/compare/spanner/v1.84.1...spanner/v1.85.0">1.85.0</a> (2025-08-28)</h4>
-<h5 id="features_3">Features</h5>
+<h5 id="features_5">Features</h5>
 <ul>
 <li><strong>spanner:</strong> Enable multiplex sessions by default for all operations (<a href="https://github.com/googleapis/google-cloud-go/issues/12734">#12734</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/0491ba6f258600cc518a5a2c274caa0fb6105c8a">0491ba6</a>)</li>
 </ul>
-<h5 id="performance-improvements">Performance Improvements</h5>
+<h5 id="performance-improvements_2">Performance Improvements</h5>
 <ul>
 <li><strong>spanner:</strong> Improve mutationProto allocations and performance (<a href="https://github.com/googleapis/google-cloud-go/issues/12740">#12740</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/2a4add5405205fea315b17e4f70096d4be78b506">2a4add5</a>)</li>
 </ul>
 <h4 id="1851-2025-09-12"><a href="https://github.com/googleapis/google-cloud-go/compare/spanner/v1.85.0...spanner/v1.85.1">1.85.1</a> (2025-09-12)</h4>
-<h5 id="bug-fixes_5">Bug Fixes</h5>
+<h5 id="bug-fixes_13">Bug Fixes</h5>
 <ul>
 <li><strong>spanner:</strong> Disable afe_connectivity_error_count metric (<a href="https://github.com/googleapis/google-cloud-go/issues/12866">#12866</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/baab714b87311822a7c8c5202430a0cd7e11cc7d">baab714</a>)</li>
 </ul>
-<h5 id="documentation_2">Documentation</h5>
+<h5 id="documentation_5">Documentation</h5>
 <ul>
 <li><strong>spanner:</strong> A comment for enum Kind is changed (<a href="https://github.com/googleapis/google-cloud-go/commit/51583bd5c9b886d22b45da092dc8311422b8b5ac">51583bd</a>)</li>
 <li><strong>spanner:</strong> A comment for enum Priority is changed (<a href="https://github.com/googleapis/google-cloud-go/commit/51583bd5c9b886d22b45da092dc8311422b8b5ac">51583bd</a>)</li>
@@ -3860,14 +4118,14 @@ This feature is in <a href="https://cloud.google.com/products/#product-launch-st
 <li><strong>spanner:</strong> A comment for method Read in service Spanner is changed (<a href="https://github.com/googleapis/google-cloud-go/commit/51583bd5c9b886d22b45da092dc8311422b8b5ac">51583bd</a>)</li>
 <li><strong>spanner:</strong> A comment for method Rollback in service Spanner is changed (<a href="https://github.com/googleapis/google-cloud-go/commit/51583bd5c9b886d22b45da092dc8311422b8b5ac">51583bd</a>)</li>
 </ul>
-<h3 id="java_1">Java</h3>
+<h3 id="java_4">Java</h3>
 <h3 id="changes-for-google-cloud-spanner_2">Changes for <a href="https://github.com/googleapis/java-spanner">google-cloud-spanner</a></h3>
 <h4 id="6990-2025-08-26"><a href="https://github.com/googleapis/java-spanner/compare/v6.98.1...v6.99.0">6.99.0</a> (2025-08-26)</h4>
-<h5 id="features_4">Features</h5>
+<h5 id="features_6">Features</h5>
 <ul>
 <li>Support read lock mode for R/W transactions (<a href="https://github.com/googleapis/java-spanner/issues/4010">#4010</a>) (<a href="https://github.com/googleapis/java-spanner/commit/7d752d686e638b6266aab3a5188c01641d2f9adc">7d752d6</a>)</li>
 </ul>
-<h5 id="bug-fixes_6">Bug Fixes</h5>
+<h5 id="bug-fixes_14">Bug Fixes</h5>
 <ul>
 <li><strong>deps:</strong> Update the Java code generator (gapic-generator-java) to 2.62.0 (<a href="https://github.com/googleapis/java-spanner/commit/52c68db5c75f24a066c2e828ed79917c824f699b">52c68db</a>)</li>
 <li>GetCommitResponse() should return error if tx has not committed (<a href="https://github.com/googleapis/java-spanner/issues/4021">#4021</a>) (<a href="https://github.com/googleapis/java-spanner/commit/a2c179f2e7c19d295bdbf9cf1bbd1c5562dd9e21">a2c179f</a>)</li>
@@ -3877,11 +4135,11 @@ This feature is in <a href="https://cloud.google.com/products/#product-launch-st
 <li>Update dependency com.google.cloud:sdk-platform-java-config to v3.52.0 (<a href="https://github.com/googleapis/java-spanner/issues/4024">#4024</a>) (<a href="https://github.com/googleapis/java-spanner/commit/7e3294f6d42bddb4cfff67334118f615c90c3bb7">7e3294f</a>)</li>
 </ul>
 <h4 id="61000-2025-09-11"><a href="https://github.com/googleapis/java-spanner/compare/v6.99.0...v6.100.0">6.100.0</a> (2025-09-11)</h4>
-<h5 id="features_5">Features</h5>
+<h5 id="features_7">Features</h5>
 <ul>
 <li>Read_lock_mode support for connections (<a href="https://github.com/googleapis/java-spanner/issues/4031">#4031</a>) (<a href="https://github.com/googleapis/java-spanner/commit/261abb4b9c5ff00fac2d816a31926b23264657c4">261abb4</a>)</li>
 </ul>
-<h5 id="bug-fixes_7">Bug Fixes</h5>
+<h5 id="bug-fixes_15">Bug Fixes</h5>
 <ul>
 <li><strong>deps:</strong> Update the Java code generator (gapic-generator-java) to 2.62.1 (<a href="https://github.com/googleapis/java-spanner/commit/e9773a7aa27a414d56093b4e09e0f197a07b5980">e9773a7</a>)</li>
 <li>Disable afe_connectivity_error_count metric (<a href="https://github.com/googleapis/java-spanner/issues/4041">#4041</a>) (<a href="https://github.com/googleapis/java-spanner/commit/f89c1c0517ba6b895f405b0085b8df41aac952be">f89c1c0</a>)</li>
@@ -3891,22 +4149,22 @@ This feature is in <a href="https://cloud.google.com/products/#product-launch-st
 <ul>
 <li>Update dependency com.google.cloud:sdk-platform-java-config to v3.52.1 (<a href="https://github.com/googleapis/java-spanner/issues/4034">#4034</a>) (<a href="https://github.com/googleapis/java-spanner/commit/13bfa7c68c7ea887e679fb5504dceb85cbb43cb9">13bfa7c</a>)</li>
 </ul>
-<h5 id="documentation_3">Documentation</h5>
+<h5 id="documentation_6">Documentation</h5>
 <ul>
 <li>A comment for field <code>ranges</code> in message <code>.google.spanner.v1.KeySet</code> is changed (<a href="https://github.com/googleapis/java-spanner/commit/e9773a7aa27a414d56093b4e09e0f197a07b5980">e9773a7</a>)</li>
 </ul>
 <h4 id="61011-2025-09-26"><a href="https://github.com/googleapis/java-spanner/compare/v6.101.0...v6.101.1">6.101.1</a> (2025-09-26)</h4>
-<h5 id="bug-fixes_8">Bug Fixes</h5>
+<h5 id="bug-fixes_16">Bug Fixes</h5>
 <ul>
 <li>Potential NullPointerException in LocalConnectionChecker (<a href="https://github.com/googleapis/java-spanner/issues/4092">#4092</a>) (<a href="https://github.com/googleapis/java-spanner/commit/3b9f597ba60199a16556824568b24908ce938a69">3b9f597</a>)</li>
 </ul>
 <h4 id="61010-2025-09-26"><a href="https://github.com/googleapis/java-spanner/compare/v6.100.0...v6.101.0">6.101.0</a> (2025-09-26)</h4>
-<h5 id="features_6">Features</h5>
+<h5 id="features_8">Features</h5>
 <ul>
 <li>Add transaction_timeout connection property (<a href="https://github.com/googleapis/java-spanner/issues/4056">#4056</a>) (<a href="https://github.com/googleapis/java-spanner/commit/cdc52d49b39c57e7255f4e09fb33a41f4810397d">cdc52d4</a>)</li>
 <li>TPC support (<a href="https://github.com/googleapis/java-spanner/issues/4055">#4055</a>) (<a href="https://github.com/googleapis/java-spanner/commit/7625cce9ad48b14a1cff9c2ede86a066ea292bef">7625cce</a>)</li>
 </ul>
-<h5 id="bug-fixes_9">Bug Fixes</h5>
+<h5 id="bug-fixes_17">Bug Fixes</h5>
 <ul>
 <li><strong>deps:</strong> Update the Java code generator (gapic-generator-java) to 2.62.2 (<a href="https://github.com/googleapis/java-spanner/commit/8d6cbf6bea9cbd823b8f0070516e34b4d8428e87">8d6cbf6</a>)</li>
 <li>Potential NullPointerException in Value#hashCode (<a href="https://github.com/googleapis/java-spanner/issues/4046">#4046</a>) (<a href="https://github.com/googleapis/java-spanner/commit/74abb341e2ea42bbf0a2de4ec3e3555335b5fd9f">74abb34</a>)</li>
@@ -3916,15 +4174,15 @@ This feature is in <a href="https://cloud.google.com/products/#product-launch-st
 <ul>
 <li>Update dependency com.google.cloud:sdk-platform-java-config to v3.52.2 (<a href="https://github.com/googleapis/java-spanner/issues/4057">#4057</a>) (<a href="https://github.com/googleapis/java-spanner/commit/d782aff63ff81e1b760690d4dee3e566028d522e">d782aff</a>)</li>
 </ul>
-<h3 id="nodejs_1">Node.js</h3>
+<h3 id="nodejs_2">Node.js</h3>
 <h3 id="changes-for-google-cloudspanner_1">Changes for <a href="https://github.com/googleapis/nodejs-spanner">@google-cloud/spanner</a></h3>
 <h4 id="820-2025-08-26"><a href="https://github.com/googleapis/nodejs-spanner/compare/v8.1.0...v8.2.0">8.2.0</a> (2025-08-26)</h4>
-<h5 id="features_7">Features</h5>
+<h5 id="features_9">Features</h5>
 <ul>
 <li><strong>spanner:</strong> Add support for multiplexed session for r/w transactions (<a href="https://github.com/googleapis/nodejs-spanner/issues/2351">#2351</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/6a9f1a2b2c0dad955593571c71e9d4b6c9e7eeee">6a9f1a2</a>)</li>
 <li><strong>spanner:</strong> Support setting read lock mode (<a href="https://github.com/googleapis/nodejs-spanner/issues/2388">#2388</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/bd66f61f3ecac65678d31cbc841c11cd0fb7c3da">bd66f61</a>)</li>
 </ul>
-<h5 id="bug-fixes_10">Bug Fixes</h5>
+<h5 id="bug-fixes_18">Bug Fixes</h5>
 <ul>
 <li><strong>deps:</strong> Add uuid to dependencies (<a href="https://github.com/googleapis/nodejs-spanner/issues/2376">#2376</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/0b2060b4ad7302ab23ac757e79fe760e34e81083">0b2060b</a>)</li>
 <li><strong>deps:</strong> Update dependency @grpc/proto-loader to ^0.8.0 (<a href="https://github.com/googleapis/nodejs-spanner/issues/2354">#2354</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/75dc4daf114cbc4eb4669ed6cb042af051cdce63">75dc4da</a>)</li>
@@ -3933,15 +4191,15 @@ This feature is in <a href="https://cloud.google.com/products/#product-launch-st
 <li>Race condition among transactions when running parallely (<a href="https://github.com/googleapis/nodejs-spanner/issues/2369">#2369</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/f8b6f6340f4f04e04213fdf0a9665d643f474eeb">f8b6f63</a>)</li>
 </ul>
 <h4 id="821-2025-09-12"><a href="https://github.com/googleapis/nodejs-spanner/compare/v8.2.0...v8.2.1">8.2.1</a> (2025-09-12)</h4>
-<h5 id="bug-fixes_11">Bug Fixes</h5>
+<h5 id="bug-fixes_19">Bug Fixes</h5>
 <ul>
 <li><strong>deps:</strong> Update dependency google-gax to v5.0.3 (<a href="https://github.com/googleapis/nodejs-spanner/issues/2371">#2371</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/8a175e2e5cc8d0ed81faee7b24b59b5026758a59">8a175e2</a>)</li>
 <li>Disable afe_connectivity_error_count metric (<a href="https://github.com/googleapis/nodejs-spanner/commit/af72d707c8857d5596bd2b93830e52c8e152967f">af72d70</a>)</li>
 </ul>
-<h3 id="python_1">Python</h3>
+<h3 id="python_4">Python</h3>
 <h3 id="changes-for-google-cloud-spanner_3">Changes for <a href="https://github.com/googleapis/python-spanner">google-cloud-spanner</a></h3>
 <h4 id="3580-2025-09-10"><a href="https://github.com/googleapis/python-spanner/compare/v3.57.0...v3.58.0">3.58.0</a> (2025-09-10)</h4>
-<h5 id="features_8">Features</h5>
+<h5 id="features_10">Features</h5>
 <ul>
 <li><strong>spanner:</strong> Support setting read lock mode (<a href="https://github.com/googleapis/python-spanner/issues/1404">#1404</a>) (<a href="https://github.com/googleapis/python-spanner/commit/ee24c6ee2643bc74d52e9f0a924b80a830fa2697">ee24c6e</a>)</li>
 </ul>
@@ -3951,28 +4209,28 @@ This feature is in <a href="https://cloud.google.com/products/#product-launch-st
 </ul>
 <hr />
 <h2 id="2025-09-29">2025-09-29</h2>
-<h3 id="feature_67">Feature</h3>
+<h3 id="feature_74">Feature</h3>
 <p>You can now create BigQuery <a href="https://cloud.google.com/bigquery/docs/materialized-views-create#spanner">non-incremental materialized views over Spanner data</a> to improve query performance by periodically caching results. This feature is in <a href="https://cloud.google.com/products/#product-launch-stages">Preview</a>.</p>
 <hr />
 <h2 id="2025-09-25">2025-09-25</h2>
-<h3 id="feature_68">Feature</h3>
+<h3 id="feature_75">Feature</h3>
 <p>The Cassandra interface for Spanner is now generally available. The Cassandra interface lets you take advantage of Spanner's fully managed, scalable, and highly available infrastructure using familiar Cassandra tools and syntax. For more information, see <a href="https://cloud.google.com/spanner/docs/non-relational/cassandra-overview">Cassandra interface</a>, <a href="https://cloud.google.com/spanner/docs/non-relational/migrate-from-cassandra-to-spanner">Migrate from Cassandra to Spanner</a>, and <a href="https://cloud.google.com/spanner/docs/non-relational/connect-cassandra-adapter">Connect to Spanner using the Cassandra interface</a>.</p>
 <hr />
 <h2 id="2025-09-23">2025-09-23</h2>
-<h3 id="feature_69">Feature</h3>
+<h3 id="feature_76">Feature</h3>
 <p>You can now use <a href="https://cloud.google.com/spanner/docs/read-lease">read lease</a> regions to reduce latency for strong reads in multi-region or dual-region instances. Read leases use designated non-leader, read-write or read-only regions to serve strong reads locally, eliminating the network round trip to the leader region that is typically required. This feature is <a href="https://cloud.google.com/products/#product-launch-stages">generally available</a> (GA).</p>
-<h3 id="feature_70">Feature</h3>
+<h3 id="feature_77">Feature</h3>
 <p>You can now use the dedicated <a href="https://cloud.google.com/spanner/docs/pre-built-tools-with-mcp-toolbox">Gemini CLI extension for Spanner</a> to execute SQL statements and query your Spanner instance using natural language controls.</p>
 <hr />
 <h2 id="2025-09-22">2025-09-22</h2>
-<h3 id="feature_71">Feature</h3>
+<h3 id="feature_78">Feature</h3>
 <p>You can now run federated queries against <a href="https://cloud.google.com/spanner/docs/reference/postgresql/overview">PostgreSQL dialect databases in Spanner</a> using <a href="https://cloud.google.com/bigquery/docs/spanner-external-datasets">BigQuery external datasets</a> using GoogleSQL; this includes <a href="https://cloud.google.com/bigquery/docs/spanner-federated-queries#cross_region_queries">cross-region federated queries</a>. This feature is <a href="https://cloud.google.com/products/#product-launch-stages">generally available</a> (GA).</p>
-<h3 id="libraries_2">Libraries</h3>
+<h3 id="libraries_7">Libraries</h3>
 <p>A weekly digest of client library updates from across the <a href="https://cloud.google.com/sdk">Cloud SDK</a>.</p>
-<h3 id="python_2">Python</h3>
+<h3 id="python_5">Python</h3>
 <h3 id="changes-for-google-cloud-spanner_4">Changes for <a href="https://github.com/googleapis/python-spanner">google-cloud-spanner</a></h3>
 <h4 id="3580-2025-09-10_1"><a href="https://github.com/googleapis/python-spanner/compare/v3.57.0...v3.58.0">3.58.0</a> (2025-09-10)</h4>
-<h5 id="features_9">Features</h5>
+<h5 id="features_11">Features</h5>
 <ul>
 <li><strong>spanner:</strong> Support setting read lock mode (<a href="https://github.com/googleapis/python-spanner/issues/1404">#1404</a>) (<a href="https://github.com/googleapis/python-spanner/commit/ee24c6ee2643bc74d52e9f0a924b80a830fa2697">ee24c6e</a>)</li>
 </ul>
@@ -3982,41 +4240,41 @@ This feature is in <a href="https://cloud.google.com/products/#product-launch-st
 </ul>
 <hr />
 <h2 id="2025-09-17">2025-09-17</h2>
-<h3 id="feature_72">Feature</h3>
+<h3 id="feature_79">Feature</h3>
 <p>Spanner Graph support of schemaless schemas is <a href="https://cloud.google.com/products#product-launch-stages">generally available</a> (GA). For more information, see <a href="https://cloud.google.com/spanner/docs/graph/manage-schemaless-data">Manage schemaless data with Spanner Graph</a>.</p>
 <hr />
 <h2 id="2025-09-15">2025-09-15</h2>
-<h3 id="feature_73">Feature</h3>
+<h3 id="feature_80">Feature</h3>
 <p>The Cassandra interface for Spanner is now generally available. The Cassandra interface lets you take advantage of Spanner's fully managed, scalable, and highly available infrastructure using familiar Cassandra tools and syntax. For more information, see <a href="https://cloud.google.com/spanner/docs/non-relational/cassandra-overview">Cassandra interface</a>, <a href="https://cloud.google.com/spanner/docs/non-relational/migrate-from-cassandra-to-spanner">Migrate from Cassandra to Spanner</a>, and <a href="https://cloud.google.com/spanner/docs/non-relational/connect-cassandra-adapter">Connect to Spanner using the Cassandra interface</a>.</p>
 <hr />
 <h2 id="2025-09-03">2025-09-03</h2>
-<h3 id="feature_74">Feature</h3>
+<h3 id="feature_81">Feature</h3>
 <p>You can import your own data into a Spanner database by using a CSV file, a MySQL dump file, or a PostgreSQL dump file.</p>
 <p>Additionally, you can populate new databases in an existing Spanner instance from sample datasets that
 help you explore Spanner capabilities such as its relational model, full-text search, vector search, or Spanner Graph.</p>
 <p>For more information, see <a href="https://cloud.google.com/spanner/docs/create-manage-databases">Create and manage databases</a>.</p>
 <hr />
 <h2 id="2025-08-29">2025-08-29</h2>
-<h3 id="libraries_3">Libraries</h3>
+<h3 id="libraries_8">Libraries</h3>
 <p>A monthly digest of client library updates from across the <a href="https://cloud.google.com/sdk">Cloud SDK</a>.</p>
-<h3 id="go_1">Go</h3>
+<h3 id="go_2">Go</h3>
 <h3 id="changes-for-spanneradmindatabaseapiv1_1">Changes for <a href="https://github.com/googleapis/google-cloud-go/tree/main/spanner/admin/database/apiv1">spanner/admin/database/apiv1</a></h3>
 <h4 id="1840-2025-08-05"><a href="https://github.com/googleapis/google-cloud-go/compare/spanner/v1.83.0...spanner/v1.84.0">1.84.0</a> (2025-08-05)</h4>
-<h5 id="features_10">Features</h5>
+<h5 id="features_12">Features</h5>
 <ul>
 <li><strong>spanner/adapter:</strong> Add last field in AdaptMessageResponse for internal optimization usage (<a href="https://github.com/googleapis/google-cloud-go/commit/c574e287f49cc1c3b069b35d95b98da2bc9b948f">c574e28</a>)</li>
 <li><strong>spanner/admin/database:</strong> Proto changes for an internal api (<a href="https://github.com/googleapis/google-cloud-go/commit/eeb4b1fe8eb83b73ec31b0bd46e3704bdc0212c3">eeb4b1f</a>)</li>
 <li><strong>spanner:</strong> A new field <code>snapshot_timestamp</code> is added to message <code>.google.spanner.v1.CommitResponse</code> (<a href="https://github.com/googleapis/google-cloud-go/commit/ac4970b5a6318dbfcdca7da5ee256852ca49ea23">ac4970b</a>)</li>
 <li><strong>spanner:</strong> Add Google Cloud standard otel attributes (<a href="https://github.com/googleapis/google-cloud-go/issues/11652">#11652</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/f59fcfffdfcd01ef5b436b76fa83351e2b695920">f59fcff</a>)</li>
 </ul>
-<h5 id="bug-fixes_12">Bug Fixes</h5>
+<h5 id="bug-fixes_20">Bug Fixes</h5>
 <ul>
 <li><strong>spanner:</strong> Context cancel in traces in case of skipping trailers (<a href="https://github.com/googleapis/google-cloud-go/issues/12635">#12635</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/509dc90cd13061f8302d20451af1d9f7e186641f">509dc90</a>)</li>
 <li><strong>spanner:</strong> Enforce only one resource header (<a href="https://github.com/googleapis/google-cloud-go/issues/12618">#12618</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/4e04b7efd68a979837f78d94ac1dbc930c2e5efb">4e04b7e</a>)</li>
 <li><strong>spanner:</strong> Fix blind retry for ResourceExhausted (<a href="https://github.com/googleapis/google-cloud-go/issues/12523">#12523</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/f9b6e88bd3fce735ea58f70e3a7634837886d393">f9b6e88</a>)</li>
 <li><strong>spanner:</strong> Remove stream wrapper for direct path check (<a href="https://github.com/googleapis/google-cloud-go/issues/12622">#12622</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/88a36cdfb7f7d1d265f45ed8795b6c08915fe183">88a36cd</a>)</li>
 </ul>
-<h5 id="documentation_4">Documentation</h5>
+<h5 id="documentation_7">Documentation</h5>
 <ul>
 <li><strong>spanner:</strong> A comment for enum value <code>OPTIMISTIC</code> in enum <code>ReadLockMode</code> is changed (<a href="https://github.com/googleapis/google-cloud-go/commit/ac4970b5a6318dbfcdca7da5ee256852ca49ea23">ac4970b</a>)</li>
 <li><strong>spanner:</strong> A comment for enum value <code>PESSIMISTIC</code> in enum <code>ReadLockMode</code> is changed (<a href="https://github.com/googleapis/google-cloud-go/commit/ac4970b5a6318dbfcdca7da5ee256852ca49ea23">ac4970b</a>)</li>
@@ -4029,7 +4287,7 @@ help you explore Spanner capabilities such as its relational model, full-text se
 <li><strong>spanner:</strong> A comment for message <code>.google.spanner.v1.TransactionOptions</code> is changed (<a href="https://github.com/googleapis/google-cloud-go/commit/ac4970b5a6318dbfcdca7da5ee256852ca49ea23">ac4970b</a>)</li>
 </ul>
 <h4 id="1841-2025-08-06"><a href="https://github.com/googleapis/google-cloud-go/compare/spanner/v1.84.0...spanner/v1.84.1">1.84.1</a> (2025-08-06)</h4>
-<h5 id="features_11">Features</h5>
+<h5 id="features_13">Features</h5>
 <ul>
 <li><strong>spanner:</strong> Release 1.84.1 (<a href="https://github.com/googleapis/google-cloud-go/issues/12663">#12663</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/8b410ec689591a591aecb46831f2f50706cb973f">8b410ec</a>)</li>
 </ul>
@@ -4039,17 +4297,17 @@ help you explore Spanner capabilities such as its relational model, full-text se
 </ul>
 <p><strong>DO NOT USE</strong>
 This version is retracted due to https://github.com/googleapis/google-cloud-go/issues/12659, use version &gt;=v1.84.1</p>
-<h3 id="java_2">Java</h3>
+<h3 id="java_5">Java</h3>
 <h3 id="changes-for-google-cloud-spanner_5">Changes for <a href="https://github.com/googleapis/java-spanner">google-cloud-spanner</a></h3>
 <h4 id="6980-2025-07-31"><a href="https://github.com/googleapis/java-spanner/compare/v6.97.1...v6.98.0">6.98.0</a> (2025-07-31)</h4>
-<h5 id="features_12">Features</h5>
+<h5 id="features_14">Features</h5>
 <ul>
 <li>Proto changes for an internal api (<a href="https://github.com/googleapis/java-spanner/commit/675e90b4582b4fc968118121e6c23ec98ee178e9">675e90b</a>)</li>
 <li><strong>spanner:</strong> A new field <code>snapshot_timestamp</code> is added to message <code>.google.spanner.v1.CommitResponse</code> (<a href="https://github.com/googleapis/java-spanner/commit/675e90b4582b4fc968118121e6c23ec98ee178e9">675e90b</a>)</li>
 <li>Support Exemplar (<a href="https://github.com/googleapis/java-spanner/issues/3997">#3997</a>) (<a href="https://github.com/googleapis/java-spanner/commit/fcf0a0182a33f229e865e4593635efaed34d6dac">fcf0a01</a>)</li>
 <li>Use multiplex sessions for RW and Partition Ops (<a href="https://github.com/googleapis/java-spanner/issues/3996">#3996</a>) (<a href="https://github.com/googleapis/java-spanner/commit/a882204e07a2084b228c14fb37ac53e4e33d0f59">a882204</a>)</li>
 </ul>
-<h5 id="bug-fixes_13">Bug Fixes</h5>
+<h5 id="bug-fixes_21">Bug Fixes</h5>
 <ul>
 <li><strong>deps:</strong> Update the Java code generator (gapic-generator-java) to 2.60.2 (<a href="https://github.com/googleapis/java-spanner/commit/675e90b4582b4fc968118121e6c23ec98ee178e9">675e90b</a>)</li>
 </ul>
@@ -4058,7 +4316,7 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <li>Update dependency com.google.cloud:sdk-platform-java-config to v3.50.2 (<a href="https://github.com/googleapis/java-spanner/issues/4004">#4004</a>) (<a href="https://github.com/googleapis/java-spanner/commit/986c0e07fddecd51cd310a9759ce1d41c1f5c657">986c0e0</a>)</li>
 </ul>
 <h4 id="6981-2025-08-11"><a href="https://github.com/googleapis/java-spanner/compare/v6.98.0...v6.98.1">6.98.1</a> (2025-08-11)</h4>
-<h5 id="bug-fixes_14">Bug Fixes</h5>
+<h5 id="bug-fixes_22">Bug Fixes</h5>
 <ul>
 <li>Add missing span.end calls for AsyncTransactionManager (<a href="https://github.com/googleapis/java-spanner/issues/4012">#4012</a>) (<a href="https://github.com/googleapis/java-spanner/commit/1a4adb4d70c3a3822fa6bda93d689f2dae1835fa">1a4adb4</a>)</li>
 <li><strong>deps:</strong> Update the Java code generator (gapic-generator-java) to 2.61.0 (<a href="https://github.com/googleapis/java-spanner/commit/8156ef31d93932c14f9fdd13c8c5e5b7ce370ba5">8156ef3</a>)</li>
@@ -4067,10 +4325,10 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <ul>
 <li>Update dependency com.google.cloud:sdk-platform-java-config to v3.51.0 (<a href="https://github.com/googleapis/java-spanner/issues/4013">#4013</a>) (<a href="https://github.com/googleapis/java-spanner/commit/4e90c29ce3447d14411368e45a39c7b0965cb40a">4e90c29</a>)</li>
 </ul>
-<h3 id="nodejs_2">Node.js</h3>
+<h3 id="nodejs_3">Node.js</h3>
 <h3 id="changes-for-google-cloudspanner_2">Changes for <a href="https://github.com/googleapis/nodejs-spanner">@google-cloud/spanner</a></h3>
 <h4 id="810-2025-07-28"><a href="https://github.com/googleapis/nodejs-spanner/compare/v8.0.0...v8.1.0">8.1.0</a> (2025-07-28)</h4>
-<h5 id="features_13">Features</h5>
+<h5 id="features_15">Features</h5>
 <ul>
 <li>Add Custom OpenTelemetry Exporter in for Service Metrics (<a href="https://github.com/googleapis/nodejs-spanner/issues/2272">#2272</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/610d1b989ba186c0758791343deaa7f683c4bd26">610d1b9</a>)</li>
 <li>Add methods from gax to cache proto root and process custom error details (<a href="https://github.com/googleapis/nodejs-spanner/issues/2330">#2330</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/1b3931a799bdd052adc91703e59e1d0c83270065">1b3931a</a>)</li>
@@ -4084,7 +4342,7 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <li><strong>spanner:</strong> Add tpc support (<a href="https://github.com/googleapis/nodejs-spanner/issues/2333">#2333</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/a381cab92c31373a6a10edca0f8a8bdfc4415e4b">a381cab</a>)</li>
 <li>Track precommit token in r/w apis(multiplexed session) (<a href="https://github.com/googleapis/nodejs-spanner/issues/2312">#2312</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/3676bfa60725c43f85a04ead87943be92e4a99f0">3676bfa</a>)</li>
 </ul>
-<h5 id="bug-fixes_15">Bug Fixes</h5>
+<h5 id="bug-fixes_23">Bug Fixes</h5>
 <ul>
 <li>Docs-test (<a href="https://github.com/googleapis/nodejs-spanner/issues/2297">#2297</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/61c571c729c2a065df6ff166db784a6e6eaef74d">61c571c</a>)</li>
 <li>Ensure context propagation works in Node.js 22 with async/await (<a href="https://github.com/googleapis/nodejs-spanner/issues/2326">#2326</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/e8cdbedd55f049b8c7766e97388ed045fedd1b4e">e8cdbed</a>)</li>
@@ -4092,50 +4350,50 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <li>System test against emulator (<a href="https://github.com/googleapis/nodejs-spanner/issues/2339">#2339</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/2a6af4c36484f44929a2fac80d8f225dad5d702c">2a6af4c</a>)</li>
 <li>Unhandled exceptions from gax (<a href="https://github.com/googleapis/nodejs-spanner/issues/2338">#2338</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/6428bcd2980852c1bdbc4c3d0ab210a139e5f193">6428bcd</a>)</li>
 </ul>
-<h5 id="performance-improvements_1">Performance Improvements</h5>
+<h5 id="performance-improvements_3">Performance Improvements</h5>
 <ul>
 <li>Skip gRPC trailers for StreamingRead &amp; ExecuteStreamingSql (<a href="https://github.com/googleapis/nodejs-spanner/issues/2313">#2313</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/8bd0781e8b434a421f0e0f3395439a5a86c7847c">8bd0781</a>)</li>
 </ul>
-<h3 id="python_3">Python</h3>
+<h3 id="python_6">Python</h3>
 <h3 id="changes-for-google-cloud-spanner_6">Changes for <a href="https://github.com/googleapis/python-spanner">google-cloud-spanner</a></h3>
 <h4 id="3570-2025-08-14"><a href="https://github.com/googleapis/python-spanner/compare/v3.56.0...v3.57.0">3.57.0</a> (2025-08-14)</h4>
-<h5 id="features_14">Features</h5>
+<h5 id="features_16">Features</h5>
 <ul>
 <li>Support configuring logger in dbapi kwargs (<a href="https://github.com/googleapis/python-spanner/issues/1400">#1400</a>) (<a href="https://github.com/googleapis/python-spanner/commit/ffa5c9e627583ab0635dcaa5512b6e034d811d86">ffa5c9e</a>)</li>
 </ul>
 <hr />
 <h2 id="2025-08-25">2025-08-25</h2>
-<h3 id="feature_75">Feature</h3>
+<h3 id="feature_82">Feature</h3>
 <p>You can now terminate multiple active queries in your Spanner instance. Active queries are long-running queries that might affect the performance of your instance. Monitoring these queries can help you identify causes of instance latency and high CPU usage. Terminating queries might help free up resources and reduce the load on your instance.</p>
 <p>For more information, see <a href="https://cloud.google.com/spanner/docs/monitor-active-queries#terminate-query">Monitor active queries</a>.</p>
 <hr />
 <h2 id="2025-08-14">2025-08-14</h2>
-<h3 id="feature_76">Feature</h3>
+<h3 id="feature_83">Feature</h3>
 <p>You can now use <a href="https://cloud.google.com/bigquery/docs/spanner-federated-queries#cross_region_queries">cross region federated queries</a> to query Spanner tables from regions other than the source BigQuery region. These cross region queries incur additional <a href="https://cloud.google.com/spanner/pricing#network">Spanner network egress charges</a>. This feature is <a href="https://cloud.google.com/products/#product-launch-stages">generally available</a> (GA).</p>
 <hr />
 <h2 id="2025-08-13">2025-08-13</h2>
-<h3 id="feature_77">Feature</h3>
+<h3 id="feature_84">Feature</h3>
 <p>Spanner offers a predefined library of over <a href="https://cloud.google.com/spanner/docs/reference/mysql/user_defined_functions_all">80 MySQL functions</a> that you can install in a database. These functions let you perform operations that are common in the MySQL environments directly with Spanner. They can help reduce the changes required when migrating workloads from MySQL to Spanner.</p>
 <p>These functions are packaged as user-defined functions that can be installed from an open-source DDL script hosted on GitHub. For more information, see <a href="https://cloud.google.com/spanner/docs/install-mysql-functions">Install MySQL functions in Spanner</a>.</p>
 <hr />
 <h2 id="2025-08-05">2025-08-05</h2>
-<h3 id="feature_78">Feature</h3>
+<h3 id="feature_85">Feature</h3>
 <p>Columnar engine for Spanner is now in Preview. Columnar engine is a storage technique used with analytics queries to speed up scans. Spanner columnar engine accelerates analytical query performance on live operational data by up to 200 times without affecting transaction workloads. This eliminates the need for ETL into separate data warehouses while maintaining strong consistency. For more information, see the <a href="https://cloud.google.com/spanner/docs/columnar-engine">Columnar engine for Spanner overview</a>.</p>
 <hr />
 <h2 id="2025-08-01">2025-08-01</h2>
-<h3 id="feature_79">Feature</h3>
+<h3 id="feature_86">Feature</h3>
 <p>When you create the free trial instance using the Google Cloud console, Spanner creates and preloads it with a sample database for an ecommerce store. You can use the free trial instance to explore the dataset and learn about Spanner capabilities with pre-loaded queries.</p>
 <p>For more information, see <a href="https://cloud.google.com/spanner/docs/free-trial-instance">Spanner free trial instances</a>.</p>
 <hr />
 <h2 id="2025-07-31">2025-07-31</h2>
-<h3 id="feature_80">Feature</h3>
+<h3 id="feature_87">Feature</h3>
 <p>You can use <a href="https://cloud.google.com/bigquery/docs/continuous-queries-introduction">continuous queries</a> to <a href="https://cloud.google.com/bigquery/docs/export-to-spanner">export BigQuery data into Spanner in real time</a>. This feature is in <a href="https://cloud.google.com/products#product-launch-stages">preview</a>.</p>
-<h3 id="libraries_4">Libraries</h3>
+<h3 id="libraries_9">Libraries</h3>
 <p>A monthly digest of client library updates from across the <a href="https://cloud.google.com/sdk">Cloud SDK</a>.</p>
-<h3 id="java_3">Java</h3>
+<h3 id="java_6">Java</h3>
 <h3 id="changes-for-google-cloud-spanner_7">Changes for <a href="https://github.com/googleapis/java-spanner">google-cloud-spanner</a></h3>
 <h4 id="6961-2025-06-30"><a href="https://github.com/googleapis/java-spanner/compare/v6.96.0...v6.96.1">6.96.1</a> (2025-06-30)</h4>
-<h5 id="bug-fixes_16">Bug Fixes</h5>
+<h5 id="bug-fixes_24">Bug Fixes</h5>
 <ul>
 <li><strong>deps:</strong> Update the Java code generator (gapic-generator-java) to 2.59.0 (<a href="https://github.com/googleapis/java-spanner/commit/2836042217fe29bb967fe892bd6b492391ded95c">2836042</a>)</li>
 </ul>
@@ -4144,11 +4402,11 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <li>Update dependency com.google.cloud:sdk-platform-java-config to v3.50.0 (<a href="https://github.com/googleapis/java-spanner/issues/3925">#3925</a>) (<a href="https://github.com/googleapis/java-spanner/commit/1372bbd82b7828629cbc407b78878469bc477977">1372bbd</a>)</li>
 </ul>
 <h4 id="6970-2025-07-10"><a href="https://github.com/googleapis/java-spanner/compare/v6.96.1...v6.97.0">6.97.0</a> (2025-07-10)</h4>
-<h5 id="features_15">Features</h5>
+<h5 id="features_17">Features</h5>
 <ul>
 <li>Next release from main branch is 6.97.0 (<a href="https://github.com/googleapis/java-spanner/issues/3984">#3984</a>) (<a href="https://github.com/googleapis/java-spanner/commit/5651f6160e1e655f118aa2e7f0203a47cd6914c0">5651f61</a>)</li>
 </ul>
-<h5 id="bug-fixes_17">Bug Fixes</h5>
+<h5 id="bug-fixes_25">Bug Fixes</h5>
 <ul>
 <li>Drop max message size (<a href="https://github.com/googleapis/java-spanner/issues/3987">#3987</a>) (<a href="https://github.com/googleapis/java-spanner/commit/3eee89965547dfa49b4282b470f625d43c92f4fd">3eee899</a>)</li>
 <li>Return non-empty metadata for DataBoost queries (<a href="https://github.com/googleapis/java-spanner/issues/3936">#3936</a>) (<a href="https://github.com/googleapis/java-spanner/commit/79c06848c0ac4eff8410dd3bd63db8675c202d94">79c0684</a>)</li>
@@ -4159,23 +4417,23 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <li>Update dependency com.google.cloud:sdk-platform-java-config to v3.50.1 (<a href="https://github.com/googleapis/java-spanner/issues/3992">#3992</a>) (<a href="https://github.com/googleapis/java-spanner/commit/69ffd7282220b8b12c6b9b64d8856ff88068ffa2">69ffd72</a>)</li>
 <li>Update googleapis/sdk-platform-java action to v2.60.1 (<a href="https://github.com/googleapis/java-spanner/issues/3926">#3926</a>) (<a href="https://github.com/googleapis/java-spanner/commit/7001b7faaff581e26ec81c4db2c99a1e8726d5eb">7001b7f</a>)</li>
 </ul>
-<h3 id="python_4">Python</h3>
+<h3 id="python_7">Python</h3>
 <h3 id="changes-for-google-cloud-spanner_8">Changes for <a href="https://github.com/googleapis/python-spanner">google-cloud-spanner</a></h3>
 <h4 id="3560-2025-07-24"><a href="https://github.com/googleapis/python-spanner/compare/v3.55.0...v3.56.0">3.56.0</a> (2025-07-24)</h4>
-<h5 id="features_16">Features</h5>
+<h5 id="features_18">Features</h5>
 <ul>
 <li>Add support for multiplexed sessions - read/write (<a href="https://github.com/googleapis/python-spanner/issues/1389">#1389</a>) (<a href="https://github.com/googleapis/python-spanner/commit/ce3f2305cd5589e904daa18142fbfeb180f3656a">ce3f230</a>)</li>
 <li>Add support for multiplexed sessions (<a href="https://github.com/googleapis/python-spanner/issues/1383">#1383</a>) (<a href="https://github.com/googleapis/python-spanner/commit/21f5028c3fdf8b8632c1564efbd973b96711d03b">21f5028</a>)</li>
 <li>Default enable multiplex session for all operations unless explicitly set to false (<a href="https://github.com/googleapis/python-spanner/issues/1394">#1394</a>) (<a href="https://github.com/googleapis/python-spanner/commit/651ca9cd65c713ac59a7d8f55b52b9df5b4b6923">651ca9c</a>)</li>
 <li><strong>spanner:</strong> Add new change_stream.proto (<a href="https://github.com/googleapis/python-spanner/issues/1382">#1382</a>) (<a href="https://github.com/googleapis/python-spanner/commit/ca6255e075944d863ab4be31a681fc7c27817e34">ca6255e</a>)</li>
 </ul>
-<h5 id="performance-improvements_2">Performance Improvements</h5>
+<h5 id="performance-improvements_4">Performance Improvements</h5>
 <ul>
 <li>Skip gRPC trailers for StreamingRead &amp; ExecuteStreamingSql (<a href="https://github.com/googleapis/python-spanner/issues/1385">#1385</a>) (<a href="https://github.com/googleapis/python-spanner/commit/cb25de40b86baf83d0fb1b8ca015f798671319ee">cb25de4</a>)</li>
 </ul>
 <hr />
 <h2 id="2025-07-14">2025-07-14</h2>
-<h3 id="feature_81">Feature</h3>
+<h3 id="feature_88">Feature</h3>
 <p><a href="https://cloud.google.com/spanner/docs/databoost/databoost-overview">Spanner Data Boost</a> supports data stored on hard disk drives (HDD). This feature is <a href="https://cloud.google.com/products/#product-launch-stages">generally available</a> (GA).</p>
 <hr />
 <h2 id="2025-07-01">2025-07-01</h2>
@@ -4183,7 +4441,7 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <p>The performance of the <code>ANY</code> and the <a href="https://cloud.google.com/spanner/docs/graph/work-with-paths#any-shortest"><code>ANY SHORTEST</code></a> algorithms have been improved. These algorithms are used to find Spanner Graph paths. For more information, see <a href="https://cloud.google.com/spanner/docs/graph/queries-overview#any-and-any-shortest-paths"><code>ANY</code> and <code>ANY SHORTEST</code> paths</a>.</p>
 <hr />
 <h2 id="2025-06-30">2025-06-30</h2>
-<h3 id="feature_82">Feature</h3>
+<h3 id="feature_89">Feature</h3>
 <p>Spanner supports the following new client-side metrics to the Spanner API frontend (AFE) and Google frontend (GFE) for Java and Go applications:</p>
 <ul>
 <li>AFE connectivity error count</li>
@@ -4193,14 +4451,14 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 </ul>
 <p>These metrics can be used with server-side metrics to enable faster troubleshooting of performance and latency issues. For more information, see
 <a href="https://cloud.google.com/spanner/docs/client-side-metrics-descriptions">Client-side metrics descriptions</a>.</p>
-<h3 id="feature_83">Feature</h3>
+<h3 id="feature_90">Feature</h3>
 <p>To troubleshoot or understand your Spanner queries better, you can download and save your <a href="https://cloud.google.com/spanner/docs/query-execution-plans">query execution plan</a> as a JSON file. You can now use the content of this file to see a visualization of the query execution plan in Spanner Studio. For more information, see <a href="https://cloud.google.com/spanner/docs/tune-query-with-visualizer#visual-plan-tour">Take a tour of the query plan visualizer</a>.</p>
-<h3 id="libraries_5">Libraries</h3>
+<h3 id="libraries_10">Libraries</h3>
 <p>A monthly digest of client library updates from across the <a href="https://cloud.google.com/sdk">Cloud SDK</a>.</p>
-<h3 id="go_2">Go</h3>
+<h3 id="go_3">Go</h3>
 <h3 id="changes-for-spanneradmindatabaseapiv1_2">Changes for <a href="https://github.com/googleapis/google-cloud-go/tree/main/spanner/admin/database/apiv1">spanner/admin/database/apiv1</a></h3>
 <h4 id="1830-2025-06-27"><a href="https://github.com/googleapis/google-cloud-go/compare/spanner/v1.82.0...spanner/v1.83.0">1.83.0</a> (2025-06-27)</h4>
-<h5 id="features_17">Features</h5>
+<h5 id="features_19">Features</h5>
 <ul>
 <li><strong>spanner/spansql:</strong> Add support for TOKENIZE_JSON. (<a href="https://github.com/googleapis/google-cloud-go/issues/12338">#12338</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/72225a52c0f6bc6eac6d4e450dad0b566e79553f">72225a5</a>)</li>
 <li><strong>spanner/spansql:</strong> Support EXISTS in query parsing (<a href="https://github.com/googleapis/google-cloud-go/issues/12439">#12439</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/f5cb67b104e4d99196064fb4474e0644e90c9a00">f5cb67b</a>)</li>
@@ -4208,21 +4466,21 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <li><strong>spanner:</strong> Add option for how to call BeginTransaction (<a href="https://github.com/googleapis/google-cloud-go/issues/12436">#12436</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/2cba13b8fef80b6cb5980e3b5b2bfc6dc796a03e">2cba13b</a>)</li>
 <li><strong>spanner:</strong> Wrap proto mutation (<a href="https://github.com/googleapis/google-cloud-go/issues/12497">#12497</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/e655889e2fd6a55f901d1d8b146e7aa5efdca705">e655889</a>)</li>
 </ul>
-<h5 id="bug-fixes_18">Bug Fixes</h5>
+<h5 id="bug-fixes_26">Bug Fixes</h5>
 <ul>
 <li><strong>spanner:</strong> Pointer type custom struct decoder (<a href="https://github.com/googleapis/google-cloud-go/issues/12496">#12496</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/ac3cafbac435a3ac98fd4693bac84a3f4a260c5b">ac3cafb</a>)</li>
 </ul>
-<h3 id="java_4">Java</h3>
+<h3 id="java_7">Java</h3>
 <h3 id="changes-for-google-cloud-spanner_9">Changes for <a href="https://github.com/googleapis/java-spanner">google-cloud-spanner</a></h3>
 <h4 id="6950-2025-06-05"><a href="https://github.com/googleapis/java-spanner/compare/v6.94.0...v6.95.0">6.95.0</a> (2025-06-05)</h4>
-<h5 id="features_18">Features</h5>
+<h5 id="features_20">Features</h5>
 <ul>
 <li>Enable ALTS hard bound token in DirectPath (<a href="https://github.com/googleapis/java-spanner/issues/3904">#3904</a>) (<a href="https://github.com/googleapis/java-spanner/commit/2b0f2ff214f4b68dd5957bc4280edb713b77a763">2b0f2ff</a>)</li>
 <li>Enable grpc and afe metrics (<a href="https://github.com/googleapis/java-spanner/issues/3896">#3896</a>) (<a href="https://github.com/googleapis/java-spanner/commit/706f794f044c2cb1112cfdae6f379e5f2bc3f26f">706f794</a>)</li>
 <li>Last statement sample (<a href="https://github.com/googleapis/java-spanner/issues/3830">#3830</a>) (<a href="https://github.com/googleapis/java-spanner/commit/2f62816b0af9aced1b73e25525f60f8e3e923454">2f62816</a>)</li>
 <li><strong>spanner:</strong> Add new change_stream.proto (<a href="https://github.com/googleapis/java-spanner/commit/f38569865de7465ae9a37b844a9dd983571d3688">f385698</a>)</li>
 </ul>
-<h5 id="bug-fixes_19">Bug Fixes</h5>
+<h5 id="bug-fixes_27">Bug Fixes</h5>
 <ul>
 <li>Directpath_enabled attribute (<a href="https://github.com/googleapis/java-spanner/issues/3897">#3897</a>) (<a href="https://github.com/googleapis/java-spanner/commit/53bc510145921d00bc3df04aa4cf407179ed8d8e">53bc510</a>)</li>
 </ul>
@@ -4237,61 +4495,61 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <li>Update googleapis/sdk-platform-java action to v2.59.0 (<a href="https://github.com/googleapis/java-spanner/issues/3910">#3910</a>) (<a href="https://github.com/googleapis/java-spanner/commit/aed8bd6d5a0b1e0dfab345e0de68f285e8b8aedb">aed8bd6</a>)</li>
 </ul>
 <h4 id="6960-2025-06-27"><a href="https://github.com/googleapis/java-spanner/compare/v6.95.1...v6.96.0">6.96.0</a> (2025-06-27)</h4>
-<h5 id="features_19">Features</h5>
+<h5 id="features_21">Features</h5>
 <ul>
 <li>Allow JDBC to configure directpath for connection (<a href="https://github.com/googleapis/java-spanner/issues/3929">#3929</a>) (<a href="https://github.com/googleapis/java-spanner/commit/d754f1f99294d86ec881583f217fa09f291a3d7a">d754f1f</a>)</li>
 <li>Support getOrNull and getOrDefault in Struct (<a href="https://github.com/googleapis/java-spanner/issues/3914">#3914</a>) (<a href="https://github.com/googleapis/java-spanner/commit/1dc5a3ec0ca9ea530e8691df5c2734c0a1ece559">1dc5a3e</a>)</li>
 <li>Use multiplexed sessions for read-only transactions (<a href="https://github.com/googleapis/java-spanner/issues/3917">#3917</a>) (<a href="https://github.com/googleapis/java-spanner/commit/37fdc27aab4e71ac141c2a2c979f864e97395a97">37fdc27</a>)</li>
 </ul>
-<h5 id="bug-fixes_20">Bug Fixes</h5>
+<h5 id="bug-fixes_28">Bug Fixes</h5>
 <ul>
 <li>Allow zero durations to be set for connections (<a href="https://github.com/googleapis/java-spanner/issues/3916">#3916</a>) (<a href="https://github.com/googleapis/java-spanner/commit/43ea4fa68eac00801beb8e58c1eb09e9f32e5ce5">43ea4fa</a>)</li>
 </ul>
-<h5 id="documentation_5">Documentation</h5>
+<h5 id="documentation_8">Documentation</h5>
 <ul>
 <li>Add snippet for Repeatable Read configuration at client and transaction (<a href="https://github.com/googleapis/java-spanner/issues/3908">#3908</a>) (<a href="https://github.com/googleapis/java-spanner/commit/ff3d212c98276c4084f44619916d0444c9652803">ff3d212</a>)</li>
 <li>Update SpannerSample.java to align with best practices (<a href="https://github.com/googleapis/java-spanner/issues/3625">#3625</a>) (<a href="https://github.com/googleapis/java-spanner/commit/7bfc62d3d9e57242e0dfddea090208f8c65f0f8e">7bfc62d</a>)</li>
 </ul>
 <hr />
 <h2 id="2025-06-24">2025-06-24</h2>
-<h3 id="feature_84">Feature</h3>
+<h3 id="feature_91">Feature</h3>
 <p>You can directly connect and interact with your Spanner database using the Spanner CLI, an interactive shell for Spanner that is built into the Google Cloud CLI. You can use the Spanner CLI to start an interactive session and automate SQL executions from the shell or an input file. This feature is available in <a href="https://cloud.google.com/products#product-launch-stages">Preview</a>. For more information, see <a href="https://cloud.google.com/spanner/docs/spanner-cli">Spanner CLI quickstart</a>.</p>
 <hr />
 <h2 id="2025-06-20">2025-06-20</h2>
-<h3 id="feature_85">Feature</h3>
+<h3 id="feature_92">Feature</h3>
 <p>A new free trial creation work flow makes it easier to start your Spanner free trial. With a free trial instance, you can learn and explore Spanner for 90 days at no cost. You can create relational (GoogleSQL and PostgreSQL) databases and deploy NoSQL models (Spanner Graph, Vector search, and Full-text search) in a single, fully managed database. For more information, see <a href="https://cloud.google.com/spanner/docs/free-trial-instance">Spanner free trial instances overview</a>.</p>
 <hr />
 <h2 id="2025-06-11">2025-06-11</h2>
-<h3 id="feature_86">Feature</h3>
+<h3 id="feature_93">Feature</h3>
 <p>Column operations statistics are <a href="https://cloud.google.com/products#product-launch-stages">generally available</a>. They help you get insights into and monitor the usage of columns in your database. For more information, see <a href="https://cloud.google.com/spanner/docs/introspection/column-operations-statistics">Column operations statistics</a>.</p>
 <hr />
 <h2 id="2025-06-02">2025-06-02</h2>
-<h3 id="feature_87">Feature</h3>
+<h3 id="feature_94">Feature</h3>
 <p>BigQuery now supports using <a href="https://cloud.google.com/bigquery/docs/spanner-external-datasets">Spanner external datasets</a> with <a href="https://cloud.google.com/bigquery/docs/authorized-views">authorized views</a>, <a href="https://cloud.google.com/bigquery/docs/authorized-routines">authorized routines</a>, and <a href="https://cloud.google.com/bigquery/docs/create-cloud-resource-connection">Cloud resource connections</a>. This feature is <a href="https://cloud.google.com/products?e=48754805&amp;hl=en#product-launch-stages">generally available</a> (GA).</p>
-<h3 id="libraries_6">Libraries</h3>
+<h3 id="libraries_11">Libraries</h3>
 <p>A monthly digest of client library updates from across the <a href="https://cloud.google.com/sdk">Cloud SDK</a>.</p>
-<h3 id="go_3">Go</h3>
+<h3 id="go_4">Go</h3>
 <h3 id="changes-for-spanneradmindatabaseapiv1_3">Changes for <a href="https://github.com/googleapis/google-cloud-go/tree/main/spanner/admin/database/apiv1">spanner/admin/database/apiv1</a></h3>
 <h4 id="1810-2025-05-09"><a href="https://github.com/googleapis/google-cloud-go/compare/spanner/v1.80.0...spanner/v1.81.0">1.81.0</a> (2025-05-09)</h4>
-<h5 id="features_20">Features</h5>
+<h5 id="features_22">Features</h5>
 <ul>
 <li><strong>spanner/spansql:</strong> Add support for DROP SEARCH INDEX and ALTER SEARCH INDEX (<a href="https://github.com/googleapis/google-cloud-go/issues/11961">#11961</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/952cd7fd419af9eb74f5d30a111ae936094b0645">952cd7f</a>)</li>
 </ul>
-<h5 id="bug-fixes_21">Bug Fixes</h5>
+<h5 id="bug-fixes_29">Bug Fixes</h5>
 <ul>
 <li><strong>spanner:</strong> Row mismatch in SelectAll using custom type (<a href="https://github.com/googleapis/google-cloud-go/issues/12222">#12222</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/ce6a23a45fe66cc12e1b5014d2d45f1968ddc067">ce6a23a</a>)</li>
 </ul>
 <h4 id="1811-2025-05-15"><a href="https://github.com/googleapis/google-cloud-go/compare/spanner/v1.81.0...spanner/v1.81.1">1.81.1</a> (2025-05-15)</h4>
-<h5 id="features_21">Features</h5>
+<h5 id="features_23">Features</h5>
 <ul>
 <li><strong>spanner:</strong> Add support of AFE and GRPC metrics in client-side metrics (<a href="https://github.com/googleapis/google-cloud-go/issues/12067">#12067</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/7b77038eb4afe31b1a0d42f7c35aeabce0f48810">7b77038</a>)</li>
 </ul>
 <h4 id="1820-2025-05-20"><a href="https://github.com/googleapis/google-cloud-go/compare/spanner/v1.81.1...spanner/v1.82.0">1.82.0</a> (2025-05-20)</h4>
-<h5 id="features_22">Features</h5>
+<h5 id="features_24">Features</h5>
 <ul>
 <li><strong>spanner/admin/database:</strong> Add throughput_mode to UpdateDatabaseDdlRequest to be used by Spanner Migration Tool. See https (<a href="https://github.com/googleapis/google-cloud-go/issues/12287">#12287</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/2a9d8eec71a7e6803eb534287c8d2f64903dcddd">2a9d8ee</a>)</li>
 </ul>
-<h3 id="java_5">Java</h3>
+<h3 id="java_8">Java</h3>
 <h3 id="changes-for-google-cloud-spanner_10">Changes for <a href="https://github.com/googleapis/java-spanner">google-cloud-spanner</a></h3>
 <h4 id="6920-2025-04-29"><a href="https://github.com/googleapis/java-spanner/compare/v6.91.1...v6.92.0">6.92.0</a> (2025-04-29)</h4>
 <ul>
@@ -4300,14 +4558,14 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
   ### Changes for <a href="https://github.com/googleapis/java-spanner">google-cloud-spanner</a>
   #### <a href="https://github.com/googleapis/java-spanner/compare/v6.93.0...v6.94.0">6.94.0</a> (2025-05-21)</li>
 </ul>
-<h5 id="features_23">Features</h5>
+<h5 id="features_25">Features</h5>
 <ul>
 <li>[Internal] client-side metrics for afe latency and connectivity error (<a href="https://github.com/googleapis/java-spanner/issues/3819">#3819</a>) (<a href="https://github.com/googleapis/java-spanner/commit/a8dba0a83939fdbbc324f0a7aa6c44180462fa3a">a8dba0a</a>)</li>
 <li>Support begin with AbortedException for manager interface (<a href="https://github.com/googleapis/java-spanner/issues/3835">#3835</a>) (<a href="https://github.com/googleapis/java-spanner/commit/578311693bed836c8916f4b4ffa0782a468c1af3">5783116</a>)</li>
 <li>Add throughput_mode to UpdateDatabaseDdlRequest to be used by Spanner Migration Tool. See https://github.com/GoogleCloudPlatform/spanner-migration-tool (<a href="https://github.com/googleapis/java-spanner/commit/3070f1db97788c2a55c553ab8a4de3419d1ccf5c">3070f1d</a>)</li>
 <li>Enable AFE and gRPC metrics for DP (<a href="https://github.com/googleapis/java-spanner/issues/3852">#3852</a>) (<a href="https://github.com/googleapis/java-spanner/commit/203baae3996378435095cb90e3b2c7ee71a643cd">203baae</a>)</li>
 </ul>
-<h5 id="bug-fixes_22">Bug Fixes</h5>
+<h5 id="bug-fixes_30">Bug Fixes</h5>
 <ul>
 <li><strong>deps:</strong> Update the Java code generator (gapic-generator-java) to 2.56.2 (<a href="https://github.com/googleapis/java-spanner/commit/11bfd90daa244dbd31a76bc5a1d2e694e43fa292">11bfd90</a>)</li>
 <li><strong>deps:</strong> Update the Java code generator (gapic-generator-java) to 2.58.0 (<a href="https://github.com/googleapis/java-spanner/commit/3070f1db97788c2a55c553ab8a4de3419d1ccf5c">3070f1d</a>)</li>
@@ -4331,11 +4589,11 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <li>Update googleapis/sdk-platform-java action to v2.58.0 (<a href="https://github.com/googleapis/java-spanner/issues/3870">#3870</a>) (<a href="https://github.com/googleapis/java-spanner/commit/d1e45fa88bb005529bcfb2a6ff2df44065be0fd2">d1e45fa</a>)</li>
 <li>Update opentelemetry.version to v1.50.0 (<a href="https://github.com/googleapis/java-spanner/issues/3866">#3866</a>) (<a href="https://github.com/googleapis/java-spanner/commit/f7e09b8148c0e51503255694bd3347c637724b34">f7e09b8</a>)</li>
 </ul>
-<h5 id="documentation_6">Documentation</h5>
+<h5 id="documentation_9">Documentation</h5>
 <ul>
 <li>Add samples for unnamed (positional) parameters (<a href="https://github.com/googleapis/java-spanner/issues/3849">#3849</a>) (<a href="https://github.com/googleapis/java-spanner/commit/035cadd5bb77a8f9f6fb25ac8c8e5a3e186d9a22">035cadd</a>)</li>
 </ul>
-<h3 id="nodejs_3">Node.js</h3>
+<h3 id="nodejs_4">Node.js</h3>
 <h3 id="changes-for-google-cloudspanner_3">Changes for <a href="https://github.com/googleapis/nodejs-spanner">@google-cloud/spanner</a></h3>
 <h4 id="800-2025-05-12"><a href="https://github.com/googleapis/nodejs-spanner/compare/v7.21.0...v8.0.0">8.0.0</a> (2025-05-12)</h4>
 <h5 id="breaking-changes">⚠ BREAKING CHANGES</h5>
@@ -4343,13 +4601,13 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <li>remove the arrify package (<a href="https://github.com/googleapis/nodejs-spanner/issues/2292">#2292</a>)</li>
 <li>migrate to Node 18 (<a href="https://github.com/googleapis/nodejs-spanner/issues/2271">#2271</a>)</li>
 </ul>
-<h5 id="features_24">Features</h5>
+<h5 id="features_26">Features</h5>
 <ul>
 <li>Add promise based signatures for createQueryPartitions (<a href="https://github.com/googleapis/nodejs-spanner/issues/2284">#2284</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/255d8a6a5749b6a05cd87dd7444cab7dd75d3e42">255d8a6</a>)</li>
 <li>Add promise based signatures on createReadPartitions (<a href="https://github.com/googleapis/nodejs-spanner/issues/2300">#2300</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/7b8a1f70f0de3aa5886a2cde9325c9a36222a311">7b8a1f7</a>)</li>
 <li>Support promise based signatures for execute method (<a href="https://github.com/googleapis/nodejs-spanner/issues/2301">#2301</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/bb857e18459f717d67b9b3d144c2b022178363cb">bb857e1</a>)</li>
 </ul>
-<h5 id="bug-fixes_23">Bug Fixes</h5>
+<h5 id="bug-fixes_31">Bug Fixes</h5>
 <ul>
 <li><strong>deps:</strong> Update dependency @google-cloud/kms to v5 (<a href="https://github.com/googleapis/nodejs-spanner/issues/2289">#2289</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/1ccb505935e70b6f576f06e566325146ee68f3ff">1ccb505</a>)</li>
 <li><strong>deps:</strong> Update dependency @google-cloud/precise-date to v5 (<a href="https://github.com/googleapis/nodejs-spanner/issues/2290">#2290</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/44f7575efd3751d0595beef2ec4eb9f39bc426d7">44f7575</a>)</li>
@@ -4360,35 +4618,35 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 <li>Migrate to Node 18 (<a href="https://github.com/googleapis/nodejs-spanner/issues/2271">#2271</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/cab3f229ccb2189bd5af0c25a3006b553f8a5453">cab3f22</a>)</li>
 <li>Remove the arrify package (<a href="https://github.com/googleapis/nodejs-spanner/issues/2292">#2292</a>) (<a href="https://github.com/googleapis/nodejs-spanner/commit/e8f5ca15125d570949769e6e66f0d911cb21f58d">e8f5ca1</a>)</li>
 </ul>
-<h3 id="python_5">Python</h3>
+<h3 id="python_8">Python</h3>
 <h3 id="changes-for-google-cloud-spanner_11">Changes for <a href="https://github.com/googleapis/python-spanner">google-cloud-spanner</a></h3>
 <h4 id="3540-2025-04-28"><a href="https://github.com/googleapis/python-spanner/compare/v3.53.0...v3.54.0">3.54.0</a> (2025-04-28)</h4>
-<h5 id="features_25">Features</h5>
+<h5 id="features_27">Features</h5>
 <ul>
 <li>Add interval type support (<a href="https://github.com/googleapis/python-spanner/issues/1340">#1340</a>) (<a href="https://github.com/googleapis/python-spanner/commit/6ca9b43c3038eca1317c7c9b7e3543b5f1bc68ad">6ca9b43</a>)</li>
 <li>Add sample for pre-split feature (<a href="https://github.com/googleapis/python-spanner/issues/1333">#1333</a>) (<a href="https://github.com/googleapis/python-spanner/commit/ca76108809174e4f3eea38d7ac2463d9b4c73304">ca76108</a>)</li>
 <li>Add SQL statement for begin transaction isolation level (<a href="https://github.com/googleapis/python-spanner/issues/1331">#1331</a>) (<a href="https://github.com/googleapis/python-spanner/commit/3ac0f9131b38e5cfb2b574d3d73b03736b871712">3ac0f91</a>)</li>
 <li>Support transaction isolation level in dbapi (<a href="https://github.com/googleapis/python-spanner/issues/1327">#1327</a>) (<a href="https://github.com/googleapis/python-spanner/commit/03400c40f1c1cc73e51733f2a28910a8dd78e7d9">03400c4</a>)</li>
 </ul>
-<h5 id="bug-fixes_24">Bug Fixes</h5>
+<h5 id="bug-fixes_32">Bug Fixes</h5>
 <ul>
 <li>Improve client-side regex statement parser (<a href="https://github.com/googleapis/python-spanner/issues/1328">#1328</a>) (<a href="https://github.com/googleapis/python-spanner/commit/b3c259deec817812fd8e4940faacf4a927d0d69c">b3c259d</a>)</li>
 </ul>
 <h4 id="3550-2025-05-28"><a href="https://github.com/googleapis/python-spanner/compare/v3.54.0...v3.55.0">3.55.0</a> (2025-05-28)</h4>
-<h5 id="features_26">Features</h5>
+<h5 id="features_28">Features</h5>
 <ul>
 <li>Add a <code>last</code> field in the <code>PartialResultSet</code> (<a href="https://github.com/googleapis/python-spanner/commit/d532d57fd5908ecd7bc9dfff73695715cc4b1ebe">d532d57</a>)</li>
 <li>Add support for multiplexed sessions (<a href="https://github.com/googleapis/python-spanner/issues/1381">#1381</a>) (<a href="https://github.com/googleapis/python-spanner/commit/97d7268ac12a57d9d116ee3d9475580e1e7e07ae">97d7268</a>)</li>
 <li>Add throughput_mode to UpdateDatabaseDdlRequest to be used by Spanner Migration Tool. See https://github.com/GoogleCloudPlatform/spanner-migration-tool (<a href="https://github.com/googleapis/python-spanner/commit/d532d57fd5908ecd7bc9dfff73695715cc4b1ebe">d532d57</a>)</li>
 <li>Support fine-grained permissions database roles in connect (<a href="https://github.com/googleapis/python-spanner/issues/1338">#1338</a>) (<a href="https://github.com/googleapis/python-spanner/commit/064d9dc3441a617cbc80af6e16493bc42c89b3c9">064d9dc</a>)</li>
 </ul>
-<h5 id="bug-fixes_25">Bug Fixes</h5>
+<h5 id="bug-fixes_33">Bug Fixes</h5>
 <ul>
 <li>E2E tracing metadata append issue (<a href="https://github.com/googleapis/python-spanner/issues/1357">#1357</a>) (<a href="https://github.com/googleapis/python-spanner/commit/394388595a312f60b423dfbfd7aaf2724cc4454f">3943885</a>)</li>
 <li>Pass through kwargs in dbapi connect (<a href="https://github.com/googleapis/python-spanner/issues/1368">#1368</a>) (<a href="https://github.com/googleapis/python-spanner/commit/aae8d6161580c88354d813fe75a297c318f1c2c7">aae8d61</a>)</li>
 <li>Remove setup.cfg configuration for creating universal wheels (<a href="https://github.com/googleapis/python-spanner/issues/1324">#1324</a>) (<a href="https://github.com/googleapis/python-spanner/commit/e0644744d7f3fcea42b461996fc0ee22d4218599">e064474</a>)</li>
 </ul>
-<h5 id="documentation_7">Documentation</h5>
+<h5 id="documentation_10">Documentation</h5>
 <ul>
 <li>A comment for field <code>chunked_value</code> in message <code>.google.spanner.v1.PartialResultSet</code> is changed (<a href="https://github.com/googleapis/python-spanner/commit/d532d57fd5908ecd7bc9dfff73695715cc4b1ebe">d532d57</a>)</li>
 <li>A comment for field <code>precommit_token</code> in message <code>.google.spanner.v1.PartialResultSet</code> is changed (<a href="https://github.com/googleapis/python-spanner/commit/d532d57fd5908ecd7bc9dfff73695715cc4b1ebe">d532d57</a>)</li>
@@ -4406,7 +4664,7 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
 </ul>
 <hr />
 <h2 id="2025-05-27">2025-05-27</h2>
-<h3 id="feature_88">Feature</h3>
+<h3 id="feature_95">Feature</h3>
 <p>Spanner now supports <a href="https://cloud.google.com/bigquery/docs/spanner-federated-queries#cross_region_queries">cross regional federated queries</a> from BigQuery, which allows BigQuery users to query Spanner tables from regions other than their BigQuery region. Users will not incur any Spanner <a href="https://cloud.google.com/spanner/pricing#network">network egress charges</a> during the preview period. This feature is in <a href="https://cloud.google.com/products#product-launch-stages">Preview</a>.</p>
 <hr /></div>
         <div class="col-md-3"><div class="navbar-light navbar-expand-md hidden-print sticky-top sticky-offset" role="complementary">
@@ -4419,6 +4677,36 @@ This version is retracted due to https://github.com/googleapis/google-cloud-go/i
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#spanner">Spanner</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-09" class="nav-link">2026-12-09</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-12-07" class="nav-link">2026-12-07</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-12-01" class="nav-link">2026-12-01</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-30" class="nav-link">2026-11-30</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-23" class="nav-link">2026-11-23</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-18" class="nav-link">2026-11-18</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-16" class="nav-link">2026-11-16</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-13" class="nav-link">2026-11-13</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-10" class="nav-link">2026-11-10</a>
+          </li>
+          <li class="nav-item">
+            <a href="#2026-11-09" class="nav-link">2026-11-09</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-10-30" class="nav-link">2026-10-30</a>
           </li>

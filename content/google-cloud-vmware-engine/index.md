@@ -1,5 +1,26 @@
 # Google Cloud VMware Engine
 
+## 2026-11-24
+
+### Announcement
+
+Effective June 30, 2027, Google Cloud VMware Engine transitions to a mandatory
+Bring Your Own License (BYOL) model.
+
+This update follows the
+[service announcement from October 3, 2025](https://docs.cloud.google.com/vmware-engine/docs/service-announcements#2025-10-03).
+If you operate existing on-demand, pay-as-you-go nodes in VMware Engine, then
+you must provide a valid customer-managed license key for VMware Cloud
+Foundation (VCF) before July 1, 2027. If you have any license-included committed
+use discounts (CUDs), then you must provide valid license keys for VCF when each
+CUD expires to maintain service continuity. Make sure that your BYOL licenses
+cover your usage of VMware Engine.
+
+For more information, see the
+[service announcement from November 24, 2026](https://docs.cloud.google.com/vmware-engine/docs/service-announcements#2026-11-24)
+and [VCF license management](https://docs.cloud.google.com/vmware-engine/docs/vcf-license-management).
+
+---
 ## 2026-10-27
 
 ### Feature

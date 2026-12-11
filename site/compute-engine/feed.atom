@@ -2,9 +2,131 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Compute Engine</title>
   <subtitle>Changelog for Google Cloud product: Compute Engine</subtitle>
-  <updated>2026-11-02T00:00:00+00:00</updated>
+  <updated>2026-12-10T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:compute-engine</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/compute-engine/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:compute-engine:2026-12-10:feature:0</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Generally available</strong>: The A4 machine series supports Hyperdisk Throughput, offering up
+to 10,000 MiB/s of throughput and 40,000 IOPS.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/compute/docs/disks/hd-types/hyperdisk-throughput">About Hyperdisk Throughput</a>
+and <a href="https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines#a4-vms">A4 machine series</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:compute-engine:2026-12-02:feature:0</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Preview</strong>: To protect a stateful workload that runs on a single VM against
+zonal disruptions, you can create a high availability controller. When a
+disruption occurs or when you trigger a failover, the controller moves your VM
+to a secondary zone. The controller force-attaches your regional disks in the
+secondary zone, starts the VM with the same configuration, and redirects network
+traffic to it. For more information, see
+<a href="https://docs.cloud.google.com/compute/docs/instances/about-ha-controllers">About high availability controllers</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:compute-engine:2026-11-25:feature:0</id>
+    <published>2026-11-25T00:00:00+00:00</published>
+    <updated>2026-11-25T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Generally available</strong>: When you create an on-demand reservation by using the
+Google Cloud console, you can purchase and attach a hardware resource-based
+commitment that matches the numbers and types of the reserved resources. After
+the commitment activates, you receive applicable committed use discounts (CUDs)
+based on your eligible resource usage. For more information, see
+<a href="https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations#purchase-cud-while-creating-reservation">Purchase a commitment while creating a reservation</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:compute-engine:2026-11-18:feature:0</id>
+    <published>2026-11-18T00:00:00+00:00</published>
+    <updated>2026-11-18T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Preview</strong>: C4D bare metal instances support the creation of up to 10 network
+interfaces per instance.</p>
+<p><strong>Preview</strong>: Two new C4D bare metal machine types are also available. These
+machine types provide 12,000 GiB of Titanium SSD and up to
+200 Gbps network bandwidth with per VM Tier_1 networking performance:</p>
+<ul>
+<li><code>c4d-standard-384-lssd-metal</code></li>
+<li><code>c4d-highmem-384-lssd-metal</code></li>
+</ul>
+<p>For more information, see <a href="https://docs.cloud.google.com/compute/docs/general-purpose-machines#c4d_series">C4D machine series</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:compute-engine:2026-11-16:feature:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Generally available</strong>: You can convert an automatically consumed reservation
+into a specifically targeted reservation, or a specifically targeted reservation
+into an automatically consumed reservation. This modification is useful when the
+consumption needs of your workloads change. For more information, see
+<a href="https://docs.cloud.google.com/compute/docs/instances/reservations-modify">Modify reservations</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:compute-engine:2026-11-12:feature:0</id>
+    <published>2026-11-12T00:00:00+00:00</published>
+    <updated>2026-11-12T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Generally available</strong>: In a managed instance group (MIG) with instance
+flexibility, you can override the instance template's disk and minimum CPU
+platform properties per instance selection. Overriding these properties lets you
+combine machine types that require different disk types, boot images, or CPU
+platforms in a single MIG. For more information, see
+<a href="https://docs.cloud.google.com/compute/docs/instance-groups/about-instance-flexibility">About instance flexibility in MIGs</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:compute-engine:2026-11-10:feature:0</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>For your regional managed instance groups (MIGs), you can view planned instance
+allocations across zones and machine types, check the number of instances
+waiting for capacity, and configure alerts based on this data. Compute Engine
+records these details in instance distribution logs in Cloud Logging when you
+create a regional MIG or increase its target size. For more information, see
+<a href="https://docs.cloud.google.com/compute/docs/instance-groups/view-instance-distribution-logs">View instance distribution logs</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:compute-engine:2026-11-09:feature:0</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Preview</strong>: To enforce VM extension configurations across multiple projects, you
+can create and manage global and zonal VM extension policies by using
+VM Extension Manager at the Google Cloud organization and folder levels.
+In addition, VM Extension Manager provides read-only <code>get</code> and
+<code>list</code> methods that let you view extension policies, supported VM extensions, and the runtime state of installed extensions on each Compute Engine
+instance.</p>
+<p>For more information, see the following documentation:</p>
+<ul>
+<li><a href="https://docs.cloud.google.com/compute/docs/vm-extensions/about-vm-extension-manager#hierarchy-scopes">About VM Extension Manager</a></li>
+<li><a href="https://docs.cloud.google.com/compute/docs/vm-extensions/create-extension-policy">Install VM extensions by creating extension policies</a></li>
+<li><a href="https://docs.cloud.google.com/compute/docs/vm-extensions/manage-vm-extensions">Manage VM extensions by using extension policies</a></li>
+<li><a href="https://docs.cloud.google.com/compute/docs/vm-extensions/view-vm-extension-details">View VM extension details and status</a></li>
+</ul>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

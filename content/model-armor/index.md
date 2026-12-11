@@ -1,5 +1,66 @@
 # Model Armor
 
+## 2026-12-07
+
+### Feature
+
+Data residency enforcement in project-level floor settings is generally
+available ([GA](https://cloud.google.com/products#product-launch-stages)). By
+default, Model Armor enforces strict in-jurisdiction processing
+for regional and multi-regional traffic, and this setting enforces templates
+created or updated in the project to maintain data residency as well.
+
+To allow cross-jurisdictional routing when configured filters aren't locally
+available, you can disable data residency enforcement in floor settings. For
+more information, see [Configure data residency in floor
+settings](https://docs.cloud.google.com/model-armor/configure-data-residency#configure-floor-settings) and
+[Data residency for Model Armor integrations using floor
+settings](https://docs.cloud.google.com/model-armor/data-residency#integrations-drz-floor-settings).
+
+---
+## 2026-11-17
+
+### Feature
+
+You can use custom organization policies to ensure that updated
+Model Armor `FloorSetting` resources enforce required filters, such as
+responsible AI or prompt injection and jailbreak detection. This feature is
+generally available
+([GA](https://cloud.google.com/products#product-launch-stages)). For more
+information, see [Use custom organization
+policies](https://docs.cloud.google.com/model-armor/access-control/custom-constraints).
+
+---
+## 2026-11-12
+
+### Feature
+
+Filter version `v4` under the `Latest` alias includes an updated [prompt
+injection and jailbreak detection](https://docs.cloud.google.com/model-armor/overview#ma-prompt-injection)
+filter with the following improvements:
+
+* Higher recall for indirect prompt injection (IPI) and tool calls.
+* Higher recall for conversational inputs at a lower false positive rate.
+* Higher recall for jailbreak attacks.
+
+For more information, see [Filter version history](https://docs.cloud.google.com/model-armor/version-history#release-history).
+
+---
+## 2026-11-10
+
+### Feature
+
+Model Armor image screening is [generally available
+(GA)](https://cloud.google.com/products#product-launch-stages).
+
+You can extract and screen images embedded within supported rich text documents
+(PDF, Word, Excel, and PowerPoint). Pricing for image screening is in effect and
+converts processed images into tokens based on image size. For more information,
+see [Screen images](https://docs.cloud.google.com/model-armor/screen-images),
+[Pricing](https://docs.cloud.google.com/model-armor/overview#pricing), and [Token calculation and pricing for
+images](https://docs.cloud.google.com/model-armor/screen-images#tokens).
+
+---
 ## 2026-11-05
 
 ### Feature

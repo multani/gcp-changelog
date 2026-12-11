@@ -1,5 +1,28 @@
 # Memorystore for Valkey
 
+## 2026-12-08
+
+### Feature
+
+IPv6 client connectivity for Memorystore for Valkey is available in [Preview](https://docs.cloud.google.com/products#product-launch-stages). This feature lets you create instances with
+IPv6 consumer endpoints by using Private Service Connect service connectivity
+automation in dual-stack and IPv6-only VPC networks. For more information, see
+[Networking](https://docs.cloud.google.com/memorystore/docs/valkey/networking) and [Create instances](https://docs.cloud.google.com/memorystore/docs/valkey/create-instances).
+
+---
+## 2026-11-16
+
+### Feature
+
+Memorystore for Valkey supports two-zone deployments. If a zone experiences
+resource constraints when you create or scale a multi-zone instance, then
+Memorystore for Valkey automatically deploys the instance across two zones. This
+deployment ensures that your instance provisions or scales successfully. For
+more information, see
+[Two-zone deployments for high availability and resilience](https://docs.cloud.google.com/memorystore/docs/valkey/ha-and-replicas#two-zone-deployments). This
+feature is [generally available (GA)](https://docs.cloud.google.com/products#product-launch-stages).
+
+---
 ## 2026-09-30
 
 ### Feature

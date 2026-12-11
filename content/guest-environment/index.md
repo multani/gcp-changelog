@@ -1,5 +1,63 @@
 # Guest Environment
 
+## 2026-12-07
+
+### Breaking
+
+Version `20261204.00` of the [guest agent](https://docs.cloud.google.com/compute/docs/images/guest-agent)
+is now available for all supported operating systems. By default, on Windows
+instances configured as Active Directory domain controllers (including read-only
+domain controllers), the guest agent doesn't allow user account modifications,
+such as Windows password resets and metadata-based SSH user provisioning.
+Because accounts created on a domain controller become domain administrators,
+this change helps protect against unintended Active Directory account
+modifications. To allow the guest agent to manage accounts on a domain
+controller, set `allow_on_domain_controller = true` in the `[Accounts]` section
+of `C:\Program Files\Google\Compute Engine\instance_configs.cfg` and restart the
+guest agent. You can't enable this option in project or instance metadata. For
+more information, see
+[Configure the guest agent](https://docs.cloud.google.com/compute/docs/images/manage-guest-agent#accounts),
+[Manage accounts and credentials on Windows VMs](https://docs.cloud.google.com/compute/docs/instances/windows/generating-credentials),
+and [Connect to Windows VMs using
+SSH](https://docs.cloud.google.com/compute/docs/connect/windows-ssh#enable).
+
+### Feature
+
+Version `20261204.00` of the [guest agent](https://docs.cloud.google.com/compute/docs/images/guest-agent)
+is now available for all supported operating systems. This version introduces
+the following features:
+
+* (Linux only) Adds the network telemetry agent (`GuestNetTelemetry`) plugin to
+  collect networking diagnostics, with support for remote configuration, a
+  local-only listener, per-collector status reporting, and NIC filtering.
+* Updates the guest telemetry extension to version 1.3 to cache compiled ISV
+  discovery regular expressions.
+
+### Fixed
+
+Version `20261204.00` of the [guest agent](https://docs.cloud.google.com/compute/docs/images/guest-agent)
+is now available for all supported operating systems. This version introduces
+the following fixes:
+
+* Hardens temporary file writes, archive extraction, Linux SSH key updates, and
+  Linux metadata server mTLS credential directory permissions to help protect
+  against symlink, path traversal, and permission issues.
+* Fixes metadata server JSON parsing for `universeDomain` and
+  `identityConfiguration.identityUuid` keys, and updates the metadata script
+  runner to use the instance's universe domain (`storage.<universe-domain>`)
+  for DNS readiness checks and unauthenticated fallback downloads.
+* Updates `systemd-networkd` detection to treat interfaces in the `configuring`
+  state as managed, avoids writing empty Netplan drop-in files, extends Netplan
+  priority prefix support for Debian 12 and later, and prevents secondary NIC
+  `dhclient` instances from overwriting guest DNS settings.
+* Fixes plugin manager data races, adds backoff polling for Unix domain socket
+  readiness during plugin launch, and sends `PLUGIN_CONFIG_REMOVE` only when a
+  plugin removal is requested.
+* Fixes an issue where the metadata script runner could drop trailing output
+  lines (from both the serial console and Cloud Logging) or stop reading lines
+  longer than 64 KiB when a script exited.
+
+---
 ## 2026-10-05
 
 ### Feature

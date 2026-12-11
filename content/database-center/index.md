@@ -1,5 +1,27 @@
 # Database Center
 
+## 2026-11-27
+
+### Feature
+
+Database Center supports Memorystore for Valkey
+([Preview](https://cloud.google.com/products#product-launch-stages)) with the
+following capabilities:
+
+* Resource inventory monitoring, including filtering your
+  Memorystore for Valkey resources by operational mode
+* Performance metrics monitoring
+* Gemini chat assistance
+
+Database Center doesn't monitor health issues for
+Memorystore for Valkey.
+
+For more information, see
+[Database Center overview](https://docs.cloud.google.com/database-center/docs/overview),
+[View resource inventory](https://docs.cloud.google.com/database-center/docs/view-inventory), and
+[Metrics and alerting policy filters](https://docs.cloud.google.com/database-center/docs/metrics).
+
+---
 ## 2026-08-25
 
 ### Feature

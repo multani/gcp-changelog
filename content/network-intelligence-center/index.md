@@ -1,5 +1,28 @@
 # Network Intelligence Center
 
+## 2026-12-10
+
+### Feature
+
+[Cloud Network Insights](https://docs.cloud.google.com/network-intelligence-center/docs/cloud-network-insights/overview)
+supports using Terraform to deploy
+[Microsoft Azure](https://docs.cloud.google.com/network-intelligence-center/docs/cloud-network-insights/deploy-azure-monitoring-points)
+and [Amazon Web Services (AWS)](https://docs.cloud.google.com/network-intelligence-center/docs/cloud-network-insights/deploy-aws-monitoring-points)
+Monitoring Point installation bundles.
+
+---
+## 2026-11-19
+
+### Feature
+
+[Connectivity Tests](https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/overview)
+supports testing connectivity from a Datastream private connection to a
+Cloud SQL instance.
+
+For more information, see
+[Test from a Database Migration Service or Datastream private connection to a Cloud SQL instance](https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/how-to/running-connectivity-tests#testing-dms-private-connection).
+
+---
 ## 2026-10-05
 
 ### Feature

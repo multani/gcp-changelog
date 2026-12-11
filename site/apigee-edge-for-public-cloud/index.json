@@ -1,6 +1,62 @@
 {
   "name": "Apigee Edge for Public Cloud",
   "entries": {
+    "2026-12-10": [
+      {
+        "kind": "Announcement",
+        "content": "On December 10, 2026, Apigee began releasing Edge UI updates for Apigee Edge for\nPublic Cloud.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "| Bug ID | Component | Description |\n| --- | --- | --- |\n| **514281276** | Edge UI | Fixed an issue in Analytics Custom Reports where pagination controls remained pinned while scrolling and overlapped the toolbar in **Table** view. Pagination controls scroll with page content in **Chart**, **Table**, and **Analyze** views. |\n| **514281639** | Edge UI | Fixed an issue in Analytics Custom Reports where clicking the delete icon removed a report immediately without prompting. Deleting a custom report displays a **Delete Report** confirmation dialog with **Cancel** and **Delete** buttons. |\n| **534657840** | Edge UI | Fixed an issue on the Apps page where the **+ App** button remained disabled with an incorrect permissions tooltip when an organization had no developers or companies. When you have permission to create apps, the **+ App** button remains enabled even if no developers or companies exist. |\n| **591841522** | Edge UI | Fixed an issue on the API product details page where API products linked to more than 100 developer apps displayed incomplete results when developer lookups exceeded the 100-ID system limit. The Edge UI deduplicates and batches developer lookups and retries failed batches when you revisit the page. |",
+        "summary": null
+      },
+      {
+        "kind": "Announcement",
+        "content": "Released the Edge Microgateway 3.3.13-sec.1 Docker container image update.\n\nThis update rebuilds only the Docker image\n(`gcr.io/apigee-microgateway/edgemicro:3.3.13-sec.1` and `latest`) using the\nunchanged `edgemicro@3.3.13` npm package. Standalone npm installations on\n`edgemicro@3.3.13` don't need to upgrade. For container upgrade instructions,\nsee [Using Docker for Edge Microgateway](https://docs.apigee.com/api-platform/microgateway/3.3.x/docker).",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed security vulnerabilities in the Edge Microgateway 3.3.13-sec.1 Docker\nimage by updating the base image to `node:24.24.0-trixie-slim` and patching\nDebian OS packages\n([CVE-2026-84243](https://nvd.nist.gov/vuln/detail/CVE-2026-84243),\n[CVE-2026-84786](https://nvd.nist.gov/vuln/detail/CVE-2026-84786),\n[CVE-2026-100290](https://nvd.nist.gov/vuln/detail/CVE-2026-100290),\n[CVE-2026-107493](https://nvd.nist.gov/vuln/detail/CVE-2026-107493),\n[CVE-2026-107496](https://nvd.nist.gov/vuln/detail/CVE-2026-107496),\n[CVE-2026-115819](https://nvd.nist.gov/vuln/detail/CVE-2026-115819),\n[CVE-2026-120666](https://nvd.nist.gov/vuln/detail/CVE-2026-120666),\n[CVE-2026-121757](https://nvd.nist.gov/vuln/detail/CVE-2026-121757),\n[CVE-2026-121758](https://nvd.nist.gov/vuln/detail/CVE-2026-121758),\n[CVE-2026-124024](https://nvd.nist.gov/vuln/detail/CVE-2026-124024),\n[CVE-2026-124851](https://nvd.nist.gov/vuln/detail/CVE-2026-124851),\n[CVE-2026-126765](https://nvd.nist.gov/vuln/detail/CVE-2026-126765),\n[CVE-2026-136270](https://nvd.nist.gov/vuln/detail/CVE-2026-136270)).",
+        "summary": null
+      }
+    ],
+    "2026-11-23": [
+      {
+        "kind": "Announcement",
+        "content": "Released Edge Microgateway 3.3.13.\n\n| Component | Version |\n| --- | --- |\n| [microgateway](https://github.com/apigee-internal/microgateway/releases) | 3.3.13 |\n| [plugins](https://github.com/apigee/microgateway-plugins/releases) | 3.3.9 |\n| [edgeauth](https://github.com/apigee/microgateway-edgeauth/releases) | 3.2.2 |\n\nTo upgrade, install `edgemicro@3.3.13` from npm or pull\n`gcr.io/apigee-microgateway/edgemicro:3.3.13`. For upgrade instructions, see\n[Upgrading Edge Microgateway](https://docs.apigee.com/api-platform/microgateway/3.3.x/operation-and-configuration-reference-edge-microgateway#upgradingedgemicrogateway)\nand\n[Using Docker with Edge Microgateway](https://docs.apigee.com/api-platform/microgateway/3.3.x/docker).",
+        "summary": null
+      },
+      {
+        "kind": "Breaking",
+        "content": "Changed the default bind address of the Edge Microgateway admin `/stats`\nendpoint from all network interfaces (`0.0.0.0`) to loopback (`127.0.0.1`) to\nprevent unauthenticated remote access.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed security vulnerabilities in Edge Microgateway 3.3.13:\n\n* **`edgemicro` package:** Hardened configuration TLS option handling, local\n  proxy serialization, and environment-tag escaping (**570053366**); hardened\n  core request path canonicalization, hop-by-hop header filtering, bounded\n  request-pattern caching, and metrics header handling (**587833624**); and\n  updated npm dependencies\n  ([CVE-2026-118764](https://nvd.nist.gov/vuln/detail/CVE-2026-118764),\n  [CVE-2026-118773](https://nvd.nist.gov/vuln/detail/CVE-2026-118773)).\n* **Docker image:** Updated base image to `node:24.22.3-trixie-slim` and\n  patched Debian OS packages\n  ([CVE-2026-27171](https://nvd.nist.gov/vuln/detail/CVE-2026-27171),\n  [CVE-2026-85091](https://nvd.nist.gov/vuln/detail/CVE-2026-85091)).",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "| Bug ID | Description |\n| --- | --- |\n| **587349448** | Fixed an issue where first-time `edgemicro configure` and `edgemicro private configure` runs failed while deploying `edgemicro-auth` due to updated `tmp` and `rimraf` package APIs. |",
+        "summary": null
+      }
+    ],
+    "2026-11-11": [
+      {
+        "kind": "Announcement",
+        "content": "On November 11, 2026, we began releasing Edge UI updates for Apigee Edge for\nPublic Cloud.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "| Bug ID | Component | Description |\n| --- | --- | --- |\n| **392653797, 399185014** | Edge UI | Fixed an issue where navigating to the App Details or New App pages in organizations with a large number of API products experienced slowness or UI freezing during the initial page load. The Edge UI now fetches API products on demand when you open the **Add Product** dialog, improving initial page load performance. |\n| **576859695** | Edge UI | Fixed an issue in the Analytics Error Code Analysis dashboard where `504 Gateway Timeout` responses caused by target timeouts were excluded from the **Proxy errors** charts. Target timeout `504` responses are now counted under **Proxy errors**. |\n| **188163219** | Edge UI | Fixed a UI formatting issue in the Analytics Custom Reports list view so that dimensions display without overlapping. |",
+        "summary": null
+      }
+    ],
     "2026-11-05": [
       {
         "kind": "Announcement",

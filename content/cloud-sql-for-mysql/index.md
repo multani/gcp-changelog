@@ -1,5 +1,93 @@
 # Cloud SQL for MySQL
 
+## 2026-12-04
+
+### Feature
+
+You can now migrate your external MySQL 8.4 databases into Cloud SQL for MySQL
+by using Percona XtraBackup physical files.
+
+For more information, see [Migrate to Cloud SQL from an XtraBackup physical file](https://docs.cloud.google.com/sql/docs/mysql/migrate-xtrabackup-physical-file).
+
+---
+## 2026-12-01
+
+### Change
+
+Cloud SQL for MySQL 9.7.2 is upgraded to MySQL 9.7.4. For more information, see
+the [MySQL 9.7.4 Release Notes](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-7-4.html)
+and [Cloud SQL database versions](https://docs.cloud.google.com/sql/docs/mysql/db-versions).
+
+### Change
+
+Cloud SQL for MySQL 8.4.11 is upgraded to MySQL 8.4.13. For more information,
+see the [MySQL 8.4.13 Release Notes](https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13.html)
+and [Cloud SQL database versions](https://docs.cloud.google.com/sql/docs/mysql/db-versions).
+
+---
+## 2026-11-17
+
+### Feature
+
+Blue-green deployments for Cloud SQL for MySQL are
+[generally available](https://cloud.google.com/products#product-launch-stages).
+
+Blue-green deployments let you update databases—such as performing major
+version upgrades from MySQL 8.0 to 8.4 and staging hardware or configuration
+modifications in a green staging environment—while minimizing downtime.
+You can create and manage blue-green deployments using the Google Cloud console,
+the gcloud CLI, the Cloud SQL Admin API, or Terraform.
+
+For more information, see [About blue-green deployments in
+Cloud SQL](https://docs.cloud.google.com/sql/docs/mysql/about-blue-green-deployments).
+
+---
+## 2026-11-16
+
+### Feature
+
+When you enable the [Knowledge Catalog (formerly Dataplex Universal Catalog)](https://docs.cloud.google.com/sql/docs/mysql/dataplex-catalog-integration)
+integration on an eligible Cloud SQL for MySQL instance created before April 18,
+2026 where the integration is currently turned off, the instance now syncs schema
+and metadata updates to Knowledge Catalog in near real-time instead of once a day.
+Instances created on or after April 18, 2026 have near real-time sync enabled by
+default.
+
+This feature is available for instances running MySQL version 8.0 or later on the
+[new network architecture](https://docs.cloud.google.com/sql/docs/mysql/upgrade-cloud-sql-instance-new-network-architecture#overview).
+If Knowledge Catalog integration is already enabled on the instance with
+once a day updates, you can [deactivate](https://docs.cloud.google.com/sql/docs/mysql/dataplex-catalog-integration#deactivate-dataplex-catalog)
+and re-enable the integration to switch to near real-time updates.
+
+For more information, see
+[Enable the integration of Knowledge Catalog on an existing Cloud SQL instance](https://docs.cloud.google.com/sql/docs/mysql/dataplex-catalog-integration#enable-dataplex-catalog).
+
+---
+## 2026-11-09
+
+### Feature
+
+The [C4D machine series](https://docs.cloud.google.com/sql/docs/mysql/machine-series-overview#c4d) is
+available for Cloud SQL for MySQL Enterprise Plus instances in the following
+regions:
+
+* `africa-south1` — Johannesburg
+* `asia-northeast1` — Tokyo
+* `europe-west1` — Belgium
+* `europe-west2` — London
+* `europe-west3` — Frankfurt
+* `europe-west4` — Netherlands
+* `europe-west9` — Paris
+* `us-east1` — South Carolina
+* `us-east4` — Northern Virginia
+
+The C4D machine series provides the following benefits:
+
+* Runs on 5th Generation AMD EPYC processors (Turin) and Google Titanium.
+* Uses Hyperdisk Balanced storage with customizable IOPS and throughput.
+* Delivers consistent, predictable high performance for demanding workloads.
+
+---
 ## 2026-10-30
 
 ### Announcement

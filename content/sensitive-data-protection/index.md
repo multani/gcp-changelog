@@ -1,5 +1,56 @@
 # Sensitive Data Protection
 
+## 2026-11-17
+
+### Feature
+
+The following infoType detectors are available in all regions. For more
+information about all built-in infoTypes, see [InfoType detector
+reference](https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference).
+
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/AWK`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/COBOL`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/DART`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/DOCKERFILE`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/FORTRAN`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/GROOVY`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/HCL`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/KOTLIN`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/LUA`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/OBJECTIVE_C`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/PERL`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/PROTO`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/R`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/RUBY`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/SCALA`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/SWIFT`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/TOML`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/VBA`
+
+### Feature
+
+The following infoType detectors are available in all regions. For more
+information about all built-in infoTypes, see [InfoType detector
+reference](https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference).
+
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/CONFIG_AND_DATA`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/DOCUMENT`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/EXECUTABLE`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/MARKDOWN`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/WEB_FRONTEND`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/XML`
+* `DOCUMENT_TYPE/R&D/SOURCE_CODE/YAML`
+
+---
+## 2026-11-10
+
+### Feature
+
+The `ENCODED_BLOCK` infoType detector is generally available (GA) in
+all regions. For more information about built-in infoTypes, see the
+[InfoType detector reference](https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference).
+
+---
 ## 2026-11-03
 
 ### Change

@@ -2,9 +2,157 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Apigee Edge for Public Cloud</title>
   <subtitle>Changelog for Google Cloud product: Apigee Edge for Public Cloud</subtitle>
-  <updated>2026-11-05T00:00:00+00:00</updated>
+  <updated>2026-12-10T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:apigee-edge-for-public-cloud</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/apigee-edge-for-public-cloud/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-edge-for-public-cloud:2026-12-10:announcement:0</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>On December 10, 2026, Apigee began releasing Edge UI updates for Apigee Edge for
+Public Cloud.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-edge-for-public-cloud:2026-12-10:fixed:1</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>| Bug ID | Component | Description |
+| --- | --- | --- |
+| <strong>514281276</strong> | Edge UI | Fixed an issue in Analytics Custom Reports where pagination controls remained pinned while scrolling and overlapped the toolbar in <strong>Table</strong> view. Pagination controls scroll with page content in <strong>Chart</strong>, <strong>Table</strong>, and <strong>Analyze</strong> views. |
+| <strong>514281639</strong> | Edge UI | Fixed an issue in Analytics Custom Reports where clicking the delete icon removed a report immediately without prompting. Deleting a custom report displays a <strong>Delete Report</strong> confirmation dialog with <strong>Cancel</strong> and <strong>Delete</strong> buttons. |
+| <strong>534657840</strong> | Edge UI | Fixed an issue on the Apps page where the <strong>+ App</strong> button remained disabled with an incorrect permissions tooltip when an organization had no developers or companies. When you have permission to create apps, the <strong>+ App</strong> button remains enabled even if no developers or companies exist. |
+| <strong>591841522</strong> | Edge UI | Fixed an issue on the API product details page where API products linked to more than 100 developer apps displayed incomplete results when developer lookups exceeded the 100-ID system limit. The Edge UI deduplicates and batches developer lookups and retries failed batches when you revisit the page. |</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-edge-for-public-cloud:2026-12-10:announcement:2</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Released the Edge Microgateway 3.3.13-sec.1 Docker container image update.</p>
+<p>This update rebuilds only the Docker image
+(<code>gcr.io/apigee-microgateway/edgemicro:3.3.13-sec.1</code> and <code>latest</code>) using the
+unchanged <code>edgemicro@3.3.13</code> npm package. Standalone npm installations on
+<code>edgemicro@3.3.13</code> don't need to upgrade. For container upgrade instructions,
+see <a href="https://docs.apigee.com/api-platform/microgateway/3.3.x/docker">Using Docker for Edge Microgateway</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-edge-for-public-cloud:2026-12-10:security:3</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Fixed security vulnerabilities in the Edge Microgateway 3.3.13-sec.1 Docker
+image by updating the base image to <code>node:24.24.0-trixie-slim</code> and patching
+Debian OS packages
+(<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84243">CVE-2026-84243</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84786">CVE-2026-84786</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-100290">CVE-2026-100290</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107493">CVE-2026-107493</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107496">CVE-2026-107496</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115819">CVE-2026-115819</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120666">CVE-2026-120666</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121757">CVE-2026-121757</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121758">CVE-2026-121758</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124024">CVE-2026-124024</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124851">CVE-2026-124851</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126765">CVE-2026-126765</a>,
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136270">CVE-2026-136270</a>).</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-edge-for-public-cloud:2026-11-23:announcement:0</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Released Edge Microgateway 3.3.13.</p>
+<p>| Component | Version |
+| --- | --- |
+| <a href="https://github.com/apigee-internal/microgateway/releases">microgateway</a> | 3.3.13 |
+| <a href="https://github.com/apigee/microgateway-plugins/releases">plugins</a> | 3.3.9 |
+| <a href="https://github.com/apigee/microgateway-edgeauth/releases">edgeauth</a> | 3.2.2 |</p>
+<p>To upgrade, install <code>edgemicro@3.3.13</code> from npm or pull
+<code>gcr.io/apigee-microgateway/edgemicro:3.3.13</code>. For upgrade instructions, see
+<a href="https://docs.apigee.com/api-platform/microgateway/3.3.x/operation-and-configuration-reference-edge-microgateway#upgradingedgemicrogateway">Upgrading Edge Microgateway</a>
+and
+<a href="https://docs.apigee.com/api-platform/microgateway/3.3.x/docker">Using Docker with Edge Microgateway</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-edge-for-public-cloud:2026-11-23:breaking:1</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Changed the default bind address of the Edge Microgateway admin <code>/stats</code>
+endpoint from all network interfaces (<code>0.0.0.0</code>) to loopback (<code>127.0.0.1</code>) to
+prevent unauthenticated remote access.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-edge-for-public-cloud:2026-11-23:security:2</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Fixed security vulnerabilities in Edge Microgateway 3.3.13:</p>
+<ul>
+<li><strong><code>edgemicro</code> package:</strong> Hardened configuration TLS option handling, local
+  proxy serialization, and environment-tag escaping (<strong>570053366</strong>); hardened
+  core request path canonicalization, hop-by-hop header filtering, bounded
+  request-pattern caching, and metrics header handling (<strong>587833624</strong>); and
+  updated npm dependencies
+  (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118764">CVE-2026-118764</a>,
+  <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118773">CVE-2026-118773</a>).</li>
+<li><strong>Docker image:</strong> Updated base image to <code>node:24.22.3-trixie-slim</code> and
+  patched Debian OS packages
+  (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-27171">CVE-2026-27171</a>,
+  <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85091">CVE-2026-85091</a>).</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-edge-for-public-cloud:2026-11-23:fixed:3</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>| Bug ID | Description |
+| --- | --- |
+| <strong>587349448</strong> | Fixed an issue where first-time <code>edgemicro configure</code> and <code>edgemicro private configure</code> runs failed while deploying <code>edgemicro-auth</code> due to updated <code>tmp</code> and <code>rimraf</code> package APIs. |</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-edge-for-public-cloud:2026-11-11:announcement:0</id>
+    <published>2026-11-11T00:00:00+00:00</published>
+    <updated>2026-11-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>On November 11, 2026, we began releasing Edge UI updates for Apigee Edge for
+Public Cloud.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-edge-for-public-cloud:2026-11-11:fixed:1</id>
+    <published>2026-11-11T00:00:00+00:00</published>
+    <updated>2026-11-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>| Bug ID | Component | Description |
+| --- | --- | --- |
+| <strong>392653797, 399185014</strong> | Edge UI | Fixed an issue where navigating to the App Details or New App pages in organizations with a large number of API products experienced slowness or UI freezing during the initial page load. The Edge UI now fetches API products on demand when you open the <strong>Add Product</strong> dialog, improving initial page load performance. |
+| <strong>576859695</strong> | Edge UI | Fixed an issue in the Analytics Error Code Analysis dashboard where <code>504 Gateway Timeout</code> responses caused by target timeouts were excluded from the <strong>Proxy errors</strong> charts. Target timeout <code>504</code> responses are now counted under <strong>Proxy errors</strong>. |
+| <strong>188163219</strong> | Edge UI | Fixed a UI formatting issue in the Analytics Custom Reports list view so that dimensions display without overlapping. |</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

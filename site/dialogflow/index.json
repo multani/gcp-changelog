@@ -1,6 +1,111 @@
 {
   "name": "Dialogflow",
   "entries": {
+    "2026-12-07": [
+      {
+        "kind": "Security",
+        "content": "The Dialogflow ES WeChat integration enforces SHA-1 signature verification on\nincoming POST webhook requests using the `signature`, `timestamp`, and `nonce`\nquery parameters. Requests with missing parameters, timestamps outside a\n5-minute window, or invalid signatures fail with an HTTP `400 Bad Request`\nerror. Make sure any proxy forwards these query parameters unmodified.",
+        "summary": null
+      },
+      {
+        "kind": "Breaking",
+        "content": "In Dialogflow CX,\n[`Flows.ImportFlow`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.flows/import)\nruns full\n[webhook validation](https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook)\n(matching `Webhooks.CreateWebhook` and `Webhooks.UpdateWebhook`) on every\nwebhook written by the `IMPORT_STRATEGY_CREATE_NEW`,\n`IMPORT_STRATEGY_THROW_ERROR`, `IMPORT_STRATEGY_REPLACE`, and non-conflicting\n`IMPORT_STRATEGY_KEEP` import strategies. Imports fail if a written webhook\nuses a non-HTTPS webhook or OAuth `token_endpoint` URL, a malformed Secret\nManager secret version path, a cross-region Service Directory configuration,\nor a configuration that exceeds agent system limits. Conflicting webhooks\nskipped under `IMPORT_STRATEGY_KEEP` aren't re-validated.",
+        "summary": null
+      }
+    ],
+    "2026-12-03": [
+      {
+        "kind": "Security",
+        "content": "Following the October 29, 2026 notice and advance notification period, the\nDialogflow ES\n[LINE integration](https://docs.cloud.google.com/dialogflow/es/docs/integrations/line#signature-verification)\nenforces `X-Line-Signature` HMAC-SHA256 verification by default on incoming\nPOST webhook requests using your channel secret. Dialogflow ES returns HTTP\n`400 Bad Request` for missing, duplicate, or invalid signatures. Make sure your\nconfigured **Channel secret** matches your LINE Messaging API channel. Also\nverify that any proxy forwards the `X-Line-Signature` header and raw request\nbody unmodified.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "The Dialogflow ES\n[Workplace from Facebook integration](https://docs.cloud.google.com/dialogflow/es/docs/integrations/workplace)\nverifies the `X-Hub-Signature-256` (or deprecated `X-Hub-Signature`) HMAC\nheader on incoming POST webhook requests and rejects requests with missing,\nduplicate, or invalid signatures with an HTTP `403 Forbidden` error.",
+        "summary": null
+      }
+    ],
+    "2026-12-02": [
+      {
+        "kind": "Breaking",
+        "content": "In Dialogflow CX, the\n[`$sys.func.SPLIT`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-split)\nand\n[`$sys.func.SUBSTITUTE`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-substitute)\nsystem functions use\n[RE2 regular expression syntax](https://github.com/google/re2/wiki/Syntax)\ninstead of\n[Java regular expressions](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html).\nLookarounds, backreferences, and the `\\Z` anchor aren't supported (use `\\z`\ninstead), and patterns that compile to more than 10,000 instructions (such as\nlarge nested counted repetitions) fail with an error.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed Dialogflow CX\n[`Environments.DeployFlow`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments/deployFlow)\nfailing with an `INVALID_ARGUMENT` error when the target environment also\ncontains deployed playbook or tool versions.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed Dialogflow CX\n[`Sessions.MatchIntent`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.sessions/matchIntent)\nwith `persist_parameter_changes` enabled so it honors\n`QueryParameters.session_ttl` for cached session state instead of always using\na 30-minute expiration, and fixed `DetectIntent` and `MatchIntent` to round\npositive sub-second `session_ttl` values up to 1 second so cached session state\nexpires.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed Dialogflow CX\n[`Environments.DeployFlow`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments/deployFlow)\nand\n[`Environments.UpdateEnvironment`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments/patch)\noverwriting stored\n[environment-specific webhook](https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook#environment-specific)\npasswords and OAuth client secrets with `\"REDACTED\"`. Any webhook overrides\npreviously overwritten require re-entering their credentials.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "In Dialogflow CX, agent and flow import and restore operations (`ImportAgent`,\n`RestoreAgent`, and `ImportFlow`) register webhook\n[mutual TLS client certificates](https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook) under the\ndestination webhook, requiring valid certificate and key data with Secret\nManager read access for the destination project's Dialogflow Service Agent.\nImporting or restoring with `FALLBACK` conflict options clears existing webhook\nclient certificates.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Dialogflow CX legacy\n[Google Chat](https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration/google-chat) HTTP webhooks\nverify incoming Google Chat bearer tokens against Google Chat public\ncertificates and require the token audience to match the agent's Google Cloud\nproject number, rejecting requests with HTTP `401` or `403` when verification\nfails or project-number authentication is missing. Google Chat integrations also\nrequire the Google Chat app and the Dialogflow CX agent to belong to the same\nGoogle Cloud project.",
+        "summary": null
+      },
+      {
+        "kind": "Breaking",
+        "content": "In Dialogflow CX, agent, flow, playbook, and tool import and restore operations\n(`ImportAgent`, `RestoreAgent`, `ImportFlow`, `ImportTools`, `ImportPlaybook`,\nand `RestoreToolVersion`) and full-replacement `Tools.UpdateTool` calls with an\nempty update mask reject new Dialogflow Service Agent access-token\nauthentication configurations (see\n[webhook authentication](https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook#auth) and\n[tool authentication](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool#openapi_tool_api_authentication)),\nmatching `CreateWebhook` and `CreateTool`. Existing resources that already use\naccess-token authentication and `Backups.RestoreBackup` operations remain\nunaffected.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed Dialogflow CX versioned flow loading to return the underlying Cloud\nStorage error code (such as `PERMISSION_DENIED`, `FAILED_PRECONDITION`,\n`RESOURCE_EXHAUSTED`, `UNAVAILABLE`, or `DEADLINE_EXCEEDED`) instead of\nreturning `NOT_FOUND` for all storage failures.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Dialogflow CX [Slack](https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration/slack) webhooks\nvalidate the `X-Slack-Request-Timestamp` header and reject requests with invalid\ntimestamps or timestamps more than five minutes from the current request time\nwith HTTP `403`.",
+        "summary": null
+      },
+      {
+        "kind": "Breaking",
+        "content": "In Dialogflow CX, updating a webhook, tool, or environment webhook override\nendpoint with\n[`Webhooks.UpdateWebhook`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.webhooks/patch),\n[`Tools.UpdateTool`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.tools/patch),\nor\n[`Environments.UpdateEnvironment`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments/patch)\nrequires re-supplying or clearing stored inline credentials (passwords, API\nkeys, bearer tokens, or OAuth client secrets) instead of keeping `\"REDACTED\"`\nvalues. Additionally, `Tools.UpdateTool`, `Tools.CreateToolVersion`, and\n`Tools.RestoreToolVersion` redact stored tool credentials from API responses.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed false-positive syntax error highlights for `${...}` expressions inside\nPython f-strings in Dialogflow CX playbook\n[code blocks](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/code-block).",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "In Dialogflow CX,\n[`Webhooks.UpdateWebhook`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.webhooks/patch)\nenforces Cloud Run and Cloud Functions invoker IAM permission checks for\nService Directory URIs and flexible webhook host templates targeting `run.app`\nor `cloudfunctions.net` subdomains, and runtime VPC Service Controls egress\nwaivers apply only to `https` URLs matching those exact subdomains.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Dialogflow CX\n[conversation history](https://docs.cloud.google.com/dialogflow/cx/docs/concept/conversation-history#summary)\n**Flow** filters match newly logged conversations by the flow in which the\nconversation started, even when the first turn transitions directly to another\nflow.",
+        "summary": null
+      }
+    ],
+    "2026-11-16": [
+      {
+        "kind": "Breaking",
+        "content": "Dialogflow's default mutual TLS (mTLS) client certificate for webhook and Dialogflow CX tool requests is moving from Google Trust Services (`CN=*.dialogflow.com`) to SSL.com (`CN=Google LLC`). The legacy Google Trust Services certificate remains available only as a temporary fallback until December 1, 2026; update your server's trust store (and any certificate subject allowlists) to trust `SSL.com Root Certification Authority RSA` before that date. For details, see the mTLS documentation for [Dialogflow CX](https://docs.cloud.google.com/dialogflow/cx/docs/concept/mtls) and [Dialogflow ES](https://docs.cloud.google.com/dialogflow/es/docs/fulfillment-mtls).",
+        "summary": null
+      }
+    ],
+    "2026-11-14": [
+      {
+        "kind": "Change",
+        "content": "On rare occasions when a server restarts, an active\n[`BidiStreamingAnalyzeContent` RPC](https://docs.cloud.google.com/dialogflow/es/docs/reference/rpc/google.cloud.dialogflow.v2#google.cloud.dialogflow.v2.Participants.BidiStreamingAnalyzeContent)\nstream can return a `generic::aborted: Please restart stream` error after the\ncurrent turn finishes. Retry the RPC by opening a new stream for the same\nsession to continue the conversation.",
+        "summary": null
+      }
+    ],
     "2026-10-29": [
       {
         "kind": "Security",

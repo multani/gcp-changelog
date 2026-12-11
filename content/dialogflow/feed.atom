@@ -2,9 +2,285 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Dialogflow</title>
   <subtitle>Changelog for Google Cloud product: Dialogflow</subtitle>
-  <updated>2026-10-29T00:00:00+00:00</updated>
+  <updated>2026-12-07T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:dialogflow</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/dialogflow/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-07:security:0</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The Dialogflow ES WeChat integration enforces SHA-1 signature verification on
+incoming POST webhook requests using the <code>signature</code>, <code>timestamp</code>, and <code>nonce</code>
+query parameters. Requests with missing parameters, timestamps outside a
+5-minute window, or invalid signatures fail with an HTTP <code>400 Bad Request</code>
+error. Make sure any proxy forwards these query parameters unmodified.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-07:breaking:1</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>In Dialogflow CX,
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.flows/import"><code>Flows.ImportFlow</code></a>
+runs full
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook">webhook validation</a>
+(matching <code>Webhooks.CreateWebhook</code> and <code>Webhooks.UpdateWebhook</code>) on every
+webhook written by the <code>IMPORT_STRATEGY_CREATE_NEW</code>,
+<code>IMPORT_STRATEGY_THROW_ERROR</code>, <code>IMPORT_STRATEGY_REPLACE</code>, and non-conflicting
+<code>IMPORT_STRATEGY_KEEP</code> import strategies. Imports fail if a written webhook
+uses a non-HTTPS webhook or OAuth <code>token_endpoint</code> URL, a malformed Secret
+Manager secret version path, a cross-region Service Directory configuration,
+or a configuration that exceeds agent system limits. Conflicting webhooks
+skipped under <code>IMPORT_STRATEGY_KEEP</code> aren't re-validated.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-03:security:0</id>
+    <published>2026-12-03T00:00:00+00:00</published>
+    <updated>2026-12-03T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Following the October 29, 2026 notice and advance notification period, the
+Dialogflow ES
+<a href="https://docs.cloud.google.com/dialogflow/es/docs/integrations/line#signature-verification">LINE integration</a>
+enforces <code>X-Line-Signature</code> HMAC-SHA256 verification by default on incoming
+POST webhook requests using your channel secret. Dialogflow ES returns HTTP
+<code>400 Bad Request</code> for missing, duplicate, or invalid signatures. Make sure your
+configured <strong>Channel secret</strong> matches your LINE Messaging API channel. Also
+verify that any proxy forwards the <code>X-Line-Signature</code> header and raw request
+body unmodified.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-03:security:1</id>
+    <published>2026-12-03T00:00:00+00:00</published>
+    <updated>2026-12-03T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The Dialogflow ES
+<a href="https://docs.cloud.google.com/dialogflow/es/docs/integrations/workplace">Workplace from Facebook integration</a>
+verifies the <code>X-Hub-Signature-256</code> (or deprecated <code>X-Hub-Signature</code>) HMAC
+header on incoming POST webhook requests and rejects requests with missing,
+duplicate, or invalid signatures with an HTTP <code>403 Forbidden</code> error.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:breaking:0</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>In Dialogflow CX, the
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-split"><code>$sys.func.SPLIT</code></a>
+and
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-substitute"><code>$sys.func.SUBSTITUTE</code></a>
+system functions use
+<a href="https://github.com/google/re2/wiki/Syntax">RE2 regular expression syntax</a>
+instead of
+<a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">Java regular expressions</a>.
+Lookarounds, backreferences, and the <code>\Z</code> anchor aren't supported (use <code>\z</code>
+instead), and patterns that compile to more than 10,000 instructions (such as
+large nested counted repetitions) fail with an error.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:fixed:1</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Fixed Dialogflow CX
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments/deployFlow"><code>Environments.DeployFlow</code></a>
+failing with an <code>INVALID_ARGUMENT</code> error when the target environment also
+contains deployed playbook or tool versions.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:fixed:2</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Fixed Dialogflow CX
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.sessions/matchIntent"><code>Sessions.MatchIntent</code></a>
+with <code>persist_parameter_changes</code> enabled so it honors
+<code>QueryParameters.session_ttl</code> for cached session state instead of always using
+a 30-minute expiration, and fixed <code>DetectIntent</code> and <code>MatchIntent</code> to round
+positive sub-second <code>session_ttl</code> values up to 1 second so cached session state
+expires.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:fixed:3</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Fixed Dialogflow CX
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments/deployFlow"><code>Environments.DeployFlow</code></a>
+and
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments/patch"><code>Environments.UpdateEnvironment</code></a>
+overwriting stored
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook#environment-specific">environment-specific webhook</a>
+passwords and OAuth client secrets with <code>"REDACTED"</code>. Any webhook overrides
+previously overwritten require re-entering their credentials.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:change:4</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>In Dialogflow CX, agent and flow import and restore operations (<code>ImportAgent</code>,
+<code>RestoreAgent</code>, and <code>ImportFlow</code>) register webhook
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook">mutual TLS client certificates</a> under the
+destination webhook, requiring valid certificate and key data with Secret
+Manager read access for the destination project's Dialogflow Service Agent.
+Importing or restoring with <code>FALLBACK</code> conflict options clears existing webhook
+client certificates.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:security:5</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Dialogflow CX legacy
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration/google-chat">Google Chat</a> HTTP webhooks
+verify incoming Google Chat bearer tokens against Google Chat public
+certificates and require the token audience to match the agent's Google Cloud
+project number, rejecting requests with HTTP <code>401</code> or <code>403</code> when verification
+fails or project-number authentication is missing. Google Chat integrations also
+require the Google Chat app and the Dialogflow CX agent to belong to the same
+Google Cloud project.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:breaking:6</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>In Dialogflow CX, agent, flow, playbook, and tool import and restore operations
+(<code>ImportAgent</code>, <code>RestoreAgent</code>, <code>ImportFlow</code>, <code>ImportTools</code>, <code>ImportPlaybook</code>,
+and <code>RestoreToolVersion</code>) and full-replacement <code>Tools.UpdateTool</code> calls with an
+empty update mask reject new Dialogflow Service Agent access-token
+authentication configurations (see
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook#auth">webhook authentication</a> and
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool#openapi_tool_api_authentication">tool authentication</a>),
+matching <code>CreateWebhook</code> and <code>CreateTool</code>. Existing resources that already use
+access-token authentication and <code>Backups.RestoreBackup</code> operations remain
+unaffected.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:fixed:7</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Fixed Dialogflow CX versioned flow loading to return the underlying Cloud
+Storage error code (such as <code>PERMISSION_DENIED</code>, <code>FAILED_PRECONDITION</code>,
+<code>RESOURCE_EXHAUSTED</code>, <code>UNAVAILABLE</code>, or <code>DEADLINE_EXCEEDED</code>) instead of
+returning <code>NOT_FOUND</code> for all storage failures.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:security:8</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Dialogflow CX <a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration/slack">Slack</a> webhooks
+validate the <code>X-Slack-Request-Timestamp</code> header and reject requests with invalid
+timestamps or timestamps more than five minutes from the current request time
+with HTTP <code>403</code>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:breaking:9</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>In Dialogflow CX, updating a webhook, tool, or environment webhook override
+endpoint with
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.webhooks/patch"><code>Webhooks.UpdateWebhook</code></a>,
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.tools/patch"><code>Tools.UpdateTool</code></a>,
+or
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments/patch"><code>Environments.UpdateEnvironment</code></a>
+requires re-supplying or clearing stored inline credentials (passwords, API
+keys, bearer tokens, or OAuth client secrets) instead of keeping <code>"REDACTED"</code>
+values. Additionally, <code>Tools.UpdateTool</code>, <code>Tools.CreateToolVersion</code>, and
+<code>Tools.RestoreToolVersion</code> redact stored tool credentials from API responses.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:fixed:10</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Fixed false-positive syntax error highlights for <code>${...}</code> expressions inside
+Python f-strings in Dialogflow CX playbook
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/code-block">code blocks</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:change:11</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>In Dialogflow CX,
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.webhooks/patch"><code>Webhooks.UpdateWebhook</code></a>
+enforces Cloud Run and Cloud Functions invoker IAM permission checks for
+Service Directory URIs and flexible webhook host templates targeting <code>run.app</code>
+or <code>cloudfunctions.net</code> subdomains, and runtime VPC Service Controls egress
+waivers apply only to <code>https</code> URLs matching those exact subdomains.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-02:feature:12</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Dialogflow CX
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/conversation-history#summary">conversation history</a>
+<strong>Flow</strong> filters match newly logged conversations by the flow in which the
+conversation started, even when the first turn transitions directly to another
+flow.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-11-16:breaking:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Dialogflow's default mutual TLS (mTLS) client certificate for webhook and Dialogflow CX tool requests is moving from Google Trust Services (<code>CN=*.dialogflow.com</code>) to SSL.com (<code>CN=Google LLC</code>). The legacy Google Trust Services certificate remains available only as a temporary fallback until December 1, 2026; update your server's trust store (and any certificate subject allowlists) to trust <code>SSL.com Root Certification Authority RSA</code> before that date. For details, see the mTLS documentation for <a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/mtls">Dialogflow CX</a> and <a href="https://docs.cloud.google.com/dialogflow/es/docs/fulfillment-mtls">Dialogflow ES</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-11-14:change:0</id>
+    <published>2026-11-14T00:00:00+00:00</published>
+    <updated>2026-11-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>On rare occasions when a server restarts, an active
+<a href="https://docs.cloud.google.com/dialogflow/es/docs/reference/rpc/google.cloud.dialogflow.v2#google.cloud.dialogflow.v2.Participants.BidiStreamingAnalyzeContent"><code>BidiStreamingAnalyzeContent</code> RPC</a>
+stream can return a <code>generic::aborted: Please restart stream</code> error after the
+current turn finishes. Retry the RPC by opening a new stream for the same
+session to continue the conversation.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

@@ -1,5 +1,85 @@
 # AlloyDB for PostgreSQL
 
+## 2026-12-10
+
+### Feature
+
+You can estimate the peak memory required to build a Scalable Nearest Neighbors
+(ScaNN) index in AlloyDB for PostgreSQL by running the
+`google_vector.estimate_scann_min_build_mem()` user-defined function (UDF). The
+UDF returns a suggested minimum setting in kilobytes (kB) for the
+`maintenance_work_mem` parameter to help prevent out-of-memory (OOM) errors and
+index build failures caused by insufficient memory. This feature is available
+for PostgreSQL 17 and later with the `google_vector` and `alloydb_scann`
+extensions installed in your database.
+
+For more information, see
+[Estimate ScaNN index build memory](https://docs.cloud.google.com/alloydb/docs/ai/create-scann-index#estimate-scann-index-build-memory).
+
+### Feature
+
+Deferred ScaNN vector index creation on empty tables or tables with
+insufficient rows is
+[generally available (GA)](https://cloud.google.com/products#product-launch-stages)
+and enabled by default. The `scann.enable_index_with_insufficient_data` flag
+defaults to `on`.
+
+For more information, see
+[Create a deferred index](https://docs.cloud.google.com/alloydb/docs/ai/create-scann-index#deferred-index-creation-for-empty-tables-insufficient-rows).
+
+### Feature
+
+Stable recall in AlloyDB is available in
+[Preview](https://cloud.google.com/products#product-launch-stages) for
+PostgreSQL 17 and later. The feature supports Scalable Nearest Neighbors
+(ScaNN) `AUTO` mode vector indexes and `MANUAL` mode indexes that use the `SQ8`
+or `FLAT` quantizer. Stable recall uses embedded machine learning models to stop
+scans early at the target recall threshold without manual tuning.
+
+For more information, see
+[Maintain stable vector search
+recall](https://docs.cloud.google.com/alloydb/docs/ai/maintain-stable-vector-recall).
+
+---
+## 2026-12-08
+
+### Feature
+
+[Private Service Connect](https://docs.cloud.google.com/alloydb/docs/about-private-service-connect) is
+now the default private IP connectivity option when you create an
+AlloyDB for PostgreSQL cluster in the Google Cloud console in a new Google Cloud project.
+Private Service Connect lets you connect to your instance from multiple
+Virtual Private Cloud (VPC) networks across different groups, projects, or
+organizations, and it supports automatic endpoint and DNS record provisioning.
+
+For more information, see [Private IP overview](https://docs.cloud.google.com/alloydb/docs/private-ip) and
+[Connect to an instance using Private Service Connect](https://docs.cloud.google.com/alloydb/docs/configure-private-service-connect).
+
+---
+## 2026-11-09
+
+### Feature
+
+The following AlloyDB AI features and improvements are generally
+available ([GA](https://cloud.google.com/products#product-launch-stages)):
+
+* Smart batching for AI functions: AI function acceleration is generally
+  available for `ai.if`, `ai.rank`, `ai.analyze_sentiment`, `ai.summarize`,
+  `ai.extract`, `ai.classify`, and `ai.generate` on AlloyDB
+  clusters running PostgreSQL 17 and later. Smart batching automatically
+  batches and offloads eligible AI operations for asynchronous evaluation.
+  It improves query execution speed without requiring you to rewrite queries
+  into complex array structures. In PostgreSQL 18 and later, this feature
+  is enabled by default. For more information, see
+  [Accelerate performance for queries with AI functions](https://docs.cloud.google.com/alloydb/docs/ai/accelerate-ai-queries).
+* Sentiment analysis: the `ai.analyze_sentiment` function is generally
+  available on AlloyDB clusters running PostgreSQL 17 and
+  later. This built-in function classifies the sentiment of text as positive,
+  negative, or neutral directly within SQL queries in real time. For
+  more information, see
+  [Analyze text sentiment](https://docs.cloud.google.com/alloydb/docs/ai/analyze-sentiment).
+
+---
 ## 2026-11-04
 
 ### Feature

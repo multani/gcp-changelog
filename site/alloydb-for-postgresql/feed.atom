@@ -2,9 +2,102 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: AlloyDB for PostgreSQL</title>
   <subtitle>Changelog for Google Cloud product: AlloyDB for PostgreSQL</subtitle>
-  <updated>2026-11-04T00:00:00+00:00</updated>
+  <updated>2026-12-10T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:alloydb-for-postgresql</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/alloydb-for-postgresql/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:alloydb-for-postgresql:2026-12-10:feature:0</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can estimate the peak memory required to build a Scalable Nearest Neighbors
+(ScaNN) index in AlloyDB for PostgreSQL by running the
+<code>google_vector.estimate_scann_min_build_mem()</code> user-defined function (UDF). The
+UDF returns a suggested minimum setting in kilobytes (kB) for the
+<code>maintenance_work_mem</code> parameter to help prevent out-of-memory (OOM) errors and
+index build failures caused by insufficient memory. This feature is available
+for PostgreSQL 17 and later with the <code>google_vector</code> and <code>alloydb_scann</code>
+extensions installed in your database.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/alloydb/docs/ai/create-scann-index#estimate-scann-index-build-memory">Estimate ScaNN index build memory</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:alloydb-for-postgresql:2026-12-10:feature:1</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Deferred ScaNN vector index creation on empty tables or tables with
+insufficient rows is
+<a href="https://cloud.google.com/products#product-launch-stages">generally available (GA)</a>
+and enabled by default. The <code>scann.enable_index_with_insufficient_data</code> flag
+defaults to <code>on</code>.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/alloydb/docs/ai/create-scann-index#deferred-index-creation-for-empty-tables-insufficient-rows">Create a deferred index</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:alloydb-for-postgresql:2026-12-10:feature:2</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Stable recall in AlloyDB is available in
+<a href="https://cloud.google.com/products#product-launch-stages">Preview</a> for
+PostgreSQL 17 and later. The feature supports Scalable Nearest Neighbors
+(ScaNN) <code>AUTO</code> mode vector indexes and <code>MANUAL</code> mode indexes that use the <code>SQ8</code>
+or <code>FLAT</code> quantizer. Stable recall uses embedded machine learning models to stop
+scans early at the target recall threshold without manual tuning.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/alloydb/docs/ai/maintain-stable-vector-recall">Maintain stable vector search
+recall</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:alloydb-for-postgresql:2026-12-08:feature:0</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><a href="https://docs.cloud.google.com/alloydb/docs/about-private-service-connect">Private Service Connect</a> is
+now the default private IP connectivity option when you create an
+AlloyDB for PostgreSQL cluster in the Google Cloud console in a new Google Cloud project.
+Private Service Connect lets you connect to your instance from multiple
+Virtual Private Cloud (VPC) networks across different groups, projects, or
+organizations, and it supports automatic endpoint and DNS record provisioning.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/alloydb/docs/private-ip">Private IP overview</a> and
+<a href="https://docs.cloud.google.com/alloydb/docs/configure-private-service-connect">Connect to an instance using Private Service Connect</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:alloydb-for-postgresql:2026-11-09:feature:0</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following AlloyDB AI features and improvements are generally
+available (<a href="https://cloud.google.com/products#product-launch-stages">GA</a>):</p>
+<ul>
+<li>Smart batching for AI functions: AI function acceleration is generally
+  available for <code>ai.if</code>, <code>ai.rank</code>, <code>ai.analyze_sentiment</code>, <code>ai.summarize</code>,
+  <code>ai.extract</code>, <code>ai.classify</code>, and <code>ai.generate</code> on AlloyDB
+  clusters running PostgreSQL 17 and later. Smart batching automatically
+  batches and offloads eligible AI operations for asynchronous evaluation.
+  It improves query execution speed without requiring you to rewrite queries
+  into complex array structures. In PostgreSQL 18 and later, this feature
+  is enabled by default. For more information, see
+  <a href="https://docs.cloud.google.com/alloydb/docs/ai/accelerate-ai-queries">Accelerate performance for queries with AI functions</a>.</li>
+<li>Sentiment analysis: the <code>ai.analyze_sentiment</code> function is generally
+  available on AlloyDB clusters running PostgreSQL 17 and
+  later. This built-in function classifies the sentiment of text as positive,
+  negative, or neutral directly within SQL queries in real time. For
+  more information, see
+  <a href="https://docs.cloud.google.com/alloydb/docs/ai/analyze-sentiment">Analyze text sentiment</a>.</li>
+</ul>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

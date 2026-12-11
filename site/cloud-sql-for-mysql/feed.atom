@@ -2,9 +2,108 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Cloud SQL for MySQL</title>
   <subtitle>Changelog for Google Cloud product: Cloud SQL for MySQL</subtitle>
-  <updated>2026-10-30T00:00:00+00:00</updated>
+  <updated>2026-12-04T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:cloud-sql-for-mysql</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/cloud-sql-for-mysql/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-sql-for-mysql:2026-12-04:feature:0</id>
+    <published>2026-12-04T00:00:00+00:00</published>
+    <updated>2026-12-04T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can now migrate your external MySQL 8.4 databases into Cloud SQL for MySQL
+by using Percona XtraBackup physical files.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/sql/docs/mysql/migrate-xtrabackup-physical-file">Migrate to Cloud SQL from an XtraBackup physical file</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-sql-for-mysql:2026-12-01:change:0</id>
+    <published>2026-12-01T00:00:00+00:00</published>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Cloud SQL for MySQL 9.7.2 is upgraded to MySQL 9.7.4. For more information, see
+the <a href="https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-7-4.html">MySQL 9.7.4 Release Notes</a>
+and <a href="https://docs.cloud.google.com/sql/docs/mysql/db-versions">Cloud SQL database versions</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-sql-for-mysql:2026-12-01:change:1</id>
+    <published>2026-12-01T00:00:00+00:00</published>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Cloud SQL for MySQL 8.4.11 is upgraded to MySQL 8.4.13. For more information,
+see the <a href="https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13.html">MySQL 8.4.13 Release Notes</a>
+and <a href="https://docs.cloud.google.com/sql/docs/mysql/db-versions">Cloud SQL database versions</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-sql-for-mysql:2026-11-17:feature:0</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Blue-green deployments for Cloud SQL for MySQL are
+<a href="https://cloud.google.com/products#product-launch-stages">generally available</a>.</p>
+<p>Blue-green deployments let you update databases—such as performing major
+version upgrades from MySQL 8.0 to 8.4 and staging hardware or configuration
+modifications in a green staging environment—while minimizing downtime.
+You can create and manage blue-green deployments using the Google Cloud console,
+the gcloud CLI, the Cloud SQL Admin API, or Terraform.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/sql/docs/mysql/about-blue-green-deployments">About blue-green deployments in
+Cloud SQL</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-sql-for-mysql:2026-11-16:feature:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>When you enable the <a href="https://docs.cloud.google.com/sql/docs/mysql/dataplex-catalog-integration">Knowledge Catalog (formerly Dataplex Universal Catalog)</a>
+integration on an eligible Cloud SQL for MySQL instance created before April 18,
+2026 where the integration is currently turned off, the instance now syncs schema
+and metadata updates to Knowledge Catalog in near real-time instead of once a day.
+Instances created on or after April 18, 2026 have near real-time sync enabled by
+default.</p>
+<p>This feature is available for instances running MySQL version 8.0 or later on the
+<a href="https://docs.cloud.google.com/sql/docs/mysql/upgrade-cloud-sql-instance-new-network-architecture#overview">new network architecture</a>.
+If Knowledge Catalog integration is already enabled on the instance with
+once a day updates, you can <a href="https://docs.cloud.google.com/sql/docs/mysql/dataplex-catalog-integration#deactivate-dataplex-catalog">deactivate</a>
+and re-enable the integration to switch to near real-time updates.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/sql/docs/mysql/dataplex-catalog-integration#enable-dataplex-catalog">Enable the integration of Knowledge Catalog on an existing Cloud SQL instance</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:cloud-sql-for-mysql:2026-11-09:feature:0</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The <a href="https://docs.cloud.google.com/sql/docs/mysql/machine-series-overview#c4d">C4D machine series</a> is
+available for Cloud SQL for MySQL Enterprise Plus instances in the following
+regions:</p>
+<ul>
+<li><code>africa-south1</code> — Johannesburg</li>
+<li><code>asia-northeast1</code> — Tokyo</li>
+<li><code>europe-west1</code> — Belgium</li>
+<li><code>europe-west2</code> — London</li>
+<li><code>europe-west3</code> — Frankfurt</li>
+<li><code>europe-west4</code> — Netherlands</li>
+<li><code>europe-west9</code> — Paris</li>
+<li><code>us-east1</code> — South Carolina</li>
+<li><code>us-east4</code> — Northern Virginia</li>
+</ul>
+<p>The C4D machine series provides the following benefits:</p>
+<ul>
+<li>Runs on 5th Generation AMD EPYC processors (Turin) and Google Titanium.</li>
+<li>Uses Hyperdisk Balanced storage with customizable IOPS and throughput.</li>
+<li>Delivers consistent, predictable high performance for demanding workloads.</li>
+</ul>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

@@ -1,5 +1,20 @@
 # Cloud CDN
 
+## 2026-12-02
+
+### Feature
+
+Cloud CDN image optimization offloads compute-intensive image
+transformations, such as resizing, cropping, and format conversion to reduce
+origin server load and egress costs. Cloud CDN image optimization now
+also supports the Coalition for Content Provenance and Authenticity (C2PA)
+content credentials. This feature is **Generally Available**.
+
+For more information, see [Image optimization overview](https://docs.cloud.google.com/cdn/docs/imageoptimization).
+
+For information on pricing, see [Cloud CDN pricing](https://cloud.google.com/cdn/pricing).
+
+---
 ## 2026-08-19
 
 ### Feature

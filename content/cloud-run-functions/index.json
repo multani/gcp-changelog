@@ -1,6 +1,32 @@
 {
   "name": "Cloud Run functions",
   "entries": {
+    "2026-11-23": [
+      {
+        "kind": "Feature",
+        "content": "Support for the [Node.js 26 runtime](https://docs.cloud.google.com/functions/docs/concepts/execution-environment#node.js) is in [General Availability (GA)](https://cloud.google.com/products#product-launch-stages).",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Support for the [Python 3.15 runtime](https://docs.cloud.google.com/functions/docs/concepts/execution-environment#python) is in\n[General Availability (GA)](https://cloud.google.com/products#product-launch-stages).\nThis runtime is only available for Cloud Run functions and isn't supported on\n[Cloud Run functions (1st gen)](https://docs.cloud.google.com/functions/1stgendocs/runtime-support#python).",
+        "summary": null
+      }
+    ],
+    "2026-11-21": [
+      {
+        "kind": "Security",
+        "content": "The following runtime language contains important security updates:\n\n* [PHP 8.2 and later](https://docs.cloud.google.com/functions/docs/runtime-support#php): `8.2.36`, `8.3.37`, `8.4.28`, `8.5.13`\n\nFunctions with automatic base image updates enabled receive the patched runtime\nautomatically with no action required. To refresh warm instances immediately,\nredeploy your function.\n\nFor functions without automatic base image updates, redeploy your functions to\npick up the patched runtime, and then remove any temporary\n`session.upload_progress.enabled = 0` mitigation settings from the `php.ini`\nfile.\n\nFor more information, see security bulletin\n[GCP-2026-090](https://docs.cloud.google.com/support/bulletins#gcp-2026-090).",
+        "summary": null
+      }
+    ],
+    "2026-11-20": [
+      {
+        "kind": "Security",
+        "content": "The following runtime language contains important security updates:\n\n* [Java 17 and later](https://docs.cloud.google.com/functions/docs/runtime-support#java): `17.0.21.1+2`, `21.0.13.1+2`, `25.0.5.1+2`\n\nFunctions with automatic base image updates enabled receive the patched runtime\nautomatically with no action required. To refresh warm instances immediately,\nredeploy your function.\n\nFor functions without automatic base image updates, redeploy your functions to\npick up the patched runtime, and then remove any temporary `JDK_JAVA_OPTIONS`\nmitigation flags.\n\nFor more information, see security bulletin\n[GCP-2026-082](https://docs.cloud.google.com/support/bulletins#gcp-2026-082).",
+        "summary": null
+      }
+    ],
     "2026-11-02": [
       {
         "kind": "Feature",

@@ -2,9 +2,295 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Spanner</title>
   <subtitle>Changelog for Google Cloud product: Spanner</subtitle>
-  <updated>2026-10-30T00:00:00+00:00</updated>
+  <updated>2026-12-09T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:spanner</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/spanner/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-12-09:feature:0</id>
+    <published>2026-12-09T00:00:00+00:00</published>
+    <updated>2026-12-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Spanner
+<a href="https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function">remote functions</a>
+are generally available
+(<a href="https://cloud.google.com/products#product-launch-stages">GA</a>). Remote
+functions now also support the PostgreSQL dialect, in addition to
+GoogleSQL.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-12-09:feature:1</id>
+    <published>2026-12-09T00:00:00+00:00</published>
+    <updated>2026-12-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Spanner supports
+<a href="https://docs.cloud.google.com/spanner/docs/user-defined-functions">User-defined SQL functions (SQL UDFs)</a>
+for both GoogleSQL and PostgreSQL dialects.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-12-09:feature:2</id>
+    <published>2026-12-09T00:00:00+00:00</published>
+    <updated>2026-12-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>QueryData and conversational analytics for Spanner now support <a href="https://docs.cloud.google.com/spanner/docs/postgresql-interface">PostgreSQL
+dialect databases</a>. This feature is
+available in <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>. For more information,
+see <a href="https://docs.cloud.google.com/gemini/data-agents/querydata/spanner/data-agent-overview">QueryData overview</a>
+and <a href="https://docs.cloud.google.com/gemini/data-agents/conversational-analytics/spanner">Conversational analytics for Spanner overview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-12-07:libraries:0</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h3>Python</h3>
+<h4><a href="https://github.com/googleapis/google-cloud-python/compare/google-cloud-spanner-v3.72.1...google-cloud-spanner-v3.72.2">3.72.2</a> (2026-12-03)</h4>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> add checksum iterator and harden DB-API retry error matching (<a href="https://github.com/googleapis/google-cloud-python/issues/19125">#19125</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/f89a5e8a05862ad5165b1f5ef6e92c9a87eb0c99">f89a5e8</a>)</li>
+<li><strong>spanner:</strong> avoid mutating caller RequestOptions in place (<a href="https://github.com/googleapis/google-cloud-python/issues/19187">#19187</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/e281fa26583019abd5e43e31bf401790425742c1">e281fa2</a>)</li>
+<li><strong>spanner:</strong> close underlying stream on streamed result set teardown (<a href="https://github.com/googleapis/google-cloud-python/issues/19156">#19156</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/ea5494c6a9e86ecb02090dfa5b63f29b1a47ae3e">ea5494c</a>)</li>
+<li><strong>spanner:</strong> eliminate silent SQL truncation in DB-API (<a href="https://github.com/googleapis/google-cloud-python/issues/19046">#19046</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8dcaedeac0348bdf9761c006745c9d5e0de71822">8dcaede</a>)</li>
+<li><strong>spanner:</strong> escape identifier delimiters and validate table names (<a href="https://github.com/googleapis/google-cloud-python/issues/19052">#19052</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8dcaedeac0348bdf9761c006745c9d5e0de71822">8dcaede</a>)</li>
+<li><strong>spanner:</strong> forward client_options in spanner_dbapi.connect() (<a href="https://github.com/googleapis/google-cloud-python/issues/19183">#19183</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/9529bf89be84ace6a99bc95a3b4a2ea778819a67">9529bf8</a>)</li>
+<li><strong>spanner:</strong> harden identifier escaping in dbapi driver (<a href="https://github.com/googleapis/google-cloud-python/issues/19054">#19054</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8dcaedeac0348bdf9761c006745c9d5e0de71822">8dcaede</a>)</li>
+<li><strong>spanner:</strong> honor session and pool database_role when creating sessions (<a href="https://github.com/googleapis/google-cloud-python/issues/19273">#19273</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8754c1109d36edf26b96bd539adf3be9f62d838e">8754c11</a>)</li>
+<li><strong>spanner:</strong> preserve client_options, client_info, instance_type, and TLS settings in Client.copy() (<a href="https://github.com/googleapis/google-cloud-python/issues/19193">#19193</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/6a00b4a64500c6cce9b697a88e1f0f26a6d9c535">6a00b4a</a>)</li>
+<li><strong>spanner:</strong> preserve emulator_host and labels in Instance.copy() (<a href="https://github.com/googleapis/google-cloud-python/issues/19302">#19302</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/a601f5feea4b9fc25466559435293bfb07effdc9">a601f5f</a>)</li>
+<li><strong>spanner:</strong> preserve explicit DB-API transactions across retries (<a href="https://github.com/googleapis/google-cloud-python/issues/19289">#19289</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/3c4fc4602310780a4b30bde35aba5f0fc1ed948a">3c4fc46</a>)</li>
+<li><strong>spanner:</strong> propagate mid-stream fetch errors in DB-API cursor (<a href="https://github.com/googleapis/google-cloud-python/issues/19121">#19121</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/624637b1a2cab23f5c3c3cde26464fd9408480fa">624637b</a>), refs <a href="https://github.com/googleapis/google-cloud-python/issues/19079">#19079</a></li>
+<li><strong>spanner:</strong> quote database names when creating databases (<a href="https://github.com/googleapis/google-cloud-python/issues/19053">#19053</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8dcaedeac0348bdf9761c006745c9d5e0de71822">8dcaede</a>)</li>
+<li><strong>spanner:</strong> retry additional transient InternalServerError errors (<a href="https://github.com/googleapis/google-cloud-python/issues/19175">#19175</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/c7c957d6674606972d4653bd393a1363fa6e5483">c7c957d</a>)</li>
+<li><strong>spanner:</strong> support parameters and preserve safety in partitioned DML (<a href="https://github.com/googleapis/google-cloud-python/issues/19035">#19035</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8dcaedeac0348bdf9761c006745c9d5e0de71822">8dcaede</a>)</li>
+</ul>
+<h5>Documentation</h5>
+<ul>
+<li><strong>spanner:</strong> document DB-API partition ID contents and trust model (<a href="https://github.com/googleapis/google-cloud-python/issues/19292">#19292</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/c140818577943a159dcded80c38b2095e32c1c6d">c140818</a>)</li>
+</ul>
+<h3>Java</h3>
+<h4><a href="https://github.com/googleapis/google-cloud-java/compare/v1.97.0...v1.98.0">1.98.0</a> (2026-12-04)</h4>
+<h5>Features</h5>
+<ul>
+<li><strong>spanner:</strong> add BatchWrite timeout configurator, client context support, and retry prerequisites (<a href="https://github.com/googleapis/google-cloud-java/issues/15194">#15194</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/9f21dd0c201e2acfa9bccdc080c3990522515925">9f21dd0</a>)</li>
+<li><strong>spanner:</strong> support per-client built-in Cloud Monitoring metrics (<a href="https://github.com/googleapis/google-cloud-java/issues/15261">#15261</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/e902bb01f8034e57fe547725df07897729567136">e902bb0</a>)</li>
+</ul>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> add read timeout and disconnect to GCE metadata probe (<a href="https://github.com/googleapis/google-cloud-java/issues/15288">#15288</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/0095e08de8c5013cc0024c5c422c04f9f4596b70">0095e08</a>)</li>
+<li><strong>spanner:</strong> avoid writing bound parameter values to SpannerException at FINEST logging (<a href="https://github.com/googleapis/google-cloud-java/issues/15275">#15275</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/ebdb08d6e4f58cd557211040ec84674ac764bc06">ebdb08d</a>)</li>
+<li><strong>spanner:</strong> clear CallCredentialsProvider under usePlainText and emulator mode (<a href="https://github.com/googleapis/google-cloud-java/issues/15276">#15276</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/5db6049522179c0a34132fce447ac574652f9919">5db6049</a>)</li>
+<li><strong>spanner:</strong> disable built-in Cloud Monitoring metrics for custom non-default hosts without an explicit target (<a href="https://github.com/googleapis/google-cloud-java/issues/15252">#15252</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/2c52d5ea1e69b86ca957885f8295fcb6378795d2">2c52d5e</a>)</li>
+<li><strong>spanner:</strong> disable default built-in metrics for non-standard endpoints and custom channel providers (<a href="https://github.com/googleapis/google-cloud-java/issues/15272">#15272</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/3fd923ec4c91e085a2d659bbbb129f0089bb1a48">3fd923e</a>)</li>
+<li><strong>spanner:</strong> dispatch PG SET SPANNER.EXCLUDE_TXN_FROM_CHANGE_STREAMS correctly (<a href="https://github.com/googleapis/google-cloud-java/issues/15282">#15282</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/df5427961a209be887d49dcf495cba6cf5f278c1">df54279</a>)</li>
+<li><strong>spanner:</strong> honor GOOGLE_CLOUD_UNIVERSE_DOMAIN when universe domain is unset (<a href="https://github.com/googleapis/google-cloud-java/issues/15142">#15142</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/f067ab2818ef17328fa7032ca8aaafbaf7fa3485">f067ab2</a>)</li>
+<li><strong>spanner:</strong> include channelProvider in SpannerPoolKey for pool isolation (<a href="https://github.com/googleapis/google-cloud-java/issues/15281">#15281</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/c30ff49b77e6633843bec94f6b337ec0578db2c4">c30ff49</a>)</li>
+<li><strong>spanner:</strong> preserve per-call CallCredentials on DirectPath-to-CloudPath fallback (<a href="https://github.com/googleapis/google-cloud-java/issues/15283">#15283</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/67d14cf0609d81d131d736d531a64d5b47b3a7ce">67d14cf</a>)</li>
+<li><strong>spanner:</strong> recompute default host on toBuilder().setUniverseDomain() (<a href="https://github.com/googleapis/google-cloud-java/issues/15134">#15134</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/0c8bb8327270660be0dd1af8c83e2354fd14e22b">0c8bb83</a>)</li>
+<li><strong>spanner:</strong> reject point-at-infinity and non-canonical EC points in OPAQUE (<a href="https://github.com/googleapis/google-cloud-java/issues/15146">#15146</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/420f49e4b784ec3425f4a5cca84660ae89a7b299">420f49e</a>)</li>
+<li><strong>spanner:</strong> resolve default host from universeDomain in ConnectionOptions.getChannelProvider() (<a href="https://github.com/googleapis/google-cloud-java/issues/15135">#15135</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/17fe76dd22abeace50aff7a75b93446e69546ba8">17fe76d</a>)</li>
+<li><strong>spanner:</strong> skip Cloud Monitoring built-in metrics for unauthenticated clients (<a href="https://github.com/googleapis/google-cloud-java/issues/15259">#15259</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/1c0a358f74be88c913e5ed1cbe59536e284686f3">1c0a358</a>)</li>
+<li><strong>spanner:</strong> unify streaming retry delay sanitization and backoff (<a href="https://github.com/googleapis/google-cloud-java/issues/15271">#15271</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/2c38865247985a6fa48ad6af90df2e629d26f832">2c38865</a>)</li>
+<li><strong>spanner:</strong> validate defaultSequenceKind and databaseName before DDL formatting (<a href="https://github.com/googleapis/google-cloud-java/issues/15280">#15280</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/c86bb3f39643ad60dc065eb86be73074fc00b126">c86bb3f</a>)</li>
+</ul>
+<h5>Performance Improvements</h5>
+<ul>
+<li><strong>spanner:</strong> make async query execution event-driven (<a href="https://github.com/googleapis/google-cloud-java/issues/14933">#14933</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/1413eeb2a54f19a224423be6234369284ee98256">1413eeb</a>)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-12-01:feature:0</id>
+    <published>2026-12-01T00:00:00+00:00</published>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Visual graph modeling in Spanner Studio is generally available
+(<a href="https://cloud.google.com/products#product-launch-stages">GA</a>). You can also
+use it to model schemaless property graphs. Visual modeling supports the
+following approaches:</p>
+<ul>
+<li>For schema-based property graphs, you can visually create and modify schemas
+  from scratch, from existing tables, or from a combination of both. Spanner
+  generates DDL statements that follow
+  <a href="https://docs.cloud.google.com/spanner/docs/graph/best-practices-designing-schema">Best practices for designing a Spanner Graph schema</a>.</li>
+<li>For schemaless property graphs, you can use a guided workflow that creates a
+  node table and an edge table, or maps existing tables. The workflow
+  configures
+  <a href="https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data#dynamic-label">dynamic labels</a>
+  and, optionally,
+  <a href="https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data#dynamic-properties">dynamic properties</a>
+  and static properties.</li>
+</ul>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema-visually">Create and manage a Spanner Graph schema visually</a>,
+<a href="https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema-visually#create-schemaless-graph">Create a schemaless graph</a>,
+and <a href="https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data">Manage schemaless data</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-11-30:libraries:0</id>
+    <published>2026-11-30T00:00:00+00:00</published>
+    <updated>2026-11-30T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h3>Node.js</h3>
+<h4><a href="https://github.com/googleapis/google-cloud-node/compare/spanner-v9.1.0...spanner-v9.1.1">9.1.1</a> (2026-11-23)</h4>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> Respect universeDomain and custom endpoints in metrics (<a href="https://github.com/googleapis/google-cloud-node/issues/9957">#9957</a>) (<a href="https://github.com/googleapis/google-cloud-node/issues/9964">#9964</a>) (<a href="https://github.com/googleapis/google-cloud-node/commit/441be8ae6dc8dd0692174ba6cd4251abec522ca1">441be8a</a>)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-11-23:libraries:0</id>
+    <published>2026-11-23T00:00:00+00:00</published>
+    <updated>2026-11-23T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h3>Python</h3>
+<h4><a href="https://github.com/googleapis/google-cloud-python/compare/google-cloud-spanner-v3.72.0...google-cloud-spanner-v3.72.1">3.72.1</a> (2026-11-22)</h4>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> respect universe_domain and client_options in metrics exporter (<a href="https://github.com/googleapis/google-cloud-python/issues/19172">#19172</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/6160b0d0fd6ca20d2481859e9c2035ffab2c60a6">6160b0d</a>)</li>
+</ul>
+<h3>Go</h3>
+<h4><a href="https://github.com/googleapis/google-cloud-go/compare/spanner/v1.96.1...spanner/v1.96.2">1.96.2</a> (2026-11-22)</h4>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> Respect universe domain in built-in metrics exporter (<a href="https://github.com/googleapis/google-cloud-go/issues/20953">#20953</a>) (<a href="https://github.com/googleapis/google-cloud-go/issues/20956">#20956</a>) (<a href="https://github.com/googleapis/google-cloud-go/commit/45a2d87ef2a7121c6f7bd631e05c06b0458d409a">45a2d87</a>)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-11-18:feature:0</id>
+    <published>2026-11-18T00:00:00+00:00</published>
+    <updated>2026-11-18T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>QueryData generates Graph Query Language (GQL) queries from natural language
+questions about your Spanner Graph property graphs. Your AI agent and
+LLM applications can explore connected data without writing GQL. Specify
+<code>graph_ids</code> in your request to generate GQL, and use optional
+<a href="https://docs.cloud.google.com/gemini/data-agents/querydata/spanner-graph/context-sets-overview">context sets</a>
+to improve accuracy.</p>
+<p>This feature is available in <a href="https://docs.cloud.google.com/products#product-launch-stages">Preview</a>. For
+more information, see
+<a href="https://docs.cloud.google.com/gemini/data-agents/querydata/spanner-graph/data-agent-overview">QueryData overview</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-11-16:libraries:0</id>
+    <published>2026-11-16T00:00:00+00:00</published>
+    <updated>2026-11-16T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h3>Java</h3>
+<h4><a href="https://github.com/googleapis/google-cloud-java/compare/v1.96.0...v1.97.0">1.97.0</a> (2026-11-12)</h4>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> fix PG SHOW isolation level statements (<a href="https://github.com/googleapis/google-cloud-java/issues/14904">#14904</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/bc917edc5ea870007c88dd36a8730ae1a068d68d">bc917ed</a>)</li>
+</ul>
+<h5>Documentation</h5>
+<ul>
+<li><strong>spanner:</strong> update CHANGELOG.md for java spanner releases (<a href="https://github.com/googleapis/google-cloud-java/issues/14935">#14935</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/956681e6726a99b27fd1b495a3d25217180ebdd2">956681e</a>)</li>
+</ul>
+<h3>Python</h3>
+<h4><a href="https://github.com/googleapis/google-cloud-python/compare/google-cloud-spanner-v3.71.0...google-cloud-spanner-v3.72.0">3.72.0</a> (2026-11-12)</h4>
+<h5>Features</h5>
+<ul>
+<li><strong>dbapi:</strong> wire timeout parameter through Connection to execute_sql (<a href="https://github.com/googleapis/google-cloud-python/issues/18484">#18484</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/98fc3045ce3e3c5979f7bc7536bc7d0ef8f9a43b">98fc304</a>)</li>
+<li>declare Python3.15 support (<a href="https://github.com/googleapis/google-cloud-python/commit/8775794508e17150023c8e7152543410014458bf">8775794</a>)</li>
+<li><strong>spanner:</strong> auth login support for Spanner Omni endpoints (<a href="https://github.com/googleapis/google-cloud-python/issues/18273">#18273</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/9e0548de1f8292968e0b0047ea5ddda175830908">9e0548d</a>)</li>
+<li>update API sources and regenerate (<a href="https://github.com/googleapis/google-cloud-python/issues/18797">#18797</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/be4d954baf9a27cad04637183047b156afa4784a">be4d954</a>)</li>
+</ul>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>google-cloud-spanner:</strong> clear buffered DDL statements on rollback and flush on autocommit (<a href="https://github.com/googleapis/google-cloud-python/issues/18636">#18636</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/15d6a2c84ce7303d177e2618284953fcd6aab3b7">15d6a2c</a>)</li>
+<li><strong>google-cloud-spanner:</strong> do not replay DDL statements on transaction retry (<a href="https://github.com/googleapis/google-cloud-python/issues/18625">#18625</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/78b9da2ed66434099f786b6d785d3855e5457075">78b9da2</a>)</li>
+<li><strong>spanner:</strong> correctly wrap async streaming calls in metrics interceptor (<a href="https://github.com/googleapis/google-cloud-python/issues/18581">#18581</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/2d19b0a652cbe79005da2b55b553d2c99fe95da9">2d19b0a</a>)</li>
+<li><strong>spanner:</strong> eliminate duplicate metrics capture and measure full streaming latency (<a href="https://github.com/googleapis/google-cloud-python/issues/18605">#18605</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/a7678fd8c797e20d6f1fe0c8af84e7ded451f923">a7678fd</a>)</li>
+<li><strong>spanner:</strong> record streaming operation completion when stream finishes (<a href="https://github.com/googleapis/google-cloud-python/issues/18704">#18704</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/ddeae47a5e5a18bee826b92eafb2d58d859538ff">ddeae47</a>)</li>
+<li><strong>spanner:</strong> release transaction lock if inline begin fails (<a href="https://github.com/googleapis/google-cloud-python/issues/18409">#18409</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/dd2402999bdaae9b96380486c8bfd7d89c612b31">dd24029</a>)</li>
+<li><strong>spanner:</strong> stop deleting multiplexed sessions on rotation and close (<a href="https://github.com/googleapis/google-cloud-python/issues/18332">#18332</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/c38e960ae0349f9856c012c668c07fac24f8f0dc">c38e960</a>)</li>
+</ul>
+<h5>Performance Improvements</h5>
+<ul>
+<li><strong>spanner:</strong> add fast-path for multiplexed session acquisition (<a href="https://github.com/googleapis/google-cloud-python/issues/18317">#18317</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/9569b3989e94de9808c9343039535c2492204a72">9569b39</a>)</li>
+<li><strong>spanner:</strong> avoid allocating empty RequestOptions on read and query paths (<a href="https://github.com/googleapis/google-cloud-python/issues/18422">#18422</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/3743ff0c65044aa204f29ec8b758f3c60ca93737">3743ff0</a>)</li>
+<li><strong>spanner:</strong> build ExecuteSqlRequest on the raw protobuf message (<a href="https://github.com/googleapis/google-cloud-python/issues/18379">#18379</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/6d91fecb4009e6abfe5f114645556c5092b14df2">6d91fec</a>)</li>
+<li><strong>spanner:</strong> eliminate redundant tracing span in run_in_transaction (<a href="https://github.com/googleapis/google-cloud-python/issues/18357">#18357</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/181e26a2475a028b2781caa75c10af0a99256431">181e26a</a>)</li>
+<li><strong>spanner:</strong> optimize built-in metrics hot path and harden concurrency (<a href="https://github.com/googleapis/google-cloud-python/issues/18329">#18329</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/f2a791f3c30d800ebe637e41ba88e99130142a11">f2a791f</a>)</li>
+<li><strong>spanner:</strong> optimize query option merging and prevent in-place mutation (<a href="https://github.com/googleapis/google-cloud-python/issues/18358">#18358</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/8cb3c6a6556ccac9cef008bf34aee51aa70d8ead">8cb3c6a</a>)</li>
+<li><strong>spanner:</strong> optimize query parameter encoding with direct type dispatch (<a href="https://github.com/googleapis/google-cloud-python/issues/18359">#18359</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/f06497cdf17f77d87e9f056c428aad20b630b1e1">f06497c</a>)</li>
+<li><strong>spanner:</strong> optimize query result decoding and type resolution (<a href="https://github.com/googleapis/google-cloud-python/issues/18330">#18330</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/ce72986884938bceeabd251bfd0212f1760f83ff">ce72986</a>)</li>
+<li><strong>spanner:</strong> optimize request ID header generation and retry closures (<a href="https://github.com/googleapis/google-cloud-python/issues/18408">#18408</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/ad03b95d16184762176614c5adb556c7f33c654b">ad03b95</a>)</li>
+<li><strong>spanner:</strong> optimize row popping in StreamedResultSet (<a href="https://github.com/googleapis/google-cloud-python/issues/18316">#18316</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/e66103d450af97e8aa51319e1e814e075d3a89c7">e66103d</a>)</li>
+<li><strong>spanner:</strong> optimize single-chunk results and single-row lookups (<a href="https://github.com/googleapis/google-cloud-python/issues/18602">#18602</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/05b37756b0c4cb43ae978c928e90b1ff40a07ccd">05b3775</a>)</li>
+<li><strong>spanner:</strong> prune lock and begin event allocations on single-use snapshots (<a href="https://github.com/googleapis/google-cloud-python/issues/18420">#18420</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/ab564738979f07c29ffb5774cdaa47307540ebe0">ab56473</a>)</li>
+<li><strong>spanner:</strong> short-circuit trace_call when tracing is inactive (<a href="https://github.com/googleapis/google-cloud-python/issues/18356">#18356</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/58031bed73f1d759081dbf9ffbe84fb4955c9ff7">58031be</a>)</li>
+<li><strong>spanner:</strong> support PartialResultSet.last with background stream draining (<a href="https://github.com/googleapis/google-cloud-python/issues/18320">#18320</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/80efd633fde5480d83c6889f8a3bf2e98a73370c">80efd63</a>)</li>
+</ul>
+<h5>Documentation</h5>
+<ul>
+<li>fix typos (<a href="https://github.com/googleapis/google-cloud-python/issues/18979">#18979</a>) (<a href="https://github.com/googleapis/google-cloud-python/commit/5c8baeb753c29e5bf00428a4471d530179b50649">5c8baeb</a>)</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-11-13:feature:0</id>
+    <published>2026-11-13T00:00:00+00:00</published>
+    <updated>2026-11-13T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>You can create dual-region Spanner instances in Northern Europe by using the
+<code>dual-region-europe-north1</code> configuration, which replicates data across
+Hamina, Finland (<code>europe-north1</code>) and Stockholm, Sweden (<code>europe-north2</code>).
+This configuration is available in the Spanner Enterprise
+Plus edition. For more information, see
+<a href="https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-region-configurations">Dual-region configurations</a>
+and <a href="https://cloud.google.com/spanner/pricing">Spanner pricing</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-11-10:feature:0</id>
+    <published>2026-11-10T00:00:00+00:00</published>
+    <updated>2026-11-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Spanner <a href="https://docs.cloud.google.com/spanner/docs/parameterized-views">parameterized views</a>
+are now generally available (<a href="https://docs.cloud.google.com/products#product-launch-stages">GA</a>).
+Parameterized views let you dynamically
+filter data based on session context parameters passed with queries, helping you
+isolate tenant data and restrict data access in AI agent and LLM applications.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/spanner/docs/create-manage-views#create-parameterized-view">Create a parameterized view</a>
+and <a href="https://docs.cloud.google.com/spanner/docs/use-parameterized-views">Use parameterized views</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:spanner:2026-11-09:libraries:0</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h3>Java</h3>
+<h4><a href="https://github.com/googleapis/google-cloud-java/compare/v1.94.0...v1.95.0">1.95.0</a> (2026-11-02)</h4>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>spanner:</strong> attach routing hints to read-write transaction requests (<a href="https://github.com/googleapis/google-cloud-java/issues/14786">#14786</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/54e0585f4bd423f6acff3713f8ff9e1ddff5ad59">54e0585</a>)</li>
+<li><strong>spanner:</strong> cancel queries promptly on close and synchronize error handling (<a href="https://github.com/googleapis/google-cloud-java/issues/14887">#14887</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/323a8f72ae35953022baf146f10c706441c9a9a8">323a8f7</a>)</li>
+<li><strong>spanner:</strong> do not cache retryable errors in AbstractLazyInitializer (<a href="https://github.com/googleapis/google-cloud-java/issues/14752">#14752</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/6a9ac76d47b8e4c26fef3996d9a25dd72b3ea882">6a9ac76</a>)</li>
+<li><strong>spanner:</strong> restore setCall overload for stream test compatibility (<a href="https://github.com/googleapis/google-cloud-java/issues/14885">#14885</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/cfe728e8118a98c9e54aa4080ecc5705202bc562">cfe728e</a>)</li>
+<li><strong>spanner:</strong> synchronize stream lifecycle and retry buffering in ResumableStreamIterator (<a href="https://github.com/googleapis/google-cloud-java/issues/14770">#14770</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/4edefc527a742a9d61ba3c78acf4cf8c9f227ce8">4edefc5</a>)</li>
+<li><strong>spanner:</strong> trigger best-effort rollback on indeterminate commit failures (<a href="https://github.com/googleapis/google-cloud-java/issues/14831">#14831</a>) (<a href="https://github.com/googleapis/google-cloud-java/commit/b9d1b95cfefa4b322811e85585d7693363355359">b9d1b95</a>)</li>
+</ul>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

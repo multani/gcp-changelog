@@ -1,5 +1,16 @@
 # Bare Metal Solution
 
+## 2026-12-03
+
+### Feature
+
+New firmware version for Bare Metal Solution servers--The following is the latest firmware version available:
+
+* TS74
+
+For more information about the features of TS74 firmware, see [Firmware](https://docs.cloud.google.com/bare-metal/docs/bms-planning#firmware).
+
+---
 ## 2026-06-19
 
 ### Feature

@@ -2,9 +2,63 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Anthos Config Management</title>
   <subtitle>Changelog for Google Cloud product: Anthos Config Management</subtitle>
-  <updated>2026-09-21T00:00:00+00:00</updated>
+  <updated>2026-12-07T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:anthos-config-management</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/anthos-config-management/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:anthos-config-management:2026-12-07:feature:0</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The <code>nomos status</code> command now supports a <code>--poll-until</code> flag. This flag polls until <code>RootSync</code> and <code>RepoSync</code> objects reach a target state. Set <code>--poll-until=synced</code> to wait until they report <code>SYNCED</code> with no errors, or <code>--poll-until=current</code> to also wait until all reported managed resources reach <code>Current</code> status. For more information, see <a href="https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/how-to/nomos-command#status-install">Check Config Sync status</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:anthos-config-management:2026-12-07:change:1</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Upgraded bundled Kustomize version from v5.4.2 to <a href="https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv5.8.2">v5.8.2</a> to pick up vulnerability fixes. To understand the changes in each release, review the <a href="https://github.com/kubernetes-sigs/kustomize/releases">changelogs</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:anthos-config-management:2026-12-07:change:2</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Addressed multiple Common Vulnerabilities and Exposures (CVEs) by updating dependencies.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:anthos-config-management:2026-11-09:change:0</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Addressed multiple Common Vulnerabilities and Exposures (CVEs) by updating dependencies.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:anthos-config-management:2026-11-09:change:1</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Upgraded the <code>git-sync</code> dependency from v4.4.2 to v4.5.0 to pick up vulnerability fixes. For more details, see <a href="https://github.com/kubernetes/git-sync/releases">git-sync releases</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:anthos-config-management:2026-11-09:change:2</id>
+    <published>2026-11-09T00:00:00+00:00</published>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Upgraded the Open Telemetry image from 0.152.0 to 0.159.0 to pick up vulnerability fixes. To understand the changes in each release, review the full changelog for <a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/CHANGELOG.md">opentelemetry-collector-contrib</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

@@ -1,5 +1,119 @@
 # Cloud Run
 
+## 2026-11-23
+
+### Feature
+
+Support for the [Python 3.15 runtime](https://docs.cloud.google.com/run/docs/runtime-support#python) is in
+[General Availability (GA)](https://cloud.google.com/products#product-launch-stages).
+
+### Feature
+
+Support for the [Static 24 (`static24`)](https://docs.cloud.google.com/run/docs/runtime-support#static)
+runtime is in
+[Preview](https://cloud.google.com/products#product-launch-stages). The Static
+runtime lets you deploy static websites, single-page applications (SPAs), and
+static site generator outputs (HTML, CSS, and JavaScript) directly from source
+using a preconfigured Nginx web server, without a Dockerfile. For more
+information, see [Configure the Static runtime](https://docs.cloud.google.com/docs/buildpacks/static).
+
+### Feature
+
+Support for the [Node.js 26 runtime](https://docs.cloud.google.com/run/docs/runtime-support#node.js) is in [General Availability (GA)](https://cloud.google.com/products#product-launch-stages).
+
+---
+## 2026-11-21
+
+### Security
+
+The following runtime language contains important security updates:
+
+* [PHP 8.2 and later](https://docs.cloud.google.com/run/docs/runtime-support#php): `8.2.36`, `8.3.37`, `8.4.28`, `8.5.13`
+
+Workloads with automatic base image updates enabled receive the patched runtime
+automatically with no action required. To refresh warm instances immediately,
+redeploy your workload.
+
+For custom containers, Cloud Run jobs and worker pools, and deployments without
+automatic base image updates, rebuild and redeploy your workloads with a patched
+PHP version or base image, and then remove any temporary
+`session.upload_progress.enabled = 0` mitigation settings from the `php.ini`
+file.
+
+For more information, see security bulletin
+[GCP-2026-090](https://docs.cloud.google.com/support/bulletins#gcp-2026-090).
+
+---
+## 2026-11-20
+
+### Security
+
+The following runtime language contains important security updates:
+
+* [Java 17 and later](https://docs.cloud.google.com/run/docs/runtime-support#java): `17.0.21.1+2`, `21.0.13.1+2`, `25.0.5.1+2`
+
+Workloads with automatic base image updates enabled receive the patched runtime
+automatically with no action required. To refresh warm instances immediately,
+redeploy your workload.
+
+For custom containers, Cloud Run jobs and worker pools, and deployments without
+automatic base image updates, rebuild and redeploy your workloads with a patched
+JDK or base image, and then remove any temporary `JDK_JAVA_OPTIONS` mitigation
+flags.
+
+For more information, see security bulletin
+[GCP-2026-082](https://docs.cloud.google.com/support/bulletins#gcp-2026-082).
+
+---
+## 2026-11-18
+
+### Feature
+
+You can configure fractional GPUs ([Preview](https://cloud.google.com/products#product-launch-stages)) on NVIDIA RTX PRO 6000 Blackwell for [services](https://docs.cloud.google.com/run/docs/configuring/services/gpu), [jobs](https://docs.cloud.google.com/run/docs/configuring/jobs/gpu), and [worker pools](https://docs.cloud.google.com/run/docs/configuring/workerpools/gpu).
+
+### Feature
+
+You can scale Cloud Run worker pool instances based on average CPU utilization
+using
+[CPU autoscaling](https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling), with
+default or custom CPU targets and instance limits
+([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+---
+## 2026-11-16
+
+### Feature
+
+You can launch Cloud Run sandboxes as separate containers with their own images by configuring [sandbox templates](https://docs.cloud.google.com/run/docs/code-execution#sandbox-templates), and dynamically mount in-memory volumes to sandboxes. For more information, see how to configure sandbox templates for your [services](https://docs.cloud.google.com/run/docs/configuring/services/sandboxes#configure-sandbox-templates), [jobs](https://docs.cloud.google.com/run/docs/configuring/jobs/sandboxes#configure-sandbox-templates), [worker pools](https://docs.cloud.google.com/run/docs/configuring/workerpools/sandboxes#configure-sandbox-templates), or [instances](https://docs.cloud.google.com/run/docs/configuring/instances/sandboxes#configure-sandbox-templates) ([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+---
+## 2026-11-13
+
+### Feature
+
+[Ambient networking](https://docs.cloud.google.com/run/docs/configuring/ambient-networking) in
+Cloud Run simplifies workload traffic management, security, and observability
+by routing through a fully managed, per-instance Envoy sidecar
+([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+### Feature
+
+Use [express links](https://docs.cloud.google.com/run/docs/configuring/express-links) with Cloud Run
+[ambient networking](https://docs.cloud.google.com/run/docs/configuring/ambient-networking) to connect
+Cloud Run services without writing authentication code or configuring a service
+mesh ([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+---
+## 2026-11-09
+
+### Feature
+
+Detect vulnerabilities and exposed secrets in the container images
+of your Cloud Run services, jobs, and worker pools with
+[Vulnerability Assessment for Cloud Run](https://docs.cloud.google.com/run/docs/securing/cloud-run-vulnerability-scanning)
+([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+---
 ## 2026-11-04
 
 ### Feature

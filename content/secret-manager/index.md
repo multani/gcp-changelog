@@ -1,5 +1,35 @@
 # Secret Manager
 
+## 2026-12-02
+
+### Feature
+
+Secret backup and restore in Secret Manager is available in
+[Preview](https://cloud.google.com/products#product-launch-stages). This feature
+lets you create point-in-time snapshots of global and regional secrets and
+restore them to help protect against deletion, data corruption, or outages.
+
+For more information, see
+[Secret backup and restore overview](https://docs.cloud.google.com/secret-manager/docs/secret-backup-and-restore-overview)
+and
+[Regional secret backup and restore overview](https://docs.cloud.google.com/secret-manager/regional-secrets/secret-backup-and-restore-overview-rs).
+
+---
+## 2026-11-11
+
+### Feature
+
+Automatic rotation of regional Cloud SQL database credentials in
+Secret Manager is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)). This feature
+lets you automatically generate secure passwords, update target Cloud SQL
+database instances for PostgreSQL or SQL Server, and rotate secret versions on
+a configured schedule without custom Cloud Run functions.
+
+For more information, see [Automatic rotation of Cloud SQL
+secrets](https://docs.cloud.google.com/secret-manager/regional-secrets/autorotation-of-cloudsql-secrets-rs).
+
+---
 ## 2026-09-14
 
 ### Feature

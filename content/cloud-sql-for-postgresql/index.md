@@ -1,5 +1,51 @@
 # Cloud SQL for PostgreSQL
 
+## 2026-11-16
+
+### Feature
+
+When you enable the [Knowledge Catalog (formerly Dataplex Universal Catalog)](https://docs.cloud.google.com/sql/docs/postgres/dataplex-catalog-integration)
+integration on an eligible Cloud SQL for PostgreSQL instance created before
+April 18, 2026 where the integration is currently turned off, the instance now
+syncs schema and metadata updates to Knowledge Catalog in near real-time instead
+of once a day. Instances created on or after April 18, 2026 have near real-time
+sync enabled by default.
+
+This feature is available for instances running PostgreSQL version 14.0 or later
+on the [new network architecture](https://docs.cloud.google.com/sql/docs/postgres/upgrade-cloud-sql-instance-new-network-architecture#overview).
+If Knowledge Catalog integration is already enabled on the instance with
+once a day updates, you can [deactivate](https://docs.cloud.google.com/sql/docs/postgres/dataplex-catalog-integration#deactivate-dataplex-catalog)
+and re-enable the integration to switch to near real-time updates.
+
+For more information, see
+[Enable the integration of Knowledge Catalog on an existing Cloud SQL instance](https://docs.cloud.google.com/sql/docs/postgres/dataplex-catalog-integration#enable-dataplex-catalog).
+
+---
+## 2026-11-09
+
+### Feature
+
+The [C4D machine series](https://docs.cloud.google.com/sql/docs/postgres/machine-series-overview#c4d) is
+available for Cloud SQL for PostgreSQL Enterprise Plus instances in the
+following regions:
+
+* `africa-south1` — Johannesburg
+* `asia-northeast1` — Tokyo
+* `europe-west1` — Belgium
+* `europe-west2` — London
+* `europe-west3` — Frankfurt
+* `europe-west4` — Netherlands
+* `europe-west9` — Paris
+* `us-east1` — South Carolina
+* `us-east4` — Northern Virginia
+
+The C4D machine series provides the following benefits:
+
+* Runs on 5th Generation AMD EPYC processors (Turin) and Google Titanium.
+* Uses Hyperdisk Balanced storage with customizable IOPS and throughput.
+* Delivers consistent, predictable high performance for demanding workloads.
+
+---
 ## 2026-11-03
 
 ### Change

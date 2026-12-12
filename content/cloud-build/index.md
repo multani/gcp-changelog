@@ -1,5 +1,12 @@
 # Cloud Build
 
+## 2026-12-11
+
+### Security
+
+The authorization vulnerability [CVE-2026-126056](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-126056) was fixed.
+
+---
 ## 2026-11-11
 
 ### Change

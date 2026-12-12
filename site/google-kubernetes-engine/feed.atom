@@ -2,14 +2,445 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Google Kubernetes Engine</title>
   <subtitle>Changelog for Google Cloud product: Google Kubernetes Engine</subtitle>
-  <updated>2026-12-10T00:00:00+00:00</updated>
+  <updated>2026-12-11T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:google-kubernetes-engine</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/google-kubernetes-engine/"/>
   <entry>
     <author>
       <name>Google Cloud</name>
     </author>
-    <id>urn:github:multani:gcp-changelog:google-kubernetes-engine:2026-12-10:feature:0</id>
+    <id>urn:github:multani:gcp-changelog:google-kubernetes-engine:2026-12-11:security:0</id>
+    <published>2026-12-11T00:00:00+00:00</published>
+    <updated>2026-12-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>A privilege escalation vulnerability in Google Kubernetes Engine (GKE) allows
+a principal with limited permissions to obtain the permissions of a more
+privileged IAM service account in the same Google Cloud project.</p>
+<p>For more information, see the
+<a href="https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-097">GCP-2026-097 security bulletin</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-kubernetes-engine:2026-12-11:security:1</id>
+    <published>2026-12-11T00:00:00+00:00</published>
+    <updated>2026-12-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>A vulnerability (CVE-2026-126533) was discovered in Kubernetes
+<code>kube-controller-manager</code> and <code>client-go</code>'s metadata client. This vulnerability
+could enable cluster-wide privilege escalation on GKE Standard and root
+privilege escalation on GKE Autopilot nodes.</p>
+<p>For more information, see the
+<a href="https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-095">GCP-2026-095 security bulletin</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-kubernetes-engine:2026-12-10:change:0</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h4>(2026-R53) Version updates</h4>
+<p>GKE cluster versions have been updated.</p>
+<p><strong>New versions available for upgrades and new clusters.</strong></p>
+<p>The following versions are now available for new GKE clusters, and for
+manual control plane upgrades and node upgrades for existing clusters. For more
+information about versioning and upgrades, see <a href="https://cloud.google.com/kubernetes-engine/versioning">GKE versioning and
+support</a> and <a href="https://cloud.google.com/kubernetes-engine/upgrades">About GKE
+cluster upgrades</a>.</p>
+<h3>Rapid channel</h3>
+<p><strong>Note</strong>: Your clusters might not have these versions available.
+Rollouts are already in progress when we publish the release notes, and can take
+multiple days to complete across all Google Cloud zones.</p>
+<ul>
+<li>Version <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-3-gke-1094000">1.37.3-gke.1094000</a> is now the default version for cluster creation in the Rapid channel.</li>
+<li>The following versions are now available in the Rapid channel:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1334000">1.34.13-gke.1334000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-11-gke-1143000">1.35.11-gke.1143000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1558000">1.36.6-gke.1558000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-3-gke-1303000">1.37.3-gke.1303000</a></li>
+<li><a href="https://cloud.google.com/kubernetes-engine/versioning#alpha-versions">Alpha version</a> 1.38.0-gke.6087000+preview is now available for GKE alpha clusters in the Rapid channel.</li>
+<li>The following versions are no longer available in the Rapid channel:</li>
+<li>1.34.12-gke.1539001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.13-gke.1125000</li>
+<li>1.34.13-gke.1250000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.35.9-gke.1505001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.35.10-gke.1204000</li>
+<li>1.36.5-gke.1982002 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.36.6-gke.1258000</li>
+<li>1.36.6-gke.1391000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.37.1-gke.2097002</li>
+<li>1.37.2-gke.1803000</li>
+<li>1.37.3-gke.1040000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>Alpha version 1.38.0-gke.5273000+preview is no longer available in the Rapid channel.</li>
+<li>Clusters in this channel running the listed minor version have new general auto-upgrade targets. GKE can upgrade control planes and nodes to the following new versions with this release:</li>
+<li>GKE upgrades clusters to the following new minor versions if there are no factors, such as <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or deprecated APIs, preventing upgrades:<ul>
+<li>1.33 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1260000">1.34.13-gke.1260000</a></li>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-11-gke-1059000">1.35.11-gke.1059000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1403000">1.36.6-gke.1403000</a></li>
+</ul>
+</li>
+<li>GKE upgrades clusters to the following new patch versions if no minor version upgrade is available, or if the cluster has <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or other factors preventing minor version upgrades:<ul>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1260000">1.34.13-gke.1260000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-11-gke-1059000">1.35.11-gke.1059000</a></li>
+<li>1.36 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1403000">1.36.6-gke.1403000</a></li>
+<li>1.37 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-3-gke-1094000">1.37.3-gke.1094000</a></li>
+</ul>
+</li>
+</ul>
+<h3>Regular channel</h3>
+<p><strong>Note</strong>: Your clusters might not have these versions available.
+Rollouts are already in progress when we publish the release notes, and can take
+multiple days to complete across all Google Cloud zones.</p>
+<ul>
+<li>Version <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a> is now the default version for cluster creation in the Regular channel.</li>
+<li>The following versions are now available in the Regular channel:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1125000">1.34.13-gke.1125000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-10-gke-1204000">1.35.10-gke.1204000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1258000">1.36.6-gke.1258000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-2-gke-1803000">1.37.2-gke.1803000</a></li>
+<li>The following versions are no longer available in the Regular channel:</li>
+<li>1.34.12-gke.1209001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Regular channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1776001</li>
+<li>1.35.8-gke.1796003</li>
+<li>1.35.9-gke.1673001</li>
+<li>1.36.4-gke.2377003</li>
+<li>1.36.5-gke.2370002</li>
+<li>Clusters in this channel running the listed minor version have new general auto-upgrade targets. GKE can upgrade control planes and nodes to the following new versions with this release:</li>
+<li>GKE upgrades clusters to the following new minor versions if there are no factors, such as <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or deprecated APIs, preventing upgrades:<ul>
+<li>1.33 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1051000">1.34.13-gke.1051000</a></li>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-10-gke-1122000">1.35.10-gke.1122000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a></li>
+</ul>
+</li>
+<li>GKE upgrades clusters to the following new patch versions if no minor version upgrade is available, or if the cluster has <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or other factors preventing minor version upgrades:<ul>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1051000">1.34.13-gke.1051000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-10-gke-1122000">1.35.10-gke.1122000</a></li>
+<li>1.36 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a></li>
+</ul>
+</li>
+</ul>
+<h3>Stable channel</h3>
+<p><strong>Note</strong>: Your clusters might not have these versions available.
+Rollouts are already in progress when we publish the release notes, and can take
+multiple days to complete across all Google Cloud zones.</p>
+<ul>
+<li>Version <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-9-gke-1673001">1.35.9-gke.1673001</a> is now the default version for cluster creation in the Stable channel.</li>
+<li>The following versions are now available in the Stable channel:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-12-gke-1776001">1.34.12-gke.1776001</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-5-gke-2370002">1.36.5-gke.2370002</a></li>
+<li>The following versions are no longer available in the Stable channel:</li>
+<li>1.34.12-gke.1011001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Stable channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1539001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Stable channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.35.8-gke.1796003</li>
+<li>1.36.4-gke.2046004 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Stable channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.36.5-gke.1982002 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Stable channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>Clusters in this channel running the listed minor version have new general auto-upgrade targets. GKE can upgrade control planes and nodes to the following new versions with this release:</li>
+<li>GKE upgrades clusters to the following new minor versions if there are no factors, such as <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or deprecated APIs, preventing upgrades:<ul>
+<li>1.33 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-12-gke-1698001">1.34.12-gke.1698001</a></li>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-9-gke-1673001">1.35.9-gke.1673001</a></li>
+</ul>
+</li>
+<li>GKE upgrades clusters to the following new patch versions if no minor version upgrade is available, or if the cluster has <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or other factors preventing minor version upgrades:<ul>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-12-gke-1698001">1.34.12-gke.1698001</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-9-gke-1673001">1.35.9-gke.1673001</a></li>
+<li>1.36 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-5-gke-2262002">1.36.5-gke.2262002</a></li>
+</ul>
+</li>
+</ul>
+<h3>Extended channel</h3>
+<p><strong>Note</strong>: Your clusters might not have these versions available.
+Rollouts are already in progress when we publish the release notes, and can take
+multiple days to complete across all Google Cloud zones.</p>
+<ul>
+<li>Version <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a> is now the default version for cluster creation in the Extended channel.</li>
+<li>The following versions are now available in the Extended channel:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.32#1-32-13-gke-3254000">1.32.13-gke.3254000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.32#1-32-13-gke-3447000">1.32.13-gke.3447000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.33#1-33-13-gke-2551000">1.33.13-gke.2551000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.33#1-33-13-gke-2735000">1.33.13-gke.2735000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1125000">1.34.13-gke.1125000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-10-gke-1204000">1.35.10-gke.1204000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1258000">1.36.6-gke.1258000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-2-gke-1803000">1.37.2-gke.1803000</a></li>
+<li>The following versions are no longer available in the Extended channel:</li>
+<li>1.32.13-gke.2701306 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.32.13-gke.3070001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.32.13-gke.3362000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.33.13-gke.1952001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.33.13-gke.2398001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.33.13-gke.2658000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1209001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1776001</li>
+<li>1.35.8-gke.1796003</li>
+<li>1.35.9-gke.1673001</li>
+<li>1.36.4-gke.2377003</li>
+<li>1.36.5-gke.2370002</li>
+<li>Clusters in this channel running the listed minor version have new general auto-upgrade targets. GKE can upgrade control planes and nodes to the following new versions with this release:</li>
+<li>GKE upgrades clusters to the following new minor versions if there are no factors, such as <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or deprecated APIs, preventing upgrades:<ul>
+<li>1.31 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.32#1-32-13-gke-3169000">1.32.13-gke.3169000</a></li>
+</ul>
+</li>
+<li>GKE upgrades clusters to the following new patch versions if no minor version upgrade is available, or if the cluster has <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or other factors preventing minor version upgrades:<ul>
+<li>1.32 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.32#1-32-13-gke-3169000">1.32.13-gke.3169000</a></li>
+<li>1.33 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.33#1-33-13-gke-2480000">1.33.13-gke.2480000</a></li>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1051000">1.34.13-gke.1051000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-10-gke-1122000">1.35.10-gke.1122000</a></li>
+<li>1.36 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a></li>
+</ul>
+</li>
+</ul>
+<h3>No channel (deprecated)</h3>
+<p><strong>Note</strong>: Your clusters might not have these versions available.
+Rollouts are already in progress when we publish the release notes, and can take
+multiple days to complete across all Google Cloud zones.</p>
+<ul>
+<li>Version <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a> is now the default version for cluster creation.</li>
+<li>The following versions are now available:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1334000">1.34.13-gke.1334000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-11-gke-1143000">1.35.11-gke.1143000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1558000">1.36.6-gke.1558000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-3-gke-1303000">1.37.3-gke.1303000</a></li>
+<li>The following node versions are now available:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.32#1-32-13-gke-3447000">1.32.13-gke.3447000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.33#1-33-13-gke-2735000">1.33.13-gke.2735000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1334000">1.34.13-gke.1334000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-11-gke-1143000">1.35.11-gke.1143000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1558000">1.36.6-gke.1558000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-3-gke-1303000">1.37.3-gke.1303000</a></li>
+<li>The following versions are no longer available:</li>
+<li>1.34.12-gke.1011001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1209001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1539001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.13-gke.1250000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.35.8-gke.1439001</li>
+<li>1.35.9-gke.1505001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.36.4-gke.2046004 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.36.4-gke.2377000</li>
+<li>1.36.5-gke.1982002 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.36.6-gke.1391000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.37.1-gke.2097000</li>
+<li>1.37.3-gke.1040000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>Clusters in this channel running the listed minor version have new general auto-upgrade targets. GKE can upgrade control planes and nodes to the following new versions with this release:</li>
+<li>GKE upgrades clusters to the following new minor versions if there are no factors, such as <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or deprecated APIs, preventing upgrades:<ul>
+<li>1.33 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1051000">1.34.13-gke.1051000</a></li>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-9-gke-1673001">1.35.9-gke.1673001</a></li>
+</ul>
+</li>
+<li>GKE upgrades clusters to the following new patch versions if no minor version upgrade is available, or if the cluster has <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or other factors preventing minor version upgrades:<ul>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1051000">1.34.13-gke.1051000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-9-gke-1673001">1.35.9-gke.1673001</a></li>
+<li>1.36 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a></li>
+</ul>
+</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-kubernetes-engine:2026-12-10:security:1</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h4>(2026-R53) Security updates</h4>
+<p>This release includes new GKE versions that use updated
+Container-Optimized OS images. These updated images are cumulative,
+incorporating security fixes from all Container-Optimized OS
+versions released since the previous GKE release.</p>
+<p>To identify the specific vulnerabilities that were resolved in each updated
+Container-Optimized OS image, see the <strong>Security</strong> release notes
+for that image. The following table includes links to the release notes for
+each updated Container-Optimized OS image:</p>
+<p>| GKE version | Container-Optimized OS version | Details |
+| --- | --- | --- |
+| 1.32.13-gke.3447000 | cos-121-18867-757-6 | <a href="https://docs.cloud.google.com/container-optimized-os/docs/release-notes/m121#cos-121-18867-757-6_">cos-121-18867-757-6 release notes</a> |
+| 1.33.13-gke.2735000 | cos-121-18867-757-6 | <a href="https://docs.cloud.google.com/container-optimized-os/docs/release-notes/m121#cos-121-18867-757-6_">cos-121-18867-757-6 release notes</a> |
+| 1.34.13-gke.1334000 | cos-125-19216-903-7 | <a href="https://docs.cloud.google.com/container-optimized-os/docs/release-notes/m125#cos-125-19216-903-7_">cos-125-19216-903-7 release notes</a> |
+| 1.35.11-gke.1143000 | cos-125-19216-903-7 | <a href="https://docs.cloud.google.com/container-optimized-os/docs/release-notes/m125#cos-125-19216-903-7_">cos-125-19216-903-7 release notes</a> |
+| 1.36.6-gke.1558000 | cos-129-19506-739-7 | <a href="https://docs.cloud.google.com/container-optimized-os/docs/release-notes/m129#cos-129-19506-739-7_">cos-129-19506-739-7 release notes</a> |
+| 1.37.3-gke.1303000 | cos-133-19999-372-9 | <a href="https://docs.cloud.google.com/container-optimized-os/docs/release-notes/m133#cos-133-19999-372-9_">cos-133-19999-372-9 release notes</a> |
+| 1.38.0-gke.6087000+preview | cos-dev-138-20309-0-0 | <a href="https://docs.cloud.google.com/container-optimized-os/docs/release-notes/dev#cos-dev-138-20309-0-0_">cos-dev-138-20309-0-0 release notes</a> |</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-kubernetes-engine:2026-12-10:change:2</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h4>(2026-R53) Version updates</h4>
+<p><strong>Note</strong>: Your clusters might not have these versions available.
+Rollouts are already in progress when we publish the release notes, and can take
+multiple days to complete across all Google Cloud zones.</p>
+<ul>
+<li>Version <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-9-gke-1673001">1.35.9-gke.1673001</a> is now the default version for cluster creation in the Stable channel.</li>
+<li>The following versions are now available in the Stable channel:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-12-gke-1776001">1.34.12-gke.1776001</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-5-gke-2370002">1.36.5-gke.2370002</a></li>
+<li>The following versions are no longer available in the Stable channel:</li>
+<li>1.34.12-gke.1011001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Stable channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1539001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Stable channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.35.8-gke.1796003</li>
+<li>1.36.4-gke.2046004 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Stable channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.36.5-gke.1982002 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Stable channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>Clusters in this channel running the listed minor version have new general auto-upgrade targets. GKE can upgrade control planes and nodes to the following new versions with this release:</li>
+<li>GKE upgrades clusters to the following new minor versions if there are no factors, such as <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or deprecated APIs, preventing upgrades:<ul>
+<li>1.33 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-12-gke-1698001">1.34.12-gke.1698001</a></li>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-9-gke-1673001">1.35.9-gke.1673001</a></li>
+</ul>
+</li>
+<li>GKE upgrades clusters to the following new patch versions if no minor version upgrade is available, or if the cluster has <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or other factors preventing minor version upgrades:<ul>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-12-gke-1698001">1.34.12-gke.1698001</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-9-gke-1673001">1.35.9-gke.1673001</a></li>
+<li>1.36 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-5-gke-2262002">1.36.5-gke.2262002</a></li>
+</ul>
+</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-kubernetes-engine:2026-12-10:change:3</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h4>(2026-R53) Version updates</h4>
+<p><strong>Note</strong>: Your clusters might not have these versions available.
+Rollouts are already in progress when we publish the release notes, and can take
+multiple days to complete across all Google Cloud zones.</p>
+<ul>
+<li>Version <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a> is now the default version for cluster creation in the Regular channel.</li>
+<li>The following versions are now available in the Regular channel:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1125000">1.34.13-gke.1125000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-10-gke-1204000">1.35.10-gke.1204000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1258000">1.36.6-gke.1258000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-2-gke-1803000">1.37.2-gke.1803000</a></li>
+<li>The following versions are no longer available in the Regular channel:</li>
+<li>1.34.12-gke.1209001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Regular channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1776001</li>
+<li>1.35.8-gke.1796003</li>
+<li>1.35.9-gke.1673001</li>
+<li>1.36.4-gke.2377003</li>
+<li>1.36.5-gke.2370002</li>
+<li>Clusters in this channel running the listed minor version have new general auto-upgrade targets. GKE can upgrade control planes and nodes to the following new versions with this release:</li>
+<li>GKE upgrades clusters to the following new minor versions if there are no factors, such as <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or deprecated APIs, preventing upgrades:<ul>
+<li>1.33 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1051000">1.34.13-gke.1051000</a></li>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-10-gke-1122000">1.35.10-gke.1122000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a></li>
+</ul>
+</li>
+<li>GKE upgrades clusters to the following new patch versions if no minor version upgrade is available, or if the cluster has <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or other factors preventing minor version upgrades:<ul>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1051000">1.34.13-gke.1051000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-10-gke-1122000">1.35.10-gke.1122000</a></li>
+<li>1.36 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a></li>
+</ul>
+</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-kubernetes-engine:2026-12-10:change:4</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h4>(2026-R53) Version updates</h4>
+<p><strong>Note</strong>: Your clusters might not have these versions available.
+Rollouts are already in progress when we publish the release notes, and can take
+multiple days to complete across all Google Cloud zones.</p>
+<ul>
+<li>Version <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-3-gke-1094000">1.37.3-gke.1094000</a> is now the default version for cluster creation in the Rapid channel.</li>
+<li>The following versions are now available in the Rapid channel:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1334000">1.34.13-gke.1334000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-11-gke-1143000">1.35.11-gke.1143000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1558000">1.36.6-gke.1558000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-3-gke-1303000">1.37.3-gke.1303000</a></li>
+<li><a href="https://cloud.google.com/kubernetes-engine/versioning#alpha-versions">Alpha version</a> 1.38.0-gke.6087000+preview is now available for GKE alpha clusters in the Rapid channel.</li>
+<li>The following versions are no longer available in the Rapid channel:</li>
+<li>1.34.12-gke.1539001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.13-gke.1125000</li>
+<li>1.34.13-gke.1250000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.35.9-gke.1505001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.35.10-gke.1204000</li>
+<li>1.36.5-gke.1982002 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.36.6-gke.1258000</li>
+<li>1.36.6-gke.1391000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.37.1-gke.2097002</li>
+<li>1.37.2-gke.1803000</li>
+<li>1.37.3-gke.1040000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Rapid channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>Alpha version 1.38.0-gke.5273000+preview is no longer available in the Rapid channel.</li>
+<li>Clusters in this channel running the listed minor version have new general auto-upgrade targets. GKE can upgrade control planes and nodes to the following new versions with this release:</li>
+<li>GKE upgrades clusters to the following new minor versions if there are no factors, such as <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or deprecated APIs, preventing upgrades:<ul>
+<li>1.33 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1260000">1.34.13-gke.1260000</a></li>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-11-gke-1059000">1.35.11-gke.1059000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1403000">1.36.6-gke.1403000</a></li>
+</ul>
+</li>
+<li>GKE upgrades clusters to the following new patch versions if no minor version upgrade is available, or if the cluster has <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or other factors preventing minor version upgrades:<ul>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1260000">1.34.13-gke.1260000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-11-gke-1059000">1.35.11-gke.1059000</a></li>
+<li>1.36 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1403000">1.36.6-gke.1403000</a></li>
+<li>1.37 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-3-gke-1094000">1.37.3-gke.1094000</a></li>
+</ul>
+</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-kubernetes-engine:2026-12-10:change:5</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h4>(2026-R53) Version updates</h4>
+<p><strong>Note</strong>: Your clusters might not have these versions available.
+Rollouts are already in progress when we publish the release notes, and can take
+multiple days to complete across all Google Cloud zones.</p>
+<ul>
+<li>Version <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a> is now the default version for cluster creation.</li>
+<li>The following versions are now available:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1334000">1.34.13-gke.1334000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-11-gke-1143000">1.35.11-gke.1143000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1558000">1.36.6-gke.1558000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-3-gke-1303000">1.37.3-gke.1303000</a></li>
+<li>The following node versions are now available:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.32#1-32-13-gke-3447000">1.32.13-gke.3447000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.33#1-33-13-gke-2735000">1.33.13-gke.2735000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1334000">1.34.13-gke.1334000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-11-gke-1143000">1.35.11-gke.1143000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1558000">1.36.6-gke.1558000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-3-gke-1303000">1.37.3-gke.1303000</a></li>
+<li>The following versions are no longer available:</li>
+<li>1.34.12-gke.1011001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1209001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1539001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.13-gke.1250000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.35.8-gke.1439001</li>
+<li>1.35.9-gke.1505001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.36.4-gke.2046004 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.36.4-gke.2377000</li>
+<li>1.36.5-gke.1982002 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.36.6-gke.1391000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.37.1-gke.2097000</li>
+<li>1.37.3-gke.1040000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a>. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>Clusters in this channel running the listed minor version have new general auto-upgrade targets. GKE can upgrade control planes and nodes to the following new versions with this release:</li>
+<li>GKE upgrades clusters to the following new minor versions if there are no factors, such as <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or deprecated APIs, preventing upgrades:<ul>
+<li>1.33 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1051000">1.34.13-gke.1051000</a></li>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-9-gke-1673001">1.35.9-gke.1673001</a></li>
+</ul>
+</li>
+<li>GKE upgrades clusters to the following new patch versions if no minor version upgrade is available, or if the cluster has <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or other factors preventing minor version upgrades:<ul>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1051000">1.34.13-gke.1051000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-9-gke-1673001">1.35.9-gke.1673001</a></li>
+<li>1.36 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a></li>
+</ul>
+</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-kubernetes-engine:2026-12-10:feature:6</id>
     <published>2026-12-10T00:00:00+00:00</published>
     <updated>2026-12-10T00:00:00+00:00</updated>
     <content type="html"><![CDATA[<p>In GKE version 1.37.3-gke.1094000 or later (which includes Cloud Storage FUSE
@@ -25,6 +456,56 @@ while standard machine types continue to use the HTTP/1.1 protocol.</p>
 the gRPC protocol, and review compatibility requirements, see <a href="https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cloud-storage-fuse-csi-driver-perf#configure-client-protocol">Configure the gRPC client protocol</a>.
 For troubleshooting elevated memory usage or OOM kills on smaller machine types
 with many concurrent mounts, see <a href="https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/storage#gcsfuse-oom-grpc-default">Cloud Storage FUSE OOM kills with gRPC enabled by default</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:google-kubernetes-engine:2026-12-10:change:7</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<h4>(2026-R53) Version updates</h4>
+<p><strong>Note</strong>: Your clusters might not have these versions available.
+Rollouts are already in progress when we publish the release notes, and can take
+multiple days to complete across all Google Cloud zones.</p>
+<ul>
+<li>Version <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a> is now the default version for cluster creation in the Extended channel.</li>
+<li>The following versions are now available in the Extended channel:</li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.32#1-32-13-gke-3254000">1.32.13-gke.3254000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.32#1-32-13-gke-3447000">1.32.13-gke.3447000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.33#1-33-13-gke-2551000">1.33.13-gke.2551000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.33#1-33-13-gke-2735000">1.33.13-gke.2735000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1125000">1.34.13-gke.1125000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-10-gke-1204000">1.35.10-gke.1204000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1258000">1.36.6-gke.1258000</a></li>
+<li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.37#1-37-2-gke-1803000">1.37.2-gke.1803000</a></li>
+<li>The following versions are no longer available in the Extended channel:</li>
+<li>1.32.13-gke.2701306 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.32.13-gke.3070001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.32.13-gke.3362000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.33.13-gke.1952001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.33.13-gke.2398001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.33.13-gke.2658000 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1209001 is <a href="https://docs.cloud.google.com/kubernetes-engine/versioning#patch-version-support">deprecated</a> in the Extended channel. This version will be removed in 90 days, or at the end of support, if sooner.</li>
+<li>1.34.12-gke.1776001</li>
+<li>1.35.8-gke.1796003</li>
+<li>1.35.9-gke.1673001</li>
+<li>1.36.4-gke.2377003</li>
+<li>1.36.5-gke.2370002</li>
+<li>Clusters in this channel running the listed minor version have new general auto-upgrade targets. GKE can upgrade control planes and nodes to the following new versions with this release:</li>
+<li>GKE upgrades clusters to the following new minor versions if there are no factors, such as <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or deprecated APIs, preventing upgrades:<ul>
+<li>1.31 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.32#1-32-13-gke-3169000">1.32.13-gke.3169000</a></li>
+</ul>
+</li>
+<li>GKE upgrades clusters to the following new patch versions if no minor version upgrade is available, or if the cluster has <a href="https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#exclusions">maintenance exclusions</a> or other factors preventing minor version upgrades:<ul>
+<li>1.32 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.32#1-32-13-gke-3169000">1.32.13-gke.3169000</a></li>
+<li>1.33 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.33#1-33-13-gke-2480000">1.33.13-gke.2480000</a></li>
+<li>1.34 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.34#1-34-13-gke-1051000">1.34.13-gke.1051000</a></li>
+<li>1.35 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.35#1-35-10-gke-1122000">1.35.10-gke.1122000</a></li>
+<li>1.36 to <a href="https://docs.cloud.google.com/kubernetes-engine/docs/changelogs/1.36#1-36-6-gke-1146000">1.36.6-gke.1146000</a></li>
+</ul>
+</li>
+</ul>]]></content>
   </entry>
   <entry>
     <author>

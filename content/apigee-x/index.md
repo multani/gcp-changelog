@@ -1,5 +1,49 @@
 # Apigee X
 
+## 2026-12-10
+
+### Announcement
+
+On December 10, 2026, we released an updated version of Apigee (1-18-0-apigee-12).
+
+**Note:** Rollouts of this release began today and can take four or more business
+days to complete across all Google Cloud zones. Your instances might not have
+the features and fixes available until the rollout is complete.
+
+### Security
+
+| Bug ID | Description |
+| --- | --- |
+| **592636106** | **Security fix for Apigee.** Upgraded the Eclipse Temurin 21 JRE in the Apigee runtime images to address [CVE-2026-114939](https://nvd.nist.gov/vuln/detail/CVE-2026-114939) and [CVE-2026-114940](https://nvd.nist.gov/vuln/detail/CVE-2026-114940). |
+| **586574422** | **Security fix for Apigee.** Cache entries in the legacy `SealedObject` format are now deserialized through the deserialization gadget filter; an entry that carries a known deserialization gadget is treated as a cache miss instead of being instantiated. |
+| **592889329** | **Security fix for Apigee.** Fixed a hash-collision algorithmic complexity denial-of-service vulnerability in the XML parser string cache. |
+| **592890406** | **Security fix for Apigee.** Bounded wildcard backtracking in text and path pattern matching to prevent CPU exhaustion. Wildcard loops now stop at end-of-input rather than at an embedded NUL character, so inputs that contain NUL characters match and capture across them instead of truncating or false-matching at the first NUL. |
+| **594437313, 593006912** | **Security fix for Apigee.** Upgraded the ingress gateway to patch security vulnerabilities. |
+| **592837233** | **Security fix for Apigee.** The Apigee runtime, synchronizer, MART, Mint task scheduler, Cassandra client, and Redis images now record the `ca-certificates` package version that they ship (`20250419~deb12u2`), which includes the fix for [CVE-2026-111943](https://nvd.nist.gov/vuln/detail/CVE-2026-111943). Image scanners previously reported this CVE against the stale package record. |
+| **N/A** | **Security fix for Apigee infrastructure.** |
+
+### Fixed
+
+| Bug ID | Description |
+| --- | --- |
+| **591326197** | Semantic Governance traces now include the `sgp.user_intent_matching` and `sgp.constraints_applied` attributes, and verdict log entries include `userIntentMatching` and `constraintsApplied`, matching the `user_intent_matching` and `constraints_applied` metric labels. |
+| **562737183** | With OTel span semantics, each pass of an SSE EventFlow now emits a `gcp.apigee.event_flow.response` span, and the spans of the policies that run in the pass are its children. Traces with legacy span semantics are unchanged. |
+| **579031711** | The Message Processor can now offer the post-quantum key exchange `X25519MLKEM768` on outbound TLS 1.3 connections to targets and syslog servers, and falls back to a classical TLS provider when a target rejects it. This is off by default. Set the Message Processor property `HTTPClient.outbound.tls.pqc.enabled=true` to enable it, or set the target connection property `allow.pqc.key.exchange=false` to turn it off for an endpoint. `HTTPClient.tls.pqc.fallback.ttl.seconds` (default 3600) sets how long a target that fell back stays on the classical provider. The `actualTargetTlsKeyExchange` flow variable reports the negotiated key exchange. |
+| **564862017** | The `<LoadBalancer>` element of an `<HTTPTargetConnection>` now accepts an optional `<Path>` prefix on each `<Server>`, which is prepended to the outbound request URI for that target server, so you can load balance and fail over across backends that differ by URL path without creating separate TargetEndpoints. The selected server's prefix is exposed in the `loadbalancing.pathprefix` flow variable. |
+| **593111113** | Fixed an issue where legacy MCP proxies on multi-hostname environment groups failed with HTTP 500 on tool-level OAuth Protected Resource Metadata requests. |
+| **164446346** | Debug sessions now mask request headers in the target request details when the debug mask names a header in a different letter case than the request. |
+| **586976123** | A verified token without a principal claim now returns `401 InvalidToken` instead of `500 AuthManagerInternalError`. |
+| **586976516** | A LoadBalancer TargetEndpoint whose retry fails with a non-health-check error now returns a fault instead of hanging until the timeout. |
+| **573649282** | Added the property `HTTPClient.netty.all.outbound` (default false). When true, all outbound HTTP requests, not only those to HTTP/2 targets, are sent using the Netty client. |
+| **587431996** | LookupCache now sets `lookupcache.{policy_name}.cachehit` to false and clears `lookupcache.{policy_name}.cachekey` on a run that does not hit when the same policy already ran in the request, for example on an earlier event of an EventFlow. |
+| **548763108** | In Apigee hybrid, the synchronizer now evaluates every Message Processor contract, signal, and DEK poll in dry-run mode, logging rate-limited warnings for missing or mismatched tenant client certificates without rejecting any request. The Message Processor does not present its workload client certificate to the synchronizer by default; set `conf_com.apigee.sync.client.tls.enabled=true` in `runtime.cwcAppend` to opt in, or `conf_sync.com.apigee.sync.auth.enforcement.phase=OFF` in `synchronizer.cwcAppend` to turn off the dry-run evaluation. |
+| **591190905** | Apigee Java components, including the synchronizer, MART, and the runtime, now start with `-XX:+ExitOnOutOfMemoryError` by default, so Kubernetes restarts pods cleanly on a JVM out-of-memory error. Set `conf_system_exitOnOutOfMemoryError=false` to opt out. |
+| **593135240** | gRPC probe handlers in component overrides are now applied instead of being ignored. |
+| **589954878** | Fixed an issue where an environment or organization could stay in the releasing state after its service account keys were moved to a SecretProviderClass during an upgrade. |
+| **582604902** | Cassandra non-CSI backup and restore now close all CQL, Cloud Storage, SSH, and Jolokia client connections after use, and a backup or restore request that arrives while another operation is active is rejected before any client sessions are opened. |
+| **N/A** | Updates to infrastructure and libraries. |
+
+---
 ## 2026-12-08
 
 ### Announcement

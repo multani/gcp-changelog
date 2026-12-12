@@ -1,5 +1,15 @@
 # Access Approval
 
+## 2026-11-18
+
+### Feature
+
+Access Approval supports the customized dashboard views that you save in
+Database Center and the queries that you save in the database Studio query
+editors in the Google Cloud console. These features are generally available
+([GA](https://cloud.google.com/products#product-launch-stages)).
+
+---
 ## 2026-11-14
 
 ### Feature

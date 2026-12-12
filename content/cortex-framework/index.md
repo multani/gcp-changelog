@@ -2,10 +2,6 @@
 
 ## 2026-11-30
 
-### Feature
-
-
-
 ### Release 7.1.0
 
 For upgrade instructions and breaking change details, see

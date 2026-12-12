@@ -2,9 +2,32 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Text-to-Speech</title>
   <subtitle>Changelog for Google Cloud product: Text-to-Speech</subtitle>
-  <updated>2025-12-30T00:00:00+00:00</updated>
+  <updated>2026-12-09T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:text-to-speech</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/text-to-speech/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:text-to-speech:2026-12-09:deprecated:0</id>
+    <published>2026-12-09T00:00:00+00:00</published>
+    <updated>2026-12-09T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Long Audio Synthesis deprecation</strong></p>
+<p>Long Audio Synthesis (the <code>projects.locations:synthesizeLongAudio</code> method in
+<code>v1</code> and <code>v1beta1</code>) is deprecated as of November 25, 2026, and will be shut
+down on January 28, 2027. Starting January 28, 2027, requests to the
+<code>synthesizeLongAudio</code> endpoint fail with HTTP <code>404</code> errors.</p>
+<p>To migrate before January 28, 2027, split long text on the client side at
+sentence or paragraph boundaries into chunks within the 5,000-byte per-request
+system limit. Synthesize the chunks by using the <code>text:synthesize</code> method
+(<a href="https://docs.cloud.google.com/text-to-speech/docs/create-audio">Create voice audio files</a>) or the
+<code>StreamingSynthesize</code> gRPC method
+(<a href="https://docs.cloud.google.com/text-to-speech/docs/create-audio-text-streaming">Synthesize speech with bidirectional streaming</a>),
+and then concatenate the audio. For supported workloads, you can also use
+<a href="https://docs.cloud.google.com/text-to-speech/docs/gemini-tts">Gemini-TTS</a>.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/text-to-speech/docs/create-audio-text-long-audio-synthesis">Quickstart: Create long-form audio</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

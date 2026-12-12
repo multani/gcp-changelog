@@ -15,6 +15,13 @@ the [routing VPC network](https://docs.cloud.google.com/network-connectivity/doc
 hybrid spokes must also be a VPC spoke.
 
 ---
+## 2026-11-10
+
+### Fixed
+
+[IPv6 dynamic routes](https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/spoke-filters-overview) (Preview) traffic sent to hybrid spokes from VPC spokes will incur Advanced Data Networking (ADN) charges at the same rate as IPv4 traffic. For detailed pricing information, see [Network Connectivity Center pricing](https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/pricing#ncc-pricing).
+
+---
 ## 2026-10-12
 
 ### Fixed

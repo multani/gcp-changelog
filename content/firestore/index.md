@@ -11,6 +11,22 @@ information, see [View Knowledge Catalog
 insights](https://docs.cloud.google.com/firestore/native/docs/knowledge-catalog).
 
 ---
+## 2026-12-01
+
+### Feature
+
+Firestore [Query insights](https://docs.cloud.google.com/firestore/native/docs/query-insights) provides
+near real-time metrics at one-minute granularity for intervals within the past
+six hours to help you monitor active queries and identify high-latency queries.
+
+### Feature
+
+Query insights for Firestore Enterprise edition provides
+[index recommendations](https://docs.cloud.google.com/firestore/native/docs/query-insights#index_recommendations)
+that periodically analyze historical query patterns to suggest composite
+indexes for improving query performance.
+
+---
 ## 2026-10-22
 
 ### Feature

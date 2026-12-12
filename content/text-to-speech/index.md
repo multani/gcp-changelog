@@ -1,5 +1,29 @@
 # Text-to-Speech
 
+## 2026-12-09
+
+### Deprecated
+
+**Long Audio Synthesis deprecation**
+
+Long Audio Synthesis (the `projects.locations:synthesizeLongAudio` method in
+`v1` and `v1beta1`) is deprecated as of November 25, 2026, and will be shut
+down on January 28, 2027. Starting January 28, 2027, requests to the
+`synthesizeLongAudio` endpoint fail with HTTP `404` errors.
+
+To migrate before January 28, 2027, split long text on the client side at
+sentence or paragraph boundaries into chunks within the 5,000-byte per-request
+system limit. Synthesize the chunks by using the `text:synthesize` method
+([Create voice audio files](https://docs.cloud.google.com/text-to-speech/docs/create-audio)) or the
+`StreamingSynthesize` gRPC method
+([Synthesize speech with bidirectional streaming](https://docs.cloud.google.com/text-to-speech/docs/create-audio-text-streaming)),
+and then concatenate the audio. For supported workloads, you can also use
+[Gemini-TTS](https://docs.cloud.google.com/text-to-speech/docs/gemini-tts).
+
+For more information, see
+[Quickstart: Create long-form audio](https://docs.cloud.google.com/text-to-speech/docs/create-audio-text-long-audio-synthesis).
+
+---
 ## 2025-12-30
 
 ### Feature

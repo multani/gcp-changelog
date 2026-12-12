@@ -1,5 +1,17 @@
 # Developer Connect
 
+## 2026-12-10
+
+### Announcement
+
+You can now provide new access tokens for existing connections to
+[GitLab](https://docs.cloud.google.com/developer-connect/docs/connect-gitlab),
+[GitLab Enterprise](https://docs.cloud.google.com/developer-connect/docs/connect-gitlab-enterprise),
+[Bitbucket Cloud](https://docs.cloud.google.com/developer-connect/docs/connect-bitbucket-cloud),
+and [Bitbucket Data Center](https://docs.cloud.google.com/developer-connect/docs/connect-bitbucket-dc),
+using the Console.
+
+---
 ## 2026-09-22
 
 ### Announcement

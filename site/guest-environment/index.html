@@ -3072,6 +3072,12 @@
 
 
 <h1 id="guest-environment">Guest Environment</h1>
+<h2 id="2026-12-11">2026-12-11</h2>
+<h3 id="change">Change</h3>
+<p><strong>Correction:</strong> The network telemetry agent (<code>GuestNetTelemetry</code>) plugin
+wasn't included in the Linux <code>.deb</code> and <code>.rpm</code> packages for guest agent
+version <code>20261204.00</code>.</p>
+<hr />
 <h2 id="2026-12-07">2026-12-07</h2>
 <h3 id="breaking">Breaking</h3>
 <p>Version <code>20261204.00</code> of the <a href="https://docs.cloud.google.com/compute/docs/images/guest-agent">guest agent</a>
@@ -3097,7 +3103,9 @@ the following features:</p>
 <ul>
 <li>(Linux only) Adds the network telemetry agent (<code>GuestNetTelemetry</code>) plugin to
   collect networking diagnostics, with support for remote configuration, a
-  local-only listener, per-collector status reporting, and NIC filtering.</li>
+  local-only listener, per-collector status reporting, and NIC filtering.
+  This item is incorrect; see the
+  <a href="https://docs.cloud.google.com/compute/docs/images/guest-environment/release-notes#December_11_2026">December 11, 2026 entry</a>.</li>
 <li>Updates the guest telemetry extension to version 1.3 to cache compiled ISV
   discovery regular expressions.</li>
 </ul>
@@ -3519,6 +3527,9 @@ and re-adding routes when they disappear.</p>
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#guest-environment">Guest Environment</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-11" class="nav-link">2026-12-11</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-12-07" class="nav-link">2026-12-07</a>
           </li>

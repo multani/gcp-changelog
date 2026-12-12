@@ -1,5 +1,18 @@
 # Cloud TPU
 
+## 2026-12-10
+
+### Feature
+
+Compute Engine supports TPU v5e. You can create and manage TPU v5e instances
+and multi-host slices by using Compute Engine APIs, including
+support for Flex-start, calendar mode reservations, custom OS images, and
+Hyperdisk ML.
+
+For more information, see [TPU resources in Compute Engine](https://docs.cloud.google.com/tpu/docs/tpus-in-compute-engine)
+and [TPU v5e](https://docs.cloud.google.com/tpu/docs/v5e).
+
+---
 ## 2026-06-01
 
 ### Feature

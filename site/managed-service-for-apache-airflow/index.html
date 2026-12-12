@@ -3072,8 +3072,16 @@
 
 
 <h1 id="managed-service-for-apache-airflow">Managed Service for Apache Airflow</h1>
-<h2 id="2026-12-04">2026-12-04</h2>
+<h2 id="2026-12-10">2026-12-10</h2>
 <h3 id="change">Change</h3>
+<p>In December 2026, the default Airflow version for new Managed Airflow (Gen 3)
+environments will change from Airflow 2 to Airflow 3. New
+Managed Airflow (Gen 3) environments will use the latest default Airflow 3
+build (<code>composer-3-airflow-3</code>). Currently, the default
+version is <code>composer-3-airflow-2</code>.</p>
+<hr />
+<h2 id="2026-12-04">2026-12-04</h2>
+<h3 id="change_1">Change</h3>
 <p>New Managed Airflow (Gen 2) environments can no longer be created in
 Delhi (asia-south2), Dammam (me-central2), Tel Aviv (me-west1),
 Toronto (northamerica-northeast2), and Santiago (southamerica-west1).</p>
@@ -3095,7 +3103,7 @@ aren't affected by this change.</p>
 </ul>
 <p>We recommend migrating from Managed Airflow Gen 2 to Managed Airflow Gen 3, and
 planning your upgrade to Apache Airflow 3.</p>
-<h3 id="change_1">Change</h3>
+<h3 id="change_2">Change</h3>
 <p><em>(Airflow 3.3.1, 3.2.2, and 2.11.1)</em> Python upgraded to version 3.12.16 from
 3.11.8:</p>
 <ul>
@@ -3149,7 +3157,7 @@ can return to the previous state:</p>
   <a href="https://docs.cloud.google.com/composer/docs/composer-2/save-load-snapshots">load a snapshot</a>
   of the environment taken before the upgrade.</li>
 </ul>
-<h3 id="change_2">Change</h3>
+<h3 id="change_3">Change</h3>
 <p><em>(Airflow 3.3.1, 3.2.2, and 2.11.1)</em> Managed Airflow images and builds no
 longer pre-install <code>site-packages/ray/jars/ray_dist.jar</code>, the Java runtime that
 Ray uses for Java and cross-language (Python-Java) workloads:</p>
@@ -3178,18 +3186,18 @@ these steps:</p>
 <li>Add the JAR file path to your Ray jobs using Ray's native <code>java_jars</code>
    runtime environment configuration option.</li>
 </ol>
-<h3 id="change_3">Change</h3>
+<h3 id="change_4">Change</h3>
 <p><em>(Airflow 3.3.1, 3.2.2, and 2.11.1)</em>
 The <code>apache-airflow-providers-google</code> package was upgraded to version 22.9.0.
 For more information about changes, see the
 <a href="https://airflow.apache.org/docs/apache-airflow-providers-google/stable/changelog.html">apache-airflow-providers-google changelog</a>.</p>
-<h3 id="change_4">Change</h3>
+<h3 id="change_5">Change</h3>
 <p><em>(Airflow 3.3.1, 3.2.2, and 2.11.1)</em>
 The <code>apache-airflow-providers-cncf-kubernetes</code> package was
 <a href="https://airflow.apache.org/docs/apache-airflow-providers-cncf-kubernetes/stable/changelog.html">upgraded to version 11.0.0</a>.
 For changes in other packages, see the
 <a href="https://cloud.google.com/composer/docs/versions-packages">preinstalled packages changelog</a>.</p>
-<h3 id="change_5">Change</h3>
+<h3 id="change_6">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3197,7 +3205,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-2-2-build-16">composer-3-airflow-3.2.2-build.16</a></li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-29">composer-3-airflow-2.11.1-build.29</a> (default)</li>
 </ul>
-<h3 id="change_6">Change</h3>
+<h3 id="change_7">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3355,7 +3363,7 @@ exploitation of CVE-2026-114938.</p>
 in their Managed Airflow environments, which effectively blocks exploitation of
 CVE-2026-114938:</p>
 <p><code>JAVA_TOOL_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:UseAVX=2</code></p>
-<h3 id="change_7">Change</h3>
+<h3 id="change_8">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3363,7 +3371,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-2-2-build-14">composer-3-airflow-3.2.2-build.14</a> (extended upgrade timeline version)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-27">composer-3-airflow-2.11.1-build.27</a> (default, extended upgrade timeline version)</li>
 </ul>
-<h3 id="change_8">Change</h3>
+<h3 id="change_9">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3395,7 +3403,7 @@ CVE-2026-114938:</p>
 <p>Fixed an issue where the Airflow UI Grid View failed to load for dynamically
 mapped tasks (<code>.expand()</code>) with operators that define extra UI links, such as
 <code>GKEStartPodOperator</code>, when <code>[core]compress_serialized_dags</code> was set to <code>True</code>.</p>
-<h3 id="change_9">Change</h3>
+<h3 id="change_10">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3403,7 +3411,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-2-2-build-13">composer-3-airflow-3.2.2-build.13</a></li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-26">composer-3-airflow-2.11.1-build.26</a> (default)</li>
 </ul>
-<h3 id="change_10">Change</h3>
+<h3 id="change_11">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3477,7 +3485,7 @@ and Airflow 2.11.1.</p>
 <code>gcloud composer environments run</code> command returned an internal error instead
 of a <code>FAILED_PRECONDITION</code> error when the environment's Airflow scheduler or
 web server pod wasn't running.</p>
-<h3 id="change_11">Change</h3>
+<h3 id="change_12">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3485,7 +3493,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-2-2-build-12">composer-3-airflow-3.2.2-build.12</a></li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-25">composer-3-airflow-2.11.1-build.25</a> (default)</li>
 </ul>
-<h3 id="change_12">Change</h3>
+<h3 id="change_13">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3525,10 +3533,10 @@ northamerica-northeast2, northamerica-south1, southamerica-west1, us-south1,
 asia-east1, asia-northeast3, asia-southeast2, europe-central2, europe-west4,
 europe-west6, europe-west9, northamerica-northeast1, southamerica-east1,
 us-east5, us-west3, us-west4, asia-east2, asia-southeast3.</p>
-<h3 id="change_13">Change</h3>
+<h3 id="change_14">Change</h3>
 <p>Improved Airflow worker health checks to detect task queue connection issues
 more quickly.</p>
-<h3 id="change_14">Change</h3>
+<h3 id="change_15">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3536,7 +3544,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-2-2-build-9">composer-3-airflow-3.2.2-build.9</a></li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-22">composer-3-airflow-2.11.1-build.22</a> (default)</li>
 </ul>
-<h3 id="change_15">Change</h3>
+<h3 id="change_16">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3602,7 +3610,7 @@ body could sometimes cause a long-running operation to fail.</p>
 could run out of memory (<code>OOMKilled</code>) when calculating scheduled snapshot
 metrics in environments with a large number of files in their environment's
 bucket.</p>
-<h3 id="change_16">Change</h3>
+<h3 id="change_17">Change</h3>
 <p>The <code>apache-airflow-providers-google</code> package was upgraded to version 22.6.0.
 For more information about changes, see the
 <a href="https://airflow.apache.org/docs/apache-airflow-providers-google/stable/changelog.html">apache-airflow-providers-google changelog</a>.</p>
@@ -3613,18 +3621,18 @@ composer-3-airflow-2.9.3-build.35, composer-3-airflow-2.10.5-build.15,
 composer-3-airflow-2.9.3-build.36, composer-3-airflow-2.10.5-build.16,
 composer-2.14.3-airflow-2.9.3, composer-2.14.3-airflow-2.10.5,
 composer-2.14.4-airflow-2.9.3, and composer-2.14.4-airflow-2.10.5.</p>
-<h3 id="change_17">Change</h3>
+<h3 id="change_18">Change</h3>
 <p>The <code>apache-airflow-providers-cncf-kubernetes</code> package was
 <a href="https://airflow.apache.org/docs/apache-airflow-providers-cncf-kubernetes/stable/changelog.html">upgraded to version 10.23.0</a>.
 For changes in other packages, see the
 <a href="https://cloud.google.com/composer/docs/versions-packages">preinstalled packages changelog</a>.</p>
-<h3 id="change_18">Change</h3>
+<h3 id="change_19">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-2-17-15-airflow-2-11-1">composer-2.17.15-airflow-2.11.1</a> (default)</li>
 </ul>
-<h3 id="change_19">Change</h3>
+<h3 id="change_20">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3634,7 +3642,7 @@ are available in Managed Airflow (Gen 3):</p>
 </ul>
 <hr />
 <h2 id="2026-09-25">2026-09-25</h2>
-<h3 id="change_20">Change</h3>
+<h3 id="change_21">Change</h3>
 <p><em>(Airflow 3.3.1, 3.2.2, and 2.11.1)</em>
 The <code>apache-airflow-providers-google</code> package was upgraded to version 22.4.0.
 For more information about changes, see the
@@ -3644,9 +3652,9 @@ For more information about changes, see the
 incorrectly converted to lowercase. The audience field now preserves
 case-sensitivity. This fixes integration failures with external services that
 require case-sensitive audience values.</p>
-<h3 id="change_21">Change</h3>
-<p>Airflow 2.10.5 is no longer included in new Managed Airflow images and builds</p>
 <h3 id="change_22">Change</h3>
+<p>Airflow 2.10.5 is no longer included in new Managed Airflow images and builds</p>
+<h3 id="change_23">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3654,7 +3662,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-3-2-2-build-7">composer-3-airflow-3.2.2-build.7</a></li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-20">composer-3-airflow-2.11.1-build.20</a> (default)</li>
 </ul>
-<h3 id="change_23">Change</h3>
+<h3 id="change_24">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3677,13 +3685,13 @@ not be available in some regions yet.</p>
 <h3 id="feature_8">Feature</h3>
 <p>Managed Airflow (Gen 3) environments now provide Out-of-Memory (OOM) event logs
 to help troubleshoot and diagnose memory exhaustion.</p>
-<h3 id="change_24">Change</h3>
+<h3 id="change_25">Change</h3>
 <p>Improved Airflow task resilience against transient Kubernetes pod connection
 issues.</p>
-<h3 id="change_25">Change</h3>
+<h3 id="change_26">Change</h3>
 <p>Improved Airflow web server update process during environment upgrade
 operations.</p>
-<h3 id="change_26">Change</h3>
+<h3 id="change_27">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3692,7 +3700,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-19">composer-3-airflow-2.11.1-build.19</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-52">composer-3-airflow-2.10.5-build.52</a></li>
 </ul>
-<h3 id="change_27">Change</h3>
+<h3 id="change_28">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3719,7 +3727,7 @@ and us-west2.</p>
 <a href="https://github.com/apache/airflow/pull/71091">#71091</a> to fix a warning about
 invalid characters for stats reporting generated by the DAG processor for every
 file.</p>
-<h3 id="change_28">Change</h3>
+<h3 id="change_29">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3728,7 +3736,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-18">composer-3-airflow-2.11.1-build.18</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-51">composer-3-airflow-2.10.5-build.51</a></li>
 </ul>
-<h3 id="change_29">Change</h3>
+<h3 id="change_30">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3760,17 +3768,17 @@ the new release to all regions. This release is in progress at the moment.
 Listed changes and features might not be available in some regions yet.</p>
 <h3 id="feature_13">Feature</h3>
 <p><strong>Airflow 3.3.1</strong> is available in Managed Airflow (Gen 3).</p>
-<h3 id="change_30">Change</h3>
+<h3 id="change_31">Change</h3>
 <p>Airflow 3.1.8 is no longer included in Managed Airflow images and builds.</p>
 <h3 id="feature_14">Feature</h3>
 <p><a href="https://docs.cloud.google.com/composer/docs/composer-3/run-local-airflow-environments">Composer Local Development CLI tool</a>
 now supports deployment with Podman in Linux and Windows.</p>
-<h3 id="change_31">Change</h3>
+<h3 id="change_32">Change</h3>
 <p><em>(Airflow 3.2.2, 3.1.8, and 2.11.1)</em>
 The <code>apache-airflow-providers-google</code> package was upgraded to version 22.3.0.
 For more information about changes, see the
 <a href="https://airflow.apache.org/docs/apache-airflow-providers-google/stable/changelog.html">apache-airflow-providers-google changelog</a>.</p>
-<h3 id="change_32">Change</h3>
+<h3 id="change_33">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3779,7 +3787,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-17">composer-3-airflow-2.11.1-build.17</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-50">composer-3-airflow-2.10.5-build.50</a></li>
 </ul>
-<h3 id="change_33">Change</h3>
+<h3 id="change_34">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3788,15 +3796,15 @@ are available in Managed Airflow (Gen 2):</p>
 </ul>
 <hr />
 <h2 id="2026-08-10">2026-08-10</h2>
-<h3 id="change_34">Change</h3>
+<h3 id="change_35">Change</h3>
 <p><em>(Managed Airflow Gen 3)</em> Adjusted the formula used to calculate the number
 of Airflow web server workers based on allocated CPU and memory resources. This
 update aligns with resource consumption changes in recent Airflow versions,
 improving web server stability.</p>
-<h3 id="change_35">Change</h3>
+<h3 id="change_36">Change</h3>
 <p><em>(Airflow 3.2.2 and 2.11.1)</em> The <code>[api]rbac_bindings</code> Airflow configuration
 option is blocked and it isn't possible to override its value.</p>
-<h3 id="change_36">Change</h3>
+<h3 id="change_37">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3805,7 +3813,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-15">composer-3-airflow-2.11.1-build.15</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-48">composer-3-airflow-2.10.5-build.48</a></li>
 </ul>
-<h3 id="change_37">Change</h3>
+<h3 id="change_38">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3814,7 +3822,7 @@ are available in Managed Airflow (Gen 2):</p>
 </ul>
 <hr />
 <h2 id="2026-08-05">2026-08-05</h2>
-<h3 id="change_38">Change</h3>
+<h3 id="change_39">Change</h3>
 <p><em>(Airflow 3.2.2, 3.1.8, and 2.11.1)</em>
 The <code>google-cloud-dataproc</code> package was upgraded to version 5.30.0, which
 includes support for Managed Service for Apache Spark
@@ -3822,12 +3830,12 @@ includes support for Managed Service for Apache Spark
 (flexible VMs).</p>
 <p>This package was upgraded in Airflow 2.10.5 in a
 <a href="https://docs.cloud.google.com/composer/docs/release-notes#July_16_2026">previous release</a>.</p>
-<h3 id="change_39">Change</h3>
+<h3 id="change_40">Change</h3>
 <p><em>(Airflow 3.2.2, 3.1.8, and 2.11.1)</em>
 The <code>apache-airflow-providers-google</code> package was upgraded to version 22.2.2.
 For more information about changes, see the
 <a href="https://airflow.apache.org/docs/apache-airflow-providers-google/stable/changelog.html">apache-airflow-providers-google changelog</a>.</p>
-<h3 id="change_40">Change</h3>
+<h3 id="change_41">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3837,7 +3845,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-47">composer-3-airflow-2.10.5-build.47</a></li>
 </ul>
 <p>These builds are versions with an extended upgrade timeline.</p>
-<h3 id="change_41">Change</h3>
+<h3 id="change_42">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3853,7 +3861,7 @@ composer-3-airflow-2.10.5-build.11, composer-3-airflow-2.9.3-build.31, composer-
 <h2 id="2026-07-29">2026-07-29</h2>
 <h3 id="feature_15">Feature</h3>
 <p><strong>Airflow 3.2.2</strong> is available in Managed Airflow (Gen 3).</p>
-<h3 id="change_42">Change</h3>
+<h3 id="change_43">Change</h3>
 <p><em>(Airflow 3.2.2)</em> The
 <a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/multi-team.html">Multi-Team</a>
 Airflow feature isn't available. The <code>[core]multi_team</code> Airflow configuration
@@ -3863,7 +3871,7 @@ option is set to <code>False</code> and it isn't possible to override it.</p>
 <a href="https://github.com/apache/airflow/pull/69877">#69877</a> to restore the ability
 to deliver failure and retry alerts through a pluggable email backend
 (configured through the <code>[email]email_backend</code> Airflow configuration option).</p>
-<h3 id="change_43">Change</h3>
+<h3 id="change_44">Change</h3>
 <p><em>(Managed Airflow Gen 3 with Airflow 2)</em> Default triggerer resources are
 changing to 1 vCPU and 2 GB memory to match Airflow 3 defaults. This change is
 available in the Google Cloud CLI, Terraform, and Cloud Composer API and is
@@ -3874,7 +3882,7 @@ fails because of malformed network and subnetwork identifiers.</p>
 <h3 id="fixed_10">Fixed</h3>
 <p><em>(Available without upgrading)</em> The correct default task priority weight of <code>1</code>
 is now shown for tasks in the Google Cloud console.</p>
-<h3 id="change_44">Change</h3>
+<h3 id="change_45">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3883,7 +3891,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-13">composer-3-airflow-2.11.1-build.13</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-46">composer-3-airflow-2.10.5-build.46</a></li>
 </ul>
-<h3 id="change_45">Change</h3>
+<h3 id="change_46">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3917,22 +3925,22 @@ The changes will <strong>affect Airflow 2 versions that we release</strong>:</p>
 <h2 id="2026-07-16">2026-07-16</h2>
 <h3 id="feature_16">Feature</h3>
 <p><strong>Airflow 3.1.8</strong> is available in Managed Airflow (Gen 3).</p>
-<h3 id="change_46">Change</h3>
+<h3 id="change_47">Change</h3>
 <p>Airflow 3.1.7 is no longer included in Managed Airflow images and builds.</p>
 <h3 id="fixed_11">Fixed</h3>
 <p><em>(Airflow 3.1.8)</em> Backported
 <a href="https://github.com/apache/airflow/pull/64031">#64031</a> to fix an issue in
 the Airflow UI when viewing tasks in non-terminal states (scheduled, running)
 with "Show Gantt" enabled.</p>
-<h3 id="change_47">Change</h3>
+<h3 id="change_48">Change</h3>
 <p><em>(Airflow 3.1.8)</em> The <code>apache-airflow-providers-google</code> package was upgraded to version 22.2.0.
 For more information about changes, see the
 <a href="https://airflow.apache.org/docs/apache-airflow-providers-google/stable/changelog.html">apache-airflow-providers-google changelog</a>.</p>
-<h3 id="change_48">Change</h3>
+<h3 id="change_49">Change</h3>
 <p><em>(Airflow 2.11.1)</em> The <code>apache-airflow-providers-google</code> package was upgraded to version 22.2.1.
 For more information about changes, see the
 <a href="https://airflow.apache.org/docs/apache-airflow-providers-google/stable/changelog.html">apache-airflow-providers-google changelog</a>.</p>
-<h3 id="change_49">Change</h3>
+<h3 id="change_50">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3940,7 +3948,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-11">composer-3-airflow-2.11.1-build.11</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-44">composer-3-airflow-2.10.5-build.44</a></li>
 </ul>
-<h3 id="change_50">Change</h3>
+<h3 id="change_51">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3965,7 +3973,7 @@ intermittent out-of-memory (OOM) issues. To resolve these issues,
 to at least 3 GB.</p>
 <hr />
 <h2 id="2026-07-07">2026-07-07</h2>
-<h3 id="change_51">Change</h3>
+<h3 id="change_52">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3973,7 +3981,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-9">composer-3-airflow-2.11.1-build.9</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-42">composer-3-airflow-2.10.5-build.42</a></li>
 </ul>
-<h3 id="change_52">Change</h3>
+<h3 id="change_53">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -3991,7 +3999,7 @@ composer-3-airflow-2.10.5-build.8, composer-2.13.6-airflow-2.9.3,
 and composer-2.13.6-airflow-2.10.5.</p>
 <hr />
 <h2 id="2026-06-29">2026-06-29</h2>
-<h3 id="change_53">Change</h3>
+<h3 id="change_54">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -3999,7 +4007,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-8">composer-3-airflow-2.11.1-build.8</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-41">composer-3-airflow-2.10.5-build.41</a></li>
 </ul>
-<h3 id="change_54">Change</h3>
+<h3 id="change_55">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -4008,11 +4016,11 @@ are available in Managed Airflow (Gen 2):</p>
 </ul>
 <hr />
 <h2 id="2026-06-26">2026-06-26</h2>
-<h3 id="change_55">Change</h3>
+<h3 id="change_56">Change</h3>
 <p>The <code>apache-airflow-providers-google</code> package was upgraded to version 22.1.0.
 For more information about changes, see the
 <a href="https://airflow.apache.org/docs/apache-airflow-providers-google/stable/changelog.html">apache-airflow-providers-google changelog</a>.</p>
-<h3 id="change_56">Change</h3>
+<h3 id="change_57">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -4020,7 +4028,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-7">composer-3-airflow-2.11.1-build.7</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-40">composer-3-airflow-2.10.5-build.40</a></li>
 </ul>
-<h3 id="change_57">Change</h3>
+<h3 id="change_58">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -4045,7 +4053,7 @@ information, see
 <a href="https://docs.cloud.google.com/composer/docs/composer-2/configure-restrict-endpoint-usage-environments">Configure environments with Restrict Endpoint Usage policy</a>.</p>
 <hr />
 <h2 id="2026-06-08">2026-06-08</h2>
-<h3 id="change_58">Change</h3>
+<h3 id="change_59">Change</h3>
 <p>Several API dependencies that aren't required by Managed Airflow (Gen 3) are
 now phased out and must be enabled separately if you want to create
 Managed Airflow (Gen 2) environments in a new project. This change was
@@ -4104,7 +4112,7 @@ through the beta Cloud Composer API, in addition to the default
 <h3 id="fixed_12">Fixed</h3>
 <p>(Airflow 3) The INFO log level filter in Airflow UI now correctly displays log
 messages with this logging level.</p>
-<h3 id="change_59">Change</h3>
+<h3 id="change_60">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -4112,7 +4120,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-6">composer-3-airflow-2.11.1-build.6</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-39">composer-3-airflow-2.10.5-build.39</a></li>
 </ul>
-<h3 id="change_60">Change</h3>
+<h3 id="change_61">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -4126,11 +4134,11 @@ composer-3-airflow-2.9.3-build.24, composer-2.13.2-airflow-2.9.3,
 composer-2.13.2-airflow-2.10.5.</p>
 <hr />
 <h2 id="2026-05-14">2026-05-14</h2>
-<h3 id="change_61">Change</h3>
+<h3 id="change_62">Change</h3>
 <p>The <code>[scheduler]print_stats_interval</code> Airflow configuration option can now be
 overridden in environments with Airflow 2.10.5 and later. This option
 previously was blocked.</p>
-<h3 id="change_62">Change</h3>
+<h3 id="change_63">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -4138,7 +4146,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-5">composer-3-airflow-2.11.1-build.5</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-38">composer-3-airflow-2.10.5-build.38</a></li>
 </ul>
-<h3 id="change_63">Change</h3>
+<h3 id="change_64">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -4186,7 +4194,7 @@ contain a version of the package where the problem is fixed or isn't present:</p
 as the required version.</p>
 <hr />
 <h2 id="2026-05-11">2026-05-11</h2>
-<h3 id="change_64">Change</h3>
+<h3 id="change_65">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-3">Airflow builds</a>
 are available in Managed Airflow (Gen 3):</p>
 <ul>
@@ -4194,7 +4202,7 @@ are available in Managed Airflow (Gen 3):</p>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-11-1-build-4">composer-3-airflow-2.11.1-build.4</a> (default)</li>
 <li><a href="https://docs.cloud.google.com/composer/docs/versions-packages#composer-3-airflow-2-10-5-build-37">composer-3-airflow-2.10.5-build.37</a></li>
 </ul>
-<h3 id="change_65">Change</h3>
+<h3 id="change_66">Change</h3>
 <p>New <a href="https://docs.cloud.google.com/composer/docs/composer-versions#images-composer-2">images</a>
 are available in Managed Airflow (Gen 2):</p>
 <ul>
@@ -4216,6 +4224,9 @@ composer-3-airflow-2.9.3-build.22 and composer-2.13.0-airflow-*.</p>
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#managed-service-for-apache-airflow">Managed Service for Apache Airflow</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-10" class="nav-link">2026-12-10</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-12-04" class="nav-link">2026-12-04</a>
           </li>

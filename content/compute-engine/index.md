@@ -4,6 +4,15 @@
 
 ### Feature
 
+Compute Engine supports TPU v5e. You can create and manage TPU v5e instances and
+multi-host slices by using Compute Engine APIs, including support for
+Flex-start, calendar mode reservations, custom OS images, and Hyperdisk ML.
+
+For more information, see
+[TPU machines in accelerator-optimized machine family](https://docs.cloud.google.com/compute/docs/tpus/tpu-machines).
+
+### Feature
+
 **Generally available**: The A4 machine series supports Hyperdisk Throughput, offering up
 to 10,000 MiB/s of throughput and 40,000 IOPS.
 

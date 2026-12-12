@@ -11,6 +11,23 @@ information, see [View Knowledge Catalog
 insights](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/knowledge-catalog).
 
 ---
+## 2026-12-01
+
+### Feature
+
+[Query insights](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/query-insights) for
+Firestore with MongoDB compatibility provides near real-time metrics at
+one-minute granularity for intervals within the past six hours to help you monitor
+active queries and identify high-latency or unindexed queries.
+
+### Feature
+
+Query insights for Firestore with MongoDB compatibility provides
+[index recommendations](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/query-insights#index_recommendations)
+that periodically analyze historical query patterns to suggest composite
+indexes for improving query performance.
+
+---
 ## 2026-11-09
 
 ### Feature

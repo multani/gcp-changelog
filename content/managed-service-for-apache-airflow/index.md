@@ -1,5 +1,16 @@
 # Managed Service for Apache Airflow
 
+## 2026-12-10
+
+### Change
+
+In December 2026, the default Airflow version for new Managed Airflow (Gen 3)
+environments will change from Airflow 2 to Airflow 3. New
+Managed Airflow (Gen 3) environments will use the latest default Airflow 3
+build (`composer-3-airflow-3`). Currently, the default
+version is `composer-3-airflow-2`.
+
+---
 ## 2026-12-04
 
 ### Change

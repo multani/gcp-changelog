@@ -1,5 +1,14 @@
 # Guest Environment
 
+## 2026-12-11
+
+### Change
+
+**Correction:** The network telemetry agent (`GuestNetTelemetry`) plugin
+wasn't included in the Linux `.deb` and `.rpm` packages for guest agent
+version `20261204.00`.
+
+---
 ## 2026-12-07
 
 ### Breaking
@@ -30,6 +39,8 @@ the following features:
 * (Linux only) Adds the network telemetry agent (`GuestNetTelemetry`) plugin to
   collect networking diagnostics, with support for remote configuration, a
   local-only listener, per-collector status reporting, and NIC filtering.
+  This item is incorrect; see the
+  [December 11, 2026 entry](https://docs.cloud.google.com/compute/docs/images/guest-environment/release-notes#December_11_2026).
 * Updates the guest telemetry extension to version 1.3 to cache compiled ISV
   discovery regular expressions.
 

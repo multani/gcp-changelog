@@ -1,5 +1,88 @@
 # Gemini Enterprise Agent Platform
 
+## 2026-12-11
+
+### Feature
+
+**[General Availability](https://cloud.google.com/products#product-launch-stages)**:
+Provisioned Throughput supports context caching for supported models. Cached
+tokens count toward the same Provisioned Throughput quota as uncached tokens.
+For more information, see
+[context caching for Provisioned Throughput](https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput/supported-models#context-caching).
+
+### Security
+
+**Agent Gateway for cross-cloud `0.1.2-preview` (Limited Preview) security updates**
+
+[Agent Gateway for
+cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/overview)
+`0.1.2-preview` includes the following security updates:
+
+Common Vulnerabilities and Exposures (CVEs) resolved in Agent Gateway for cross-cloud 0.1.2-preview
+
+| CVE | Effective severity | CVSS | Package | Fixed version |
+| --- | --- | --- | --- | --- |
+| [CVE-2026-5435](https://security-tracker.debian.org/tracker/CVE-2026-5435) | Low | 7.3 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-6238](https://security-tracker.debian.org/tracker/CVE-2026-6238) | Low | 6.5 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-18374](https://security-tracker.debian.org/tracker/CVE-2026-18374) | Low | Not available (N/A) | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-19499](https://security-tracker.debian.org/tracker/CVE-2026-19499) | Low | N/A | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-19542](https://security-tracker.debian.org/tracker/CVE-2026-19542) | Low | N/A | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-6368](https://security-tracker.debian.org/tracker/CVE-2026-6368) | Low | N/A | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-6791](https://security-tracker.debian.org/tracker/CVE-2026-6791) | Low | N/A | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-77117](https://security-tracker.debian.org/tracker/CVE-2026-77117) | Low | N/A | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-80489](https://security-tracker.debian.org/tracker/CVE-2026-80489) | Low | N/A | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-8674](https://security-tracker.debian.org/tracker/CVE-2026-8674) | Unspecified | N/A | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-86805](https://security-tracker.debian.org/tracker/CVE-2026-86805) | Unspecified | N/A | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-89092](https://security-tracker.debian.org/tracker/CVE-2026-89092) | Unspecified | N/A | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-95818](https://security-tracker.debian.org/tracker/CVE-2026-95818) | Unspecified | N/A | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-97399](https://security-tracker.debian.org/tracker/CVE-2026-97399) | Unspecified | N/A | `glibc` (OS) | `2.41-12+deb13u5` |
+
+### Feature
+
+**Provisioned Throughput supports change order history (GA)**
+
+Provisioned Throughput provides visibility into the lifecycle of an order
+through the new **Amendments** tab within the **Order details** page. For more
+information, see
+[Change order history](https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput/purchase-provisioned-throughput#change-order-history).
+
+### Feature
+
+Provisioned Throughput is available in [General Availability
+(GA)](https://cloud.google.com/products#product-launch-stages) for Gemini
+Embedding 2 (`gemini-embedding-2`) in the `us` and `eu` multi-regions and for
+Gemini Embedding (`gemini-embedding-001`) in `us-central1`, `us-east1`,
+`us-east4`, `europe-west1`, and `europe-west4`. Provisioned Throughput for these
+models supports the `embedContent` and `batchEmbedContents` APIs and enforces a
+256-token minimum quota charge per request (per input item for
+`batchEmbedContents`). The global endpoint, Single Zone
+Provisioned Throughput, the legacy `predict` API, and offline batch prediction
+jobs aren't supported. Also, the SLA only applies to the `embedContent` API.
+For more information, see [Supported
+models](https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput/supported-models)
+and [Send requests to Gemini Embeddings
+models](https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput/use-provisioned-throughput#gemini-embedding-models).
+
+### Feature
+
+**Semantic governance policies are generally available (GA)**
+
+Semantic governance policies are
+[generally available (GA)](https://cloud.google.com/products#product-launch-stages).
+Use semantic governance policies to secure AI agents and tool calls with
+natural language constraints enforced by the semantic governance policy
+engine.
+
+Starting with this release, active semantic governance policy engine usage is
+billed. For details, see
+[Gemini Enterprise Agent Platform pricing](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing).
+
+For more information, see
+[Semantic governance policies overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview)
+and
+[Configure semantic governance policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance).
+
+---
 ## 2026-12-09
 
 ### Feature
@@ -710,7 +793,7 @@ For more information, see
 
 **Govern agents on any CNCF-conformant Kubernetes cluster with Agent Gateway for cross-cloud (Limited Preview)**
 
-[Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/overview)
+[Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/overview)
 is available in
 [Limited Preview](https://cloud.google.com/products#product-launch-stages). It
 extends
@@ -731,7 +814,7 @@ Cloud Trace, are billed at their standard rates. To request access, complete the
 [access request form](https://docs.google.com/forms/d/e/1FAIpQLSeUpnNRtYQjLRblii-KoUbJJ7DjEV6fvQAfO21IAXgVSqFjpw/viewform).
 
 For more information, see
-[Set up Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/setup).
+[Set up Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/setup).
 
 ---
 ## 2026-11-10

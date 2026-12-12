@@ -1,5 +1,17 @@
 # Bigtable
 
+## 2026-12-11
+
+### Feature
+
+The Bigtable [in-memory tier](https://docs.cloud.google.com/bigtable/docs/in-memory-overview) is [generally
+available (GA)](https://cloud.google.com/products#product-launch-stages). As
+part of the Bigtable hybrid storage architecture, the in-memory tier provides
+sub-millisecond read latency and high throughput for time-sensitive data with
+independent vertical scaling to handle traffic surges. This feature is available
+only in the Enterprise Plus [edition](https://docs.cloud.google.com/bigtable/docs/editions-overview).
+
+---
 ## 2026-12-07
 
 ### Feature

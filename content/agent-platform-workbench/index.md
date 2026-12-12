@@ -251,10 +251,6 @@ To turn it off for an instance, set the `enable-antigravity` metadata key to
 `false`. For more information, see [Use the Antigravity
 CLI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/antigravity-cli).
 
-### Deprecated
-
-
-
 ### End of support: December 15, 2026
 
 The `workbench-instances` (Debian 11, Python 3.10) image family
@@ -273,10 +269,6 @@ instances using an actively supported image family—such as
 `workbench-instances-2603` (Debian 12, Python 3.12). For more
 information, see [Image versioning and
 lifecycle](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning).
-
-### Deprecated
-
-
 
 ### End of support: December 15, 2026
 
@@ -297,10 +289,6 @@ base image family—such as `workbench-container-2606`
 (Python 3.12)—and rebuild your custom container. For more
 information, see [Image versioning and
 lifecycle](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning).
-
-### Deprecated
-
-
 
 ### End of support: December 15, 2026
 

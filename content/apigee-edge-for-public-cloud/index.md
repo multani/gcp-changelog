@@ -1,5 +1,33 @@
 # Apigee Edge for Public Cloud
 
+## 2026-12-11
+
+### Announcement
+
+**Emergency maintenance of Management/Control Plane for Apigee Edge for Public
+Cloud on December 11, 2026.**
+
+Emergency maintenance of Management/Control Plane for Apigee Edge for Public
+Cloud will take place on Friday, December 11, 2026, from 9:00 PM PT to 10:00 PM
+PT (Saturday, December 12, 2026, from 5:00 AM UTC to 6:00 AM UTC).
+
+During the maintenance window, the following services will be temporarily
+unavailable, and attempts to access them will return a `4xx` status code:
+
+* Management Services UI
+* Management Services APIs
+* Monetization Management APIs
+* New proxy deployments
+* DevPortal Service
+* Microgateway Services
+* Edge Query (Analytics Stats APIs)
+
+Runtime API calls to deployed API proxies are unaffected. Although access to
+analytics queries might be temporarily unavailable during the maintenance
+window, all analytics and metrics data from this period will be available after
+maintenance ends.
+
+---
 ## 2026-12-10
 
 ### Announcement

@@ -2,9 +2,64 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Apigee X</title>
   <subtitle>Changelog for Google Cloud product: Apigee X</subtitle>
-  <updated>2026-12-08T00:00:00+00:00</updated>
+  <updated>2026-12-10T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:apigee-x</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/apigee-x/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-x:2026-12-10:announcement:0</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>On December 10, 2026, we released an updated version of Apigee (1-18-0-apigee-12).</p>
+<p><strong>Note:</strong> Rollouts of this release began today and can take four or more business
+days to complete across all Google Cloud zones. Your instances might not have
+the features and fixes available until the rollout is complete.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-x:2026-12-10:security:1</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>| Bug ID | Description |
+| --- | --- |
+| <strong>592636106</strong> | <strong>Security fix for Apigee.</strong> Upgraded the Eclipse Temurin 21 JRE in the Apigee runtime images to address <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114939">CVE-2026-114939</a> and <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114940">CVE-2026-114940</a>. |
+| <strong>586574422</strong> | <strong>Security fix for Apigee.</strong> Cache entries in the legacy <code>SealedObject</code> format are now deserialized through the deserialization gadget filter; an entry that carries a known deserialization gadget is treated as a cache miss instead of being instantiated. |
+| <strong>592889329</strong> | <strong>Security fix for Apigee.</strong> Fixed a hash-collision algorithmic complexity denial-of-service vulnerability in the XML parser string cache. |
+| <strong>592890406</strong> | <strong>Security fix for Apigee.</strong> Bounded wildcard backtracking in text and path pattern matching to prevent CPU exhaustion. Wildcard loops now stop at end-of-input rather than at an embedded NUL character, so inputs that contain NUL characters match and capture across them instead of truncating or false-matching at the first NUL. |
+| <strong>594437313, 593006912</strong> | <strong>Security fix for Apigee.</strong> Upgraded the ingress gateway to patch security vulnerabilities. |
+| <strong>592837233</strong> | <strong>Security fix for Apigee.</strong> The Apigee runtime, synchronizer, MART, Mint task scheduler, Cassandra client, and Redis images now record the <code>ca-certificates</code> package version that they ship (<code>20250419~deb12u2</code>), which includes the fix for <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111943">CVE-2026-111943</a>. Image scanners previously reported this CVE against the stale package record. |
+| <strong>N/A</strong> | <strong>Security fix for Apigee infrastructure.</strong> |</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-x:2026-12-10:fixed:2</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>| Bug ID | Description |
+| --- | --- |
+| <strong>591326197</strong> | Semantic Governance traces now include the <code>sgp.user_intent_matching</code> and <code>sgp.constraints_applied</code> attributes, and verdict log entries include <code>userIntentMatching</code> and <code>constraintsApplied</code>, matching the <code>user_intent_matching</code> and <code>constraints_applied</code> metric labels. |
+| <strong>562737183</strong> | With OTel span semantics, each pass of an SSE EventFlow now emits a <code>gcp.apigee.event_flow.response</code> span, and the spans of the policies that run in the pass are its children. Traces with legacy span semantics are unchanged. |
+| <strong>579031711</strong> | The Message Processor can now offer the post-quantum key exchange <code>X25519MLKEM768</code> on outbound TLS 1.3 connections to targets and syslog servers, and falls back to a classical TLS provider when a target rejects it. This is off by default. Set the Message Processor property <code>HTTPClient.outbound.tls.pqc.enabled=true</code> to enable it, or set the target connection property <code>allow.pqc.key.exchange=false</code> to turn it off for an endpoint. <code>HTTPClient.tls.pqc.fallback.ttl.seconds</code> (default 3600) sets how long a target that fell back stays on the classical provider. The <code>actualTargetTlsKeyExchange</code> flow variable reports the negotiated key exchange. |
+| <strong>564862017</strong> | The <code>&lt;LoadBalancer&gt;</code> element of an <code>&lt;HTTPTargetConnection&gt;</code> now accepts an optional <code>&lt;Path&gt;</code> prefix on each <code>&lt;Server&gt;</code>, which is prepended to the outbound request URI for that target server, so you can load balance and fail over across backends that differ by URL path without creating separate TargetEndpoints. The selected server's prefix is exposed in the <code>loadbalancing.pathprefix</code> flow variable. |
+| <strong>593111113</strong> | Fixed an issue where legacy MCP proxies on multi-hostname environment groups failed with HTTP 500 on tool-level OAuth Protected Resource Metadata requests. |
+| <strong>164446346</strong> | Debug sessions now mask request headers in the target request details when the debug mask names a header in a different letter case than the request. |
+| <strong>586976123</strong> | A verified token without a principal claim now returns <code>401 InvalidToken</code> instead of <code>500 AuthManagerInternalError</code>. |
+| <strong>586976516</strong> | A LoadBalancer TargetEndpoint whose retry fails with a non-health-check error now returns a fault instead of hanging until the timeout. |
+| <strong>573649282</strong> | Added the property <code>HTTPClient.netty.all.outbound</code> (default false). When true, all outbound HTTP requests, not only those to HTTP/2 targets, are sent using the Netty client. |
+| <strong>587431996</strong> | LookupCache now sets <code>lookupcache.{policy_name}.cachehit</code> to false and clears <code>lookupcache.{policy_name}.cachekey</code> on a run that does not hit when the same policy already ran in the request, for example on an earlier event of an EventFlow. |
+| <strong>548763108</strong> | In Apigee hybrid, the synchronizer now evaluates every Message Processor contract, signal, and DEK poll in dry-run mode, logging rate-limited warnings for missing or mismatched tenant client certificates without rejecting any request. The Message Processor does not present its workload client certificate to the synchronizer by default; set <code>conf_com.apigee.sync.client.tls.enabled=true</code> in <code>runtime.cwcAppend</code> to opt in, or <code>conf_sync.com.apigee.sync.auth.enforcement.phase=OFF</code> in <code>synchronizer.cwcAppend</code> to turn off the dry-run evaluation. |
+| <strong>591190905</strong> | Apigee Java components, including the synchronizer, MART, and the runtime, now start with <code>-XX:+ExitOnOutOfMemoryError</code> by default, so Kubernetes restarts pods cleanly on a JVM out-of-memory error. Set <code>conf_system_exitOnOutOfMemoryError=false</code> to opt out. |
+| <strong>593135240</strong> | gRPC probe handlers in component overrides are now applied instead of being ignored. |
+| <strong>589954878</strong> | Fixed an issue where an environment or organization could stay in the releasing state after its service account keys were moved to a SecretProviderClass during an upgrade. |
+| <strong>582604902</strong> | Cassandra non-CSI backup and restore now close all CQL, Cloud Storage, SSH, and Jolokia client connections after use, and a backup or restore request that arrives while another operation is active is rejected before any client sessions are opened. |
+| <strong>N/A</strong> | Updates to infrastructure and libraries. |</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

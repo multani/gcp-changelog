@@ -2,10 +2,6 @@
 
 ## 2026-12-10
 
-### Announcement
-
-
-
 ### v1.15.13
 
 On December 10, 2026, we released an updated version of the Apigee hybrid
@@ -82,10 +78,6 @@ time with low traffic.
 
 ---
 ## 2026-12-09
-
-### Announcement
-
-
 
 ### v1.16.16
 
@@ -174,10 +166,6 @@ time with low traffic.
 
 ---
 ## 2026-12-08
-
-### Announcement
-
-
 
 ### v1.17.7
 
@@ -280,10 +268,6 @@ more information, see
 
 ---
 ## 2026-12-04
-
-### Announcement
-
-
 
 ### v1.15.12
 
@@ -412,10 +396,6 @@ time with low traffic.
 
 ---
 ## 2026-12-03
-
-### Announcement
-
-
 
 ### v1.16.15
 
@@ -562,10 +542,6 @@ time with low traffic.
 ---
 ## 2026-12-02
 
-### Announcement
-
-
-
 ### v1.17.6
 
 On December 2, 2026, we released an updated version of the Apigee hybrid
@@ -663,10 +639,6 @@ use the `ServiceCallout` pattern.
 
 ---
 ## 2026-11-30
-
-### Announcement
-
-
 
 ### v1.14.11
 
@@ -782,10 +754,6 @@ use the `ServiceCallout` pattern.
 ---
 ## 2026-11-24
 
-### Announcement
-
-
-
 ### v1.15.11
 
 On November 24, 2026, we released an updated version of the Apigee hybrid
@@ -853,10 +821,6 @@ Apigee hybrid releases, see
 ---
 ## 2026-11-20
 
-### Announcement
-
-
-
 ### v1.17.5
 
 On November 20, 2026 we released an updated version of the Apigee hybrid
@@ -882,10 +846,6 @@ Apigee hybrid releases, see
 
 ---
 ## 2026-11-18
-
-### Announcement
-
-
 
 ### v1.17.4
 
@@ -980,10 +940,6 @@ release. For the supported upgrade sequence, see
 
 ---
 ## 2026-11-11
-
-### Announcement
-
-
 
 ### v1.16.14
 

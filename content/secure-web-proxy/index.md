@@ -1,5 +1,17 @@
 # Secure Web Proxy
 
+## 2026-12-11
+
+### Feature
+
+Organization Policy Service custom constraints are generally available
+([GA](https://cloud.google.com/products#product-launch-stages)) for the
+following Secure Web Proxy resources: `AuthzPolicy`, `GatewaySecurityPolicy`,
+`GatewaySecurityPolicyRule`, `TlsInspectionPolicy`, and `UrlList`. For more
+information, see
+[Use custom organization policies](https://docs.cloud.google.com/secure-web-proxy/docs/custom-constraints).
+
+---
 ## 2026-12-08
 
 ### Feature

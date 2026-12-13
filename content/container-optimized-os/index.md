@@ -6,88 +6,6 @@
 
 
 
-### cos-121-18867-757-13
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.6.163](https://cos.googlesource.com/third_party/kernel/+/0e6dd34101f0bd02c598b92c8d2ea295ceb9d3de ) | v27.5.1 | v2.0.12 | [See List](https://storage.googleapis.com/cos-tools/18867.757.13/lakitu/gpu_driver_versions.textproto) |
-
-### Fixed
-
-Added support for net-fs/lustre-client-drivers-2\_16 v2.16.0\_p64.
-
-### Security
-
-Fixed CVE-2026-128085 in cos-extensions.
-
-### Security
-
-Fixed CVE-2026-128085 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-3446 in dev-lang/python.
-
-### Security
-
-Fixed CVE-2026-39984 in docker.
-
-### Security
-
-Fixed CVE-2026-77696 in dev-libs/openssl.
-
-### Security
-
-Upgraded app-containers/containerd to v2.0.12. This fixes CVE-2026-53495.
-
-### Security
-
-Upgraded dev-python/idna to 3.20. This fixes CVE-2024-3651.
-
-### Change
-
-
-
-### cos-125-19216-903-17
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.12.120](https://cos.googlesource.com/third_party/kernel/+/55460492dfc1bf1c005de2d18a7bfa62a4cbae42 ) | v27.5.1 | v2.2.10 | [See List](https://storage.googleapis.com/cos-tools/19216.903.17/lakitu/gpu_driver_versions.textproto) |
-
-### Change
-
-Updated the Linux kernel to v6.12.120.
-
-### Fixed
-
-Added support for net-fs/lustre-client-drivers-2\_16 v2.16.0\_p64.
-
-### Security
-
-Fixed CVE-2026-116587, CVE-2026-116586 in guest-agent.
-
-### Security
-
-Fixed CVE-2026-128085 in google-guest-agent.
-
-### Security
-
-Fixed CVE-2026-73282 in net-misc/openssh.
-
-### Security
-
-Fixed CVE-2026-8674 in sys-libs/glibc.
-
-### Security
-
-Upgraded dev-python/idna to 3.20. This fixes CVE-2024-3651.
-
-### Change
-
-
-
 ### cos-133-19999-372-19
 
 |  |  |  |  |
@@ -153,6 +71,10 @@ Fixed CVE-2026-128085, CVE-2024-45339 in kubernetes.
 ### Security
 
 Fixed CVE-2026-73282 in net-misc/openssh.
+
+### Security
+
+Fixed CVE-2026-8674 in sys-libs/glibc.
 
 ---
 ## 2026-12-03
@@ -416,482 +338,6 @@ Upgraded app-containers/containerd to v2.4.2. This fixes CVE-2026-95839.
 
 
 
-### cos-125-19216-903-7
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.12.119](https://cos.googlesource.com/third_party/kernel/+/46649d6ebbee58220c65442ad1938dc16b621ea0 ) | v27.5.1 | v2.2.10 | [See List](https://storage.googleapis.com/cos-tools/19216.903.7/lakitu/gpu_driver_versions.textproto) |
-
-### Announcement
-
-This is an [LTS Refresh release.](https://docs.cloud.google.com/container-optimized-os/docs/concepts/versioning#lts_refresh_releases)
-
-### Change
-
-Added support for R620 Nvidia drivers.
-
-### Change
-
-Fixed container creation failure when publishing ports without specifying an explicit host port.
-
-### Change
-
-Updated the Linux kernel to v6.12.119.
-
-### Fixed
-
-Fixed an integer overflow issue in TCP congestion control.
-
-### Fixed
-
-Fixed an issue in the GVE driver that sometimes resulted in incorrect packet checksums
-
-### Fixed
-
-Upgraded app-admin/google-guest-configs to v20261114.03.
-
-### Fixed
-
-Upgraded app-arch/unzip to v6.0\_p29-r2.
-
-### Fixed
-
-Upgraded app-containers/docker-credential-helpers to v0.9.13.
-
-### Fixed
-
-Upgraded app-shells/dash to v0.5.13.6.
-
-### Fixed
-
-Upgraded dev-db/sqlite to v3.53.1.
-
-### Fixed
-
-Upgraded dev-libs/expat to v2.11.0.
-
-### Fixed
-
-Upgraded dev-libs/expat to v2.8.0.
-
-### Fixed
-
-Upgraded dev-libs/libyaml to v0.2.7.
-
-### Fixed
-
-Upgraded dev-libs/xxhash to v0.8.4.
-
-### Fixed
-
-Upgraded google-guest-agent to fix a crash in the Guest Agent Manager when a VM extension plugin crashes with a log larger than 1 KiB.
-
-### Fixed
-
-Upgraded net-libs/libnetfilter\_queue to v1.0.5-r1.
-
-### Fixed
-
-Upgraded net-libs/libtirpc to v1.3.7-r2.
-
-### Fixed
-
-Upgraded sys-apps/acl to v2.3.2-r3.
-
-### Fixed
-
-Upgraded sys-apps/gentoo-functions to v1.7.6.
-
-### Fixed
-
-Upgraded sys-apps/hwdata to v0.413.
-
-### Fixed
-
-Upgraded sys-libs/libcap to v2.78.
-
-### Fixed
-
-Upgraded sys-libs/zlib to v1.3.2-r1.
-
-### Security
-
-Added 32-bit syscall auditing for socket creation in cloud-audit-config.
-
-### Security
-
-Fixed CVE-2025-11065 in nvidia-container-toolkit.
-
-### Security
-
-Fixed CVE-2025-65637, CVE-2026-84445 in node-problem-detector.
-
-### Security
-
-Fixed CVE-2026-106552 in net-misc/openssh.
-
-### Security
-
-Fixed CVE-2026-106582 in net-misc/openssh.
-
-### Security
-
-Fixed CVE-2026-116587, CVE-2026-84445 in google-guest-agent.
-
-### Security
-
-Fixed CVE-2026-13769 in app-admin/awscli.
-
-### Security
-
-Fixed CVE-2026-18654 in app-admin/awscli.
-
-### Security
-
-Fixed CVE-2026-25645 in dev-python/requests.
-
-### Security
-
-Fixed CVE-2026-29181 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-33814 in app-admin/localtoast.
-
-### Security
-
-Fixed CVE-2026-3446 in dev-lang/python.
-
-### Security
-
-Fixed CVE-2026-39821 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-45409 in dev-python/idna.
-
-### Security
-
-Fixed CVE-2026-46680, CVE-2026-53488, CVE-2025-65637, CVE-2026-84445, CVE-2026-71556 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-49834, CVE-2026-48702 in docker.
-
-### Security
-
-Fixed CVE-2026-53493 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-59890 in dev-python/ensurepip-setuptools.
-
-### Security
-
-Fixed CVE-2026-61801 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-61801, CVE-2026-84445, CVE-2026-39821 in kubernetes.
-
-### Security
-
-Fixed CVE-2026-6357, CVE-2026-13346 in dev-python/ensurepip-pip.
-
-### Security
-
-Fixed CVE-2026-73281 in net-misc/openssh.
-
-### Security
-
-Fixed CVE-2026-84304 in cni-plugins.
-
-### Security
-
-Fixed CVE-2026-84304, CVE-2026-84445 in guest-agent.
-
-### Security
-
-Fixed CVE-2026-84445 in cni-plugins.
-
-### Security
-
-Fixed CVE-2026-84445 in containerd.
-
-### Security
-
-Fixed CVE-2026-84445 in kubernetes.
-
-### Security
-
-Fixed CVE-2026-84445, CVE-2026-39883, CVE-2026-35469, CVE-2026-84304 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-8643 in dev-python/ensurepip-pip.
-
-### Security
-
-Fixed CVE-2026-89092 in sys-libs/glibc.
-
-### Security
-
-Fixed GHSA-hrxh-6v49-42gf in cri-tools.
-
-### Security
-
-Restricted kdump report permission.
-
-### Security
-
-Updated cos-gpu-installer to v2.8.1.
-
-### Security
-
-Upgraded app-containers/containerd to v2.2.10. This fixes CVE-2026-95839.
-
-### Security
-
-Upgraded app-emulation/kubernetes to v1.30.10. This fixes CVE-2025-0426.
-
-### Security
-
-Upgraded app-emulation/kubernetes to v1.30.9. This fixes CVE-2024-9042.
-
-### Change
-
-
-
-### cos-121-18867-757-6
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.6.163](https://cos.googlesource.com/third_party/kernel/+/0e6dd34101f0bd02c598b92c8d2ea295ceb9d3de ) | v27.5.1 | v2.0.10 | [See List](https://storage.googleapis.com/cos-tools/18867.757.6/lakitu/gpu_driver_versions.textproto) |
-
-### Announcement
-
-This is an [LTS Refresh release.](https://docs.cloud.google.com/container-optimized-os/docs/concepts/versioning#lts_refresh_releases)
-
-### Change
-
-Updated the Linux kernel to v6.6.163.
-
-### Fixed
-
-Added support for NVIDIA driver v580.196.11.
-
-### Fixed
-
-Fixed an integer overflow issue in TCP congestion control.
-
-### Fixed
-
-Upgraded app-admin/google-guest-configs to v20261114.03.
-
-### Fixed
-
-Upgraded app-arch/lz4 to v1.11.1.
-
-### Fixed
-
-Upgraded app-arch/unzip to v6.0\_p29-r2.
-
-### Fixed
-
-Upgraded app-containers/cni-plugins to v1.9.1.
-
-### Fixed
-
-Upgraded app-containers/docker-credential-helpers to v0.9.13.
-
-### Fixed
-
-Upgraded app-misc/ca-certificates to v20260816.3.131.1-r1.
-
-### Fixed
-
-Upgraded app-shells/dash to v0.5.13.6.
-
-### Fixed
-
-Upgraded dev-db/sqlite to v3.53.1.
-
-### Fixed
-
-Upgraded dev-libs/expat to v2.11.0.
-
-### Fixed
-
-Upgraded dev-libs/expat to v2.8.0.
-
-### Fixed
-
-Upgraded dev-libs/xxhash to v0.8.4.
-
-### Fixed
-
-Upgraded net-libs/libnetfilter\_queue to v1.0.5-r1.
-
-### Fixed
-
-Upgraded sys-apps/hwdata to v0.413.
-
-### Fixed
-
-Upgraded sys-libs/libcap to v2.78.
-
-### Fixed
-
-Upgraded sys-libs/zlib to v1.3.2-r1.
-
-### Security
-
-Added 32-bit syscall auditing for socket creation in cloud-audit-config.
-
-### Security
-
-Fixed CVE-2025-11065 in nvidia-container-toolkit.
-
-### Security
-
-Fixed CVE-2025-15367, CVE-2025-15366 in dev-lang/python.
-
-### Security
-
-Fixed CVE-2025-65637, CVE-2026-84445 in node-problem-detector.
-
-### Security
-
-Fixed CVE-2026-106552 in net-misc/openssh.
-
-### Security
-
-Fixed CVE-2026-106586 in net-misc/openssh.
-
-### Security
-
-Fixed CVE-2026-116587 in google-guest-agent.
-
-### Security
-
-Fixed CVE-2026-116587, CVE-2026-84445 in cos-extensions.
-
-### Security
-
-Fixed CVE-2026-13346 in dev-python/ensurepip-pip.
-
-### Security
-
-Fixed CVE-2026-13769 in app-admin/awscli.
-
-### Security
-
-Fixed CVE-2026-16599 in net-misc/wget.
-
-### Security
-
-Fixed CVE-2026-19542, CVE-2026-89092 in sys-libs/glibc.
-
-### Security
-
-Fixed CVE-2026-23240 (KCTF-7bb0931) in the Linux kernel.
-
-### Security
-
-Fixed CVE-2026-25645 in dev-python/requests.
-
-### Security
-
-Fixed CVE-2026-25680, CVE-2026-53493, CVE-2026-84304, CVE-2025-65637 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-29181 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-39821 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-48702, CVE-2026-84445, CVE-2026-84304 in docker.
-
-### Security
-
-Fixed CVE-2026-61801, CVE-2026-84445, CVE-2026-39821 in kubernetes.
-
-### Security
-
-Fixed CVE-2026-73281 in net-misc/openssh.
-
-### Security
-
-Fixed CVE-2026-75806 in dev-libs/openssl.
-
-### Security
-
-Fixed CVE-2026-84304, CVE-2026-84445, CVE-2026-32285 in cni-plugins.
-
-### Security
-
-Fixed CVE-2026-84445 in kubernetes.
-
-### Security
-
-Fixed CVE-2026-84445, CVE-2026-116587 in containerd.
-
-### Security
-
-Fixed CVE-2026-84445, CVE-2026-39883, CVE-2026-35469, CVE-2026-84304 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-8643 in dev-python/ensurepip-pip.
-
-### Security
-
-Fixed CVE-2026-8674 in sys-libs/glibc.
-
-### Security
-
-Fixed CVE-2026-86805 in sys-libs/glibc.
-
-### Security
-
-Fixed CVE-2026-95839, CVE-2026-61711 in app-containers/docker.
-
-### Security
-
-Fixed GHSA-hrxh-6v49-42gf in cri-tools.
-
-### Security
-
-Restricted kdump report permission.
-
-### Security
-
-Updated cos-gpu-installer to v2.8.1.
-
-### Security
-
-Upgraded app-emulation/kubernetes to v1.30.10. This fixes CVE-2025-0426.
-
-### Security
-
-Upgraded app-emulation/kubernetes to v1.30.9. This fixes CVE-2024-9042.
-
-### Change
-
-Runtime sysctl changes:
-
-* Added: kernel.apparmor\_restrict\_unprivileged\_unconfined: 0
-
-### Change
-
-
-
 ### cos-129-19506-739-7
 
 |  |  |  |  |
@@ -1099,103 +545,80 @@ Updated cos-gpu-installer to v2.8.1.
 
 Upgraded dev-python/idna to 3.20. This fixes CVE-2024-3651.
 
----
-## 2026-11-25
+### Change
+
+Added support for R620 Nvidia drivers.
 
 ### Change
 
-
-
-### cos-125-19216-801-82
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.12.118](https://cos.googlesource.com/third_party/kernel/+/a400917f2cd092fba3310a2787214feb04fc0ee9 ) | v27.5.1 | v2.2.7 | [See List](https://storage.googleapis.com/cos-tools/19216.801.82/lakitu/gpu_driver_versions.textproto) |
-
-### Change
-
-Updated the Linux kernel to v6.12.118.
+Fixed container creation failure when publishing ports without specifying an explicit host port.
 
 ### Fixed
 
-Fixed an integer overflow issue in TCP congestion control.
+Upgraded app-containers/docker-credential-helpers to v0.9.13.
+
+### Fixed
+
+Upgraded app-shells/dash to v0.5.13.6.
+
+### Fixed
+
+Upgraded dev-db/sqlite to v3.53.1.
+
+### Fixed
+
+Upgraded dev-libs/expat to v2.11.0.
+
+### Fixed
+
+Upgraded dev-libs/xxhash to v0.8.4.
+
+### Fixed
+
+Upgraded sys-libs/libcap to v2.78.
 
 ### Security
 
-Fixed CVE-2026-101918 in dev-python/pyjwt.
+Fixed CVE-2026-106552 in net-misc/openssh.
 
 ### Security
 
-Fixed CVE-2026-106555, CVE-2026-106553 in net-misc/openssh.
+Fixed CVE-2026-116587, CVE-2026-84445 in google-guest-agent.
 
 ### Security
 
-Fixed CVE-2026-24051 in cri-tools.
+Fixed CVE-2026-3446 in dev-lang/python.
 
 ### Security
 
-Fixed CVE-2026-39821 in containerd.
+Fixed CVE-2026-84304 in cni-plugins.
 
 ### Security
 
-Fixed CVE-2026-116587 in containerd.
+Fixed CVE-2026-84445 in kubernetes.
 
 ### Security
 
-Fixed CVE-2026-78663 in cos-extensions.
+Fixed CVE-2026-89092 in sys-libs/glibc.
 
 ### Security
 
-Fixed CVE-2026-78663 in cri-tools.
+Restricted kdump report permission.
 
 ### Security
 
-Fixed CVE-2026-78663 in google-guest-agent.
+Updated cos-gpu-installer to v2.8.1.
 
 ### Security
 
-Fixed CVE-2026-78663 in node-problem-detector.
+Upgraded app-containers/containerd to v2.2.10. This fixes CVE-2026-95839.
 
 ### Security
 
-Fixed GHSA-hrxh-6v49-42gf and CVE-2026-84304 in google-osconfig-agent.
+Upgraded app-emulation/kubernetes to v1.30.10. This fixes CVE-2025-0426.
 
-### Security
-
-Fixed GHSA-hrxh-6v49-42gf in cni-plugins.
-
-### Security
-
-Fixed KCTF-0dc2a4d in the Linux kernel.
-
-### Security
-
-Updated cos-gpu-installer to v2.8.0.
-
-### Security
-
-Upgrade dev-libs/libuv from 1.43.0 to 1.51.0-r1 (fixes CVE-2024-24806).
-
-### Security
-
-Upgraded dev-lang/go to 1.26.11. This fixes CVE-2026-56857, CVE-2026-78660, CVE-2026-94448, CVE-2026-97030, CVE-2026-97033, CVE-2026-97034, CVE-2026-97035, CVE-2026-97036, CVE-2026-97037, CVE-2026-97038, CVE-2026-97039, CVE-2026-97040, CVE-2026-97041, CVE-2026-97042, CVE-2026-97043 and CVE-2026-97054.
-
-### Security
-
-Upgraded github.com/prometheus/prometheus to v0.305.3 in node-problem-detector to fix CVE-2026-42154.
-
-### Security
-
-Upgraded net-analyzer/tcpdump to 4.99.4-r1 (fixes CVE-2018-16301).
-
-### Security
-
-Upgraded net-libs/libpcap to v1.10.7. This fixes CVE-2026-0799.
-
-### Security
-
-Upgraded x11-libs/libX11 and x11-misc/compose-tables to 1.8.13 (fixes CVE-2023-43787, CVE-2023-43786, CVE-2023-43785, CVE-2023-3138).
+---
+## 2026-11-25
 
 ### Change
 
@@ -1282,60 +705,6 @@ Runtime sysctl changes:
 
 
 
-### cos-121-18867-652-94
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.6.162](https://cos.googlesource.com/third_party/kernel/+/e9028854d989b5187d16d0410b9a83d1a8b2348f ) | v27.5.1 | v2.0.10 | [See List](https://storage.googleapis.com/cos-tools/18867.652.94/lakitu/gpu_driver_versions.textproto) |
-
-### Fixed
-
-Fixed an integer overflow issue in TCP congestion control.
-
-### Security
-
-Fixed CVE-2026-102633 in dev-libs/expat.
-
-### Security
-
-Fixed CVE-2026-23240 (KCTF-7bb0931) in the Linux kernel.
-
-### Security
-
-Fixed CVE-2026-24051 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-6368 in sys-libs/glibc.
-
-### Security
-
-Fixed CVE-2026-78663 in containerd.
-
-### Security
-
-Fixed CVE-2026-78663 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-78663 in docker.
-
-### Security
-
-Fixed KCTF-0dc2a4d in the Linux kernel.
-
-### Change
-
-Runtime sysctl changes:
-
-* Changed: net.ipv4.tcp\_mem: 94044 125392 188088 -> 94041 125391 188082
-* Changed: net.ipv4.udp\_mem: 188088 250784 376176 -> 188085 250783 376170
-
-### Change
-
-
-
 ### cos-133-19999-44-277
 
 |  |  |  |  |
@@ -1375,6 +744,30 @@ Fixed KCTF-0dc2a4d in the Linux kernel.
 
 Upgraded dev-lang/go to v1.26.11. This fixes CVE-2026-97033, CVE-2026-97040.
 
+### Change
+
+Updated the Linux kernel to v6.12.118.
+
+### Fixed
+
+Fixed an integer overflow issue in TCP congestion control.
+
+### Security
+
+Fixed CVE-2026-106555, CVE-2026-106553 in net-misc/openssh.
+
+### Security
+
+Fixed CVE-2026-39821 in containerd.
+
+### Security
+
+Fixed CVE-2026-78663 in node-problem-detector.
+
+### Security
+
+Upgraded net-analyzer/tcpdump to 4.99.4-r1 (fixes CVE-2018-16301).
+
 ---
 ## 2026-11-20
 
@@ -1399,88 +792,6 @@ Fixed CVE-2026-99288 in the Linux kernel.
 
 ---
 ## 2026-11-19
-
-### Change
-
-
-
-### cos-121-18867-652-79
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.6.162](https://cos.googlesource.com/third_party/kernel/+/868a9e32b10b7e24e54a60c41e56ae83e011c413 ) | v27.5.1 | v2.0.10 | [See List](https://storage.googleapis.com/cos-tools/18867.652.79/lakitu/gpu_driver_versions.textproto) |
-
-### Security
-
-Fixed CVE-2026-35535 in app-admin/sudo.
-
-### Security
-
-Fixed CVE-2026-6409 in dev-libs/protobuf.
-
-### Security
-
-Fixed CVE-2026-75805 in dev-libs/openssl.
-
-### Security
-
-Fixed CVE-2026-77214 in dev-libs/expat.
-
-### Security
-
-Fixed CVE-2026-78663 in cos-extensions.
-
-### Security
-
-Fixed CVE-2026-78663 in google-guest-agent.
-
-### Security
-
-Fixed CVE-2026-78663 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-78663 in node-problem-detector.
-
-### Security
-
-Fixed CVE-2026-84782 in dev-libs/openssl.
-
-### Security
-
-Fixed CVE-2026-99270 in the Linux kernel.
-
-### Security
-
-Fixed CVE-2026-99288 in the Linux kernel.
-
-### Security
-
-Fixed GHSA-hrxh-6v49-42gf in cni-plugins.
-
-### Security
-
-Fixed GHSA-hrxh-6v49-42gf in docker.
-
-### Security
-
-Updated cos-gpu-installer to v2.8.0.
-
-### Security
-
-Upgraded dev-lang/go to 1.26.11. This fixes CVE-2026-56857, CVE-2026-94448, CVE-2026-97030, CVE-2026-97033, CVE-2026-97034, CVE-2026-97035, CVE-2026-97036, CVE-2026-97037, CVE-2026-97038, CVE-2026-97039, CVE-2026-97040, CVE-2026-97041, CVE-2026-97042, CVE-2026-97043 and CVE-2026-97054.
-
-### Security
-
-Upgraded github.com/prometheus/prometheus to v0.305.3 in node-problem-detector to fix CVE-2026-42154.
-
-### Change
-
-Runtime sysctl changes:
-
-* Changed: net.ipv4.tcp\_mem: 94041 125391 188082 -> 94044 125392 188088
-* Changed: net.ipv4.udp\_mem: 188085 250783 376170 -> 188088 250784 376176
 
 ### Change
 
@@ -1586,93 +897,6 @@ Upgraded net-misc/rsync to v3.5.2. This fixes CVE-2026-119741.
 
 
 
-### cos-125-19216-801-52
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.12.117](https://cos.googlesource.com/third_party/kernel/+/fbaa10a640894117aded64302a054d0b7d7317a1 ) | v27.5.1 | v2.2.7 | [See List](https://storage.googleapis.com/cos-tools/19216.801.52/lakitu/gpu_driver_versions.textproto) |
-
-### Fixed
-
-Updated sys-apps/acl to v2.4.0.
-
-### Security
-
-Fixed CVE-2024-47611 in app-arch/xz-utils.
-
-### Security
-
-Fixed CVE-2026-102275 in dev-python/pyjwt.
-
-### Security
-
-Fixed CVE-2026-102633 in dev-libs/expat.
-
-### Security
-
-Fixed CVE-2026-118669 in dev-python/oauthlib.
-
-### Security
-
-Fixed CVE-2026-35535 in app-admin/sudo.
-
-### Security
-
-Fixed CVE-2026-39821 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-6409 in dev-libs/protobuf.
-
-### Security
-
-Fixed CVE-2026-78663 and CVE-2026-39821 in google-guest-agent.
-
-### Security
-
-Fixed CVE-2026-78663 in docker.
-
-### Security
-
-Fixed CVE-2026-78663 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-92392 in net-misc/curl.
-
-### Security
-
-Fixed CVE-2026-94439, CVE-2026-94447 in dev-lang/go.
-
-### Security
-
-Fixed CVE-2026-94440, CVE-2026-56866, CVE-2026-78667 in dev-lang/go.
-
-### Security
-
-Fixed CVE-2026-94444 in dev-lang/go.
-
-### Security
-
-Fixed CVE-2026-97687, CVE-2026-97689 in dev-python/urllib3.
-
-### Security
-
-Upgraded dev-python/pyasn1 to v0.6.5. This fixes CVE-2026-119195, CVE-2026-119194, CVE-2026-59885, CVE-2026-59886.
-
-### Security
-
-Upgraded google.golang.org/grpc to v1.82.1 in guest-agent to fix GHSA-hrxh-6v49-42gf.
-
-### Security
-
-Upgraded net-misc/rsync to v3.5.2. This fixes CVE-2026-119741.
-
-### Change
-
-
-
 ### cos-129-19506-625-45
 
 |  |  |  |  |
@@ -1758,73 +982,6 @@ Runtime sysctl changes:
 
 
 
-### cos-121-18867-652-66
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.6.162](https://cos.googlesource.com/third_party/kernel/+/2370c3daa5fc9e7a4dffcfb4de19edb8d5a5dbbc ) | v27.5.1 | v2.0.10 | [See List](https://storage.googleapis.com/cos-tools/18867.652.66/lakitu/gpu_driver_versions.textproto) |
-
-### Security
-
-Fixed CVE-2026-101918 in dev-python/pyjwt.
-
-### Security
-
-Fixed CVE-2026-102275 in dev-python/pyjwt.
-
-### Security
-
-Fixed CVE-2026-106553 and CVE-2026-106555 in net-misc/openssh.
-
-### Security
-
-Fixed CVE-2026-106583 in net-misc/openssh.
-
-### Security
-
-Fixed CVE-2026-118669 in dev-python/oauthlib.
-
-### Security
-
-Fixed CVE-2026-15146 in net-misc/wget.
-
-### Security
-
-Fixed CVE-2026-78660 in dev-lang/go.
-
-### Security
-
-Fixed CVE-2026-94439, CVE-2026-97031, CVE-2026-94444, CVE-2026-56866, CVE-2026-78667 in dev-lang/go.
-
-### Security
-
-Fixed CVE-2026-94447, CVE-2026-94440 in dev-lang/go.
-
-### Security
-
-Fixed CVE-2026-97687 in dev-python/urllib3.
-
-### Security
-
-Fixed CVE-2026-97689 in dev-python/urllib3.
-
-### Security
-
-Upgraded dev-python/pyasn1 to v0.6.5. This fixes CVE-2026-119195, CVE-2026-119196, CVE-2026-30922, CVE-2026-59884, CVE-2026-59885.
-
-### Security
-
-Upgraded golang.org/x/net to v0.60.0 in guest-agent to fix CVE-2026-78663.
-
-### Security
-
-Upgraded net-misc/rsync to v3.5.2. This fixes CVE-2026-119741.
-
-### Change
-
-
-
 ### cos-133-19999-44-242
 
 |  |  |  |  |
@@ -1875,6 +1032,45 @@ Upgraded dev-python/pyasn1 to v0.6.5. This fixes CVE-2026-119195, CVE-2026-11919
 ### Security
 
 Upgraded net-libs/libpcap to v1.10.7. This fixes CVE-2026-0799.
+
+### Change
+
+
+
+### cos-125-19216-801-52
+
+|  |  |  |  |
+| --- | --- | --- | --- |
+| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
+| [COS-6.12.117](https://cos.googlesource.com/third_party/kernel/+/fbaa10a640894117aded64302a054d0b7d7317a1 ) | v27.5.1 | v2.2.7 | [See List](https://storage.googleapis.com/cos-tools/19216.801.52/lakitu/gpu_driver_versions.textproto) |
+
+### Fixed
+
+Updated sys-apps/acl to v2.4.0.
+
+### Security
+
+Fixed CVE-2026-118669 in dev-python/oauthlib.
+
+### Security
+
+Fixed CVE-2026-39821 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2026-78663 and CVE-2026-39821 in google-guest-agent.
+
+### Security
+
+Fixed CVE-2026-92392 in net-misc/curl.
+
+### Security
+
+Fixed CVE-2026-97687, CVE-2026-97689 in dev-python/urllib3.
+
+### Security
+
+Upgraded dev-python/pyasn1 to v0.6.5. This fixes CVE-2026-119195, CVE-2026-119194, CVE-2026-59885, CVE-2026-59886.
 
 ---
 ## 2026-11-12
@@ -1985,470 +1181,6 @@ and CVE-2026-103111.
 
 
 
-### cos-dev-138-20309-0-0
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.18.60](https://cos.googlesource.com/third_party/kernel/+/2e51c2b69f224ad0c59ce7b3a5bb0b8272de0488 ) | v29.4.3 | v2.4.1 | [See List](https://storage.googleapis.com/cos-tools/20309.0.0/lakitu/gpu_driver_versions.textproto) |
-
-### Change
-
-Added 64k page size support for iRDMA.
-
-### Change
-
-Enabled kernel configs CONFIG\_I2C\_TEGRA=m, CONFIG\_IOMMU\_DEFAULT\_DMA\_LAZY=y and CONFIG\_RTC\_DRV\_NCT3018Y=m.
-
-### Change
-
-Updated app-admin/google-guest-configs to v20261025.00.
-
-### Change
-
-Updated the Linux kernel to v6.18.60.
-
-### Feature
-
-Added RTC support in A4X-Max images.
-
-### Feature
-
-Added support for net-fs/lustre-client-driver
-v2.16.0\_p60.
-
-### Feature
-
-Enabled PCI peer to peer direct memory access for 64k
-kernels.
-
-### Feature
-
-The ext4 journal of the stateful partition is now resized
-appropriately with the rest of the stateful partition.
-
-### Fixed
-
-Added support for NVIDIA driver v580.196.07.
-
-### Fixed
-
-Added support for NVIDIA driver v595.112.07.
-
-### Fixed
-
-Enabled periodic fstrim.timer to reclaim unused disk blocks on thin-provisioned storage.
-
-### Fixed
-
-Updated cos-gpu-installer to v2.7.12. It installs ucodes
-firmwares for r615 and newer GPU driver versions.
-
-### Fixed
-
-Upgraded app-admin/oslogin to v20261021.00.
-
-### Fixed
-
-Upgraded app-arch/bzip2 to v1.0.8-r5.
-
-### Fixed
-
-Upgraded app-arch/gzip to v1.15.
-
-### Fixed
-
-Upgraded app-containers/docker-credential-helpers to v0.9.12.
-
-### Fixed
-
-Upgraded app-editors/nano to v9.2.
-
-### Fixed
-
-Upgraded app-editors/vim to v9.2.1229, Upgraded app-editors/vim-core to v9.2.1229.
-
-### Fixed
-
-Upgraded app-misc/ca-certificates to v20260816.3.131.1.
-
-### Fixed
-
-Upgraded app-misc/jq to v1.8.2.
-
-### Fixed
-
-Upgraded chromeos-base/google-breakpad to v2026.10.15.232609-r285.
-
-### Fixed
-
-Upgraded chromeos-base/minijail to v18-r200.
-
-### Fixed
-
-Upgraded dev-db/sqlite to v3.54.1.
-
-### Fixed
-
-Upgraded dev-libs/json-c to v0.19-r3.
-
-### Fixed
-
-Upgraded dev-libs/libffi to v3.1-r9.
-
-### Fixed
-
-Upgraded dev-libs/libltdl to v2.6.2.
-
-### Fixed
-
-Upgraded dev-libs/nspr to v4.40.
-
-### Fixed
-
-Upgraded dev-libs/nss to v3.132.
-
-### Fixed
-
-Upgraded dev-libs/re2 to v0.2024.07.02-r1.
-
-### Fixed
-
-Upgraded net-dns/c-ares to v1.34.9.
-
-### Fixed
-
-Upgraded net-fs/cifs-utils to v7.8, Upgraded sys-libs/talloc to v2.5.0.
-
-### Fixed
-
-Upgraded net-libs/gnutls to v3.8.13.
-
-### Fixed
-
-Upgraded net-misc/openssh to v10.6\_p1.
-
-### Fixed
-
-Upgraded net-misc/rsync to v3.5.1.
-
-### Fixed
-
-Upgraded sys-apps/less to v710.
-
-### Fixed
-
-Upgraded sys-apps/rootdev to v0.0.1-r52.
-
-### Fixed
-
-Upgraded sys-fs/e2fsprogs to v1.47.4.
-
-### Fixed
-
-Upgraded sys-fs/mdadm to v4.6-r1.
-
-### Fixed
-
-Upgraded sys-libs/libcap-ng to v0.9.6.
-
-### Fixed
-
-Upgraded sys-libs/libxcrypt to v4.5.2.
-
-### Fixed
-
-Upgraded virtual/pkgconfig to v3.
-
-### Security
-
-Fixed CVE-2024-25621, CVE-2026-53488 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2024-41110 in cri-tools.
-
-### Security
-
-Fixed CVE-2025-52565 in nvidia-container-toolkit.
-
-### Security
-
-Fixed CVE-2025-9230 in dev-libs/openssl.
-
-### Security
-
-Fixed CVE-2026-103111 in dev-libs/libpcre.
-
-### Security
-
-Fixed CVE-2026-116587 in containerd.
-
-### Security
-
-Fixed CVE-2026-116587 in cos-extensions.
-
-### Security
-
-Fixed CVE-2026-14456 in dev-libs/openssl.
-
-### Security
-
-Fixed CVE-2026-29181 in guest-agent.
-
-### Security
-
-Fixed CVE-2026-33186 in cni-plugins.
-
-### Security
-
-Fixed CVE-2026-33186 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-34986 in guest-agent.
-
-### Security
-
-Fixed CVE-2026-35469 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-39833, CVE-2026-39832, CVE-2026-39834, CVE-2026-39830, CVE-2026-42508 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-41567 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-4438 in sys-libs/glibc.
-
-### Security
-
-Fixed CVE-2026-53489 in docker.
-
-### Security
-
-Fixed CVE-2026-63209 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-63209 in node-problem-detector.
-
-### Security
-
-Fixed CVE-2026-6368 in sys-libs/glibc.
-
-### Security
-
-Fixed CVE-2026-77214 in dev-libs/expat.
-
-### Security
-
-Fixed CVE-2026-84304 in cni-plugins.
-
-### Security
-
-Fixed CVE-2026-84304 in containerd.
-
-### Security
-
-Fixed CVE-2026-84304, CVE-2026-29181 in node-problem-detector.
-
-### Security
-
-Fixed CVE-2026-84304, CVE-2026-32285 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-84304, CVE-2026-34986 in google-guest-agent.
-
-### Security
-
-Fixed CVE-2026-84304, CVE-2026-45022, CVE-2026-84445 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-84445 in cni-plugins.
-
-### Security
-
-Fixed CVE-2026-84445 in containerd.
-
-### Security
-
-Fixed CVE-2026-84445 in kubernetes.
-
-### Security
-
-Updated app-arch/brotli to 1.0.10. This resolves CVE-2026-111497.
-
-### Security
-
-Updated curl to v8.22.0. This resolves CVE-2026-18924, CVE-2026-13608, CVE-2026-80229, CVE-2026-80255 and CVE-2026-19931.
-
-### Change
-
-
-
-### cos-121-18867-652-49
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.6.159](https://cos.googlesource.com/third_party/kernel/+/c87b8de2956ad6b99b07834c48be0a022d71d1d4 ) | v27.5.1 | v2.0.10 | [See List](https://storage.googleapis.com/cos-tools/18867.652.49/lakitu/gpu_driver_versions.textproto) |
-
-### Feature
-
-Added suppport for lustre-client-driver 2.16 in
-new lustre package lustre-client-drivers-2\_16.
-
-### Security
-
-Fixed CVE-2024-25621 in cri-tools.
-
-### Security
-
-Fixed CVE-2025-31133 in cri-tools.
-
-### Security
-
-Fixed CVE-2025-52565 in nvidia-container-toolkit.
-
-### Security
-
-Fixed CVE-2026-103111 in dev-libs/libpcre.
-
-### Security
-
-Fixed CVE-2026-116587 in guest-agent.
-
-### Security
-
-Fixed CVE-2026-32285 in cri-tools.
-
-### Security
-
-Fixed CVE-2026-33747 and CVE-2026-33748 in docker.
-
-### Security
-
-Fixed CVE-2026-35189 in dev-libs/openssl.
-
-### Security
-
-Fixed CVE-2026-39883 in docker.
-
-### Security
-
-Fixed CVE-2026-53488 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-84304, CVE-2026-29181 in node-problem-detector.
-
-### Security
-
-Fixed CVE-2026-84445 in google-guest-agent.
-
-### Security
-
-Fixed CVE-2026-92392 in net-misc/curl.
-
-### Security
-
-Fixed CVE-2026-97032, CVE-2026-78663 in dev-lang/go.
-
-### Security
-
-Updated curl to v8.22.0. This resolves CVE-2026-18924, CVE-2026-13608, CVE-2026-80229, CVE-2026-80255 and CVE-2026-19931.
-
-### Security
-
-Updated libpcre2 to v10.49. This resolves CVE-2026-86145
-and CVE-2026-103111.
-
-### Security
-
-Updated pyjwt to v2.14.0. This resolves CVE-2026-102266, CVE-2026-102267, CVE-2026-102268 and CVE-2026-102271.
-
-### Security
-
-Upgraded dev-libs/expat to v2.8.5. This fixes CVE-2026-93990.
-
-### Security
-
-Upgraded dev-libs/openssl to v3.0.22. This fixes CVE-2026-63076, CVE-2026-75803.
-
-### Security
-
-Upgraded net-libs/libpcap to v1.10.7. This fixes CVE-2026-0799.
-
-### Change
-
-
-
-### cos-125-19216-801-29
-
-|  |  |  |  |
-| --- | --- | --- | --- |
-| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
-| [COS-6.12.114](https://cos.googlesource.com/third_party/kernel/+/1dcdbc3f0dcd16137863cab1347dee8c604b87c0 ) | v27.5.1 | v2.2.7 | [See List](https://storage.googleapis.com/cos-tools/19216.801.29/lakitu/gpu_driver_versions.textproto) |
-
-### Feature
-
-Added suppport for lustre-client-driver 2.16 in
-new lustre package lustre-client-drivers-2\_16.
-
-### Security
-
-Fixed CVE-2024-25621 in cri-tools.
-
-### Security
-
-Fixed CVE-2025-52565 in nvidia-container-toolkit.
-
-### Security
-
-Fixed CVE-2026-103111 in dev-libs/libpcre.
-
-### Security
-
-Fixed CVE-2026-106583 in net-misc/openssh.
-
-### Security
-
-Fixed CVE-2026-119196 in dev-python/pyasn1.
-
-### Security
-
-Fixed CVE-2026-15146 in net-misc/wget.
-
-### Security
-
-Fixed CVE-2026-30922 in dev-python/pyasn1.
-
-### Security
-
-Fixed CVE-2026-33747 in docker.
-
-### Security
-
-Fixed CVE-2026-44973 in google-osconfig-agent.
-
-### Security
-
-Fixed CVE-2026-78663, CVE-2026-97031 in dev-lang/go.
-
-### Security
-
-Fixed CVE-2026-84304 in cos-extensions.
-
-### Change
-
-
-
 ### cos-129-19506-625-25
 
 |  |  |  |  |
@@ -2488,6 +1220,31 @@ Fixed CVE-2026-41567 in cri-tools.
 ### Security
 
 Fixed CVE-2026-63209 in docker.
+
+### Feature
+
+Added suppport for lustre-client-driver 2.16 in
+new lustre package lustre-client-drivers-2\_16.
+
+### Security
+
+Fixed CVE-2024-25621 in cri-tools.
+
+### Security
+
+Fixed CVE-2025-52565 in nvidia-container-toolkit.
+
+### Security
+
+Fixed CVE-2026-103111 in dev-libs/libpcre.
+
+### Security
+
+Fixed CVE-2026-119196 in dev-python/pyasn1.
+
+### Security
+
+Fixed CVE-2026-84304 in cos-extensions.
 
 ### Change
 

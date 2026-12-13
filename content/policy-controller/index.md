@@ -1,5 +1,12 @@
 # Policy Controller
 
+## 2026-12-07
+
+### Change
+
+Policy Controller version 1.24.4 is now available.
+
+---
 ## 2026-11-16
 
 ### Change

@@ -2,9 +2,98 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Managed Service for Apache Spark</title>
   <subtitle>Changelog for Google Cloud product: Managed Service for Apache Spark</subtitle>
-  <updated>2026-12-03T00:00:00+00:00</updated>
+  <updated>2026-12-10T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/managed-service-for-apache-spark/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-10:announcement:0</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The following <strong>Managed Service for Apache Spark</strong>
+(formerly Google Cloud Serverless for Apache Spark) subminor
+<a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions">runtime versions</a>
+are available:</p>
+<ul>
+<li>1.2.93</li>
+<li>2.2.93</li>
+<li>2.3.46</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-10:breaking:1</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
+Apache Spark): Upgraded OpenLineage from <code>1.10.3</code> to <code>1.49.2</code> and added
+<code>transports-gcplineage</code> (<code>1.34.5</code>) in runtime versions <code>1.2.93</code> and <code>2.2.93</code>,
+aligning them with runtime <code>2.3</code>.</p>
+<ul>
+<li><strong>Lineage transport changes:</strong> Removed the <code>datacatalog</code> and <code>kinesis</code>
+  lineage transport implementations and changed the default lineage transport
+  from <code>datacatalog</code> to <code>gcplineage</code>. Workloads that explicitly set
+  <code>spark.openlineage.transport.type=datacatalog</code> or <code>kinesis</code> must migrate to
+  <code>gcplineage</code>.</li>
+<li><strong>Lineage format changes:</strong> Data lineage process naming (<code>processId</code>
+  normalization) and run attributes (moved from <code>environment-properties</code> to
+  <code>gcp_dataproc</code>) now use the OpenLineage <code>1.23</code> and later format.</li>
+</ul>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-10:feature:2</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
+Apache Spark) runtime version <code>2.3.46</code> preinstalls the
+<code>google-cloud-managed-mlflow</code> (<code>0.1.1</code>) and <code>mlflow</code> (<code>3.18.0</code>) Python
+packages, along with their required dependencies (including <code>fastapi</code>, <code>flask</code>,
+<code>starlette</code>, and <code>uvicorn</code>).</p>
+<p>Because <code>mlflow</code> is preinstalled, Hugging Face <code>Trainer</code> workloads in <code>2.3.46</code>
+that don't set <code>report_to</code> automatically log to MLflow (<code>report_to</code> defaults to
+all installed integrations). To opt out, set <code>report_to="none"</code> or
+<code>DISABLE_MLFLOW_INTEGRATION=TRUE</code>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-10:change:3</id>
+    <published>2026-12-10T00:00:00+00:00</published>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
+Apache Spark) runtime versions <code>1.2.93</code>, <code>2.2.93</code>, and <code>2.3.46</code> include the
+following component, dependency, and security updates:</p>
+<ul>
+<li><strong>Spark BigQuery connector (<code>2.3.46</code>):</strong> Downgraded the Spark BigQuery
+  connector from <code>0.46.2</code> to <code>0.42.5</code> to preserve <code>0.42.x</code> behavior while
+  including dependency security fixes. This reverts the <code>0.46.2</code> behavior
+  changes introduced in <code>2.3.45</code> (for example,
+  <code>REPEATED RECORD&lt;key NULLABLE, value&gt;</code> columns are read as <code>MAP</code>, full
+  query pushdown is restored, and <code>0.42.x</code> view materialization and indirect
+  write semantics apply). To use a different connector version for a
+  workload, set the <code>dataproc.sparkBqConnector.version</code> or
+  <code>dataproc.sparkBqConnector.uri</code> property.</li>
+<li><strong>Spark BigQuery connector (<code>1.2.93</code> and <code>2.2.93</code>):</strong> Upgraded the Spark
+  BigQuery connector from <code>0.36.4</code> to <code>0.36.6</code> in runtimes <code>1.2.93</code> and
+  <code>2.2.93</code> to address dependency security vulnerabilities.</li>
+<li><strong>OpenLineage transport and AlloyDB connector (<code>2.3.46</code>):</strong> Upgraded
+  <code>transports-gcplineage</code> from <code>1.34.2</code> to <code>1.34.5</code> and the AlloyDB connector
+  from <code>1.0.5</code> to <code>1.0.6</code> in runtime <code>2.3.46</code>.</li>
+<li><strong>Metastore proxy, Delta Lake, and Iceberg updates (<code>1.2.93</code>, <code>2.2.93</code>, and
+  <code>2.3.46</code>):</strong> Upgraded <code>hms-proxy</code> (<code>dpms-proxy</code>) from <code>v0.0.81</code> to
+  <code>v0.0.82</code> and rebuilt Delta Lake <code>3.2.1</code> JARs (<code>3.2.1-20261208</code>) across all
+  three runtimes, and rebuilt Iceberg <code>1.6.1</code> JARs (<code>1.6.1-google-4</code>) in
+  <code>1.2.93</code> with updated dependencies.</li>
+</ul>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

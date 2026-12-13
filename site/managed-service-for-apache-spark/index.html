@@ -3072,8 +3072,71 @@
 
 
 <h1 id="managed-service-for-apache-spark">Managed Service for Apache Spark</h1>
-<h2 id="2026-12-03">2026-12-03</h2>
+<h2 id="2026-12-10">2026-12-10</h2>
 <h3 id="announcement">Announcement</h3>
+<p>The following <strong>Managed Service for Apache Spark</strong>
+(formerly Google Cloud Serverless for Apache Spark) subminor
+<a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions">runtime versions</a>
+are available:</p>
+<ul>
+<li>1.2.93</li>
+<li>2.2.93</li>
+<li>2.3.46</li>
+</ul>
+<h3 id="breaking">Breaking</h3>
+<p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
+Apache Spark): Upgraded OpenLineage from <code>1.10.3</code> to <code>1.49.2</code> and added
+<code>transports-gcplineage</code> (<code>1.34.5</code>) in runtime versions <code>1.2.93</code> and <code>2.2.93</code>,
+aligning them with runtime <code>2.3</code>.</p>
+<ul>
+<li><strong>Lineage transport changes:</strong> Removed the <code>datacatalog</code> and <code>kinesis</code>
+  lineage transport implementations and changed the default lineage transport
+  from <code>datacatalog</code> to <code>gcplineage</code>. Workloads that explicitly set
+  <code>spark.openlineage.transport.type=datacatalog</code> or <code>kinesis</code> must migrate to
+  <code>gcplineage</code>.</li>
+<li><strong>Lineage format changes:</strong> Data lineage process naming (<code>processId</code>
+  normalization) and run attributes (moved from <code>environment-properties</code> to
+  <code>gcp_dataproc</code>) now use the OpenLineage <code>1.23</code> and later format.</li>
+</ul>
+<h3 id="feature">Feature</h3>
+<p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
+Apache Spark) runtime version <code>2.3.46</code> preinstalls the
+<code>google-cloud-managed-mlflow</code> (<code>0.1.1</code>) and <code>mlflow</code> (<code>3.18.0</code>) Python
+packages, along with their required dependencies (including <code>fastapi</code>, <code>flask</code>,
+<code>starlette</code>, and <code>uvicorn</code>).</p>
+<p>Because <code>mlflow</code> is preinstalled, Hugging Face <code>Trainer</code> workloads in <code>2.3.46</code>
+that don't set <code>report_to</code> automatically log to MLflow (<code>report_to</code> defaults to
+all installed integrations). To opt out, set <code>report_to="none"</code> or
+<code>DISABLE_MLFLOW_INTEGRATION=TRUE</code>.</p>
+<h3 id="change">Change</h3>
+<p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
+Apache Spark) runtime versions <code>1.2.93</code>, <code>2.2.93</code>, and <code>2.3.46</code> include the
+following component, dependency, and security updates:</p>
+<ul>
+<li><strong>Spark BigQuery connector (<code>2.3.46</code>):</strong> Downgraded the Spark BigQuery
+  connector from <code>0.46.2</code> to <code>0.42.5</code> to preserve <code>0.42.x</code> behavior while
+  including dependency security fixes. This reverts the <code>0.46.2</code> behavior
+  changes introduced in <code>2.3.45</code> (for example,
+  <code>REPEATED RECORD&lt;key NULLABLE, value&gt;</code> columns are read as <code>MAP</code>, full
+  query pushdown is restored, and <code>0.42.x</code> view materialization and indirect
+  write semantics apply). To use a different connector version for a
+  workload, set the <code>dataproc.sparkBqConnector.version</code> or
+  <code>dataproc.sparkBqConnector.uri</code> property.</li>
+<li><strong>Spark BigQuery connector (<code>1.2.93</code> and <code>2.2.93</code>):</strong> Upgraded the Spark
+  BigQuery connector from <code>0.36.4</code> to <code>0.36.6</code> in runtimes <code>1.2.93</code> and
+  <code>2.2.93</code> to address dependency security vulnerabilities.</li>
+<li><strong>OpenLineage transport and AlloyDB connector (<code>2.3.46</code>):</strong> Upgraded
+  <code>transports-gcplineage</code> from <code>1.34.2</code> to <code>1.34.5</code> and the AlloyDB connector
+  from <code>1.0.5</code> to <code>1.0.6</code> in runtime <code>2.3.46</code>.</li>
+<li><strong>Metastore proxy, Delta Lake, and Iceberg updates (<code>1.2.93</code>, <code>2.2.93</code>, and
+  <code>2.3.46</code>):</strong> Upgraded <code>hms-proxy</code> (<code>dpms-proxy</code>) from <code>v0.0.81</code> to
+  <code>v0.0.82</code> and rebuilt Delta Lake <code>3.2.1</code> JARs (<code>3.2.1-20261208</code>) across all
+  three runtimes, and rebuilt Iceberg <code>1.6.1</code> JARs (<code>1.6.1-google-4</code>) in
+  <code>1.2.93</code> with updated dependencies.</li>
+</ul>
+<hr />
+<h2 id="2026-12-03">2026-12-03</h2>
+<h3 id="announcement_1">Announcement</h3>
 <p>The following <strong>Managed Service for Apache Spark</strong>
 (formerly Google Cloud Serverless for Apache Spark) subminor
 <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions">runtime versions</a>
@@ -3083,7 +3146,7 @@ are available:</p>
 <li>2.2.92</li>
 <li>2.3.45</li>
 </ul>
-<h3 id="breaking">Breaking</h3>
+<h3 id="breaking_1">Breaking</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
 Apache Spark) runtime versions <code>1.2.92</code>, <code>2.2.92</code>, and <code>2.3.45</code> include the
 following breaking changes and potential breaking changes:</p>
@@ -3154,7 +3217,7 @@ following breaking changes and potential breaking changes:</p>
 </ul>
 <p>For per-runtime package tables and compatibility remarks, see
 <a href="https://docs.cloud.google.com/managed-spark/docs/release-notes/serverless-library-upgrades">Serverless library upgrades</a>.</p>
-<h3 id="feature">Feature</h3>
+<h3 id="feature_1">Feature</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
 Apache Spark) runtime versions <code>1.2.92</code>, <code>2.2.92</code>, and <code>2.3.45</code> add the
 following features:</p>
@@ -3173,7 +3236,7 @@ following features:</p>
     <code>spark.gluten.sql.columnar.backend.velox.flushablePartialAggregation</code>,
     making flushable partial aggregation configurable.</li>
 </ul>
-<h3 id="change">Change</h3>
+<h3 id="change_1">Change</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
 Apache Spark) runtime versions <code>1.2.92</code>, <code>2.2.92</code>, and <code>2.3.45</code> include the
 following component, dependency, and security updates:</p>
@@ -3199,7 +3262,7 @@ following component, dependency, and security updates:</p>
 </ul>
 <hr />
 <h2 id="2026-12-01">2026-12-01</h2>
-<h3 id="change_1">Change</h3>
+<h3 id="change_2">Change</h3>
 <p>Managed Service for Apache Spark (formerly Google Cloud Serverless for Apache
 Spark): In
 <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0#unsupported">runtime version 4.0</a>,
@@ -3210,13 +3273,13 @@ measured from submission and includes queued provisioning wait time, set <code>t
 explicitly for workloads needing more than 1 hour.</p>
 <hr />
 <h2 id="2026-11-27">2026-11-27</h2>
-<h3 id="feature_1">Feature</h3>
+<h3 id="feature_2">Feature</h3>
 <p><strong>Private Preview: Managed Service for Apache Spark on GKE v2</strong></p>
 <p>Run fully managed Apache Spark workloads natively on your Standard GKE clusters with the next-generation Managed Service for Apache Spark on GKE.</p>
 <p>To enroll in the preview and get projects allowlisted, reach out to dataproc-previews@google.com.</p>
 <hr />
 <h2 id="2026-11-23">2026-11-23</h2>
-<h3 id="announcement_1">Announcement</h3>
+<h3 id="announcement_2">Announcement</h3>
 <p>The following <strong>Managed Service for Apache Spark</strong>
 (formerly Google Cloud Serverless for Apache Spark) subminor
 <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions">runtime versions</a>
@@ -3228,7 +3291,7 @@ are available:</p>
 <li>3.0.19</li>
 <li>4.0.1</li>
 </ul>
-<h3 id="announcement_2">Announcement</h3>
+<h3 id="announcement_3">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists#supported-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a>:</p>
 <ul>
 <li>2.2.90-debian12, 2.2.90-rocky9, 2.2.90-ubuntu22, 2.2.90-ubuntu22-arm</li>
@@ -3245,7 +3308,7 @@ vulnerability
 <a href="https://docs.cloud.google.com/support/bulletins#gcp-2026-082">GCP-2026-082</a>.</p>
 <hr />
 <h2 id="2026-11-19">2026-11-19</h2>
-<h3 id="announcement_3">Announcement</h3>
+<h3 id="announcement_4">Announcement</h3>
 <p>Managed Service for Apache Spark (formerly Dataproc on Compute Engine): cluster
 <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-4.0">image version 4.0</a>
 is generally available
@@ -3287,7 +3350,7 @@ when you create a <code>4.0</code> cluster.</p>
 Service for Apache Spark cluster to meet security compliance requirements.</p>
 <hr />
 <h2 id="2026-11-09">2026-11-09</h2>
-<h3 id="announcement_4">Announcement</h3>
+<h3 id="announcement_5">Announcement</h3>
 <p>Managed Service for Apache Spark (formerly Google Cloud Serverless for Apache Spark):
 <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0">Runtime version 4.0</a>
 is generally available
@@ -3325,7 +3388,7 @@ information, see
 <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0#unsupported">Unsupported functionality and behavior changes</a>.</p>
 <hr />
 <h2 id="2026-10-12">2026-10-12</h2>
-<h3 id="announcement_5">Announcement</h3>
+<h3 id="announcement_6">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists#supported-dataproc-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a>:</p>
 <ul>
 <li>2.1.120-debian11, 2.1.120-rocky8, 2.1.120-ubuntu20, 2.1.120-ubuntu20-arm</li>
@@ -3334,11 +3397,11 @@ information, see
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine): A bug has been fixed to add-back py4j library in image version 2.1.120.</p>
 <hr />
 <h2 id="2026-10-05">2026-10-05</h2>
-<h3 id="change_2">Change</h3>
+<h3 id="change_3">Change</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for Apache Spark): Users may now specify short template names when creating a serverless session.</p>
 <hr />
 <h2 id="2026-09-30">2026-09-30</h2>
-<h3 id="announcement_6">Announcement</h3>
+<h3 id="announcement_7">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists#supported-dataproc-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a>:</p>
 <ul>
 <li>2.2.88-debian12, 2.2.88-rocky9, 2.2.88-ubuntu22, 2.2.88-ubuntu22-arm</li>
@@ -3346,7 +3409,7 @@ information, see
 <li>3.0.3-debian13, 3.0.3-ml-ubuntu24, 3.0.3-rocky9, 3.0.3-ubuntu24</li>
 <li><strong>Security Notification (SPNEGO for YARN UI):</strong> Please refer to the updated <a href="https://docs.cloud.google.com/managed-spark/docs/release-notes#June_22_2026">June 22, 2026 release notes</a> for important information regarding SPNEGO configuration for YARN UI on versions 2.1 and above.</li>
 </ul>
-<h3 id="breaking_1">Breaking</h3>
+<h3 id="breaking_2">Breaking</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine):</p>
 <ul>
 <li><strong>End-to-End Encryption for Apache Ranger (HTTPS):</strong> Ranger Admin, UserSync, and client plugins now enforce HTTPS on port 6182 for SSL-enabled clusters. Traffic routed through Apache Knox Component Gateway is encrypted end-to-end with multizone support, and direct access should target <code>https://&lt;master-host&gt;:6182</code> instead of legacy HTTP port 6080.</li>
@@ -3354,7 +3417,7 @@ information, see
 </ul>
 <hr />
 <h2 id="2026-09-23">2026-09-23</h2>
-<h3 id="breaking_2">Breaking</h3>
+<h3 id="breaking_3">Breaking</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for Apache Spark):</p>
 <ul>
 <li><strong>Preconfigured Conda channels removed:</strong> Preconfigured conda channels (such as <code>conda-forge</code>) have been removed from configurations. All runtime version aliases now point to the latest runtime version without conda channel configuration.</li>
@@ -3375,9 +3438,9 @@ information, see
 <p><strong>Affected runtime versions:</strong> <code>2.2.88+</code>, <code>2.3.37+</code>, <code>3.0.3+</code>.</p>
 </li>
 </ul>
-<h3 id="announcement_7">Announcement</h3>
-<p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine): <a href="https://docs.cloud.google.com/managed-spark/docs/guides/lightning-engine">Lightning Engine</a> is now supported in <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-3.0"><code>3.0</code> cluster image versions</a> starting with subminor image version <a href="https://docs.cloud.google.com/managed-spark/docs/release-notes#September_04_2026"><code>3.0.2</code></a> (<code>3.0.2-debian13</code> and <code>3.0.2-ubuntu24</code>).</p>
 <h3 id="announcement_8">Announcement</h3>
+<p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine): <a href="https://docs.cloud.google.com/managed-spark/docs/guides/lightning-engine">Lightning Engine</a> is now supported in <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-3.0"><code>3.0</code> cluster image versions</a> starting with subminor image version <a href="https://docs.cloud.google.com/managed-spark/docs/release-notes#September_04_2026"><code>3.0.2</code></a> (<code>3.0.2-debian13</code> and <code>3.0.2-ubuntu24</code>).</p>
+<h3 id="announcement_9">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions"><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for Apache Spark) subminor runtime versions</a>:</p>
 <ul>
 <li>1.2.89</li>
@@ -3393,7 +3456,7 @@ information, see
 </ul>
 <hr />
 <h2 id="2026-09-04">2026-09-04</h2>
-<h3 id="announcement_9">Announcement</h3>
+<h3 id="announcement_10">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists#supported-dataproc-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a>:</p>
 <ul>
 <li>2.1.119-debian11, 2.1.119-rocky8, 2.1.119-ubuntu20, 2.1.119-ubuntu20-arm</li>
@@ -3412,7 +3475,7 @@ information, see
 <li><strong>Cloud Storage connector:</strong> Upgraded the Cloud Storage connector to <code>4.0.4</code> in <code>3.0</code> images.</li>
 <li><strong>OpenLineage:</strong> Upgraded OpenLineage to <code>1.49</code> in <code>3.0</code> images to support lineage for tables created using the Lakehouse Runtime catalog.</li>
 </ul>
-<h3 id="breaking_3">Breaking</h3>
+<h3 id="breaking_4">Breaking</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine):</p>
 <ul>
 <li><strong>Preconfigured Conda channels removed:</strong> Preconfigured conda channels (such as <code>conda-forge</code>) have been removed from configurations. All image version aliases now point to the latest image without conda channel configuration. Support for earlier images with conda channels configuration to be announced in upcoming release notes. Recommendation: Migrate to the latest image versions as soon as possible.</li>
@@ -3430,18 +3493,18 @@ information, see
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine): Fixed a segmentation fault when OpenLineage parses complex SQL query strings with the Lakehouse Runtime catalog.</p>
 <hr />
 <h2 id="2026-09-01">2026-09-01</h2>
-<h3 id="feature_2">Feature</h3>
+<h3 id="feature_3">Feature</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine): <a href="https://docs.cloud.google.com/managed-spark/docs/guides/lightning-engine#native-query-execution-on-arm">Lightning Engine with Native Query Execution (NQE) is now supported on ARM</a> for image version <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.3"><code>2.3 clusters</code></a> (<code>2.3-ubuntu22-arm</code>), enabling accelerated vectorized query execution on Google Axion (C4A) instances for Apache Spark SQL, Cloud Storage Parquet, Apache Iceberg, and Delta Lake workloads.</p>
 <hr />
 <h2 id="2026-08-31">2026-08-31</h2>
-<h3 id="announcement_10">Announcement</h3>
+<h3 id="announcement_11">Announcement</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine): The following subminor image versions announced on <a href="https://cloud.google.com/managed-spark/docs/release-notes#August_19_2026">August 19, 2026</a> have been rolled back:</p>
 <ul>
 <li>2.2.86-debian12, 2.2.86-rocky9, 2.2.86-ubuntu22, 2.2.86-ubuntu22-arm</li>
 </ul>
 <hr />
 <h2 id="2026-08-25">2026-08-25</h2>
-<h3 id="announcement_11">Announcement</h3>
+<h3 id="announcement_12">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-3.0"><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for Apache Spark) subminor runtime version</a>:</p>
 <ul>
 <li><code>3.0.14</code> (image <code>3.0.20260809_212300-RC01-spark</code>)</li>
@@ -3456,7 +3519,7 @@ information, see
 </ul>
 <hr />
 <h2 id="2026-08-19">2026-08-19</h2>
-<h3 id="announcement_12">Announcement</h3>
+<h3 id="announcement_13">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists#supported-dataproc-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a>:</p>
 <ul>
 <li>2.1.118-debian11, 2.1.118-rocky8, 2.1.118-ubuntu20, 2.1.118-ubuntu20-arm</li>
@@ -3475,7 +3538,7 @@ information, see
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine): Fixed a segmentation fault when OpenLineage parses complex SQL query strings.</p>
 <hr />
 <h2 id="2026-08-12">2026-08-12</h2>
-<h3 id="announcement_13">Announcement</h3>
+<h3 id="announcement_14">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions"><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for Apache Spark) subminor runtime versions</a>:</p>
 <ul>
 <li>1.2.86</li>
@@ -3503,7 +3566,7 @@ before August 10, 2026:</p>
 </ul>
 <hr />
 <h2 id="2026-08-07">2026-08-07</h2>
-<h3 id="announcement_14">Announcement</h3>
+<h3 id="announcement_15">Announcement</h3>
 <p>New <strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for
 Apache Spark) <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions">subminor runtime versions</a>:</p>
 <ul>
@@ -3516,14 +3579,14 @@ Apache Spark) <a href="https://docs.cloud.google.com/managed-spark/docs/concepts
 <li>Apache Spark upgraded to <code>3.5.3</code> in <code>2.2</code> runtime.</li>
 <li>Apache Gluten upgraded to <code>1.6</code> in <code>2.3</code> runtime.</li>
 </ul>
-<h3 id="change_3">Change</h3>
+<h3 id="change_4">Change</h3>
 <p><strong>Managed Service for Apache Spark</strong> latest image and runtime versions:</p>
 <ul>
 <li>Configured <code>spark.scheduler.listenerbus.exitTimeout</code> to 30s.</li>
 </ul>
 <hr />
 <h2 id="2026-07-30">2026-07-30</h2>
-<h3 id="announcement_15">Announcement</h3>
+<h3 id="announcement_16">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/guides/dpgke/gke-versions"><strong>Managed Service for Apache Spark on Google Kubernetes Engine</strong> (formerly Dataproc on Google Kubernetes Engine) subminor image version</a>:</p>
 <ul>
 <li>3.5-dataproc-28</li>
@@ -3544,14 +3607,14 @@ or <a href="https://docs.cloud.google.com/managed-spark/docs/guides/dpgke/gke-re
 with images that don't have preconfigured Conda channels.</p>
 <hr />
 <h2 id="2026-07-28">2026-07-28</h2>
-<h3 id="announcement_16">Announcement</h3>
+<h3 id="announcement_17">Announcement</h3>
 <p>Starting with Managed Service for Apache Spark <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-3.0">image version <code>3.0</code></a>,
 clusters that are created without a specified machine type for a node are created with a
 <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/configuring-clusters/flexible-vms">Flex VM</a>
 configuration for the node.</p>
 <hr />
 <h2 id="2026-07-15">2026-07-15</h2>
-<h3 id="announcement_17">Announcement</h3>
+<h3 id="announcement_18">Announcement</h3>
 <p>Announcing the <a href="https://cloud.google.com/products#product-launch-stages">General Availability (GA)</a> release of Managed Service for Apache Spark cluster
 image version <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-3.0"><code>3.0</code></a>,
 as follows:</p>
@@ -3583,7 +3646,7 @@ pre-installed core components, reducing exposure to Common Vulnerabilities and E
 when you create a <code>3.0</code> image version cluster.</p>
 <p><strong>Recommendation:</strong> Use the <code>3.0</code> (and later) image versions to meet security
 compliance requirements.</p>
-<h3 id="announcement_18">Announcement</h3>
+<h3 id="announcement_19">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists#supported-dataproc-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a>:</p>
 <ul>
 <li>2.3.34-debian12, 2.3.34-ml-ubuntu22, 2.3.34-rocky9, 2.3.34-ubuntu22, 2.3.34-ubuntu22-arm</li>
@@ -3591,7 +3654,7 @@ compliance requirements.</p>
 </ul>
 <hr />
 <h2 id="2026-07-13">2026-07-13</h2>
-<h3 id="feature_3">Feature</h3>
+<h3 id="feature_4">Feature</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine):</p>
 <ul>
 <li>The <code>2.1</code>, <code>2.2</code> and <code>2.3</code> cluster image versions now support
@@ -3600,7 +3663,7 @@ compliance requirements.</p>
   <a href="https://docs.cloud.google.com/compute/docs/gpus#rtx-6000-gpus"><code>g4-standard-48</code></a>
   GPU machine type.</li>
 </ul>
-<h3 id="change_4">Change</h3>
+<h3 id="change_5">Change</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for Apache Spark):</p>
 <ul>
 <li>
@@ -3615,7 +3678,7 @@ compliance requirements.</p>
 </ul>
 <hr />
 <h2 id="2026-06-30">2026-06-30</h2>
-<h3 id="announcement_19">Announcement</h3>
+<h3 id="announcement_20">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists#supported-dataproc-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a>:</p>
 <ul>
 <li>2.1.117-debian11, 2.1.117-rocky8, 2.1.117-ubuntu20, 2.1.117-ubuntu20-arm</li>
@@ -3638,7 +3701,7 @@ or <a href="https://docs.cloud.google.com/managed-spark/docs/guides/recreate-clu
 with images that don't have preconfigured Conda channels.</p>
 <hr />
 <h2 id="2026-06-22">2026-06-22</h2>
-<h3 id="breaking_4">Breaking</h3>
+<h3 id="breaking_5">Breaking</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine):
 The following new subminor image versions, <code>1.3.96</code>, <code>1.4.81</code>, <code>1.5.92</code>, <code>2.0.161</code>, and <code>2.3.32</code>,
 don't have preconfigured Conda channels, and are not mapped to default aliases
@@ -3662,7 +3725,7 @@ and replaced with new
 <a href="https://docs.cloud.google.com/managed-spark/docs/guides/create-cluster#creating_a_cloud_dataproc_cluster">clusters created</a>
 or <a href="https://docs.cloud.google.com/managed-spark/docs/guides/recreate-cluster#recreate_and_update_a_cluster_2">recreated</a>
 with images that don't have preconfigured Conda channels.</p>
-<h3 id="announcement_20">Announcement</h3>
+<h3 id="announcement_21">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists#supported-dataproc-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a>:</p>
 <ul>
 <li>1.3.96-debian10, 1.3.96-ubuntu18</li>
@@ -3676,7 +3739,7 @@ with images that don't have preconfigured Conda channels.</p>
 <li>2.3.31-debian12, 2.3.31-ml-ubuntu22, 2.3.31-rocky9, 2.3.31-ubuntu22, 2.3.31-ubuntu22-arm</li>
 <li>2.3.32-debian12, 2.3.32-ml-ubuntu22, 2.3.32-rocky9, 2.3.32-ubuntu22, 2.3.32-ubuntu22-arm</li>
 </ul>
-<h3 id="announcement_21">Announcement</h3>
+<h3 id="announcement_22">Announcement</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine):
 Key updates in these image versions include:</p>
 <ul>
@@ -3686,11 +3749,11 @@ Key updates in these image versions include:</p>
 </ul>
 <hr />
 <h2 id="2026-06-16">2026-06-16</h2>
-<h3 id="announcement_22">Announcement</h3>
+<h3 id="announcement_23">Announcement</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine): Rollout of the <a href="https://docs.cloud.google.com/dataproc/docs/concepts/versioning/dataproc-version-clusters#supported-dataproc-image-versions">new sub-minor versions without pre-configured channels</a> will begin on June 22, 2026, delayed from the previously planned date of June 15, 2026 ETA.</p>
 <hr />
 <h2 id="2026-06-09">2026-06-09</h2>
-<h3 id="announcement_23">Announcement</h3>
+<h3 id="announcement_24">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions"><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for Apache Spark) subminor runtime versions</a>:</p>
 <ul>
 <li>1.2.82</li>
@@ -3703,7 +3766,7 @@ Key updates in these image versions include:</p>
 </ul>
 <hr />
 <h2 id="2026-05-29">2026-05-29</h2>
-<h3 id="announcement_24">Announcement</h3>
+<h3 id="announcement_25">Announcement</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine):
 Added support for selecting specific <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/configuring-clusters/confidential-compute">Confidential Computing</a> technologies (AMD SEV, AMD SEV-SNP, Intel TDX) when creating clusters using the new <code>--confidential-compute-type</code> flag in <code>gcloud</code> and the <code>confidentialInstanceType</code> field in the API. The boolean <code>--enable-confidential-compute</code> flag is now deprecated but will continue to function, defaulting to AMD SEV for backward compatibility.</p>
 <ul>
@@ -3715,14 +3778,14 @@ Added support for selecting specific <a href="https://docs.cloud.google.com/mana
 </ul>
 <hr />
 <h2 id="2026-05-25">2026-05-25</h2>
-<h3 id="announcement_25">Announcement</h3>
+<h3 id="announcement_26">Announcement</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine): The following subminor image versions announced on <a href="https://docs.cloud.google.com/managed-spark/docs/release-notes#May_19_2026">May 19, 2026</a> have been rolled back:</p>
 <ul>
 <li>2.2.82-debian12, 2.2.82-rocky9, 2.2.82-ubuntu22, 2.2.82-ubuntu22-arm</li>
 </ul>
 <hr />
 <h2 id="2026-05-19">2026-05-19</h2>
-<h3 id="announcement_26">Announcement</h3>
+<h3 id="announcement_27">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists#supported-dataproc-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a>:</p>
 <ul>
 <li>2.1.114-debian11, 2.1.114-rocky8, 2.1.114-ubuntu20, 2.1.114-ubuntu20-arm</li>
@@ -3730,7 +3793,7 @@ Added support for selecting specific <a href="https://docs.cloud.google.com/mana
 <li>2.3.30-debian12, 2.3.30-ml-ubuntu22, 2.3.30-rocky9, 2.3.30-ubuntu22, 2.3.30-ubuntu22-arm</li>
 </ul>
 <p><strong>Rollback Notice:</strong> The <code>2.2.82</code> image versions were rolled back on <a href="https://cloud.google.com/managed-spark/docs/release-notes#May_25_2026">May 25, 2026</a>.</p>
-<h3 id="breaking_5">Breaking</h3>
+<h3 id="breaking_6">Breaking</h3>
 <p><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine):
 The configuration for Spark shuffle partitions (<code>spark.sql.shuffle.partitions</code>) has changed from an integer to a string type.</p>
 <p>This change impacts image versions <code>2.3.30</code> and later in version <code>2.3</code>, and <code>2.2.82</code> and later in version <code>2.2</code>.</p>
@@ -3743,7 +3806,7 @@ The configuration for Spark shuffle partitions (<code>spark.sql.shuffle.partitio
 </ul>
 <hr />
 <h2 id="2026-05-11">2026-05-11</h2>
-<h3 id="announcement_27">Announcement</h3>
+<h3 id="announcement_28">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions"><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for Apache Spark) subminor runtime versions</a>:</p>
 <ul>
 <li>1.2.80</li>
@@ -3752,7 +3815,7 @@ The configuration for Spark shuffle partitions (<code>spark.sql.shuffle.partitio
 </ul>
 <hr />
 <h2 id="2026-05-03">2026-05-03</h2>
-<h3 id="announcement_28">Announcement</h3>
+<h3 id="announcement_29">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/dataproc/docs/concepts/versioning/dataproc-version-clusters#supported-dataproc-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a> for 3.0 (Preview):</p>
 <ul>
 <li>3.0.0-RC2-debian13, 3.0.0-RC2-ml-ubuntu24, 3.0.0-RC2-rocky9, 3.0.0-RC2-ubuntu24</li>
@@ -3777,7 +3840,7 @@ The configuration for Spark shuffle partitions (<code>spark.sql.shuffle.partitio
 <li>JupyterLab upgraded to <strong>4.5.7</strong>.</li>
 <li><strong><a href="https://pixi.prefix.dev">Pixi</a></strong> is used as python package manager instead of conda.</li>
 </ul>
-<h3 id="announcement_29">Announcement</h3>
+<h3 id="announcement_30">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions"><strong>Managed Service for Apache Spark</strong> (formerly Google Cloud Serverless for Apache Spark) subminor runtime versions</a>:</p>
 <ul>
 <li>1.2.79</li>
@@ -3792,7 +3855,7 @@ The configuration for Spark shuffle partitions (<code>spark.sql.shuffle.partitio
 </ul>
 <hr />
 <h2 id="2026-04-27">2026-04-27</h2>
-<h3 id="announcement_30">Announcement</h3>
+<h3 id="announcement_31">Announcement</h3>
 <p>New <a href="https://docs.cloud.google.com/dataproc/docs/concepts/versioning/dataproc-version-clusters#supported-dataproc-image-versions"><strong>Managed Service for Apache Spark</strong> (formerly Dataproc on Compute Engine) subminor cluster image versions</a>:</p>
 <ul>
 <li>2.1.113-debian11, 2.1.113-rocky8, 2.1.113-ubuntu20, 2.1.113-ubuntu20-arm</li>
@@ -3810,6 +3873,9 @@ The configuration for Spark shuffle partitions (<code>spark.sql.shuffle.partitio
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#managed-service-for-apache-spark">Managed Service for Apache Spark</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-10" class="nav-link">2026-12-10</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-12-03" class="nav-link">2026-12-03</a>
           </li>

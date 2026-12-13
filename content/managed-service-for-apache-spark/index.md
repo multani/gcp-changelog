@@ -1,5 +1,75 @@
 # Managed Service for Apache Spark
 
+## 2026-12-10
+
+### Announcement
+
+The following **Managed Service for Apache Spark**
+(formerly Google Cloud Serverless for Apache Spark) subminor
+[runtime versions](https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions#supported-dataproc-serverless-for-spark-runtime-versions)
+are available:
+
+* 1.2.93
+* 2.2.93
+* 2.3.46
+
+### Breaking
+
+**Managed Service for Apache Spark** (formerly Google Cloud Serverless for
+Apache Spark): Upgraded OpenLineage from `1.10.3` to `1.49.2` and added
+`transports-gcplineage` (`1.34.5`) in runtime versions `1.2.93` and `2.2.93`,
+aligning them with runtime `2.3`.
+
+* **Lineage transport changes:** Removed the `datacatalog` and `kinesis`
+  lineage transport implementations and changed the default lineage transport
+  from `datacatalog` to `gcplineage`. Workloads that explicitly set
+  `spark.openlineage.transport.type=datacatalog` or `kinesis` must migrate to
+  `gcplineage`.
+* **Lineage format changes:** Data lineage process naming (`processId`
+  normalization) and run attributes (moved from `environment-properties` to
+  `gcp_dataproc`) now use the OpenLineage `1.23` and later format.
+
+### Feature
+
+**Managed Service for Apache Spark** (formerly Google Cloud Serverless for
+Apache Spark) runtime version `2.3.46` preinstalls the
+`google-cloud-managed-mlflow` (`0.1.1`) and `mlflow` (`3.18.0`) Python
+packages, along with their required dependencies (including `fastapi`, `flask`,
+`starlette`, and `uvicorn`).
+
+Because `mlflow` is preinstalled, Hugging Face `Trainer` workloads in `2.3.46`
+that don't set `report_to` automatically log to MLflow (`report_to` defaults to
+all installed integrations). To opt out, set `report_to="none"` or
+`DISABLE_MLFLOW_INTEGRATION=TRUE`.
+
+### Change
+
+**Managed Service for Apache Spark** (formerly Google Cloud Serverless for
+Apache Spark) runtime versions `1.2.93`, `2.2.93`, and `2.3.46` include the
+following component, dependency, and security updates:
+
+* **Spark BigQuery connector (`2.3.46`):** Downgraded the Spark BigQuery
+  connector from `0.46.2` to `0.42.5` to preserve `0.42.x` behavior while
+  including dependency security fixes. This reverts the `0.46.2` behavior
+  changes introduced in `2.3.45` (for example,
+  `REPEATED RECORD<key NULLABLE, value>` columns are read as `MAP`, full
+  query pushdown is restored, and `0.42.x` view materialization and indirect
+  write semantics apply). To use a different connector version for a
+  workload, set the `dataproc.sparkBqConnector.version` or
+  `dataproc.sparkBqConnector.uri` property.
+* **Spark BigQuery connector (`1.2.93` and `2.2.93`):** Upgraded the Spark
+  BigQuery connector from `0.36.4` to `0.36.6` in runtimes `1.2.93` and
+  `2.2.93` to address dependency security vulnerabilities.
+* **OpenLineage transport and AlloyDB connector (`2.3.46`):** Upgraded
+  `transports-gcplineage` from `1.34.2` to `1.34.5` and the AlloyDB connector
+  from `1.0.5` to `1.0.6` in runtime `2.3.46`.
+* **Metastore proxy, Delta Lake, and Iceberg updates (`1.2.93`, `2.2.93`, and
+  `2.3.46`):** Upgraded `hms-proxy` (`dpms-proxy`) from `v0.0.81` to
+  `v0.0.82` and rebuilt Delta Lake `3.2.1` JARs (`3.2.1-20261208`) across all
+  three runtimes, and rebuilt Iceberg `1.6.1` JARs (`1.6.1-google-4`) in
+  `1.2.93` with updated dependencies.
+
+---
 ## 2026-12-03
 
 ### Announcement

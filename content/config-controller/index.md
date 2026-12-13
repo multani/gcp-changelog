@@ -1,5 +1,14 @@
 # Config Controller
 
+## 2026-12-11
+
+### Change
+
+Config Controller now uses the following versions of its included products:
+
+* Config Connector v1.162.0, [release notes](https://docs.cloud.google.com/config-connector/docs/release-notes#November_20_2026)
+
+---
 ## 2026-09-18
 
 ### Change

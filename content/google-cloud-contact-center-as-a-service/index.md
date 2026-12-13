@@ -1,5 +1,24 @@
 # Google Cloud Contact Center as a Service
 
+## 2026-12-11
+
+### Announcement
+
+**Google Cloud CCaaS 7.0**
+
+We've released version 7.0 of Google Cloud CCaaS.
+
+The timing of the update to your instance depends on the deployment schedule
+that you have chosen. For more information, see [Deployment
+schedules](https://docs.cloud.google.com/contact-center/ccai-platform/docs/deployment-schedules).
+
+### Change
+
+Version 7.0 updates the underlying infrastructure, core frameworks, and runtime
+environments for Google Cloud CCaaS and applies general security updates. It
+contains no customer-facing changes from version 6.40.
+
+---
 ## 2026-12-07
 
 ### Announcement

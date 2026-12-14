@@ -1,6 +1,23 @@
 {
   "name": "Dialogflow",
   "entries": {
+    "2026-12-14": [
+      {
+        "kind": "Breaking",
+        "content": "Starting December 14, 2026, Dialogflow CX no longer includes raw value\nauthentication credentials (API keys, OAuth client secrets, bearer tokens,\nusername/password, and static HTTP `Authorization` headers) when exporting\nagents, flows, playbooks, or tools. Migrate affected\n[webhooks](https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook#secret-manager-auth) and\n[OpenAPI tools](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool#secret-manager-auth)\nto Secret Manager authentication to preserve credentials across export and\nrestore workflows. If you previously exported agents, flows, playbooks, or\ntools containing raw credentials, review those exports and rotate any exposed\ncredentials. Additionally,\n[`Playbooks.ImportPlaybook`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.playbooks/import)\nclears embedded raw authentication credentials from imported playbook tools\n(including playbooks exported before December 14, 2026), retaining only Secret\nManager references and pure `$session.params.<path>` or\n`$request.payload.<path>` parameter references for bearer tokens and connector\nend-user authentication. For imported OAuth tools, `client_id` is also cleared\nand must be re-entered after import, even when `client_secret` uses Secret\nManager.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Dialogflow CX virtual-agent sessions using\n[`Participants.BidiStreamingAnalyzeContent`](https://docs.cloud.google.com/dialogflow/es/docs/reference/rpc/google.cloud.dialogflow.v2#google.cloud.dialogflow.v2.Participants.BidiStreamingAnalyzeContent)\nsupport bidirectional streaming connections of up to 30 minutes, increased\nfrom 15 minutes.",
+        "summary": null
+      },
+      {
+        "kind": "Breaking",
+        "content": "In Dialogflow CX, the\n[`$sys.func.SUBSTITUTE`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-substitute),\n[`$sys.func.JOIN`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-join),\nand\n[`$sys.func.CONCATENATE`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-concatenate)\nsystem functions enforce a maximum output length of 1,000,000 characters and\nfail with an error when exceeded. `$sys.func.SUBSTITUTE` also fails if a\nreplacement string's `$` character count multiplied by a match length exceeds\n1,000,000 characters, even if the expanded output would fit.",
+        "summary": null
+      }
+    ],
     "2026-12-07": [
       {
         "kind": "Security",

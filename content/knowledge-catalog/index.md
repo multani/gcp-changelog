@@ -1,5 +1,22 @@
 # Knowledge Catalog
 
+## 2026-12-11
+
+### Feature
+
+Multi-region data lineage search using the
+[`searchLineageStreaming`](https://docs.cloud.google.com/knowledge-catalog/docs/reference/data-lineage/rest/v1/projects.locations/searchLineageStreaming)
+API is
+[generally available](https://cloud.google.com/products#product-launch-stages).
+This API lets you traverse multi-level, cross-regional lineage graphs in a
+single request and stream results in real time without request timeouts.
+
+For more information, see
+[About multi-region lineage search](https://docs.cloud.google.com/knowledge-catalog/docs/multi-region-lineage-overview)
+and
+[Search multi-region lineage using server-side automation](https://docs.cloud.google.com/knowledge-catalog/docs/search-lineage-streaming-api).
+
+---
 ## 2026-12-10
 
 ### Feature

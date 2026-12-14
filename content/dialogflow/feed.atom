@@ -2,9 +2,64 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Dialogflow</title>
   <subtitle>Changelog for Google Cloud product: Dialogflow</subtitle>
-  <updated>2026-12-07T00:00:00+00:00</updated>
+  <updated>2026-12-14T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:dialogflow</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/dialogflow/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:breaking:0</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Starting December 14, 2026, Dialogflow CX no longer includes raw value
+authentication credentials (API keys, OAuth client secrets, bearer tokens,
+username/password, and static HTTP <code>Authorization</code> headers) when exporting
+agents, flows, playbooks, or tools. Migrate affected
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook#secret-manager-auth">webhooks</a> and
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool#secret-manager-auth">OpenAPI tools</a>
+to Secret Manager authentication to preserve credentials across export and
+restore workflows. If you previously exported agents, flows, playbooks, or
+tools containing raw credentials, review those exports and rotate any exposed
+credentials. Additionally,
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.playbooks/import"><code>Playbooks.ImportPlaybook</code></a>
+clears embedded raw authentication credentials from imported playbook tools
+(including playbooks exported before December 14, 2026), retaining only Secret
+Manager references and pure <code>$session.params.&lt;path&gt;</code> or
+<code>$request.payload.&lt;path&gt;</code> parameter references for bearer tokens and connector
+end-user authentication. For imported OAuth tools, <code>client_id</code> is also cleared
+and must be re-entered after import, even when <code>client_secret</code> uses Secret
+Manager.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:feature:1</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Dialogflow CX virtual-agent sessions using
+<a href="https://docs.cloud.google.com/dialogflow/es/docs/reference/rpc/google.cloud.dialogflow.v2#google.cloud.dialogflow.v2.Participants.BidiStreamingAnalyzeContent"><code>Participants.BidiStreamingAnalyzeContent</code></a>
+support bidirectional streaming connections of up to 30 minutes, increased
+from 15 minutes.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:breaking:2</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>In Dialogflow CX, the
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-substitute"><code>$sys.func.SUBSTITUTE</code></a>,
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-join"><code>$sys.func.JOIN</code></a>,
+and
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-concatenate"><code>$sys.func.CONCATENATE</code></a>
+system functions enforce a maximum output length of 1,000,000 characters and
+fail with an error when exceeded. <code>$sys.func.SUBSTITUTE</code> also fails if a
+replacement string's <code>$</code> character count multiplied by a match length exceeds
+1,000,000 characters, even if the expanded output would fit.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

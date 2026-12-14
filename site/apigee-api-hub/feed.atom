@@ -2,9 +2,37 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Apigee API hub</title>
   <subtitle>Changelog for Google Cloud product: Apigee API hub</subtitle>
-  <updated>2026-09-30T00:00:00+00:00</updated>
+  <updated>2026-12-11T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:apigee-api-hub</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/apigee-api-hub/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-api-hub:2026-12-11:feature:0</id>
+    <published>2026-12-11T00:00:00+00:00</published>
+    <updated>2026-12-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Specification generation in API hub (Preview)</strong></p>
+<p>API hub now supports specification generation under the Specification boost add-on, letting you automatically generate OpenAPI 3.x specifications from live Apigee X runtime traffic with no proxy or backend code changes. It infers paths, methods, parameters, and JSON schemas into daily snapshots (without storing raw payload data) that you can review, diff, and associate with your API hub catalog to close documentation gaps and prepare existing APIs for MCP and agentic integrations.</p>
+<p>This feature is in <a href="https://cloud.google.com/products#product-launch-stages">Public Preview</a> for Apigee X environments. For more information, see <a href="https://docs.cloud.google.com/apigee/docs/apihub/spec-boost">Specification boost add-on</a> and <a href="https://docs.cloud.google.com/apigee/docs/apihub/manage-add-ons">Manage add-ons</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:apigee-api-hub:2026-12-11:feature:1</id>
+    <published>2026-12-11T00:00:00+00:00</published>
+    <updated>2026-12-11T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>Agent registration with A2A agent cards, and AWS Bedrock AgentCore and Azure AI Foundry agent plugins (Preview)</strong></p>
+<p>API hub now catalogs AI agents alongside your APIs and MCP tools. You can register an agent by uploading its A2A agent card, or discover agents automatically from AWS Bedrock AgentCore and Azure AI Foundry. This provides a single catalog of your AI agents across Google Cloud, AWS, and Azure.</p>
+<p><strong>What's new</strong></p>
+<ul>
+<li><strong>Agent registration from A2A agent cards</strong>: Upload an A2A agent card (A2A protocol v0.3 or v1.0) to a version with the <strong>A2A</strong> API style, and API hub parses each skill in the card into a searchable skill, with its tags, examples, and input and output modes. You can upload the card from the Google Cloud console, the API hub API, or the API hub MCP server.</li>
+<li><strong>Automated agent discovery</strong>: Two new built-in plugins, <strong>AWS Bedrock AgentCore</strong> and <strong>Azure AI Foundry</strong>, discover your agents and import each as a first-class agent with its name and description. A2A agents also import their agent card, including the agent's skills. Agents that use MCP, HTTP, or WebSocket are imported as metadata only.</li>
+<li><strong>Read-only, scheduled sync</strong>: A metadata sync runs every 6 hours by default to keep your catalog in sync with the source. Discovery is read-only: your agents are never invoked, and nothing is written back to AWS or Azure.</li>
+</ul>
+<p>These features are in <a href="https://cloud.google.com/products#product-launch-stages">Public Preview</a>. For more information, see <a href="https://docs.cloud.google.com/apigee/docs/apihub/register-agents">Register agents</a>, <a href="https://docs.cloud.google.com/apigee/docs/apihub/specs-intro#specificationparsing">Specification parsing</a>, <a href="https://docs.cloud.google.com/apigee/docs/apihub/plugins">About plugins</a>, <a href="https://docs.cloud.google.com/apigee/docs/apihub/manage-third-party-plugins">Manage third-party plugins</a>, and <a href="https://docs.cloud.google.com/apigee/docs/apihub/create-plugin-instances">Create a plugin instance</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

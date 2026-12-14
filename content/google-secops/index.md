@@ -1,5 +1,22 @@
 # Google SecOps
 
+## 2026-12-14
+
+### Feature
+
+**Delete unused ontology records**
+
+You can now delete unused ontology records from the **Ontology Status** page in
+the platform or using the `ontologyRecords.batchDelete` Chronicle API
+endpoint. Deleting records permanently removes their associated mapping rules
+and visual family assignments.
+
+For more information, see
+[Ontology overview](https://docs.cloud.google.com/chronicle/docs/soar/admin-tasks/ontology/ontology-overview).
+
+This feature rolls out to all regions on Monday, December 14, 2026.
+
+---
 ## 2026-12-13
 
 ### Feature

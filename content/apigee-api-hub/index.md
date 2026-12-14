@@ -1,5 +1,30 @@
 # Apigee API hub
 
+## 2026-12-11
+
+### Feature
+
+**Specification generation in API hub (Preview)**
+
+API hub now supports specification generation under the Specification boost add-on, letting you automatically generate OpenAPI 3.x specifications from live Apigee X runtime traffic with no proxy or backend code changes. It infers paths, methods, parameters, and JSON schemas into daily snapshots (without storing raw payload data) that you can review, diff, and associate with your API hub catalog to close documentation gaps and prepare existing APIs for MCP and agentic integrations.
+
+This feature is in [Public Preview](https://cloud.google.com/products#product-launch-stages) for Apigee X environments. For more information, see [Specification boost add-on](https://docs.cloud.google.com/apigee/docs/apihub/spec-boost) and [Manage add-ons](https://docs.cloud.google.com/apigee/docs/apihub/manage-add-ons).
+
+### Feature
+
+**Agent registration with A2A agent cards, and AWS Bedrock AgentCore and Azure AI Foundry agent plugins (Preview)**
+
+API hub now catalogs AI agents alongside your APIs and MCP tools. You can register an agent by uploading its A2A agent card, or discover agents automatically from AWS Bedrock AgentCore and Azure AI Foundry. This provides a single catalog of your AI agents across Google Cloud, AWS, and Azure.
+
+**What's new**
+
+* **Agent registration from A2A agent cards**: Upload an A2A agent card (A2A protocol v0.3 or v1.0) to a version with the **A2A** API style, and API hub parses each skill in the card into a searchable skill, with its tags, examples, and input and output modes. You can upload the card from the Google Cloud console, the API hub API, or the API hub MCP server.
+* **Automated agent discovery**: Two new built-in plugins, **AWS Bedrock AgentCore** and **Azure AI Foundry**, discover your agents and import each as a first-class agent with its name and description. A2A agents also import their agent card, including the agent's skills. Agents that use MCP, HTTP, or WebSocket are imported as metadata only.
+* **Read-only, scheduled sync**: A metadata sync runs every 6 hours by default to keep your catalog in sync with the source. Discovery is read-only: your agents are never invoked, and nothing is written back to AWS or Azure.
+
+These features are in [Public Preview](https://cloud.google.com/products#product-launch-stages). For more information, see [Register agents](https://docs.cloud.google.com/apigee/docs/apihub/register-agents), [Specification parsing](https://docs.cloud.google.com/apigee/docs/apihub/specs-intro#specificationparsing), [About plugins](https://docs.cloud.google.com/apigee/docs/apihub/plugins), [Manage third-party plugins](https://docs.cloud.google.com/apigee/docs/apihub/manage-third-party-plugins), and [Create a plugin instance](https://docs.cloud.google.com/apigee/docs/apihub/create-plugin-instances).
+
+---
 ## 2026-09-30
 
 ### Feature

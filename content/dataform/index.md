@@ -1,5 +1,14 @@
 # Dataform
 
+## 2026-12-14
+
+### Feature
+
+You can now [create workflow property graphs](https://docs.cloud.google.com/dataform/docs/create-property-graphs)
+to model relational tables and views as graph nodes and edges.
+This feature is in [Preview](https://cloud.google.com/products#product-launch-stages).
+
+---
 ## 2026-12-07
 
 ### Security

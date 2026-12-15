@@ -48,6 +48,16 @@ For more information, see the following resources:
 * [Connect to Knowledge Catalog](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog)
 * [Configure personalization and memory](https://docs.cloud.google.com/gemini/enterprise/docs/configure-personalization)
 
+### Feature
+
+Google Cloud Data Agent Kit version 1.4.0 adds Open Knowledge Format (OKF) v0.3
+support to the `curate-context` skill, along with Spanner, Cloud SQL for
+PostgreSQL, and AlloyDB for PostgreSQL support across the `curate-context` and
+`discover-assets` skills.
+
+For more information, see
+[Curate context sets with Data Agent Kit](https://docs.cloud.google.com/knowledge-catalog/docs/curate-context-sets-data-agent-kit).
+
 ---
 ## 2026-11-30
 

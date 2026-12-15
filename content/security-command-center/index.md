@@ -1,5 +1,26 @@
 # Security Command Center
 
+## 2026-12-14
+
+### Feature
+
+When you activate Security Command Center Premium at the organization level,
+Sensitive Data Protection automatically enables sensitive data discovery
+across supported resources by creating Security Command Center-managed discovery scan
+configurations. You can convert and edit these configurations to customize
+inspection templates, schedules, filters, or post-scan actions. For more
+information, see [Enable sensitive data
+discovery](https://docs.cloud.google.com/security-command-center/docs/activate-sensitive-data-discovery).
+
+---
+## 2026-12-11
+
+### Feature
+
+Risk Engine calculates exposure scores for External Exposure
+and software vulnerability findings that are identified in Cloud Run resources.
+
+---
 ## 2026-12-10
 
 ### Feature

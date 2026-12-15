@@ -1,5 +1,41 @@
 # Gemini Enterprise
 
+## 2026-12-14
+
+### Feature
+
+**Gemini Enterprise: Extend session time for mobile app sign-ins with
+third-party identity providers**
+
+When users sign in to the Gemini Enterprise mobile app using a third-party
+identity provider with Workforce Identity Federation, you can configure the
+maximum session length for up to 90 days. Previously, you could configure
+sessions for up to 12 hours. The default session length remains 1 hour.
+
+This feature is generally available (GA). For more information, see
+[Extend mobile app sessions](https://docs.cloud.google.com/gemini/enterprise/docs/configure-identity-provider#extended-mobile-sessions).
+
+### Feature
+
+**Gemini Enterprise: Gemini Nano Banana 3 for image generation**
+
+Gemini Nano Banana 3 is generally available (GA) for image generation in the
+Gemini Enterprise app:
+
+* **Gemini Enterprise Standard and Plus editions**: Gemini Nano Banana 3 is
+  turned off by default. To make it available to users, an administrator can
+  turn on the **Gemini Nano Banana 3** toggle in the feature controls.
+* **Gemini Enterprise Business edition**: Gemini Nano Banana 3 is the
+  image generation model.
+
+Gemini Nano Banana 3 is only available in the Global region, so it doesn't meet
+data residency (DRZ) or machine learning (ML) processing requirements in US or
+EU regions.
+
+For more information about feature controls, see
+[Manage features on the web app](https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features).
+
+---
 ## 2026-12-09
 
 ### Feature

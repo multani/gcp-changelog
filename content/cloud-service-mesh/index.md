@@ -1,5 +1,149 @@
 # Cloud Service Mesh
 
+## 2026-12-14
+
+### Announcement
+
+**1.32.1-asm.0 is now available for in-cluster Cloud Service Mesh.**
+
+For details on upgrading Cloud Service Mesh, see
+[Upgrade Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/docs/upgrade/upgrade). Cloud Service
+Mesh 1.32.1-asm.0 uses Envoy v1.40.3-dev.
+
+### Fixed
+
+Patch 1.32.1-asm.0 contains fixes for the following platform CVEs:
+
+| CVE | Proxy | Control Plane | Distroless | CNI | Severity |
+| --- | --- | --- | --- | --- | --- |
+| [CVE-2026-143951](https://nvd.nist.gov/vuln/detail/CVE-2026-143951) | Yes | Yes | No | Yes | High (8.8) |
+| [CVE-2026-120749](https://nvd.nist.gov/vuln/detail/CVE-2026-120749) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-128886](https://nvd.nist.gov/vuln/detail/CVE-2026-128886) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-128987](https://nvd.nist.gov/vuln/detail/CVE-2026-128987) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-143952](https://nvd.nist.gov/vuln/detail/CVE-2026-143952) | Yes | Yes | No | Yes | Medium (5.5) |
+| [CVE-2026-18477](https://nvd.nist.gov/vuln/detail/CVE-2026-18477) | Yes | Yes | No | Yes | Medium (4.4) |
+| [CVE-2026-18508](https://nvd.nist.gov/vuln/detail/CVE-2026-18508) | Yes | Yes | No | Yes | Medium (4.4) |
+| [CVE-2026-124851](https://nvd.nist.gov/vuln/detail/CVE-2026-124851) | Yes | Yes | No | Yes | Medium (3.7) |
+| [CVE-2026-100290](https://nvd.nist.gov/vuln/detail/CVE-2026-100290) | Yes | Yes | Yes | Yes | Medium (0.0) |
+| [CVE-2026-115819](https://nvd.nist.gov/vuln/detail/CVE-2026-115819) | Yes | Yes | Yes | Yes | Medium (0.0) |
+| [CVE-2026-121757](https://nvd.nist.gov/vuln/detail/CVE-2026-121757) | No | No | Yes | No | Low (0.0) |
+| [CVE-2026-121758](https://nvd.nist.gov/vuln/detail/CVE-2026-121758) | Yes | Yes | Yes | Yes | Medium (0.0) |
+| [CVE-2026-124024](https://nvd.nist.gov/vuln/detail/CVE-2026-124024) | Yes | Yes | Yes | Yes | Medium (0.0) |
+| [CVE-2026-126765](https://nvd.nist.gov/vuln/detail/CVE-2026-126765) | Yes | Yes | Yes | Yes | Medium (0.0) |
+| [CVE-2026-136270](https://nvd.nist.gov/vuln/detail/CVE-2026-136270) | Yes | Yes | Yes | Yes | High (0.0) |
+| [CVE-2026-84243](https://nvd.nist.gov/vuln/detail/CVE-2026-84243) | No | No | Yes | No | Low (0.0) |
+| [CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97047](https://nvd.nist.gov/vuln/detail/CVE-2026-97047) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97048](https://nvd.nist.gov/vuln/detail/CVE-2026-97048) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97049](https://nvd.nist.gov/vuln/detail/CVE-2026-97049) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97050](https://nvd.nist.gov/vuln/detail/CVE-2026-97050) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97053](https://nvd.nist.gov/vuln/detail/CVE-2026-97053) | Yes | Yes | Yes | Yes | Low (0.0) |
+
+### Announcement
+
+**1.31.3-asm.35 is now available for in-cluster Cloud Service Mesh.**
+
+For details on upgrading Cloud Service Mesh, see
+[Upgrade Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/v1.31/docs/upgrade/upgrade). Cloud Service
+Mesh 1.31.3-asm.35 uses Envoy v1.39.7-dev.
+
+### Fixed
+
+Patch 1.31.3-asm.35 contains fixes for the following platform CVEs:
+
+| CVE | Proxy | Control Plane | Distroless | CNI | Severity |
+| --- | --- | --- | --- | --- | --- |
+| [CVE-2026-143951](https://nvd.nist.gov/vuln/detail/CVE-2026-143951) | Yes | Yes | No | Yes | High (8.8) |
+| [CVE-2026-120749](https://nvd.nist.gov/vuln/detail/CVE-2026-120749) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-128886](https://nvd.nist.gov/vuln/detail/CVE-2026-128886) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-128987](https://nvd.nist.gov/vuln/detail/CVE-2026-128987) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-143952](https://nvd.nist.gov/vuln/detail/CVE-2026-143952) | Yes | Yes | No | Yes | Medium (5.5) |
+| [CVE-2026-18477](https://nvd.nist.gov/vuln/detail/CVE-2026-18477) | Yes | Yes | No | Yes | Medium (4.4) |
+| [CVE-2026-18508](https://nvd.nist.gov/vuln/detail/CVE-2026-18508) | Yes | Yes | No | Yes | Medium (4.4) |
+| [CVE-2026-124851](https://nvd.nist.gov/vuln/detail/CVE-2026-124851) | Yes | Yes | No | Yes | Medium (3.7) |
+| [CVE-2026-100290](https://nvd.nist.gov/vuln/detail/CVE-2026-100290) | Yes | Yes | Yes | Yes | Medium (0.0) |
+| [CVE-2026-115819](https://nvd.nist.gov/vuln/detail/CVE-2026-115819) | Yes | Yes | Yes | Yes | Medium (0.0) |
+| [CVE-2026-121757](https://nvd.nist.gov/vuln/detail/CVE-2026-121757) | No | No | Yes | No | Low (0.0) |
+| [CVE-2026-121758](https://nvd.nist.gov/vuln/detail/CVE-2026-121758) | Yes | Yes | Yes | Yes | Medium (0.0) |
+| [CVE-2026-124024](https://nvd.nist.gov/vuln/detail/CVE-2026-124024) | Yes | Yes | Yes | Yes | Medium (0.0) |
+| [CVE-2026-126765](https://nvd.nist.gov/vuln/detail/CVE-2026-126765) | Yes | Yes | Yes | Yes | Medium (0.0) |
+| [CVE-2026-136270](https://nvd.nist.gov/vuln/detail/CVE-2026-136270) | Yes | Yes | Yes | Yes | High (0.0) |
+| [CVE-2026-84243](https://nvd.nist.gov/vuln/detail/CVE-2026-84243) | No | No | Yes | No | Low (0.0) |
+| [CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97047](https://nvd.nist.gov/vuln/detail/CVE-2026-97047) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97048](https://nvd.nist.gov/vuln/detail/CVE-2026-97048) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97049](https://nvd.nist.gov/vuln/detail/CVE-2026-97049) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97053](https://nvd.nist.gov/vuln/detail/CVE-2026-97053) | Yes | Yes | Yes | Yes | Low (0.0) |
+
+### Announcement
+
+**1.30.7-asm.35 is now available for in-cluster Cloud Service Mesh.**
+
+For details on upgrading Cloud Service Mesh, see
+[Upgrade Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/v1.30/docs/upgrade/upgrade). Cloud Service
+Mesh 1.30.7-asm.35 uses Envoy v1.38.10-dev.
+
+### Fixed
+
+Patch 1.30.7-asm.35 contains fixes for the following platform CVEs:
+
+| CVE | Proxy | Control Plane | Distroless | CNI | Severity |
+| --- | --- | --- | --- | --- | --- |
+| [CVE-2026-143951](https://nvd.nist.gov/vuln/detail/CVE-2026-143951) | Yes | Yes | No | Yes | High (8.8) |
+| [CVE-2026-120749](https://nvd.nist.gov/vuln/detail/CVE-2026-120749) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-128886](https://nvd.nist.gov/vuln/detail/CVE-2026-128886) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-128987](https://nvd.nist.gov/vuln/detail/CVE-2026-128987) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-143952](https://nvd.nist.gov/vuln/detail/CVE-2026-143952) | Yes | Yes | No | Yes | Medium (5.5) |
+| [CVE-2026-18477](https://nvd.nist.gov/vuln/detail/CVE-2026-18477) | Yes | Yes | No | Yes | Medium (4.4) |
+| [CVE-2026-18508](https://nvd.nist.gov/vuln/detail/CVE-2026-18508) | Yes | Yes | No | Yes | Medium (4.4) |
+| [CVE-2026-124851](https://nvd.nist.gov/vuln/detail/CVE-2026-124851) | Yes | Yes | No | Yes | Medium (3.7) |
+| [CVE-2026-100290](https://nvd.nist.gov/vuln/detail/CVE-2026-100290) | Yes | Yes | No | Yes | Medium (0.0) |
+| [CVE-2026-115819](https://nvd.nist.gov/vuln/detail/CVE-2026-115819) | Yes | Yes | No | Yes | Medium (0.0) |
+| [CVE-2026-121758](https://nvd.nist.gov/vuln/detail/CVE-2026-121758) | Yes | Yes | No | Yes | Medium (0.0) |
+| [CVE-2026-124024](https://nvd.nist.gov/vuln/detail/CVE-2026-124024) | Yes | Yes | No | Yes | Medium (0.0) |
+| [CVE-2026-126765](https://nvd.nist.gov/vuln/detail/CVE-2026-126765) | Yes | Yes | No | Yes | Medium (0.0) |
+| [CVE-2026-136270](https://nvd.nist.gov/vuln/detail/CVE-2026-136270) | Yes | Yes | No | Yes | High (0.0) |
+| [CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97047](https://nvd.nist.gov/vuln/detail/CVE-2026-97047) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97048](https://nvd.nist.gov/vuln/detail/CVE-2026-97048) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97049](https://nvd.nist.gov/vuln/detail/CVE-2026-97049) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97053](https://nvd.nist.gov/vuln/detail/CVE-2026-97053) | Yes | Yes | Yes | Yes | Low (0.0) |
+
+### Announcement
+
+**1.29.10-asm.31 is now available for in-cluster Cloud Service Mesh.**
+
+For details on upgrading Cloud Service Mesh, see
+[Upgrade Cloud Service Mesh](https://docs.cloud.google.com/service-mesh/v1.29/docs/upgrade/upgrade). Cloud Service
+Mesh 1.29.10-asm.31 uses Envoy v1.37.12-dev.
+
+### Fixed
+
+Patch 1.29.10-asm.31 contains fixes for the following platform CVEs:
+
+| CVE | Proxy | Control Plane | Distroless | CNI | Severity |
+| --- | --- | --- | --- | --- | --- |
+| [CVE-2026-143951](https://nvd.nist.gov/vuln/detail/CVE-2026-143951) | Yes | Yes | No | Yes | High (8.8) |
+| [CVE-2026-120749](https://nvd.nist.gov/vuln/detail/CVE-2026-120749) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-128886](https://nvd.nist.gov/vuln/detail/CVE-2026-128886) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-128987](https://nvd.nist.gov/vuln/detail/CVE-2026-128987) | Yes | Yes | No | Yes | Medium (6.2) |
+| [CVE-2026-143952](https://nvd.nist.gov/vuln/detail/CVE-2026-143952) | Yes | Yes | No | Yes | Medium (5.5) |
+| [CVE-2026-18477](https://nvd.nist.gov/vuln/detail/CVE-2026-18477) | Yes | Yes | No | Yes | Medium (4.4) |
+| [CVE-2026-18508](https://nvd.nist.gov/vuln/detail/CVE-2026-18508) | Yes | Yes | No | Yes | Medium (4.4) |
+| [CVE-2026-124851](https://nvd.nist.gov/vuln/detail/CVE-2026-124851) | Yes | Yes | No | Yes | Medium (3.7) |
+| [CVE-2026-100290](https://nvd.nist.gov/vuln/detail/CVE-2026-100290) | Yes | Yes | No | Yes | Medium (0.0) |
+| [CVE-2026-115819](https://nvd.nist.gov/vuln/detail/CVE-2026-115819) | Yes | Yes | No | Yes | Medium (0.0) |
+| [CVE-2026-121758](https://nvd.nist.gov/vuln/detail/CVE-2026-121758) | Yes | Yes | No | Yes | Medium (0.0) |
+| [CVE-2026-124024](https://nvd.nist.gov/vuln/detail/CVE-2026-124024) | Yes | Yes | No | Yes | Medium (0.0) |
+| [CVE-2026-126765](https://nvd.nist.gov/vuln/detail/CVE-2026-126765) | Yes | Yes | No | Yes | Medium (0.0) |
+| [CVE-2026-136270](https://nvd.nist.gov/vuln/detail/CVE-2026-136270) | Yes | Yes | No | Yes | High (0.0) |
+| [CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97047](https://nvd.nist.gov/vuln/detail/CVE-2026-97047) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97048](https://nvd.nist.gov/vuln/detail/CVE-2026-97048) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97049](https://nvd.nist.gov/vuln/detail/CVE-2026-97049) | Yes | Yes | Yes | Yes | Low (0.0) |
+| [CVE-2026-97053](https://nvd.nist.gov/vuln/detail/CVE-2026-97053) | Yes | Yes | Yes | Yes | Low (0.0) |
+
+---
 ## 2026-12-07
 
 ### Announcement

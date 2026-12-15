@@ -1,5 +1,16 @@
 # Data Studio
 
+## 2026-12-11
+
+### Feature
+
+Subscription administrators can now configure data residency feature settings
+for regional Data Studio Pro subscriptions to manage scheduled emails (including
+PDF attachments), chart alert emails (including embedded chart images),
+geocoding, and direct exports to Google Sheets. For more information, see
+[Data residency features](https://docs.cloud.google.com/data-studio/data-residency#drz-features).
+
+---
 ## 2026-11-23
 
 ### Deprecated

@@ -2,9 +2,29 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: Gemini Enterprise Agent Platform</title>
   <subtitle>Changelog for Google Cloud product: Gemini Enterprise Agent Platform</subtitle>
-  <updated>2026-12-11T00:00:00+00:00</updated>
+  <updated>2026-12-14T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:gemini-enterprise-agent-platform</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/gemini-enterprise-agent-platform/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:gemini-enterprise-agent-platform:2026-12-14:fixed:0</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p><strong>CodeMender updates (v0.28.0)</strong></p>
+<p>This release introduces updates to CodeMender:</p>
+<ul>
+<li><strong>Enhanced reporting and HTML dashboard</strong>: Upgraded <code>cm report</code> with filtering, grouping, run views, <code>--first-seen-since</code>, <code>--project</code> attribution, and a refreshed HTML dashboard.</li>
+<li><strong>Import filtering</strong>: Added <code>--exclude</code>, <code>--ignore-file</code>, and <code>--use-cmignore</code> flags to <code>cm report import</code> for excluding paths during report ingestion.</li>
+<li><strong>Security</strong>: Hardened execution sandbox and workspace path protections during scanning, verification, and remediation. We recommend upgrading to v0.28.0.</li>
+<li><strong>Bug fixes</strong>:</li>
+<li>Respected server retry backoff (<code>RetryInfo</code>) across CLI commands and session polling.</li>
+<li>Added validation for <code>scan.extensions.include</code> entries in project configuration files.</li>
+<li>Fixed an issue where unexpected client disconnections during process termination or memory exhaustion caused uncaught socket connection errors.</li>
+</ul>
+<p>For more information, see the <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender">CodeMender documentation</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

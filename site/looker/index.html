@@ -3111,6 +3111,22 @@ include <strong>On icon hover</strong> notes, notes on compact KPI (Single Value
 (150 px or shorter on granular layouts, or 120 px or shorter on
 classic layouts), and notes on public Looks. Non-hover tile notes remain
 unchanged. For details, see <a href="https://docs.cloud.google.com/looker/docs/html-sanitization">HTML sanitization</a>.</p>
+<h3 id="breaking_4">Breaking</h3>
+<p>To retrieve generated SQL for a query with the <code>result_format</code> parameter set
+to <code>sql</code>, you must have the model-specific
+<a href="https://docs.cloud.google.com/looker/docs/admin-panel-users-roles#see_sql"><code>see_sql</code> permission</a> for the
+query's model. This requirement applies to embedded Look SQL and to Looker API
+endpoints, including
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/run_query"><code>run_query</code></a>,
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/run_inline_query"><code>run_inline_query</code></a>,
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/run_url_encoded_query"><code>run_url_encoded_query</code></a>,
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/create_query_task"><code>create_query_task</code></a>,
+and
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/query_task_results"><code>query_task_results</code></a>.
+For <a href="https://docs.cloud.google.com/looker/docs/merged-results">merged queries</a>, you must have the <code>see_sql</code>
+permission for every source query's model. If you don't have the required
+<code>see_sql</code> permission, Looker returns an HTTP <code>404 Not Found</code> status code.</p>
+<p>This issue was added on December 14, 2026.</p>
 <h3 id="announcement_1">Announcement</h3>
 <p>Starting December 2, 2026, Google Cloud deploys time-sensitive mandatory
 maintenance updates for Looker (Google Cloud core) and Looker-hosted Looker
@@ -3214,7 +3230,7 @@ following steps:</p>
 team. When you contact Customer Care, include a reference to this mandatory
 maintenance update, your Looker hostname or project ID, and your current Looker
 version.</p>
-<h3 id="breaking_4">Breaking</h3>
+<h3 id="breaking_5">Breaking</h3>
 <p>Queries that substitute a
 <a href="https://docs.cloud.google.com/looker/docs/admin-panel-users-user-attributes">user attribute</a> directly into
 the LookML
@@ -3228,7 +3244,7 @@ substitution with explicit
 <a href="https://docs.cloud.google.com/looker/docs/liquid-variable-reference#two_kinds_of_liquid_usage">Liquid conditionals</a>
 (<code>{% if %}</code> or <code>{% case %}</code>), or use
 a LookML <a href="https://docs.cloud.google.com/looker/docs/reference/param-field-parameter"><code>parameter</code> field</a>.</p>
-<h3 id="breaking_5">Breaking</h3>
+<h3 id="breaking_6">Breaking</h3>
 <p>When you change the host, port, or TLS settings for
 <a href="https://docs.cloud.google.com/looker/docs/admin-panel-authentication-ldap">LDAP authentication</a>, either in
 the <strong>Admin</strong> panel or by using the <code>test_ldap_config_auth</code>,
@@ -3301,7 +3317,7 @@ For additional pricing information, see <a href="https://cloud.google.com/looker
 <h3 id="feature_8">Feature</h3>
 <p>The Sankey chart type is now generally available. Sankey charts visualize the flow and distribution of data between categories, stages, or states. Sankey charts are especially useful for analyzing multi-step pathways, such as customer journeys, website navigation flows, or resource allocations across different systems. Learn more about using <a href="https://docs.cloud.google.com/looker/docs/sankey-options">Sankey charts</a> in Looker.</p>
 <p><strong>Note:</strong> This feature was not released for Looker 26.22, and will be available in a future release. This item was updated on November 16, 2026.</p>
-<h3 id="breaking_6">Breaking</h3>
+<h3 id="breaking_7">Breaking</h3>
 <p>Two-factor authentication (2FA) is now enabled by default for all new and existing Looker (original) instances that use email and password authentication and that didn't opt out during the advance opt-out window. Administrators retain full control to manage or disable 2FA by using the <a href="https://docs.cloud.google.com/looker/docs/admin-panel-authentication-two-factor"><strong>Admin &gt; Authentication &gt; Two-Factor</strong> panel</a>.</p>
 <hr />
 <h2 id="2026-11-11">2026-11-11</h2>
@@ -3426,7 +3442,7 @@ settings</a>.</p>
 <li>Latest version in the No Channel channel: <strong>Looker 26.22</strong></li>
 </ul>
 <p>The latest version in the Regular channel remains <strong>Looker 26.18</strong>.</p>
-<h3 id="breaking_7">Breaking</h3>
+<h3 id="breaking_8">Breaking</h3>
 <p>Some elements of the
 <a href="https://docs.cloud.google.com/looker/docs/system-activity-dashboards#conversational-analytics">Conversational Analytics System Activity dashboard</a>
 have been renamed. The dashboard layout and capabilities remain the same.</p>
@@ -3556,7 +3572,7 @@ connections now use the connection workflow that is described in
 <li>Expected final deployment and download available: <strong>Sunday, October 25, 2026</strong></li>
 </ul>
 <p>Looker 26.20 is expected to include the following changes, features, and fixes.</p>
-<h3 id="breaking_8">Breaking</h3>
+<h3 id="breaking_9">Breaking</h3>
 <p>Custom TopoJSON URL validation is updated to improve security. This change is isolated to Google Maps rendering in preview. Existing dashboards and Looks with the <a href="https://docs.cloud.google.com/looker/docs/admin-panel-general-preview-features#google-maps-enhancements">Google Maps Enhancements preview feature</a> enabled that use custom TopoJSON files may be impacted.</p>
 <h3 id="feature_37">Feature</h3>
 <p>The <strong>Gemini in Looker</strong> admin page has been restructured to allow Looker admins to selectively enable Conversational Analytics features and capabilities. Enablement for generally available Conversational Analytics features is now organized under the follow settings:</p>
@@ -3595,7 +3611,7 @@ connections now use the connection workflow that is described in
 <p>The System Activity <strong>Dashboard Diagnostics</strong> dashboard has been updated to fully support statistics, tile run counts, and performance recommendations for LookML dashboards. This feature now performs as expected.</p>
 <h3 id="fixed_23">Fixed</h3>
 <p>An issue has been fixed where the color palette popover in visualization settings failed to dynamically reposition when it expanded, causing controls to overlap or truncate. This feature now performs as expected.</p>
-<h3 id="breaking_9">Breaking</h3>
+<h3 id="breaking_10">Breaking</h3>
 <p>When you set up a connection, self-service modeling will now be available only if a role that grants <code>create_self_service_from_table</code> also selects it through that role's model set.</p>
 <h3 id="fixed_24">Fixed</h3>
 <p>The opacity for the comparison bar in short KPI visualizations has been reduced to increase legibility.</p>
@@ -3750,7 +3766,7 @@ connections now use the connection workflow that is described in
 <p>An issue has been fixed where IAM administrators on Looker (Google Cloud core) instances failed authentication when the <code>auth_requires_role</code> and strict Group Role Mapping were enabled. This feature now performs as expected.</p>
 <h3 id="feature_46">Feature</h3>
 <p>Now available in preview, the <a href="https://docs.cloud.google.com/looker/docs/gemini-admin-asst">Admin Assistant</a> helps you use natural language to manage Looker roles.</p>
-<h3 id="breaking_10">Breaking</h3>
+<h3 id="breaking_11">Breaking</h3>
 <p>Some elements of the <a href="https://docs.cloud.google.com/looker/docs/system-activity-dashboards#conversational-analytics">Conversational Analytics System Activity dashboard</a> have been renamed. The dashboard layout and functionality remain the same.</p>
 <p>Specifically, the <strong>Feature</strong> column and <strong>Feature Name</strong> filter value on the <strong>Token usage</strong> tab have each been renamed to <strong>Conversation Surface</strong>. The renaming of this element may cause a potential breaking change for users who have built custom dashboards that reference the <strong>Feature</strong> column or the <strong>Feature Name</strong> filter value.</p>
 <p><strong>Note:</strong> This item was added on September 22, 2026.</p>
@@ -4218,7 +4234,7 @@ This feature is enabled by default.</p>
 <h3 id="change_19">Change</h3>
 <p>The dashboard summary feature can now be enabled separately from dashboard data agents. This feature is disabled by default. When this feature is enabled, a <a href="https://docs.cloud.google.com/looker/docs/conversational-analytics-looker-data-agents-dashboards#dashboard-summaries">dashboard summary</a> is generated automatically at the top of the dashboard data agent conversation. To enable this feature, a Looker admin must turn on the <strong>Enable Dashboard Summary</strong> feature on the <strong>Gemini in Looker</strong> admin page.</p>
 <p><strong>Note</strong>: This feature is not yet available. This item was updated on July 6, 2026.</p>
-<h3 id="breaking_11">Breaking</h3>
+<h3 id="breaking_12">Breaking</h3>
 <p>When you update the Gemini Enterprise instance that is connected to Looker, any <a href="https://docs.cloud.google.com/looker/docs/conversational-analytics-looker-data-agents#publish-data-agents">data agents that you published</a> to the previous Gemini Enterprise instance will be unpublished. You can still access these data agents in Looker, but you must re-publish them to the new Gemini Enterprise instance before you can chat with those agents in Gemini Enterprise.</p>
 <h3 id="feature_109">Feature</h3>
 <p>Now available in preview, enhanced observability metrics, including engagement and token usage data, are available for Conversational Analytics on the <a href="https://docs.cloud.google.com/looker/docs/system-activity-dashboards#conversational-analytics">Conversational Analytics System Activity dashboard</a>. To enable this feature, a Looker admin must turn on the <strong>Conversational Analytics Observability</strong> setting on the <strong>Previews</strong> admin page.</p>
@@ -4411,7 +4427,7 @@ For more information, see <a href="https://docs.cloud.google.com/dataplex/docs/i
 <p>Now available in preview, the <a href="https://docs.cloud.google.com/looker/docs/getting-started-vscode-extension">Looker VS Code Extension</a> brings LookML development to local desktop IDEs like Visual Studio Code, Claude Code, and Cursor. The extension supports syntax highlighting, autocomplete, real-time file synchronization with your Looker instance, and LookML validation. With the Looker MCP server, it enables <a href="https://docs.cloud.google.com/looker/docs/ai-assisted-development-vscode">AI-assisted development</a>, allowing you to use natural language with agents like Gemini to generate and edit LookML code.</p>
 <hr />
 <h2 id="2026-04-15">2026-04-15</h2>
-<h3 id="breaking_12">Breaking</h3>
+<h3 id="breaking_13">Breaking</h3>
 <p>Migrate your Teams webhook to "Workflows"</p>
 <p>Microsoft is <a href="https://mc.merill.net/message/MC1181996">retiring</a> the legacy Office 365 Connectors in favor of Power Automate Workflows. Connectors will stop working by the end of April 2026. To ensure that your Looker alerts continue to deliver to Teams, you must replace your current webhook URL with a new "Workflow" URL. For more information, see the <a href="https://docs.cloud.google.com/looker/docs/best-practices/migrate-teams-webhook-to-workflows">Migrate your Teams webhook to "Workflows"</a> Best Practices notice.</p>
 <hr />
@@ -4517,7 +4533,7 @@ For more information, see <a href="https://docs.cloud.google.com/dataplex/docs/i
 <p>An issue has been fixed where visualization tooltips on dashboards could use incorrect background or text colors. This feature now performs as expected.</p>
 <h3 id="fixed_185">Fixed</h3>
 <p>An issue has been fixed where the <strong>LookML dashboards</strong> folder could fail to display the complete list of LookML dashboards. This feature now performs as expected.</p>
-<h3 id="breaking_13">Breaking</h3>
+<h3 id="breaking_14">Breaking</h3>
 <p>Tabbed dashboards with unsupported layouts will now display a warning message prompting users to <a href="https://docs.cloud.google.com/looker/docs/best-practices/troubleshooting-unsupported-dashboard-layout">update to a new layout</a>.</p>
 <hr />
 <h2 id="2026-03-23">2026-03-23</h2>
@@ -4720,7 +4736,7 @@ For more information, see <a href="https://docs.cloud.google.com/dataplex/docs/i
 <li>Looker (Google Cloud core): <a href="https://docs.cloud.google.com/looker/docs/looker-core-admin-gemini">Administer Gemini on your Looker (Google Cloud core) instance</a></li>
 <li>Looker: <a href="https://docs.cloud.google.com/looker/docs/admin-panel-platform-gil">Admin settings – Gemini in Looker</a></li>
 </ul>
-<h3 id="breaking_14">Breaking</h3>
+<h3 id="breaking_15">Breaking</h3>
 <p>Project-level local git hooks are no longer supported for security reasons. This change will have no effect on Looker-hosted instances, but it may affect customer-hosted instances depending on your Git setup.</p>
 <h3 id="feature_171">Feature</h3>
 <p>The <a href="https://docs.cloud.google.com/looker/docs/admin-panel-general-preview-features">Preview Features page</a> is now available in the <strong>Admin</strong> panel for Looker (Google Cloud core). This page lets you enable or disable new features that are currently in preview.</p>
@@ -4818,7 +4834,7 @@ LookML dashboards. This feature now performs as expected.</p>
 <p>An issue has been fixed where adding a new field to a conditionally formatted result set could fail to apply the conditional formatting to the new field. This feature now performs as expected.</p>
 <h3 id="fixed_214">Fixed</h3>
 <p>An issue has been fixed where dashboard tiles with titles that included the % symbol could not be downloaded in the Safari 26.0 browser. This feature now performs as expected.</p>
-<h3 id="breaking_15">Breaking</h3>
+<h3 id="breaking_16">Breaking</h3>
 <p>When you use <a href="https://docs.cloud.google.com/looker/docs/elite-system-activity">Elite System Activity</a>, all System Activity fields of the <code>longtext</code> type that have a size greater than 2 MB will be truncated. If a table has only one column with a <code>longtext</code> type, that column will be set to a maximum of 1.9 MB in size. If a table has multiple columns of the <code>longtext</code> type, the total maximum size across all such columns is 2 MB, and this limit is distributed uniformly among those columns. For example, if a table has <code>x</code> <code>longtext</code> columns, each column will have a maximum length of 2 MB divided by <code>x</code>.</p>
 <h3 id="announcement_45">Announcement</h3>
 <p><strong>Looker 26.2</strong> is expected to include the following changes, features, and fixes:</p>
@@ -4918,7 +4934,7 @@ LookML dashboards. This feature now performs as expected.</p>
 <p>An issue has been fixed where long content in tooltips could not be scrolled. This feature now performs as expected.</p>
 <h3 id="fixed_227">Fixed</h3>
 <p>A retry limit has been added for scheduled jobs. If a scheduled job fails five times in a row, then it's skipped until the next time the schedule is triggered.</p>
-<h3 id="breaking_16">Breaking</h3>
+<h3 id="breaking_17">Breaking</h3>
 <p>HTML characters are now displayed in plaintext in table visualizations to match other visualization types. For example, <code>&amp;quot;</code> is no longer rendered as <code>"</code>.</p>
 <h3 id="announcement_47">Announcement</h3>
 <p><strong>Looker 26.0</strong> is expected to include the following changes, features, and fixes:</p>
@@ -4978,7 +4994,7 @@ LookML dashboards. This feature now performs as expected.</p>
 <p>An issue has been fixed where very long dashboard names were not properly truncated. This feature now performs as expected.</p>
 <h3 id="fixed_250">Fixed</h3>
 <p>An issue has been fixed where an empty <code>sorts:</code> property in a LookML <code>explore</code> file definition could cause Looker to return a 500 error. This feature now performs as expected.</p>
-<h3 id="breaking_17">Breaking</h3>
+<h3 id="breaking_18">Breaking</h3>
 <p>When you use <a href="https://docs.cloud.google.com/looker/docs/elite-system-activity">Elite System Activity</a>, the System Activity field <code>scheduled_plan.filters_string</code> is limited to a length of 1.9 MB. Any data beyond the 1.9 MB limit is truncated.</p>
 <h3 id="fixed_251">Fixed</h3>
 <p>An issue has been fixed where tooltips incorrectly displayed the text <code>[object Object]</code>. This feature now performs as expected.</p>
@@ -5106,12 +5122,12 @@ LookML dashboards. This feature now performs as expected.</p>
 <li>The drill links in a single value visualization are now classified as buttons and can be accessed using the keyboard.</li>
 <li>The destination of an alert is now a required field.</li>
 </ul>
-<h3 id="breaking_18">Breaking</h3>
+<h3 id="breaking_19">Breaking</h3>
 <p>Looker now recognizes results from the <code>YEAR</code> function as a number and not a date in MySQL 8.4. This change replicates the behavior of MySQL 8.0 and earlier.</p>
 <p>To undo this change for a MySQL connection, add the following parameter to the Additional JDBC parameters section: <code>yearIsDateType=true</code></p>
 <h3 id="feature_234">Feature</h3>
 <p>The <a href="https://docs.cloud.google.com/looker/docs/connecting-to-your-db#max_number_of_pdt_builder_connections">Max Number of PDT Builder Connections</a> limit has been increased from 10 to 100.</p>
-<h3 id="breaking_19">Breaking</h3>
+<h3 id="breaking_20">Breaking</h3>
 <p>When you use <a href="https://docs.cloud.google.com/looker/docs/elite-system-activity">Elite System Activity</a>, the System Activity fields <code>sql_query.sql</code> and <code>sql_text.text</code> are limited to a length of 1.9 MB. Any data beyond the 1.9 MB limit will be truncated. (This release note was updated on November 10, 2025 to specify Elite System Activity.)</p>
 <h3 id="other">Other</h3>
 <p><strong>Looker 25.20</strong> is expected to include the following changes, features, and fixes:</p>
@@ -5250,7 +5266,7 @@ LookML dashboards. This feature now performs as expected.</p>
 <p>The Data History Playback feature is now generally available on the Admin &gt; Settings page.</p>
 <h3 id="feature_250">Feature</h3>
 <p>The Reduce Filter Queries feature is now generally available on the Admin &gt; Settings page.</p>
-<h3 id="breaking_20">Breaking</h3>
+<h3 id="breaking_21">Breaking</h3>
 <p>Looker admins can no longer create or edit individual users' API keys. Instead, from the Admin &gt; Users page, admins can enable users to manage their own API keys. Once a user has API key management enabled, they can create, view, edit, and delete their API keys from their Looker account page. <strong>Note:</strong> This item was changed on October 9, 2025 to specify that it supports Looker (Google Cloud core) only, and it was changed again on October 22, 2025 to indicate that it's a breaking change.</p>
 <h3 id="feature_251">Feature</h3>
 <p>The Prerender iframes for custom visualizations feature is now out of Labs and generally available on the Admin &gt; Content Guardrails page.</p>
@@ -5290,7 +5306,7 @@ LookML dashboards. This feature now performs as expected.</p>
 <li>Expected Looker (Google Cloud core) deployment start: <strong>Monday, September 15, 2025</strong></li>
 <li>Expected Looker (Google Cloud core) final deployment: <strong>Monday, September 29, 2025</strong></li>
 </ul>
-<h3 id="breaking_21">Breaking</h3>
+<h3 id="breaking_22">Breaking</h3>
 <p>Looker no longer supports connections to Firebolt.</p>
 <h3 id="feature_259">Feature</h3>
 <p>Suggest queries now respect the concurrency limit in the connection configuration.</p>
@@ -5492,7 +5508,7 @@ LookML dashboards. This feature now performs as expected.</p>
 <li>Expected Looker (Google Cloud core) deployment start: <strong>Monday, July 28, 2025</strong></li>
 <li>Expected Looker (Google Cloud core) final deployment: <strong>Wednesday, July 30, 2025</strong></li>
 </ul>
-<h3 id="breaking_22">Breaking</h3>
+<h3 id="breaking_23">Breaking</h3>
 <p>Because of security concerns, text tiles no longer support the <code>form</code> and <code>input</code> Markdown elements.</p>
 <h3 id="feature_282">Feature</h3>
 <p>The Oracle JDBC driver has been updated to version 19.25.</p>
@@ -5587,7 +5603,7 @@ LookML dashboards. This feature now performs as expected.</p>
 <li>Expected Looker (Google Cloud core) deployment start: <strong>Monday, June 16, 2025</strong></li>
 <li>Expected Looker (Google Cloud core) final deployment: <strong>Monday, June 30, 2025</strong></li>
 </ul>
-<h3 id="breaking_23">Breaking</h3>
+<h3 id="breaking_24">Breaking</h3>
 <p>The <a href="https://cloud.google.com/looker/docs/embed-sdk-intro">Embed SDK</a> has been upgraded to release 2.0.0. While the 2.0.0 API is backwards-compatible with Embed SDK 1.8.x, the underlying implementation has changed for some functionality. SDK 1.8.x exported a number of classes. SDK 2.0.0 replaces these classes with interfaces that are marked as deprecated (alternative interfaces are identified). We recommend that applications use the interfaces that have an 'I' prefix (the interfaces that have prefixes are identical to the interfaces that don't have them). Applications that are upgraded to SDK 2.0.0 should continue to work and behave as they did previously. To take advantage of the API improvements, some refactoring will be required. The following major changes are included in Embed SDK 2.0.0:</p>
 <ul>
 <li>Navigating between dashboards, Explores, and Looks no longer requires that an iframe be recreated. Instead, the <code>loadDashboard</code>, <code>loadLook</code>, <code>loadExplore</code>, and <code>loadUrl</code> methods can be used to navigate within the Looker iframe.</li>

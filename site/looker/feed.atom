@@ -82,7 +82,30 @@ unchanged. For details, see <a href="https://docs.cloud.google.com/looker/docs/h
     <author>
       <name>Google Cloud</name>
     </author>
-    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:announcement:5</id>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:breaking:5</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>To retrieve generated SQL for a query with the <code>result_format</code> parameter set
+to <code>sql</code>, you must have the model-specific
+<a href="https://docs.cloud.google.com/looker/docs/admin-panel-users-roles#see_sql"><code>see_sql</code> permission</a> for the
+query's model. This requirement applies to embedded Look SQL and to Looker API
+endpoints, including
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/run_query"><code>run_query</code></a>,
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/run_inline_query"><code>run_inline_query</code></a>,
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/run_url_encoded_query"><code>run_url_encoded_query</code></a>,
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/create_query_task"><code>create_query_task</code></a>,
+and
+<a href="https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/query_task_results"><code>query_task_results</code></a>.
+For <a href="https://docs.cloud.google.com/looker/docs/merged-results">merged queries</a>, you must have the <code>see_sql</code>
+permission for every source query's model. If you don't have the required
+<code>see_sql</code> permission, Looker returns an HTTP <code>404 Not Found</code> status code.</p>
+<p>This issue was added on December 14, 2026.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:announcement:6</id>
     <published>2026-12-02T00:00:00+00:00</published>
     <updated>2026-12-02T00:00:00+00:00</updated>
     <content type="html"><![CDATA[<p>Starting December 2, 2026, Google Cloud deploys time-sensitive mandatory
@@ -192,7 +215,7 @@ version.</p>]]></content>
     <author>
       <name>Google Cloud</name>
     </author>
-    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:breaking:6</id>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:breaking:7</id>
     <published>2026-12-02T00:00:00+00:00</published>
     <updated>2026-12-02T00:00:00+00:00</updated>
     <content type="html"><![CDATA[<p>Queries that substitute a
@@ -213,7 +236,7 @@ a LookML <a href="https://docs.cloud.google.com/looker/docs/reference/param-fiel
     <author>
       <name>Google Cloud</name>
     </author>
-    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:breaking:7</id>
+    <id>urn:github:multani:gcp-changelog:looker:2026-12-02:breaking:8</id>
     <published>2026-12-02T00:00:00+00:00</published>
     <updated>2026-12-02T00:00:00+00:00</updated>
     <content type="html"><![CDATA[<p>When you change the host, port, or TLS settings for

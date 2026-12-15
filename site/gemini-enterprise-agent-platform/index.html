@@ -3072,6 +3072,21 @@
 
 
 <h1 id="gemini-enterprise-agent-platform">Gemini Enterprise Agent Platform</h1>
+<h2 id="2026-12-14">2026-12-14</h2>
+<h3 id="fixed">Fixed</h3>
+<p><strong>CodeMender updates (v0.28.0)</strong></p>
+<p>This release introduces updates to CodeMender:</p>
+<ul>
+<li><strong>Enhanced reporting and HTML dashboard</strong>: Upgraded <code>cm report</code> with filtering, grouping, run views, <code>--first-seen-since</code>, <code>--project</code> attribution, and a refreshed HTML dashboard.</li>
+<li><strong>Import filtering</strong>: Added <code>--exclude</code>, <code>--ignore-file</code>, and <code>--use-cmignore</code> flags to <code>cm report import</code> for excluding paths during report ingestion.</li>
+<li><strong>Security</strong>: Hardened execution sandbox and workspace path protections during scanning, verification, and remediation. We recommend upgrading to v0.28.0.</li>
+<li><strong>Bug fixes</strong>:</li>
+<li>Respected server retry backoff (<code>RetryInfo</code>) across CLI commands and session polling.</li>
+<li>Added validation for <code>scan.extensions.include</code> entries in project configuration files.</li>
+<li>Fixed an issue where unexpected client disconnections during process termination or memory exhaustion caused uncaught socket connection errors.</li>
+</ul>
+<p>For more information, see the <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender">CodeMender documentation</a>.</p>
+<hr />
 <h2 id="2026-12-11">2026-12-11</h2>
 <h3 id="feature">Feature</h3>
 <p><strong><a href="https://cloud.google.com/products#product-launch-stages">General Availability</a></strong>:
@@ -3425,7 +3440,7 @@ required permissions or one of the following dedicated predefined roles:</p>
 <li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#custom-service-account">Custom service account for Agent Runtime</a></li>
 <li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#roles">IAM roles in Gemini platform access control with IAM</a></li>
 </ul>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed_1">Fixed</h3>
 <p><strong>CodeMender updates (v0.27.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -3434,7 +3449,7 @@ required permissions or one of the following dedicated predefined roles:</p>
 <p>For more information, see the <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender">CodeMender documentation</a>.</p>
 <hr />
 <h2 id="2026-12-03">2026-12-03</h2>
-<h3 id="fixed_1">Fixed</h3>
+<h3 id="fixed_2">Fixed</h3>
 <p><strong>CodeMender updates (v0.26.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -3444,7 +3459,7 @@ required permissions or one of the following dedicated predefined roles:</p>
 <p>For more information, see the <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender">CodeMender documentation</a>.</p>
 <hr />
 <h2 id="2026-12-02">2026-12-02</h2>
-<h3 id="fixed_2">Fixed</h3>
+<h3 id="fixed_3">Fixed</h3>
 <p><strong>CodeMender updates (v0.25.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -3541,7 +3556,7 @@ cache writes. For prices, see the
 <a href="https://cloud.google.com/model-garden/pricing#codemender">CodeMender pricing</a>.</p>
 <p>For more information, see
 <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender#specifying-the-model">Specifying the model</a>.</p>
-<h3 id="fixed_3">Fixed</h3>
+<h3 id="fixed_4">Fixed</h3>
 <p><strong>CodeMender updates (v0.23.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -3679,7 +3694,7 @@ reasoning, coding, agentic, and visual performance. The model accepts text and
 image input and supports a context window of up to 1M tokens.</p>
 <p>For more information, see
 <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash-1017">DeepSeek-V4.1-Flash-1017</a>.</p>
-<h3 id="fixed_4">Fixed</h3>
+<h3 id="fixed_5">Fixed</h3>
 <p><strong>CodeMender updates (v0.22.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -3794,7 +3809,7 @@ individual end users. Targeted attribution helps prevent enforcement actions
 across an entire Google Cloud project.</p>
 <p>For formatting requirements and code samples, see
 <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring#pass-safety-identifier">Pass an end-user safety identifier in API calls</a>.</p>
-<h3 id="fixed_5">Fixed</h3>
+<h3 id="fixed_6">Fixed</h3>
 <p><strong>CodeMender updates (v0.21.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -3861,7 +3876,7 @@ order lifecycle states across <code>Declined</code>, <code>Cancelled</code>, and
 addition to <code>Pending review</code>, <code>Approved</code>, <code>Active</code>, and <code>Expired</code>. For more
 information, see
 <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/purchase-provisioned-throughput#check-order-status">Check order status</a>.</p>
-<h3 id="fixed_6">Fixed</h3>
+<h3 id="fixed_7">Fixed</h3>
 <p><strong>CodeMender updates (v0.20.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -3965,7 +3980,7 @@ synchronized audio through the
   <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/gemini-omni-models">Provisioned Throughput</a>
   (685 tokens per second per GSU).</li>
 </ul>
-<h3 id="fixed_7">Fixed</h3>
+<h3 id="fixed_8">Fixed</h3>
 <p><strong>CodeMender updates (v0.18.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -4063,7 +4078,7 @@ gateway. Use the <code>us-central1</code> registry for <code>global</code> and <
 2026</a> entry.
 For more information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway#agent-registry">Register your agents and destination
 resources</a>.</p>
-<h3 id="fixed_8">Fixed</h3>
+<h3 id="fixed_9">Fixed</h3>
 <p><strong>CodeMender updates (v0.17.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -4165,7 +4180,7 @@ and
 <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#connect-policy-engine">Connect the policy engine to Agent Gateway</a>.</p>
 <hr />
 <h2 id="2026-10-21">2026-10-21</h2>
-<h3 id="fixed_9">Fixed</h3>
+<h3 id="fixed_10">Fixed</h3>
 <p><strong>CodeMender updates (v0.16.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -4227,7 +4242,7 @@ is available in
 <a href="https://cloud.google.com/products#product-launch-stages">General Availability (GA)</a>
 for <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/nano-banana-2-1">Gemini Nano Banana 2.1</a>
 (<code>gemini-nano-banana-2.1</code>) on the <code>global</code> endpoint.</p>
-<h3 id="fixed_10">Fixed</h3>
+<h3 id="fixed_11">Fixed</h3>
 <p><strong>CodeMender updates (v0.15.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -4281,7 +4296,7 @@ cybersecurity use cases, is also available in GA behind the
 and the <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-argon">developer's guide to Gemini 4 Argon</a>.</p>
 <hr />
 <h2 id="2026-10-12">2026-10-12</h2>
-<h3 id="fixed_11">Fixed</h3>
+<h3 id="fixed_12">Fixed</h3>
 <p><strong>CodeMender updates (v0.14.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -4311,7 +4326,7 @@ and the <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/
 <p><strong>Anthropic's Claude Haiku 5.5</strong></p>
 <p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/haiku-5-5">Claude Haiku 5.5</a>
 is available in Model Garden.</p>
-<h3 id="fixed_12">Fixed</h3>
+<h3 id="fixed_13">Fixed</h3>
 <p><strong>CodeMender updates (v0.13.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -4335,7 +4350,7 @@ and editing, offering improved visual quality, prompt adherence, and text
 rendering across <code>1K</code>, <code>2K</code>, and <code>4K</code> output resolutions.</p>
 <hr />
 <h2 id="2026-10-05">2026-10-05</h2>
-<h3 id="fixed_13">Fixed</h3>
+<h3 id="fixed_14">Fixed</h3>
 <p><strong>CodeMender updates (v0.12.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -4369,7 +4384,7 @@ gateway and across Google Cloud services, tools, agents, and MCP servers.</p>
 is available in
 <a href="https://cloud.google.com/products#product-launch-stages">Preview</a> in Model
 Garden.</p>
-<h3 id="fixed_14">Fixed</h3>
+<h3 id="fixed_15">Fixed</h3>
 <p><strong>CodeMender updates (v0.11.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -4481,7 +4496,7 @@ is available in
 1.3 from Meta is a reasoning model trained for agentic workflows and
 competitive coding. It delivers higher first-attempt accuracy, reliable built-in
 tool calling with MCP support, and 1M-token long context for multi-step tasks.</p>
-<h3 id="fixed_15">Fixed</h3>
+<h3 id="fixed_16">Fixed</h3>
 <p><strong>CodeMender updates (v0.10.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -4504,7 +4519,7 @@ tool calling with MCP support, and 1M-token long context for multi-step tasks.</
 is available in Model Garden.</p>
 <hr />
 <h2 id="2026-09-21">2026-09-21</h2>
-<h3 id="fixed_16">Fixed</h3>
+<h3 id="fixed_17">Fixed</h3>
 <p><strong>CodeMender updates (v0.9.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -4586,7 +4601,7 @@ in Agent Studio.</p>
 <li><strong>Gemini 3.1 Flash-Lite Image (<code>gemini-3.1-flash-lite-image</code>)</strong>: Retirement date is scheduled for June 28, 2027 or later.</li>
 </ul>
 <p>For more information, see <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions">Gemini model versions and lifecycle</a>.</p>
-<h3 id="fixed_17">Fixed</h3>
+<h3 id="fixed_18">Fixed</h3>
 <p><strong>CodeMender updates (v0.7.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -4687,7 +4702,7 @@ page</a>.</p>
 <p><strong>Provisioned Throughput support for Gemini Omni</strong></p>
 <p>Provisioned Throughput supports Gemini Omni. To learn more, see
 <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/supported-models">supported models</a>.</p>
-<h3 id="fixed_18">Fixed</h3>
+<h3 id="fixed_19">Fixed</h3>
 <p><strong>CodeMender updates (v0.6.0)</strong></p>
 <p>This release introduces updates to CodeMender:</p>
 <ul>
@@ -5504,7 +5519,7 @@ more, see the <a href="https://docs.cloud.google.com/gemini-enterprise-agent-pla
 overview</a>.</p>
 <hr />
 <h2 id="2026-05-06">2026-05-06</h2>
-<h3 id="fixed_19">Fixed</h3>
+<h3 id="fixed_20">Fixed</h3>
 <p>Fixed an issue with <strong>Audio track extraction (Gemini Embedding 2 only)</strong> where the <code>audio_track_extraction</code> feature did not work. For more information, see <a href="https://issuetracker.google.com/504505771">Issue #504505771</a>.</p>
 <h3 id="change_14">Change</h3>
 <p><strong>Agent Platform Gemini 3.1 Flash Image and Gemini 3 Pro Image</strong></p>
@@ -5876,6 +5891,9 @@ changes:</p>
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#gemini-enterprise-agent-platform">Gemini Enterprise Agent Platform</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-14" class="nav-link">2026-12-14</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-12-11" class="nav-link">2026-12-11</a>
           </li>

@@ -1,5 +1,39 @@
 # API Gateway
 
+## 2026-12-14
+
+### Feature
+
+**Post-quantum key exchange for connections to backends**
+
+API Gateway is rolling out hybrid post-quantum key exchange
+(`X25519MLKEM768`) on TLS 1.3 connections from gateways to backend
+services. It protects backend traffic against "store now, decrypt later"
+attacks, in which an attacker records encrypted traffic now and decrypts it
+later with a quantum computer.
+
+New gateways offer post-quantum key exchange first, followed by existing
+gateways in phases. Backends that don't support post-quantum key exchange
+continue to use a classical key exchange. No configuration is required.
+
+If a backend, or a device in front of it, can't handle the larger TLS
+handshake, see
+[API request to a backend fails with a TLS error](https://docs.cloud.google.com/api-gateway/docs/troubleshoot#backend-tls).
+
+### Feature
+
+**TLS version and key exchange group in request logs**
+
+API Gateway request logs include the TLS version and the key exchange group of
+the connection to your backend, in the
+`jsonPayload.backendRequest.tlsVersion` and
+`jsonPayload.backendRequest.tlsGroup` fields. You can use these
+fields to see which TLS version and key exchange group your backend negotiates.
+
+For more information, see
+[Request logs](https://docs.cloud.google.com/api-gateway/docs/platform-logging#backend-tls-fields).
+
+---
 ## 2026-12-02
 
 ### Feature

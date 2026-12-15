@@ -50,6 +50,25 @@ include **On icon hover** notes, notes on compact KPI (Single Value) tiles
 classic layouts), and notes on public Looks. Non-hover tile notes remain
 unchanged. For details, see [HTML sanitization](https://docs.cloud.google.com/looker/docs/html-sanitization).
 
+### Breaking
+
+To retrieve generated SQL for a query with the `result_format` parameter set
+to `sql`, you must have the model-specific
+[`see_sql` permission](https://docs.cloud.google.com/looker/docs/admin-panel-users-roles#see_sql) for the
+query's model. This requirement applies to embedded Look SQL and to Looker API
+endpoints, including
+[`run_query`](https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/run_query),
+[`run_inline_query`](https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/run_inline_query),
+[`run_url_encoded_query`](https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/run_url_encoded_query),
+[`create_query_task`](https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/create_query_task),
+and
+[`query_task_results`](https://docs.cloud.google.com/looker/docs/reference/looker-api/latest/methods/Query/query_task_results).
+For [merged queries](https://docs.cloud.google.com/looker/docs/merged-results), you must have the `see_sql`
+permission for every source query's model. If you don't have the required
+`see_sql` permission, Looker returns an HTTP `404 Not Found` status code.
+
+This issue was added on December 14, 2026.
+
 ### Announcement
 
 Starting December 2, 2026, Google Cloud deploys time-sensitive mandatory

@@ -1,5 +1,1465 @@
 # Container Optimized OS
 
+## 2026-12-09
+
+### Change
+
+
+
+### cos-beta-138-20346-0-61
+
+|  |  |  |  |
+| --- | --- | --- | --- |
+| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
+| [COS-6.18.67](https://cos.googlesource.com/third_party/kernel/+/7d33e8d97a5d88945a7b72f7752b4993fa6100d9 ) | v29.9.3 | v2.4.2 | [See List](https://storage.googleapis.com/cos-tools/20346.0.61/lakitu/gpu_driver_versions.textproto) |
+
+### Change
+
+Added 64k page size support for iRDMA.
+
+### Change
+
+Added a splash screen which is displayed at login.
+
+### Change
+
+Added support for NVIDIA VR200 devices.
+
+### Change
+
+Added support for R620 NVIDIA drivers.
+
+### Change
+
+Added support for net-fs/lustre-client-drivers v2.14.0\_p256.
+
+### Change
+
+Added support for the `swiotlb=any` kernel command line parameter.
+
+### Change
+
+Enabled JSON support in net-firewall/nftables.
+
+### Change
+
+Enabled automatic loading of RDMA kernel modules when CX-9 devices are detected.
+
+### Change
+
+Enabled kernel configs CONFIG\_I2C\_TEGRA=m, CONFIG\_IOMMU\_DEFAULT\_DMA\_LAZY=y and CONFIG\_RTC\_DRV\_NCT3018Y=m.
+
+### Change
+
+Ensured time sync prior to TLS handshake.
+
+### Change
+
+Updated nvidia-container-toolkit to v1.18.2.
+
+### Change
+
+Updated the Linux kernel to v6.18.67.
+
+### Change
+
+Upgraded dev-libs/jansson to 2.15.1.
+
+### Change
+
+Upgraded net-firewall/nftables to v1.1.7.
+
+### Change
+
+Upgraded net-libs/libnftnl to v1.3.2.
+
+### Change
+
+Upgraded sys-apps/casfs to v0.1.24.
+
+### Feature
+
+Added KVM virtualization support for AMD CPUID faulting.
+
+### Feature
+
+Added RTC support in A4X-Max images.
+
+### Feature
+
+Added TPUDirect support.
+
+### Feature
+
+Added nvidia-container-toolkit to ARM images.
+
+### Feature
+
+Added support for installing the Vast 4.5.8 NFS client drivers with cos-dkms.
+
+### Feature
+
+Added support for loading the CephFS kernel driver.
+
+### Feature
+
+Added support for net-fs/lustre-client-driver v2.16.0\_p60.
+
+### Feature
+
+Added support for zswap in the Linux kernel.
+
+### Feature
+
+Enabled CONFIG\_ARM\_CCA\_GUEST in the Linux kernel for ARM64 to support guest attestation on Arm CCA Confidential VMs.
+
+### Feature
+
+Enabled CONFIG\_MEMORY\_FAILURE in the Linux kernel for ARM64. This should improve memory errors handling when running CUDA workloads.
+
+### Feature
+
+Enabled PCI peer-to-peer direct memory access for 64k kernels.
+
+### Feature
+
+The ext4 journal of the stateful partition is now resized appropriately with the rest of the stateful partition.
+
+### Fixed
+
+Added kernel patch to reduce bcache garbage collection sleep interval to prevent I/O stalls.
+
+### Fixed
+
+Added support for NVIDIA GRID driver version 580.159.03.
+
+### Fixed
+
+Added support for NVIDIA driver v580.178.04.
+
+### Fixed
+
+Added support for NVIDIA driver v580.196.07.
+
+### Fixed
+
+Added support for NVIDIA driver v580.196.11.
+
+### Fixed
+
+Added support for NVIDIA driver v595.112.07.
+
+### Fixed
+
+Added support for NVIDIA driver v595.112.13.
+
+### Fixed
+
+Added support for NVIDIA driver v595.91.07.
+
+### Fixed
+
+Added support for bare metal TPUs.
+
+### Fixed
+
+Added support for net-fs/lustre-client-drivers v2.14.0\_p259.
+
+### Fixed
+
+Added support for net-fs/lustre-client-drivers v2.14.0\_p262-r1.
+
+### Fixed
+
+Added the "watchdog\_timeout" module parameter to the idpf driver.
+
+### Fixed
+
+Changed google-guest-agent's plugin installation path to /var/lib/google/guest-agent.
+
+### Fixed
+
+Enabled periodic fstrim.timer to reclaim unused disk blocks on thin-provisioned storage.
+
+### Fixed
+
+Fixed a bug which could cause DOCA workloads to fail to initialize.
+
+### Fixed
+
+Fixed a segmentation fault in `nvme list` when NVMe firmware revision is blank (for example, on GCE PD Offload / Diorite virtual NVMe disks).
+
+### Fixed
+
+Fixed an issue where temporary efivarfs mounts under /tmp could persist after boot.
+
+### Fixed
+
+Masked nftables-restore.service to address a time-to-SSH regression.
+
+### Fixed
+
+Updated udev rule for protected\_stateful\_partition.
+
+### Fixed
+
+Updated app-admin/node-problem-detector to v0.8.25.
+
+### Fixed
+
+Updated toolbox to v20261020.
+
+### Fixed
+
+Updated dev-cpp/abseil-cpp to v20230802.0; dev-libs/flatbuffers to v24.3.25; sys-devel/autofdo to v0.30-r12; media-libs/cros-camera-hal-fake to v0.0.1-r616; chromeos-base/chromeos-installer to v0.1.0-r4432; chromeos-base/hardware\_verifier\_proto to v0.0.1-r819; chromeos-base/imageloader to v0.0.1-r2064; chromeos-base/libbrillo to v0.0.1-r2547; chromeos-base/libchrome to v0.0.1-r1242; chromeos-base/libhwsec-foundation to v0.0.1-r826; chromeos-base/libstorage to v0.0.1-r162; chromeos-base/metrics to v0.0.2-r3890; chromeos-base/perfetto to v48.1-r69; chromeos-base/quipper to v0.0.1-r3050; chromeos-base/system\_api to v0.0.1-r5972; chromeos-base/update\_engine to v0.0.3-r5184; chromeos-base/vboot\_reference to v1.0-r2986; dev-rust/vboot\_reference-sys to v1.0.0-r36; chromeos-base/verity to v0.0.1-r583; chromeos-base/vpd to v0.0.1-r339.
+
+### Fixed
+
+Updated dev-lang/rust, dev-lang/rust-host, dev-lang/rust-bootstrap to v1.84.1; dev-rust/protobuf-codegen to v2.28.0; dev-rust/system\_api to v0.24.53-r1596; dev-rust/third-party-crates-src to v0.0.1-r288.
+
+### Fixed
+
+Removed packages dev-util/bazel, dev-util/iwyu, dev-util/cvise, and
+chromeos-base/crash-reporter.
+
+### Fixed
+
+Updated dev-libs/isa-l to v2.32.1.
+
+### Fixed
+
+Updated google-guest-agent to v20261113.00.
+Added opt-in support for the ManagedWorkloadIdentity and GuestTelemetry extensions.
+
+### Fixed
+
+Updated sys-devel/binutils to v2.40.
+
+### Fixed
+
+Updated sys-devel/gdb to v15.1; sys-apps/flashrom to v0.9.9-r1758; and dev-python/pyopenssl to v24.2.1.
+
+### Fixed
+
+Updated sys-devel/llvm to v20.0\_pre547379; sys-libs/compiler-rt to v20.0\_pre547379; sys-libs/libcxx to v20.0\_pre547379; sys-libs/llvm-libunwind to v20.0\_pre547379.
+
+### Fixed
+
+Upgraded Kubernetes to 1.36.1.
+
+### Fixed
+
+Upgraded app-admin/fluent-bit to v4.2.8.
+
+### Fixed
+
+Upgraded app-admin/google-guest-configs to v20261114.03.
+
+### Fixed
+
+Upgraded app-admin/oslogin to v20261021.00.
+
+### Fixed
+
+Upgraded app-admin/sosreport to v4.12.0.
+
+### Fixed
+
+Upgraded app-arch/bzip2 to v1.0.8-r5.
+
+### Fixed
+
+Upgraded app-arch/gzip to v1.15.
+
+### Fixed
+
+Upgraded app-arch/lz4 to v1.11.1.
+
+### Fixed
+
+Upgraded app-arch/unzip to v6.0\_p31.
+
+### Fixed
+
+Upgraded app-arch/xz-utils to v5.8.4.
+
+### Fixed
+
+Upgraded app-arch/zstd to v1.5.7-r1.
+
+### Fixed
+
+Upgraded app-containers/docker, app-containers/docker-cli, and app-containers/docker-test to v29.9.3.
+
+### Fixed
+
+Upgraded app-containers/docker-credential-helpers to v0.9.13.
+
+### Fixed
+
+Upgraded app-containers/docker-registry-test to v2.8.3.
+
+### Fixed
+
+Upgraded app-containers/runc and app-containers/runc-test to v1.5.2.
+
+### Fixed
+
+Upgraded app-crypt/sbsigntools to v0.42.0 and net-misc/m2crypto to v0.42.0.
+
+### Fixed
+
+Upgraded app-editors/nano to v9.2.
+
+### Fixed
+
+Upgraded app-editors/vim and app-editors/vim-core to v9.2.1229.
+
+### Fixed
+
+Upgraded app-misc/ca-certificates to v20260816.3.131.1-r1. This removes the certificates affected by the eMudhra intermediate certificate compromise.
+
+### Fixed
+
+Upgraded app-misc/jq to v1.8.2.
+
+### Fixed
+
+Upgraded app-shells/dash to v0.5.13.6.
+
+### Fixed
+
+Upgraded chromeos-base/chromeos-common-script to v0.0.1-r675.
+
+### Fixed
+
+Upgraded chromeos-base/chromeos-dbus-bindings to v0.0.1-r2802.
+
+### Fixed
+
+Upgraded chromeos-base/debugd-client to v0.0.1-r2742.
+
+### Fixed
+
+Upgraded chromeos-base/google-breakpad to v2026.10.15.232609-r285.
+
+### Fixed
+
+Upgraded chromeos-base/minijail to v18-r200.
+
+### Fixed
+
+Upgraded chromeos-base/power\_manager-client to v0.0.1-r2976.
+
+### Fixed
+
+Upgraded chromeos-base/session\_manager-client to v0.0.1-r2838.
+
+### Fixed
+
+Upgraded dev-db/sqlite to v3.54.1.
+
+### Fixed
+
+Upgraded dev-lang/luajit to v2.1.1787165859.
+
+### Fixed
+
+Upgraded dev-libs/expat to v2.11.0.
+
+### Fixed
+
+Upgraded dev-libs/gmp to v6.3.0-r2.
+
+### Fixed
+
+Upgraded dev-libs/inih to v62.
+
+### Fixed
+
+Upgraded dev-libs/json-c to v0.19-r3.
+
+### Fixed
+
+Upgraded dev-libs/libaio to v0.3.113\_p8.
+
+### Fixed
+
+Upgraded dev-libs/libffi to v3.1-r9.
+
+### Fixed
+
+Upgraded dev-libs/libgcrypt to v1.12.4.
+
+### Fixed
+
+Upgraded dev-libs/libgpg-error to v1.61.
+
+### Fixed
+
+Upgraded dev-libs/libltdl to v2.6.2.
+
+### Fixed
+
+Upgraded dev-libs/libpcre2 to v10.49.
+
+### Fixed
+
+Upgraded dev-libs/libverto to v0.3.2-r1.
+
+### Fixed
+
+Upgraded dev-libs/libxml2 to v2.15.4.
+
+### Fixed
+
+Upgraded dev-libs/nspr to v4.40.
+
+### Fixed
+
+Upgraded dev-libs/nss to v3.134. This removes the certificates affected by the eMudhra intermediate certificate compromise.
+
+### Fixed
+
+Upgraded dev-libs/openssl from v3.5.6 to v3.5.9.
+
+### Fixed
+
+Upgraded dev-libs/popt to v1.19-r1.
+
+### Fixed
+
+Upgraded dev-libs/re2 to v0.2024.07.02-r1.
+
+### Fixed
+
+Upgraded dev-libs/userspace-rcu to v0.15.7.
+
+### Fixed
+
+Upgraded dev-libs/xxhash to v0.8.4.
+
+### Fixed
+
+Upgraded dev-python/cryptography to 48.0.1 to fix GHSA-537c.
+
+### Fixed
+
+Upgraded dev-python/pyjwt to v2.15.1.
+
+### Fixed
+
+Upgraded net-dns/c-ares to v1.34.9.
+
+### Fixed
+
+Upgraded net-fs/cifs-utils to v7.8 and sys-libs/talloc to v2.5.0.
+
+### Fixed
+
+Added support for net-fs/lustre-client-drivers v2.16.0\_p64.
+
+### Fixed
+
+Upgraded net-libs/gnutls to v3.8.13.
+
+### Fixed
+
+Upgraded net-libs/nghttp2 to v1.70.0.
+
+### Fixed
+
+Upgraded net-misc/chrony to v4.8-r2.
+
+### Fixed
+
+Upgraded net-misc/openssh to v10.6\_p2.
+
+### Fixed
+
+Upgraded net-misc/socat to v1.8.1.3.
+
+### Fixed
+
+Upgraded sys-apps/acl to v2.4.0-r2.
+
+### Fixed
+
+Upgraded sys-apps/attr to v2.6.0.
+
+### Fixed
+
+Upgraded sys-apps/ethtool to v7.0.
+
+### Fixed
+
+Upgraded sys-apps/hwdata to v0.413.
+
+### Fixed
+
+Upgraded sys-apps/less to v710.
+
+### Fixed
+
+Upgraded sys-apps/pciutils to v3.15.0.
+
+### Fixed
+
+Upgraded sys-apps/pv to v1.12.7.
+
+### Fixed
+
+Upgraded sys-apps/rootdev to v0.0.1-r52.
+
+### Fixed
+
+Upgraded sys-apps/xemu to v0.0.11.
+
+### Fixed
+
+Upgraded sys-auth/passwdqc to v2.1.0-r1.
+
+### Fixed
+
+Upgraded sys-devel/binutils-config to v5.6.
+
+### Fixed
+
+Upgraded sys-fs/e2fsprogs to v1.47.4.
+
+### Fixed
+
+Upgraded sys-fs/mdadm to v4.6-r1.
+
+### Fixed
+
+Upgraded sys-libs/glibc to v2.41-r5.
+
+### Fixed
+
+Upgraded sys-libs/libcap-ng to v0.9.6.
+
+### Fixed
+
+Upgraded sys-libs/libxcrypt to v4.5.2-r1.
+
+### Fixed
+
+Upgraded sys-libs/zlib to v1.4.
+
+### Fixed
+
+Upgraded sys-process/lsof to v4.99.7.
+
+### Fixed
+
+Upgraded virtual/pkgconfig to v3.
+
+### Security
+
+Added 32-bit syscall auditing for socket creation in cloud-audit-config.
+
+### Security
+
+Fixed CVE-2024-25621, CVE-2026-53488 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2024-41110 in cri-tools.
+
+### Security
+
+Fixed CVE-2024-45339 in kubernetes.
+
+### Security
+
+Fixed CVE-2024-4741 in dev-libs/openssl.
+
+### Security
+
+Fixed CVE-2025-15367 in dev-lang/python.
+
+### Security
+
+Fixed CVE-2025-31133 in cri-tools.
+
+### Security
+
+Fixed CVE-2025-52565 in nvidia-container-toolkit.
+
+### Security
+
+Fixed CVE-2025-65637, CVE-2026-84445 in node-problem-detector.
+
+### Security
+
+Fixed CVE-2025-8869 in dev-python/ensurepip-pip.
+
+### Security
+
+Fixed CVE-2025-9230 in dev-libs/openssl.
+
+### Security
+
+Fixed CVE-2026-0864 in dev-lang/python.
+
+### Security
+
+Fixed CVE-2026-103111 in dev-libs/libpcre.
+
+### Security
+
+Fixed CVE-2026-116587 in containerd.
+
+### Security
+
+Fixed CVE-2026-116587 in cos-extensions.
+
+### Security
+
+Fixed CVE-2026-116587 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2026-14456 in dev-libs/openssl.
+
+### Security
+
+Fixed CVE-2026-15146 in net-misc/wget.
+
+### Security
+
+Fixed CVE-2026-18220 in sys-libs/binutils-libs.
+
+### Security
+
+Fixed CVE-2026-19499, CVE-2026-18374 in sys-libs/glibc.
+
+### Security
+
+Fixed CVE-2026-25645 in dev-python/requests.
+
+### Security
+
+Fixed CVE-2026-26007 in dev-python/cryptography.
+
+### Security
+
+Fixed CVE-2026-29111 in sys-apps/systemd.
+
+### Security
+
+Fixed CVE-2026-29181 in guest-agent.
+
+### Security
+
+Fixed CVE-2026-3219 in dev-python/ensurepip-pip.
+
+### Security
+
+Fixed CVE-2026-33186 in cni-plugins.
+
+### Security
+
+Fixed CVE-2026-33186 in cri-tools.
+
+### Security
+
+Fixed CVE-2026-33186 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2026-33814 in auth-provider-gcp.
+
+### Security
+
+Fixed CVE-2026-35469 in cri-tools.
+
+### Security
+
+Fixed CVE-2026-35535 in app-admin/sudo.
+
+### Security
+
+Fixed CVE-2026-39821 in containerd.
+
+### Security
+
+Fixed CVE-2026-39827, CVE-2026-39828, CVE-2026-39829, CVE-2026-39830, CVE-2026-39831, CVE-2026-39832, CVE-2026-39833, CVE-2026-39834, CVE-2026-39835, CVE-2026-42508, CVE-2026-46595, CVE-2026-46597, and CVE-2026-46598 in dev-go/crypto.
+
+### Security
+
+Fixed CVE-2026-39831 in node-problem-detector.
+
+### Security
+
+Fixed CVE-2026-39831, CVE-2026-46595 in docker.
+
+### Security
+
+Fixed CVE-2026-39832, CVE-2026-46595 in kubernetes.
+
+### Security
+
+Fixed CVE-2026-39833 in nvidia-container-toolkit.
+
+### Security
+
+Fixed CVE-2026-39833, CVE-2026-39832, CVE-2026-39834, CVE-2026-39830, CVE-2026-42508 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2026-40225 in sys-apps/systemd.
+
+### Security
+
+Fixed CVE-2026-40355 and CVE-2026-40356 in app-crypt/mit-krb5.
+
+### Security
+
+Fixed CVE-2026-4046 in sys-libs/glibc.
+
+### Security
+
+Fixed CVE-2026-41567 in cri-tools.
+
+### Security
+
+Fixed CVE-2026-42250 in app-arch/bzip2.
+
+### Security
+
+Fixed CVE-2026-42508, CVE-2026-39830, CVE-2026-39834 in google-guest-agent.
+
+### Security
+
+Fixed CVE-2026-4438 in sys-libs/glibc.
+
+### Security
+
+Fixed CVE-2026-46595, CVE-2026-39831 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2026-46595, CVE-2026-39832 in cri-tools.
+
+### Security
+
+Fixed CVE-2026-53489 in docker.
+
+### Security
+
+Fixed CVE-2026-5435 in sys-libs/glibc.
+
+### Security
+
+Fixed CVE-2026-5450 in sys-libs/glibc.
+
+### Security
+
+Fixed CVE-2026-56391 in sys-apps/coreutils.
+
+### Security
+
+Fixed CVE-2026-58469, CVE-2026-58471, CVE-2026-58472 in net-misc/wget.
+
+### Security
+
+Fixed CVE-2026-58470 in net-misc/wget.
+
+### Security
+
+Fixed CVE-2026-59890 in dev-python/setuptools.
+
+### Security
+
+Fixed CVE-2026-63209 in node-problem-detector.
+
+### Security
+
+Fixed CVE-2026-63209, CVE-2025-65637, CVE-2026-71556 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2026-6368 in sys-libs/glibc.
+
+### Security
+
+Fixed CVE-2026-69247 in dev-python/cryptography.
+
+### Security
+
+Fixed CVE-2026-69249 in dev-python/cryptography.
+
+### Security
+
+Fixed CVE-2026-77214 in dev-libs/expat.
+
+### Security
+
+Fixed CVE-2026-78663 in containerd.
+
+### Security
+
+Fixed CVE-2026-78663 in cos-extensions.
+
+### Security
+
+Fixed CVE-2026-78663 in cri-tools.
+
+### Security
+
+Fixed CVE-2026-78663 in docker.
+
+### Security
+
+Fixed CVE-2026-78663 in google-guest-agent.
+
+### Security
+
+Fixed CVE-2026-78663 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2026-78663 in kubernetes.
+
+### Security
+
+Fixed CVE-2026-78663 in node-problem-detector.
+
+### Security
+
+Fixed CVE-2026-82474 in app-admin/sudo.
+
+### Security
+
+Fixed CVE-2026-84304 in cni-plugins.
+
+### Security
+
+Fixed CVE-2026-84304 in containerd.
+
+### Security
+
+Fixed CVE-2026-84304 in kubernetes.
+
+### Security
+
+Fixed CVE-2026-84304, CVE-2026-29181 in node-problem-detector.
+
+### Security
+
+Fixed CVE-2026-84304, CVE-2026-32285 in cri-tools.
+
+### Security
+
+Fixed CVE-2026-84304, CVE-2026-34986 in google-guest-agent.
+
+### Security
+
+Fixed CVE-2026-84304, CVE-2026-45022, CVE-2026-84445 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2026-84445 in containerd.
+
+### Security
+
+Fixed CVE-2026-84445 in kubernetes.
+
+### Security
+
+Fixed CVE-2026-84445, CVE-2025-52881 in cri-tools.
+
+### Security
+
+Fixed CVE-2026-84445, CVE-2026-24051, CVE-2026-84304, CVE-2026-39831, CVE-2026-39829, CVE-2026-39834, CVE-2026-34986, CVE-2026-39835, CVE-2026-39832, CVE-2026-39827, CVE-2026-81870, CVE-2026-46598, CVE-2026-29181, CVE-2026-39830, CVE-2026-46595, CVE-2026-39828, CVE-2026-25680, CVE-2026-39833, CVE-2026-39883, CVE-2026-84303, CVE-2026-46597, CVE-2026-42508 in cos-extensions.
+
+### Security
+
+Fixed CVE-2026-84445, CVE-2026-32285 in cni-plugins.
+
+### Security
+
+Fixed CVE-2026-8643, CVE-2026-13346, CVE-2026-6357 in dev-python/ensurepip-pip.
+
+### Security
+
+Fixed CVE-2026-86805 in sys-libs/glibc.
+
+### Security
+
+Fixed CVE-2026-89092 in sys-libs/glibc.
+
+### Security
+
+Fixed CVE-2026-90054 in the Linux kernel.
+
+### Security
+
+Fixed CVE-2026-98432 in the Linux kernel.
+
+### Security
+
+Fixed CVE-2026-99999 in the Linux kernel.
+
+### Security
+
+Fixed GHSA-hrxh-6v49-42gf in cri-tools.
+
+### Security
+
+Fixed KCTF-8173f7e in the Linux kernel.
+
+### Security
+
+Restricted kdump report permission.
+
+### Security
+
+Updated dev-go/net to v0.55.0 to fix CVE-2026-25680.
+
+### Security
+
+Updated app-arch/brotli to 1.0.10. This resolves CVE-2026-111497.
+
+### Security
+
+Fixed CVE-2026-46680, CVE-2026-50195, CVE-2026-53488, and CVE-2026-53492 in containerd.
+
+### Security
+
+Updated cos-gpu-installer to v2.8.1. It installs microcode firmware for VR200 and for R615 and newer GPU driver versions.
+
+### Security
+
+Fixed CVE-2026-18924, CVE-2026-13608, CVE-2026-80229, CVE-2026-80255, and CVE-2026-19931 in net-misc/curl.
+
+### Security
+
+Updated dev-libs/libusb to 1.0.30 to fix CVE-2026-23679 and CVE-2026-47104.
+
+### Security
+
+Updated dev-python/urllib3 to 2.8.0. This resolves CVE-2026-97687 and CVE-2026-97689.
+
+### Security
+
+Updated glib and gdbus-codegen to v2.89.1. This resolves CVE-2026-58013, CVE-2026-58014, CVE-2026-58015, and CVE-2026-58016.
+
+### Security
+
+Fixed CVE-2026-101918 and CVE-2026-102275 in dev-python/pyjwt.
+
+### Security
+
+Upgraded app-containers/containerd to v2.4.2. This fixes CVE-2026-95839.
+
+### Security
+
+Fixed CVE-2026-111943 in dev-lang/go.
+
+### Security
+
+Fixed CVE-2026-39822 in dev-lang/go.
+
+### Security
+
+Fixed CVE-2026-94447 in dev-lang/go.
+
+### Security
+
+Upgraded dev-lang/go to v1.27.4. This fixes CVE-2026-97043, CVE-2026-97040, CVE-2026-97034, CVE-2026-97033.
+
+### Security
+
+Fixed CVE-2026-15308 in dev-lang/python.
+
+### Security
+
+Fixed CVE-2026-19445 in dev-lang/python.
+
+### Security
+
+Upgraded dev-lang/python to v3.13.18. This fixes CVE-2026-12345.
+
+### Security
+
+Fixed CVE-2026-102633 in dev-libs/expat.
+
+### Security
+
+Fixed CVE-2026-0989, CVE-2026-0990, and CVE-2026-0992 in dev-libs/libxml2.
+
+### Security
+
+Upgraded dev-python/oauthlib to v4.0.1. This fixes CVE-2026-49272.
+
+### Security
+
+Upgraded dev-python/pyasn1 to v0.6.5. This fixes CVE-2026-59884, CVE-2026-119196, CVE-2026-59885, CVE-2026-59886.
+
+### Security
+
+Upgraded github.com/prometheus/prometheus to v0.305.3 in node-problem-detector to fix CVE-2026-42154.
+
+### Security
+
+Upgraded net-libs/libpcap to v1.10.7. This fixes CVE-2026-0799.
+
+### Security
+
+Fixed CVE-2026-58055 in net-libs/nghttp2.
+
+### Security
+
+Upgraded net-misc/curl to v8.23.0. This fixes CVE-2026-92392.
+
+### Security
+
+Fixed CVE-2026-35387 and CVE-2026-35388 in net-misc/openssh.
+
+### Security
+
+Upgraded net-misc/rsync to v3.5.2. This fixes CVE-2026-119741.
+
+### Security
+
+Fixed CVE-2026-53791, CVE-2026-53784, CVE-2026-53786, CVE-2026-53789, CVE-2026-53795, CVE-2026-53797, CVE-2026-53798, CVE-2026-53799, CVE-2026-53800, CVE-2026-53801, CVE-2026-53802, CVE-2026-53803, CVE-2026-70455, CVE-2026-70457, CVE-2026-70459, CVE-2026-70461, and CVE-2026-70463 in net-misc/rsync.
+
+### Security
+
+Fixed CVE-2026-35177 in app-editors/vim and app-editors/vim-core.
+
+### Change
+
+Runtime sysctl changes:
+
+* Changed: fs.epoll.max\_user\_watches: 1808094 -> 1807627
+* Changed: fs.fanotify.max\_user\_marks: 68395 -> 68378
+* Changed: fs.inotify.max\_user\_watches: 64173 -> 64158
+* Changed: kernel.threads-max: 63460 -> 63443
+* Changed: user.max\_cgroup\_namespaces: 31730 -> 31721
+* Changed: user.max\_fanotify\_marks: 68395 -> 68378
+* Changed: user.max\_inotify\_watches: 64173 -> 64158
+* Changed: user.max\_ipc\_namespaces: 31730 -> 31721
+* Changed: user.max\_mnt\_namespaces: 31730 -> 31721
+* Changed: user.max\_net\_namespaces: 31730 -> 31721
+* Changed: user.max\_pid\_namespaces: 31730 -> 31721
+* Changed: user.max\_time\_namespaces: 31730 -> 31721
+* Changed: user.max\_user\_namespaces: 31730 -> 31721
+* Changed: user.max\_uts\_namespaces: 31730 -> 31721
+* Changed: vm.lowmem\_reserve\_ratio: 256 256 32 0 -> 256 256 32 0 0
+
+### Change
+
+
+
+### cos-dev-139-20408-0-0
+
+|  |  |  |  |
+| --- | --- | --- | --- |
+| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |
+| [COS-6.18.65](https://cos.googlesource.com/third_party/kernel/+/f4f8b27d0febd2e728ff68ac1cbbfac252a7baa7 ) | v29.9.3 | v2.4.2 | [See List](https://storage.googleapis.com/cos-tools/20408.0.0/lakitu/gpu_driver_versions.textproto) |
+
+### Change
+
+Added support for NVIDIA VR200 devices.
+
+### Change
+
+Added support for R620 Nvidia drivers.
+
+### Change
+
+Enabled JSON support in net-firewall/nftables.
+
+### Change
+
+Updated dev-lang/rust, dev-lang/rust-host and dev-lang/rust-bootstrap to v1.98.1.
+
+### Change
+
+Updated dev-libs/libbpf to v1.4.5.
+
+### Change
+
+Updated dev-rust/bindgen to v0.72.1.
+
+### Change
+
+Updated dev-util/pahole to v1.27.
+
+### Change
+
+Updated sys-devel/binutils to v2.47.
+
+### Change
+
+Updated the Linux kernel to v6.18.65.
+
+### Change
+
+Upgraded dev-libs/jansson to 2.15.1.
+
+### Change
+
+Upgraded net-firewall/nftables to v1.1.7.
+
+### Change
+
+Upgraded net-libs/libnftnl to v1.3.2.
+
+### Change
+
+Upgraded vim and vim-core to 9.2.1373.
+
+### Feature
+
+Enabled CONFIG\_SWIOTLB\_DYNAMIC in the arm64 kernel.
+
+### Fixed
+
+Added support for NVIDIA driver v580.196.11.
+
+### Fixed
+
+Fixed a TCP stream corruption issue that occurred on N4 VMs.
+
+### Fixed
+
+Fixed a kernel deadlock in \_\_mm\_cid\_try\_get() that could cause softlockup panics or node freezes under dynamic cpuset/CPU affinity changes.
+
+### Fixed
+
+Fixed a segmentation fault in `nvme list` when NVMe firmware revision is blank (e.g., on GCE PD Offload / Diorite virtual NVMe disks).
+
+### Fixed
+
+Fixed an integer overflow issue in TCP congestion control.
+
+### Fixed
+
+Fixed an issue in the GVE driver that sometimes resulted in incorrect packet checksums
+
+### Fixed
+
+Updated google-guest-agent to v20261113.00.
+Added opt-in support for the ManagedWorkloadIdentity and GuestTelemetry extensions.
+
+### Fixed
+
+Upgraded app-admin/google-guest-configs to v20261114.03.
+
+### Fixed
+
+Upgraded app-admin/oslogin to v20261114.00.
+
+### Fixed
+
+Upgraded app-arch/lz4 to v1.11.1.
+
+### Fixed
+
+Upgraded app-containers/docker, app-containers/docker-cli, and app-containers/docker-test to v29.9.3.
+
+### Fixed
+
+Upgraded app-editors/nano to v9.3.
+
+### Fixed
+
+Upgraded app-misc/ca-certificates to v20260816.3.131.1-r1.
+
+### Fixed
+
+Upgraded app-shells/dash to v0.5.13.6.
+
+### Fixed
+
+Upgraded chromeos-base/chromeos-common-script to v0.0.1-r676.
+
+### Fixed
+
+Upgraded chromeos-base/debugd-client to v0.0.1-r2743.
+
+### Fixed
+
+Upgraded chromeos-base/google-breakpad to v2026.11.20.162838-r289.
+
+### Fixed
+
+Upgraded chromeos-base/session\_manager-client to v0.0.1-r2841.
+
+### Fixed
+
+Upgraded dev-libs/expat to v2.11.0.
+
+### Fixed
+
+Upgraded dev-libs/nspr to v4.41.
+
+### Fixed
+
+Upgraded dev-libs/nss to v3.134.
+
+### Fixed
+
+Upgraded dev-libs/userspace-rcu to v0.15.7.
+
+### Fixed
+
+Upgraded dev-libs/xxhash to v0.8.4.
+
+### Fixed
+
+Upgraded dev-python/cryptography to 48.0.1 to fix GHSA-537c.
+
+### Fixed
+
+Upgraded dev-python/pyjwt to v2.15.1.
+
+### Fixed
+
+Upgraded net-libs/gnutls to v3.8.14.
+
+### Fixed
+
+Upgraded net-libs/nghttp2 to v1.71.0.
+
+### Fixed
+
+Upgraded net-misc/openssh to v10.6\_p2.
+
+### Fixed
+
+Upgraded sys-apps/ethtool to v7.2.
+
+### Fixed
+
+Upgraded sys-apps/hwdata to v0.413.
+
+### Fixed
+
+Upgraded sys-apps/makedumpfile to v1.8.0.
+
+### Fixed
+
+Upgraded sys-apps/pv to v1.12.7.
+
+### Fixed
+
+Upgraded sys-libs/libxcrypt to v4.5.2-r1.
+
+### Fixed
+
+Upgraded sys-libs/zlib to v1.4.
+
+### Security
+
+Added 32-bit syscall auditing for socket creation in cloud-audit-config.
+
+### Security
+
+Fixed CVE-2024-45339 in kubernetes.
+
+### Security
+
+Fixed CVE-2025-11065 in nvidia-container-toolkit.
+
+### Security
+
+Fixed CVE-2025-15367 in dev-lang/python.
+
+### Security
+
+Fixed CVE-2025-31133 in cri-tools.
+
+### Security
+
+Fixed CVE-2025-65637, CVE-2026-84445 in node-problem-detector.
+
+### Security
+
+Fixed CVE-2026-15146 in net-misc/wget.
+
+### Security
+
+Fixed CVE-2026-19499, CVE-2026-18374 in sys-libs/glibc.
+
+### Security
+
+Fixed CVE-2026-26007 in dev-python/cryptography.
+
+### Security
+
+Fixed CVE-2026-3219, CVE-2026-6357 in dev-python/ensurepip-pip.
+
+### Security
+
+Fixed CVE-2026-32285 in cni-plugins.
+
+### Security
+
+Fixed CVE-2026-33814 in auth-provider-gcp.
+
+### Security
+
+Fixed CVE-2026-35535 in app-admin/sudo.
+
+### Security
+
+Fixed CVE-2026-39821 in containerd.
+
+### Security
+
+Fixed CVE-2026-4046 in sys-libs/glibc.
+
+### Security
+
+Fixed CVE-2026-53493 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2026-6409 in dev-libs/protobuf.
+
+### Security
+
+Fixed CVE-2026-69248 in dev-python/cryptography.
+
+### Security
+
+Fixed CVE-2026-69249, CVE-2026-69247 in dev-python/cryptography.
+
+### Security
+
+Fixed CVE-2026-71556, CVE-2026-116587, CVE-2025-65637 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2026-78663 in containerd.
+
+### Security
+
+Fixed CVE-2026-78663 in cos-extensions.
+
+### Security
+
+Fixed CVE-2026-78663 in cri-tools.
+
+### Security
+
+Fixed CVE-2026-78663 in docker.
+
+### Security
+
+Fixed CVE-2026-78663 in google-guest-agent.
+
+### Security
+
+Fixed CVE-2026-78663 in google-osconfig-agent.
+
+### Security
+
+Fixed CVE-2026-78663 in kubernetes.
+
+### Security
+
+Fixed CVE-2026-78663 in node-problem-detector.
+
+### Security
+
+Fixed CVE-2026-84304 in kubernetes.
+
+### Security
+
+Fixed CVE-2026-84445, CVE-2025-52881 in cri-tools.
+
+### Security
+
+Fixed CVE-2026-86805 in sys-libs/glibc.
+
+### Security
+
+Fixed CVE-2026-95838 in google-osconfig-agent.
+
+### Security
+
+Fixed GHSA-hrxh-6v49-42gf in cri-tools.
+
+### Security
+
+Restricted kdump report permission.
+
+### Security
+
+Updated cos-gpu-installer to v2.8.1.
+
+### Security
+
+Updated dev-libs/libusb to 1.0.30 to fix CVE-2026-23679 and CVE-2026-47104.
+
+### Security
+
+Updated dev-python/urllib3 to 2.8.0. This resolves CVE-2026-97687 and CVE-2026-97689.
+
+### Security
+
+Fixed CVE-2026-101918 and CVE-2026-102275 in dev-python/pyjwt.
+
+### Security
+
+Upgraded app-containers/containerd to v2.4.2. This fixes CVE-2026-95839.
+
+### Security
+
+Upgraded dev-lang/go to v1.27.4. This fixes CVE-2026-97037, CVE-2026-97035, CVE-2026-97033, CVE-2026-97043, CVE-2026-97040.
+
+### Security
+
+Upgraded dev-lang/python to v3.13.18. This fixes CVE-2026-12345.
+
+### Security
+
+Fixed CVE-2026-102633 in dev-libs/expat
+
+### Security
+
+Upgraded dev-python/idna to 3.20. This fixes CVE-2026-45409 and CVE-2024-3651.
+
+### Security
+
+Upgraded dev-python/oauthlib to v4.0.1. This fixes CVE-2026-49272.
+
+### Security
+
+Upgraded dev-python/pyasn1 to v0.6.5. This fixes CVE-2026-59884, CVE-2026-119196, CVE-2026-59885, CVE-2026-59886.
+
+### Security
+
+Upgraded github.com/prometheus/prometheus to v0.305.3 in node-problem-detector to fix CVE-2026-42154.
+
+### Security
+
+Upgraded net-analyzer/tcpdump to 4.99.4-r1 (fixes CVE-2018-16301).
+
+### Security
+
+Upgraded net-libs/libpcap to v1.10.7. This fixes CVE-2026-0799.
+
+### Security
+
+Upgraded net-misc/curl to v8.23.0. This fixes CVE-2026-92392.
+
+### Security
+
+Upgraded net-misc/rsync to v3.5.2. This fixes CVE-2026-119741.
+
+### Security
+
+Upgraded x11-libs/libX11 and x11-misc/compose-tables to 1.8.13 (fixes CVE-2023-43787, CVE-2023-43786, CVE-2023-43785, CVE-2023-3138).
+
+---
 ## 2026-12-07
 
 ### Change

@@ -2,26 +2,23 @@
 
 ## 2026-12-14
 
-### Breaking
+### Change
 
-Starting December 14, 2026, Dialogflow CX no longer includes raw value
-authentication credentials (API keys, OAuth client secrets, bearer tokens,
-username/password, and static HTTP `Authorization` headers) when exporting
-agents, flows, playbooks, or tools. Migrate affected
-[webhooks](https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook#secret-manager-auth) and
-[OpenAPI tools](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool#secret-manager-auth)
-to Secret Manager authentication to preserve credentials across export and
-restore workflows. If you previously exported agents, flows, playbooks, or
-tools containing raw credentials, review those exports and rotate any exposed
-credentials. Additionally,
-[`Playbooks.ImportPlaybook`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.playbooks/import)
-clears embedded raw authentication credentials from imported playbook tools
-(including playbooks exported before December 14, 2026), retaining only Secret
-Manager references and pure `$session.params.<path>` or
-`$request.payload.<path>` parameter references for bearer tokens and connector
-end-user authentication. For imported OAuth tools, `client_id` is also cleared
-and must be re-entered after import, even when `client_secret` uses Secret
-Manager.
+In Dialogflow CX, the `Execution Sequence` list in
+[`QueryResult.diagnostic_info`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/QueryResult#FIELDS.diagnostic_info)
+limits response size for large responses: individual top-level parameter values
+larger than 64 KiB are replaced with a byte-size omission note (full
+final-turn values remain in `QueryResult.parameters`), and if the sequence still
+exceeds 1 MiB, it retains the initial state step and as many of the most recent
+steps as fit with an omission summary marker in between.
+
+### Deprecated
+
+The legacy Dialogflow ES [Slack](https://docs.cloud.google.com/dialogflow/es/docs/integrations/slack)
+test-bot integration (**Test In Slack** / `@dialogflow-bot`) is deprecated and
+no longer processes webhook events or starts new test-bot sessions (start
+requests fail with `FAILED_PRECONDITION`). Customer-owned Slack apps
+configured through the Slack Developer Console are unaffected.
 
 ### Feature
 
@@ -41,6 +38,50 @@ system functions enforce a maximum output length of 1,000,000 characters and
 fail with an error when exceeded. `$sys.func.SUBSTITUTE` also fails if a
 replacement string's `$` character count multiplied by a match length exceeds
 1,000,000 characters, even if the expanded output would fit.
+
+### Security
+
+The Dialogflow ES
+[Dialogflow Messenger](https://docs.cloud.google.com/dialogflow/es/docs/integrations/dialogflow-messenger)
+webhook strips caller-supplied `session` fields and non-public request and
+response fields. It also restricts
+incoming `DetectIntentRequest` payloads to the fields sent by the Dialogflow
+Messenger widget (`queryInput.text` with `text` and `languageCode`,
+`queryInput.event` with `name`, `parameters`, and `languageCode`, and
+`queryParams.timeZone`, `queryParams.geoLocation`, and `queryParams.payload`),
+dropping other fields such as `queryParams.contexts` and rejecting requests missing
+`text` or `event` input with HTTP `400 Bad Request`.
+
+### Feature
+
+In Dialogflow CX, you can enable
+[advanced timeout-based end of speech sensitivity](https://docs.cloud.google.com/dialogflow/cx/docs/concept/advanced-speech#advanced-end-of-speech-sensitivity)
+(`use_timeout_based_endpointing`) independently at the flow, page, parameter
+(API), playbook, and playbook handler fulfillment levels without enabling it at
+the agent level first. In the console, clicking **Customize** on a lower-level
+resource initializes its speech settings from the inherited upper level and
+lets you enable or disable timeout-based endpointing per level.
+
+### Breaking
+
+Dialogflow CX no longer includes raw value
+authentication credentials (API keys, OAuth client secrets, bearer tokens,
+username/password, and static HTTP `Authorization` headers) when exporting
+agents, flows, playbooks, or tools. Migrate affected
+[webhooks](https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook#secret-manager-auth) and
+[OpenAPI tools](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool#secret-manager-auth)
+to Secret Manager authentication to preserve credentials across export and
+restore workflows. If you previously exported agents, flows, playbooks, or
+tools containing raw credentials, review those exports and rotate any exposed
+credentials. Additionally,
+[`Playbooks.ImportPlaybook`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.playbooks/import)
+clears embedded raw authentication credentials from imported playbook tools
+(including playbooks exported before December 14, 2026), retaining only Secret
+Manager references and pure `$session.params.<path>` or
+`$request.payload.<path>` parameter references for bearer tokens and connector
+end-user authentication. For imported OAuth tools, `client_id` is also cleared
+and must be re-entered after import, even when `client_secret` uses Secret
+Manager.
 
 ---
 ## 2026-12-07

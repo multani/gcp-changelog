@@ -3072,6 +3072,107 @@
 
 
 <h1 id="apigee-hybrid">Apigee hybrid</h1>
+<h2 id="2026-12-14">2026-12-14</h2>
+<h3 id="announcement">Announcement</h3>
+<h3 id="v11412">v1.14.12</h3>
+<p>On December 14, 2026, we released an updated version of the Apigee hybrid
+software, v1.14.12.</p>
+<ul>
+<li>For information about upgrading, see
+  <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.14/upgrade">Upgrading Apigee hybrid to v1.14.12</a>.</li>
+<li>For information about new installations, see
+  <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.14/big-picture">The big picture</a>.</li>
+</ul>
+<p><strong>Note:</strong> This is a patch release. The container images used in patch releases are
+integrated with the Apigee hybrid Helm charts. Upgrading to a patch by using
+the Helm chart automatically updates the images. You don't typically need to
+make manual image changes. For information about container image support in
+Apigee hybrid releases, see
+<a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
+<h3 id="fixed">Fixed</h3>
+<h4 id="fixed-in-this-release">Fixed in this release</h4>
+<table>
+<thead>
+<tr>
+<th>Bug ID</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>593316683</strong></td>
+<td><strong>Security fix for Apigee. Enforced per-document limits on XML DTD entity declarations, entity expansion count, and expanded entity characters in the Apigee XML parser to prevent denial-of-service <code>OutOfMemoryError</code> issues from entity-expansion payloads.</strong></td>
+</tr>
+<tr>
+<td><strong>592890406</strong></td>
+<td><strong>Security fix for Apigee. Fixed a regular-expression backtracking issue in wildcard pattern matching (used by policies such as <code>ParseDialogflowRequest</code>, <code>ExtractVariables</code>, <code>DataCapture</code>, and flow <code>Matches</code> or <code>MatchesPath</code> conditions) that can cause high Message Processor CPU utilization.</strong></td>
+</tr>
+<tr>
+<td><strong>592886274</strong></td>
+<td><strong>Security fix for Apigee. Hardened the <code>JavaCallout</code> and <code>Script</code> policy sandbox: Apigee hybrid evaluates untrusted tasks on shared JDK thread pools (such as <code>CompletableFuture.runAsync</code>, <code>CompletableFuture.supplyAsync</code>, <code>parallelStream</code>, and <code>CompletableFuture.delayedExecutor</code>) against the runtime security policy and blocks untrusted thread creation that bypasses sandbox confinement.</strong></td>
+</tr>
+<tr>
+<td><strong>591190905</strong></td>
+<td><strong>Apigee hybrid Java components (including <code>apigee-runtime</code>, <code>apigee-synchronizer</code>, and <code>apigee-mart-server</code>) pass <code>-XX:+ExitOnOutOfMemoryError</code> by default so Kubernetes restarts pods on JVM <code>OutOfMemoryError</code> events. Fixed the Message Processor analytics collector to requeue rejected batches without throwing <code>Queue full</code> errors and to recover drainer executors after fatal scheduling or logging errors.</strong></td>
+</tr>
+<tr>
+<td><strong>589954878</strong></td>
+<td><strong>Fixed an issue where an environment or organization remained in the <code>releasing</code> state after its service account keys were moved to a <code>SecretProviderClass</code> during an upgrade.</strong></td>
+</tr>
+<tr>
+<td><strong>587374496</strong></td>
+<td><strong>Fixed an issue where <code>TargetServer</code> <code>&lt;SSLInfo&gt;&lt;CommonName&gt;</code> validation wasn't enforced on initial NIO <code>HTTPClient</code> forward-proxy <code>CONNECT</code> tunnel connections. Before sending requests on these connections, Apigee hybrid now enforces <code>&lt;CommonName&gt;</code> validation, <code>HTTPClient.must.use.TLSv1</code>, and TLS session invalidation when session resumption or the negotiated TLS protocol is disallowed, and rejects TLS tunnels where a forward proxy sends unexpected data after <code>CONNECT 200</code>.</strong></td>
+</tr>
+<tr>
+<td><strong>584904476</strong></td>
+<td><strong>Security fix for Apigee. Confined Cassandra backup-and-restore (<code>apigee-hybrid-cassandra-client</code>) archive extraction to the designated restore directory.</strong></td>
+</tr>
+<tr>
+<td><strong>582604902</strong></td>
+<td><strong>Fixed an issue where Cassandra non-CSI backup and restore operations in <code>apigee-hybrid-cassandra-client</code> didn't close all CQL connections after use.</strong></td>
+</tr>
+<tr>
+<td><strong>436041866</strong></td>
+<td><strong>Fixed an issue where <code>apigee-runtime</code> NIO client error logs (such as <code>eof unexpected</code> and <code>onConnectTimeout</code>) were missing <code>messageId</code> and <code>trackingId</code>.</strong></td>
+</tr>
+<tr>
+<td><strong>434379645</strong></td>
+<td><strong>Fixed an issue where long HTTP <code>User-Agent</code> headers caused high Message Processor CPU utilization from regular-expression backtracking. Apigee hybrid truncates <code>User-Agent</code> strings longer than 256 characters before analytics parsing. To change this limit (up to <code>2048</code>), set <code>conf_analytics_com.apigee.ax.useragent.max.length</code> under <code>runtime.cwcAppend</code> in your <code>overrides.yaml</code> file; for an example, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.14/configure-target-timeout-limit">Configure target timeout limit</a>.</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="security">Security</h3>
+<table>
+<thead>
+<tr>
+<th>Bug ID</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>N/A</strong></td>
+<td><strong>Security fixes for <code>apigee-asm-ingress</code>.</strong>  This addresses the following vulnerabilities:  * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145366">CVE-2026-145366</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145367">CVE-2026-145367</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145368">CVE-2026-145368</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145369">CVE-2026-145369</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145370">CVE-2026-145370</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145371">CVE-2026-145371</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145372">CVE-2026-145372</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-18374">CVE-2026-18374</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19499">CVE-2026-19499</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19542">CVE-2026-19542</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5435">CVE-2026-5435</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6238">CVE-2026-6238</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6368">CVE-2026-6368</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6791">CVE-2026-6791</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-77117">CVE-2026-77117</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80489">CVE-2026-80489</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-8674">CVE-2026-8674</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86805">CVE-2026-86805</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-89092">CVE-2026-89092</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95818">CVE-2026-95818</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97033">CVE-2026-97033</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97034">CVE-2026-97034</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97035">CVE-2026-97035</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97036">CVE-2026-97036</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97037">CVE-2026-97037</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97038">CVE-2026-97038</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97039">CVE-2026-97039</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97040">CVE-2026-97040</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97041">CVE-2026-97041</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97042">CVE-2026-97042</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97043">CVE-2026-97043</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97054">CVE-2026-97054</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97399">CVE-2026-97399</a></td>
+</tr>
+<tr>
+<td><strong>N/A</strong></td>
+<td><strong>Security fixes for <code>apigee-asm-istiod</code>.</strong>  This addresses the following vulnerabilities:  * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145366">CVE-2026-145366</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145367">CVE-2026-145367</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145368">CVE-2026-145368</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145369">CVE-2026-145369</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145370">CVE-2026-145370</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145371">CVE-2026-145371</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145372">CVE-2026-145372</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-18374">CVE-2026-18374</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19499">CVE-2026-19499</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19542">CVE-2026-19542</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5435">CVE-2026-5435</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6238">CVE-2026-6238</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6368">CVE-2026-6368</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6791">CVE-2026-6791</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-77117">CVE-2026-77117</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80489">CVE-2026-80489</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-8674">CVE-2026-8674</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86805">CVE-2026-86805</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-89092">CVE-2026-89092</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95818">CVE-2026-95818</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97033">CVE-2026-97033</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97034">CVE-2026-97034</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97035">CVE-2026-97035</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97036">CVE-2026-97036</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97037">CVE-2026-97037</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97038">CVE-2026-97038</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97039">CVE-2026-97039</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97040">CVE-2026-97040</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97041">CVE-2026-97041</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97042">CVE-2026-97042</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97043">CVE-2026-97043</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97054">CVE-2026-97054</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97399">CVE-2026-97399</a></td>
+</tr>
+<tr>
+<td><strong>N/A</strong></td>
+<td><strong>Security fixes for <code>apigee-open-telemetry-collector</code>.</strong>  This addresses the following vulnerabilities:  * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97033">CVE-2026-97033</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97034">CVE-2026-97034</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97035">CVE-2026-97035</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97036">CVE-2026-97036</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97037">CVE-2026-97037</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97038">CVE-2026-97038</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97039">CVE-2026-97039</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97040">CVE-2026-97040</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97041">CVE-2026-97041</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97042">CVE-2026-97042</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97043">CVE-2026-97043</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97054">CVE-2026-97054</a></td>
+</tr>
+<tr>
+<td><strong>N/A</strong></td>
+<td><strong>Security fixes for <code>apigee-prom-prometheus</code>.</strong>  This addresses the following vulnerabilities:  * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116591">CVE-2026-116591</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-128085">CVE-2026-128085</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84445">CVE-2026-84445</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97033">CVE-2026-97033</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97034">CVE-2026-97034</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97035">CVE-2026-97035</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97036">CVE-2026-97036</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97037">CVE-2026-97037</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97038">CVE-2026-97038</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97039">CVE-2026-97039</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97040">CVE-2026-97040</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97041">CVE-2026-97041</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97042">CVE-2026-97042</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97043">CVE-2026-97043</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97054">CVE-2026-97054</a></td>
+</tr>
+<tr>
+<td><strong>N/A</strong></td>
+<td><strong>Security fixes for <code>apigee-stackdriver-logging-agent</code>.</strong>  This addresses the following vulnerabilities:  * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141524">CVE-2026-141524</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141525">CVE-2026-141525</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141526">CVE-2026-141526</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141527">CVE-2026-141527</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141528">CVE-2026-141528</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141529">CVE-2026-141529</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141530">CVE-2026-141530</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141531">CVE-2026-141531</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141532">CVE-2026-141532</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141535">CVE-2026-141535</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141536">CVE-2026-141536</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141537">CVE-2026-141537</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141538">CVE-2026-141538</a> * <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141539">CVE-2026-141539</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2 id="2026-12-10">2026-12-10</h2>
 <h3 id="v11513">v1.15.13</h3>
 <p>On December 10, 2026, we released an updated version of the Apigee hybrid
@@ -3117,8 +3218,8 @@ steps described for v1.15.11 in
 restart, the old and new pods keep separate counters, so the runtime can
 briefly allow more requests than a rate limit permits. Plan the upgrade for a
 time with low traffic.</p>
-<h3 id="fixed">Fixed</h3>
-<h4 id="fixed-in-this-release">Fixed in this release</h4>
+<h3 id="fixed_1">Fixed</h3>
+<h4 id="fixed-in-this-release_1">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -3153,7 +3254,7 @@ time with low traffic.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security">Security</h3>
+<h3 id="security_1">Security</h3>
 <table>
 <thead>
 <tr>
@@ -3234,8 +3335,8 @@ v1.16.16, follow the Valkey cutover steps described for v1.16.14 in
 restart, the old and new pods keep separate counters, so the runtime can
 briefly allow more requests than a rate limit permits. Plan the upgrade for a
 time with low traffic.</p>
-<h3 id="fixed_1">Fixed</h3>
-<h4 id="fixed-in-this-release_1">Fixed in this release</h4>
+<h3 id="fixed_2">Fixed</h3>
+<h4 id="fixed-in-this-release_2">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -3310,7 +3411,7 @@ time with low traffic.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_1">Security</h3>
+<h3 id="security_2">Security</h3>
 <table>
 <thead>
 <tr>
@@ -3404,8 +3505,8 @@ bug <code>579642568</code>. If your API proxies rely on outbound HTTPS requests 
 <code>JavaCallout</code> policies, stay on v1.17.6 or use a <code>ServiceCallout</code> policy. For
 more information, see
 <a href="https://docs.cloud.google.com/apigee/docs/release/known-issues#594238478">Known Issue 594238478</a>.</p>
-<h3 id="fixed_2">Fixed</h3>
-<h4 id="fixed-in-this-release_2">Fixed in this release</h4>
+<h3 id="fixed_3">Fixed</h3>
+<h4 id="fixed-in-this-release_3">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -3488,7 +3589,7 @@ more information, see
 </tr>
 </tbody>
 </table>
-<h3 id="security_2">Security</h3>
+<h3 id="security_3">Security</h3>
 <table>
 <thead>
 <tr>
@@ -3620,8 +3721,8 @@ steps described for v1.15.11 in
 restart, the old and new pods keep separate counters, so the runtime can
 briefly allow more requests than a rate limit permits. Plan the upgrade for a
 time with low traffic.</p>
-<h3 id="fixed_3">Fixed</h3>
-<h4 id="fixed-in-this-release_3">Fixed in this release</h4>
+<h3 id="fixed_4">Fixed</h3>
+<h4 id="fixed-in-this-release_4">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -3664,7 +3765,7 @@ time with low traffic.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_3">Security</h3>
+<h3 id="security_4">Security</h3>
 <table>
 <thead>
 <tr>
@@ -3775,8 +3876,8 @@ v1.16.15, follow the Valkey cutover steps described for v1.16.14 in
 restart, the old and new pods keep separate counters, so the runtime can
 briefly allow more requests than a rate limit permits. Plan the upgrade for a
 time with low traffic.</p>
-<h3 id="fixed_4">Fixed</h3>
-<h4 id="fixed-in-this-release_4">Fixed in this release</h4>
+<h3 id="fixed_5">Fixed</h3>
+<h4 id="fixed-in-this-release_5">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -3835,7 +3936,7 @@ time with low traffic.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_4">Security</h3>
+<h3 id="security_5">Security</h3>
 <table>
 <thead>
 <tr>
@@ -3974,8 +4075,8 @@ to <code>true</code> disables certificate and hostname verification for every JW
 whose first attempt fails, for any reason, and reopens the vulnerability. Use
 it only until your JWKS endpoint presents a trusted certificate or your proxies
 use the <code>ServiceCallout</code> pattern.</p>
-<h3 id="fixed_5">Fixed</h3>
-<h4 id="fixed-in-this-release_5">Fixed in this release</h4>
+<h3 id="fixed_6">Fixed</h3>
+<h4 id="fixed-in-this-release_6">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -3998,7 +4099,7 @@ use the <code>ServiceCallout</code> pattern.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_5">Security</h3>
+<h3 id="security_6">Security</h3>
 <table>
 <thead>
 <tr>
@@ -4113,8 +4214,8 @@ to <code>true</code> disables certificate and hostname verification for every JW
 whose first attempt fails, for any reason, and reopens the vulnerability. Use
 it only until your JWKS endpoint presents a trusted certificate or your proxies
 use the <code>ServiceCallout</code> pattern.</p>
-<h3 id="fixed_6">Fixed</h3>
-<h4 id="fixed-in-this-release_6">Fixed in this release</h4>
+<h3 id="fixed_7">Fixed</h3>
+<h4 id="fixed-in-this-release_7">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -4173,7 +4274,7 @@ use the <code>ServiceCallout</code> pattern.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_6">Security</h3>
+<h3 id="security_7">Security</h3>
 <table>
 <thead>
 <tr>
@@ -4276,8 +4377,8 @@ the Helm chart automatically updates the images. You don't typically need to
 make manual image changes. For information about container image support in
 Apigee hybrid releases, see
 <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_7">Fixed</h3>
-<h4 id="fixed-in-this-release_7">Fixed in this release</h4>
+<h3 id="fixed_8">Fixed</h3>
+<h4 id="fixed-in-this-release_8">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -4332,7 +4433,7 @@ Apigee hybrid releases, see
 </tr>
 </tbody>
 </table>
-<h3 id="security_7">Security</h3>
+<h3 id="security_8">Security</h3>
 <table>
 <thead>
 <tr>
@@ -4428,7 +4529,7 @@ the Helm chart automatically updates the images. You don't typically need to
 make manual image changes. For information about container image support in
 Apigee hybrid releases, see
 <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="security_8">Security</h3>
+<h3 id="security_9">Security</h3>
 <table>
 <thead>
 <tr>
@@ -4471,8 +4572,8 @@ globally using the
 <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref#topologyspreadconstraints"><code>topologySpreadConstraints</code></a>
 property or override them for individual runtime components using
 <code>&lt;component&gt;.topologySpreadConstraints</code> in your <code>overrides.yaml</code> file.</p>
-<h3 id="fixed_8">Fixed</h3>
-<h4 id="fixed-in-this-release_8">Fixed in this release</h4>
+<h3 id="fixed_9">Fixed</h3>
+<h4 id="fixed-in-this-release_9">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -4519,7 +4620,7 @@ property or override them for individual runtime components using
 </tr>
 </tbody>
 </table>
-<h3 id="security_9">Security</h3>
+<h3 id="security_10">Security</h3>
 <table>
 <thead>
 <tr>
@@ -4653,8 +4754,8 @@ patch release. From v1.16.14, you can use either of these upgrade paths:</p>
 </ul>
 <p>For the supported upgrade sequence, see
 <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/upgrade#valkey-patch-sequence">Upgrading Apigee hybrid</a>.</p>
-<h3 id="fixed_9">Fixed</h3>
-<h4 id="fixed-in-this-release_9">Fixed in this release</h4>
+<h3 id="fixed_10">Fixed</h3>
+<h4 id="fixed-in-this-release_10">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -4701,7 +4802,7 @@ patch release. From v1.16.14, you can use either of these upgrade paths:</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_10">Security</h3>
+<h3 id="security_11">Security</h3>
 <table>
 <thead>
 <tr>
@@ -4753,8 +4854,8 @@ the Helm chart automatically updates the images. You don't typically need to
 make manual image changes. For information about container image support in
 Apigee hybrid releases, see
 <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_10">Fixed</h3>
-<h4 id="fixed-in-this-release_10">Fixed in this release</h4>
+<h3 id="fixed_11">Fixed</h3>
+<h4 id="fixed-in-this-release_11">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -4773,7 +4874,7 @@ Apigee hybrid releases, see
 </tr>
 </tbody>
 </table>
-<h3 id="security_11">Security</h3>
+<h3 id="security_12">Security</h3>
 <table>
 <thead>
 <tr>
@@ -4841,8 +4942,8 @@ the Helm chart automatically updates the images. You don't typically need to
 make manual image changes. For information about container image support in
 Apigee hybrid releases, see
 <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_11">Fixed</h3>
-<h4 id="fixed-in-this-release_11">Fixed in this release</h4>
+<h3 id="fixed_12">Fixed</h3>
+<h4 id="fixed-in-this-release_12">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -4869,7 +4970,7 @@ Apigee hybrid releases, see
 </tr>
 </tbody>
 </table>
-<h3 id="security_12">Security</h3>
+<h3 id="security_13">Security</h3>
 <table>
 <thead>
 <tr>
@@ -4926,8 +5027,8 @@ Apigee hybrid releases, see
 </ul>
 <p><strong>Note:</strong> Do not use Apigee hybrid v1.17.2 due to a potential regression in <code>apigee-connect-agent</code> (see known issue <a href="https://docs.cloud.google.com/apigee/docs/release/known-issues#578314600">578314600</a>). Use v1.17.3 instead.
 <strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_12">Fixed</h3>
-<h4 id="fixed-in-this-release_12">Fixed in this release</h4>
+<h3 id="fixed_13">Fixed</h3>
+<h4 id="fixed-in-this-release_13">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -5002,7 +5103,7 @@ Apigee hybrid releases, see
 </tr>
 </tbody>
 </table>
-<h3 id="security_13">Security</h3>
+<h3 id="security_14">Security</h3>
 <table>
 <thead>
 <tr>
@@ -5090,8 +5191,8 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.15/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_13">Fixed</h3>
-<h4 id="fixed-in-this-release_13">Fixed in this release</h4>
+<h3 id="fixed_14">Fixed</h3>
+<h4 id="fixed-in-this-release_14">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -5142,7 +5243,7 @@ Apigee hybrid releases, see
 </tr>
 </tbody>
 </table>
-<h3 id="security_14">Security</h3>
+<h3 id="security_15">Security</h3>
 <table>
 <thead>
 <tr>
@@ -5226,8 +5327,8 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_14">Fixed</h3>
-<h4 id="fixed-in-this-release_14">Fixed in this release</h4>
+<h3 id="fixed_15">Fixed</h3>
+<h4 id="fixed-in-this-release_15">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -5262,7 +5363,7 @@ Apigee hybrid releases, see
 </tr>
 </tbody>
 </table>
-<h3 id="security_15">Security</h3>
+<h3 id="security_16">Security</h3>
 <table>
 <thead>
 <tr>
@@ -5318,8 +5419,8 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.14/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_15">Fixed</h3>
-<h4 id="fixed-in-this-release_15">Fixed in this release</h4>
+<h3 id="fixed_16">Fixed</h3>
+<h4 id="fixed-in-this-release_16">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -5354,7 +5455,7 @@ Apigee hybrid releases, see
 </tr>
 </tbody>
 </table>
-<h3 id="security_16">Security</h3>
+<h3 id="security_17">Security</h3>
 <table>
 <thead>
 <tr>
@@ -5454,8 +5555,8 @@ Apigee hybrid releases, see
 </code></pre>
 <p>If you self-manage the operator's RBAC, add this permission before you upgrade to v1.17.1. If you have already upgraded without this permission, apply the update to your role configuration to ensure proper operator functionality. Without this permission, the operator cannot manage the <code>Endpoints</code> object of an external datastore, so the external datastore feature does not work. If you do not use an external datastore, the operator works without this permission.</p>
 <p><strong>Note:</strong> The <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref#ao-args-disablemanagedclusterroles"><code>ao.args.disableManagedClusterRoles</code></a> property does not apply to this change. That property governs only <code>ClusterRole</code> and <code>ClusterRoleBinding</code> objects, whereas this permission is added to a namespaced <code>Role</code>.</p>
-<h3 id="fixed_16">Fixed</h3>
-<h4 id="fixed-in-this-release_16">Fixed in this release</h4>
+<h3 id="fixed_17">Fixed</h3>
+<h4 id="fixed-in-this-release_17">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -5530,7 +5631,7 @@ Apigee hybrid releases, see
 </tr>
 </tbody>
 </table>
-<h3 id="security_17">Security</h3>
+<h3 id="security_18">Security</h3>
 <table>
 <thead>
 <tr>
@@ -5594,8 +5695,8 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.15/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_17">Fixed</h3>
-<h4 id="fixed-in-this-release_17">Fixed in this release</h4>
+<h3 id="fixed_18">Fixed</h3>
+<h4 id="fixed-in-this-release_18">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -5634,7 +5735,7 @@ Apigee hybrid releases, see
 </tr>
 </tbody>
 </table>
-<h3 id="security_18">Security</h3>
+<h3 id="security_19">Security</h3>
 <table>
 <thead>
 <tr>
@@ -5723,8 +5824,8 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_18">Fixed</h3>
-<h4 id="fixed-in-this-release_18">Fixed in this release</h4>
+<h3 id="fixed_19">Fixed</h3>
+<h4 id="fixed-in-this-release_19">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -5795,7 +5896,7 @@ Apigee hybrid releases, see
 <p><strong>Forward proxy support for AI policies</strong></p>
 <p>Apigee hybrid v1.16.10 adds forward proxy support for AI policies, such as the Model Armor and semantic caching policies. Outbound calls from these policies can now be routed through an HTTP forward proxy.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/forward-proxy">Configure a forward proxy</a>, <a href="https://docs.cloud.google.com/apigee/docs/api-platform/tutorials/using-model-armor-policies">Get started with the Model Armor policies</a>, and <a href="https://docs.cloud.google.com/apigee/docs/api-platform/tutorials/using-semantic-caching-policies">Get started with semantic caching policies</a>.</p>
-<h3 id="security_19">Security</h3>
+<h3 id="security_20">Security</h3>
 <table>
 <thead>
 <tr>
@@ -5904,7 +6005,7 @@ Apigee hybrid releases, see
 <p><strong>Reduced service account permissions</strong></p>
 <p>Apigee hybrid v1.17.0 reduces the Google Cloud IAM permissions that Apigee service accounts require. Service accounts that use Cloud Storage now require only the <code>storage.objects.get</code> and <code>storage.objects.create</code> permissions rather than the broader Storage Admin (<code>roles/storage.admin</code>) role. The Cassandra components also no longer run with the <code>privileged: true</code> security context.</p>
 <p>For more information about service accounts, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/create-service-account">Create service accounts</a>.</p>
-<h3 id="security_20">Security</h3>
+<h3 id="security_21">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-08-26">2026-08-26</h2>
@@ -5915,7 +6016,7 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.14/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="security_21">Security</h3>
+<h3 id="security_22">Security</h3>
 <table>
 <thead>
 <tr>
@@ -5995,8 +6096,8 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_19">Fixed</h3>
-<h4 id="fixed-in-this-release_19">Fixed in this release</h4>
+<h3 id="fixed_20">Fixed</h3>
+<h4 id="fixed-in-this-release_20">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -6015,7 +6116,7 @@ Apigee hybrid releases, see
 </tr>
 </tbody>
 </table>
-<h3 id="security_22">Security</h3>
+<h3 id="security_23">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-07-31">2026-07-31</h2>
@@ -6029,7 +6130,7 @@ Apigee hybrid releases, see
 <h3 id="feature_12">Feature</h3>
 <p><strong>Runtime rollout strategy configuration</strong></p>
 <p>In this release, you can configure the rollout strategy used when updating runtime (message processor) ReplicaSets by setting the <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.15/config-prop-ref#runtime-release-strategy"><code>runtime.release.strategy</code></a> property (with options <code>rolling</code>, <code>scale-down-first</code>, or <code>none</code>) or per-environment with <code>envs[].components.runtime.release.strategy</code> in your overrides configuration file. The property defaults to <code>rolling</code>.</p>
-<h3 id="security_23">Security</h3>
+<h3 id="security_24">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-07-24">2026-07-24</h2>
@@ -6040,8 +6141,8 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_20">Fixed</h3>
-<h4 id="fixed-in-this-release_20">Fixed in this release</h4>
+<h3 id="fixed_21">Fixed</h3>
+<h4 id="fixed-in-this-release_21">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -6059,7 +6160,7 @@ Apigee hybrid releases, see
 <h3 id="feature_13">Feature</h3>
 <p><strong>Runtime rollout strategy configuration</strong></p>
 <p>In this release, you can configure the rollout strategy used when updating runtime (message processor) ReplicaSets by setting the <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/config-prop-ref#runtime-release-strategy"><code>runtime.release.strategy</code></a> property (with options <code>rolling</code>, <code>scale-down-first</code>, or <code>none</code>) or per-environment with <code>envs[].components.runtime.release.strategy</code> in your overrides configuration file. The property defaults to <code>rolling</code>.</p>
-<h3 id="security_24">Security</h3>
+<h3 id="security_25">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-07-23">2026-07-23</h2>
@@ -6073,7 +6174,7 @@ Apigee hybrid releases, see
 <h3 id="feature_14">Feature</h3>
 <p><strong>Runtime rollout strategy configuration</strong></p>
 <p>In this release, you can configure the rollout strategy used when updating runtime (message processor) ReplicaSets by setting the <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.14/config-prop-ref#runtime-release-strategy"><code>runtime.release.strategy</code></a> property (with options <code>rolling</code>, <code>scale-down-first</code>, or <code>none</code>) or per-environment with <code>envs[].components.runtime.release.strategy</code> in your overrides configuration file. The property defaults to <code>rolling</code>.</p>
-<h3 id="security_25">Security</h3>
+<h3 id="security_26">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-07-15">2026-07-15</h2>
@@ -6084,7 +6185,7 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.15/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="security_26">Security</h3>
+<h3 id="security_27">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-07-10">2026-07-10</h2>
@@ -6095,7 +6196,7 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="security_27">Security</h3>
+<h3 id="security_28">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-07-03">2026-07-03</h2>
@@ -6106,7 +6207,7 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.15/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="security_28">Security</h3>
+<h3 id="security_29">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-06-19">2026-06-19</h2>
@@ -6120,7 +6221,7 @@ Apigee hybrid releases, see
 <h3 id="feature_15">Feature</h3>
 <p><strong>HAProxy PROXY-protocol support on Apigee ingress gateway</strong></p>
 <p>In this release, you can opt into HAProxy PROXY-protocol parsing by setting the <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/config-prop-ref#ingressgateways-proxyprotocol-mode"><code>ingressGateways[].proxyProtocol.mode</code></a> property (with options <code>strict</code>, <code>permissive</code>, or <code>disable</code>) in your overrides configuration file. The property defaults to <code>disable</code>.</p>
-<h3 id="security_29">Security</h3>
+<h3 id="security_30">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-06-16">2026-06-16</h2>
@@ -6131,7 +6232,7 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.14/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="security_30">Security</h3>
+<h3 id="security_31">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-06-08">2026-06-08</h2>
@@ -6142,7 +6243,7 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="security_31">Security</h3>
+<h3 id="security_32">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-05-30">2026-05-30</h2>
@@ -6153,7 +6254,7 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.15/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="security_32">Security</h3>
+<h3 id="security_33">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-05-22">2026-05-22</h2>
@@ -6164,9 +6265,9 @@ Apigee hybrid releases, see
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.14/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="security_33">Security</h3>
+<h3 id="security_34">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
-<h3 id="announcement">Announcement</h3>
+<h3 id="announcement_1">Announcement</h3>
 <p>On May 22, 2026 we released an updated version of the Apigee UI.</p>
 <p>The <strong>Management &gt; Instances</strong> page now displays Apigee hybrid instances. The display includes the instance name, location, and runtime version.</p>
 <p>See <a href="https://docs.cloud.google.com/apigee/docs/api-platform/system-administration/instances">Managing instances</a>.</p>
@@ -6188,8 +6289,8 @@ is <strong>v2.0.0</strong>.</p>
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_21">Fixed</h3>
-<h4 id="fixed-in-this-release_21">Fixed in this release</h4>
+<h3 id="fixed_22">Fixed</h3>
+<h4 id="fixed-in-this-release_22">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -6213,8 +6314,8 @@ is <strong>v2.0.0</strong>.</p>
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_22">Fixed</h3>
-<h4 id="fixed-in-this-release_22">Fixed in this release</h4>
+<h3 id="fixed_23">Fixed</h3>
+<h4 id="fixed-in-this-release_23">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -6252,8 +6353,8 @@ is <strong>v2.0.0</strong>.</p>
 <h3 id="feature_18">Feature</h3>
 <p><strong>Sidecar authentication for Workload Identity Federation on AKS and EKS</strong></p>
 <p>Starting in version v1.16.2, you can now use a sidecar along with Workload Identity Federation on AKS and EKS to mount security tokens from your preferred identity provider (IDP) for service account authentication. This method is an alternative to using Kubernetes Projected Service Account Tokens, and is useful when you need to integrate with a custom Identity Provider. See <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/use-sidecar-for-wif">Use sidecar authentication for Workload Identity Federation on AKS and EKS</a>.</p>
-<h3 id="fixed_23">Fixed</h3>
-<h4 id="fixed-in-this-release_23">Fixed in this release</h4>
+<h3 id="fixed_24">Fixed</h3>
+<h4 id="fixed-in-this-release_24">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -6284,7 +6385,7 @@ is <strong>v2.0.0</strong>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_34">Security</h3>
+<h3 id="security_35">Security</h3>
 <p>Various security and CVE fixes are included in this release.</p>
 <hr />
 <h2 id="2026-05-04">2026-05-04</h2>
@@ -6295,7 +6396,7 @@ is <strong>v2.0.0</strong>.</p>
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.15/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="security_35">Security</h3>
+<h3 id="security_36">Security</h3>
 <table>
 <thead>
 <tr>
@@ -6394,7 +6495,7 @@ is <strong>v2.0.0</strong>.</p>
 <h3 id="feature_19">Feature</h3>
 <p><strong>Sidecar authentication for Workload Identity Federation on non-GKE platforms</strong></p>
 <p>Starting in version v1.14.4, you can now use a sidecar along with Workload Identity Federation on non-GKE platforms to mount security tokens from your preferred identity provider (IDP) for service account authentication. See <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.14/use-sidecar-for-wif">Use sidecar authentication for Workload Identity Federation on non-GKE platforms</a>.</p>
-<h3 id="security_36">Security</h3>
+<h3 id="security_37">Security</h3>
 <table>
 <thead>
 <tr>
@@ -6494,8 +6595,8 @@ is <strong>v2.0.0</strong>.</p>
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_24">Fixed</h3>
-<h4 id="fixed-in-this-release_24">Fixed in this release</h4>
+<h3 id="fixed_25">Fixed</h3>
+<h4 id="fixed-in-this-release_25">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -6518,7 +6619,7 @@ is <strong>v2.0.0</strong>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_37">Security</h3>
+<h3 id="security_38">Security</h3>
 <table>
 <thead>
 <tr>
@@ -6587,8 +6688,8 @@ is <strong>v2.0.0</strong>.</p>
 </table>
 <hr />
 <h2 id="2026-03-12">2026-03-12</h2>
-<h3 id="fixed_25">Fixed</h3>
-<h4 id="fixed-in-this-release_25">Fixed in this release</h4>
+<h3 id="fixed_26">Fixed</h3>
+<h4 id="fixed-in-this-release_26">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -6708,8 +6809,8 @@ is <strong>v2.0.0</strong>.</p>
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.15/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_26">Fixed</h3>
-<h4 id="fixed-in-this-release_26">Fixed in this release</h4>
+<h3 id="fixed_27">Fixed</h3>
+<h4 id="fixed-in-this-release_27">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -6724,7 +6825,7 @@ is <strong>v2.0.0</strong>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_38">Security</h3>
+<h3 id="security_39">Security</h3>
 <table>
 <thead>
 <tr>
@@ -6872,8 +6973,8 @@ is <strong>v2.0.0</strong>.</p>
      -f overrides.yaml</code>
 9. Verify the environment chart by checking the state:</p>
 <p><code>kubectl -n APIGEE_NAMESPACE get apigeeenv</code></p>
-<h3 id="fixed_27">Fixed</h3>
-<h4 id="fixed-in-this-release_27">Fixed in this release</h4>
+<h3 id="fixed_28">Fixed</h3>
+<h4 id="fixed-in-this-release_28">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -6914,8 +7015,8 @@ is <strong>v2.0.0</strong>.</p>
 <p><strong>Support for cert-manager release 1.18 and 1.19</strong></p>
 <p>Apigee hybrid v1.16 supports cert-manager release 1.18 and 1.19.</p>
 <p><strong>Note:</strong> cert-manager release 1.18 introduces a change to the default certificate <code>Spec.PrivateKey.RotationPolicy</code> value that can impact traffic on upgraded Apigee hybrid installations. This does not affect new installations of Apigee Hybrid. See <a href="https://docs.cloud.google.com/apigee/docs/release/known-issues#465834046">Known issue 465834046</a>.</p>
-<h3 id="fixed_28">Fixed</h3>
-<h4 id="fixed-in-this-release_28">Fixed in this release</h4>
+<h3 id="fixed_29">Fixed</h3>
+<h4 id="fixed-in-this-release_29">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -6957,8 +7058,8 @@ is <strong>v2.0.0</strong>.</p>
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a minor release: The container images used in minor releases are integrated with the Apigee hybrid Helm charts. Upgrading to a minor via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="security_39">Security</h3>
-<h4 id="fixed-in-this-release_29">Fixed in this release</h4>
+<h3 id="security_40">Security</h3>
+<h4 id="fixed-in-this-release_30">Fixed in this release</h4>
 <table>
 <thead>
 <tr>
@@ -7063,7 +7164,7 @@ is <strong>v2.0.0</strong>.</p>
 <li>Meet Compliance: Provide a critical control for meeting stringent security compliance requirements.</li>
 </ul>
 <p>Seccomp profiles are not enabled by default. To enable the feature, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.16/configure-seccomp-profiles">Configure Seccomp profiles for pod security</a>.</p>
-<h3 id="security_40">Security</h3>
+<h3 id="security_41">Security</h3>
 <h4 id="fixed-since-last-minor-release">Fixed since last minor release</h4>
 <table>
 <thead>
@@ -7155,7 +7256,7 @@ is <strong>v2.0.0</strong>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="fixed_29">Fixed</h3>
+<h3 id="fixed_30">Fixed</h3>
 <h4 id="fixed-since-last-minor-release_1">Fixed since last minor release</h4>
 <table>
 <thead>
@@ -7280,7 +7381,7 @@ is <strong>v2.0.0</strong>.</p>
 <li><a href="https://cloud.google.com/apigee/docs/api-platform/tutorials/using-semantic-caching-policies">Get started with semantic caching policies</a></li>
 <li><a href="https://cloud.google.com/apigee/docs/api-platform/tutorials/using-model-armor-policies">Get started with Apigee Model Armor policies</a></li>
 </ul>
-<h3 id="fixed_30">Fixed</h3>
+<h3 id="fixed_31">Fixed</h3>
 <table>
 <thead>
 <tr>
@@ -7347,7 +7448,7 @@ is <strong>v2.0.0</strong>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_41">Security</h3>
+<h3 id="security_42">Security</h3>
 <table>
 <thead>
 <tr>
@@ -7408,7 +7509,7 @@ is <strong>v2.0.0</strong>.</p>
 <h3 id="feature_24">Feature</h3>
 <p><strong>Recurring, top-up, and setup fees for Apigee hybrid monetization</strong></p>
 <p>Apigee hybrid now supports recurring, top-up, and setup fees for monetization. For information see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.14/monetization-for-hybrid">Enabling monetization for Apigee hybrid</a>.</p>
-<h3 id="fixed_31">Fixed</h3>
+<h3 id="fixed_32">Fixed</h3>
 <table>
 <thead>
 <tr>
@@ -7432,7 +7533,7 @@ is <strong>v2.0.0</strong>.</p>
 <li>For information on new installations, see <a href="https://docs.cloud.google.com/apigee/docs/hybrid/v1.14/big-picture">The big picture</a>.</li>
 </ul>
 <p><strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://docs.cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_32">Fixed</h3>
+<h3 id="fixed_33">Fixed</h3>
 <table>
 <thead>
 <tr>
@@ -7479,7 +7580,7 @@ is <strong>v2.0.0</strong>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_42">Security</h3>
+<h3 id="security_43">Security</h3>
 <table>
 <thead>
 <tr>
@@ -7570,7 +7671,7 @@ is <strong>v2.0.0</strong>.</p>
 </ul>
 <p><strong>Note:</strong> if you are upgrading to Apigee hybrid version 1.13.4 from version 1.13.2 or earlier, see <a href="https://cloud.google.com/apigee/docs/hybrid/v1.13/upgrade#recommended-actions-upgrade-1133">APPENDIX: Validate policies after upgrade to 1.13.3 or later</a> for steps to address stricter class instantiation checks introduced in <a href="https://cloud.google.com/apigee/docs/hybrid/release-notes#hybrid_v1133">version 1.13.3</a>.
 <strong>Note:</strong> This is a patch release: The container images used in patch releases are integrated with the Apigee hybrid Helm charts. Upgrading to a patch via the Helm chart automatically updates the images. No manual image changes are typically needed. For information on container image support in Apigee hybrid releases, see <a href="https://cloud.google.com/apigee/docs/release/apigee-release-process#apigee-hybrid-container-images">Apigee release process</a>.</p>
-<h3 id="fixed_33">Fixed</h3>
+<h3 id="fixed_34">Fixed</h3>
 <table>
 <thead>
 <tr>
@@ -7597,7 +7698,7 @@ is <strong>v2.0.0</strong>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_43">Security</h3>
+<h3 id="security_44">Security</h3>
 <table>
 <thead>
 <tr>
@@ -7642,7 +7743,7 @@ is <strong>v2.0.0</strong>.</p>
 </table>
 <hr />
 <h2 id="2025-06-04">2025-06-04</h2>
-<h3 id="announcement_1">Announcement</h3>
+<h3 id="announcement_2">Announcement</h3>
 <h3 id="hybrid-v1150">hybrid v1.15.0</h3>
 <p>On June 4, 2025 we released an updated version of the Apigee hybrid software, 1.15.0.</p>
 <ul>
@@ -7653,7 +7754,7 @@ is <strong>v2.0.0</strong>.</p>
 <h3 id="feature_25">Feature</h3>
 <p><strong>Large message payload support in Apigee hybrid</strong></p>
 <p>Apigee now supports message payloads up to 30MB. You configure support for large message payloads in Apigee hybrid for individual environments or for your whole installation. See <a href="https://cloud.google.com/apigee/docs/hybrid/v1.15/configure-large-payload-support">Configure large message payload support in Apigee hybrid</a>.</p>
-<h3 id="fixed_34">Fixed</h3>
+<h3 id="fixed_35">Fixed</h3>
 <table>
 <thead>
 <tr>
@@ -7708,7 +7809,7 @@ is <strong>v2.0.0</strong>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_44">Security</h3>
+<h3 id="security_45">Security</h3>
 <p><strong>Fixed in this release</strong></p>
 <table>
 <thead>
@@ -7804,7 +7905,7 @@ is <strong>v2.0.0</strong>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="security_45">Security</h3>
+<h3 id="security_46">Security</h3>
 <p><strong>Fixed since last minor release</strong></p>
 <table>
 <thead>
@@ -7922,7 +8023,7 @@ is <strong>v2.0.0</strong>.</p>
 </table>
 <hr />
 <h2 id="2025-05-29">2025-05-29</h2>
-<h3 id="announcement_2">Announcement</h3>
+<h3 id="announcement_3">Announcement</h3>
 <p>On May 29, 2025 we announced the shutdown schedule for the Apigee Classic UI.</p>
 <h3 id="deprecated">Deprecated</h3>
 <p>The Apigee Classic UI will be shutdown as of August 29, 2025.</p>
@@ -7940,6 +8041,9 @@ is <strong>v2.0.0</strong>.</p>
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#apigee-hybrid">Apigee hybrid</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-14" class="nav-link">2026-12-14</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-12-10" class="nav-link">2026-12-10</a>
           </li>

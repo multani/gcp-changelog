@@ -1,5 +1,15 @@
 # Identity and Access Management
 
+## 2026-12-14
+
+### Feature
+
+When you use extended session length for Workforce Identity Federation, you can
+define the attribute sync interval to configure how often user attributes are
+synced from your OIDC workforce identity provider. For more information, see
+[Configure the attribute sync interval](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation#configure-attribute-sync-interval).
+
+---
 ## 2026-12-08
 
 ### Change

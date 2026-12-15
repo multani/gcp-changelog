@@ -134,9 +134,12 @@ following breaking changes and potential breaking changes:</p>
 <li>View reads (<code>viewsEnabled</code>) materialize into temporary tables in the
     view's dataset (or in <code>materializationDataset</code>), and require the
     <code>bigquery.tables.create</code> permission on that dataset.</li>
-<li>Indirect <code>SaveMode.Append</code> writes don't update table metadata, such
-    as column descriptions or <code>bigQueryTableLabels</code>. Metadata is updated
-    only on <code>SaveMode.Overwrite</code>.</li>
+<li>Indirect Structured Streaming writes in <code>append</code> output mode don't
+    update table metadata, such as column descriptions or
+    <code>bigQueryTableLabels</code>. For Structured Streaming, the connector updates
+    table metadata only on <code>WRITE_TRUNCATE</code> writes (for example, <code>complete</code>
+    output mode). Batch indirect <code>SaveMode.Append</code> writes continue to update
+    table metadata.</li>
 <li>Indirect <code>SaveMode.Overwrite</code> writes with
     <code>spark.sql.sources.partitionOverwriteMode=DYNAMIC</code> apply dynamic
     partition overwrite only to partitioned BigQuery tables. Writes to
@@ -250,7 +253,24 @@ following component, dependency, and security updates:</p>
     <author>
       <name>Google Cloud</name>
     </author>
-    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-01:change:0</id>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-01:feature:0</id>
+    <published>2026-12-01T00:00:00+00:00</published>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Managed Service for Apache Spark (formerly Google Cloud Serverless for Apache
+Spark): In
+<a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0">runtime version 4.0</a>,
+batch workloads and interactive sessions that don't specify a subnetwork
+create and use a Google-managed VPC network with an internal
+IPv6-only regional subnetwork. Workloads consume zero IPv4 addresses and don't
+require a <code>default</code> VPC network. You can also specify an IPv4-only or internal
+IPv6-only subnetwork. For more information, see
+<a href="https://docs.cloud.google.com/managed-spark/docs/concepts/network-serverless">Managed Service for Apache Spark network configuration</a>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:managed-service-for-apache-spark:2026-12-01:change:1</id>
     <published>2026-12-01T00:00:00+00:00</published>
     <updated>2026-12-01T00:00:00+00:00</updated>
     <content type="html"><![CDATA[<p>Managed Service for Apache Spark (formerly Google Cloud Serverless for Apache
@@ -365,7 +385,7 @@ Exposures (CVEs):</p>
 install additional
 <a href="https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-4.0">optional components</a>,
 when you create a <code>4.0</code> cluster.</p>
-<p><strong>Recommendation</strong>: Use image version <code>2.3</code> or later when creating a Managed
+<p><strong>Recommendation</strong>: Use image version <code>2.3</code> and later when creating a Managed
 Service for Apache Spark cluster to meet security compliance requirements.</p>]]></content>
   </entry>
   <entry>

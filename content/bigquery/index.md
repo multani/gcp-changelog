@@ -1,5 +1,32 @@
 # BigQuery
 
+## 2026-12-14
+
+### Feature
+
+The BigQuery
+[**Pipelines & Connections** page](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page)
+is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)).
+This unified page permanently replaces the separate **Data transfers**,
+**Scheduling**, and **Scheduled queries** pages in the navigation menu to
+provide a centralized location for managing and monitoring your data
+integration assets.
+
+### Feature
+
+You can now [create pipeline property graphs](https://docs.cloud.google.com/bigquery/docs/pipeline-property-graphs)
+to model relational tables and views as graph nodes and edges.
+This feature is in [Preview](https://cloud.google.com/products#product-launch-stages).
+
+### Feature
+
+[Custom constraints](https://docs.cloud.google.com/bigquery/docs/custom-constraints) for BigQuery
+routines, models, row access policies, and data policies are
+[generally available](https://cloud.google.com/products#product-launch-stages).
+Data policy custom constraints are supported only in the v1 API.
+
+---
 ## 2026-12-10
 
 ### Feature

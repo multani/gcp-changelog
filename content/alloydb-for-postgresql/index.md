@@ -1,5 +1,24 @@
 # AlloyDB for PostgreSQL
 
+## 2026-12-14
+
+### Feature
+
+Incremental refresh for Hierarchical Navigable Small World (HNSW) vector indexes
+in the AlloyDB for PostgreSQL columnar engine is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)) for PostgreSQL
+17 and later. During automatic and manual refreshes, the columnar engine updates
+cached HNSW indexes incrementally in memory instead of performing a full
+rebuild. By updating the index incrementally, the columnar engine avoids
+temporarily using twice the index size in memory.
+
+For more information about accelerating HNSW vector search and refreshing column
+store data, see
+[Accelerate vector search with the columnar engine](https://docs.cloud.google.com/alloydb/docs/ai/accelerate-with-ce)
+and
+[Maintain freshness of in-memory column store data](https://docs.cloud.google.com/alloydb/docs/columnar-engine/maintain-content-freshness).
+
+---
 ## 2026-12-10
 
 ### Feature

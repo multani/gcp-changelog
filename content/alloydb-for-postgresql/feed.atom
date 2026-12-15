@@ -2,9 +2,29 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Cloud: AlloyDB for PostgreSQL</title>
   <subtitle>Changelog for Google Cloud product: AlloyDB for PostgreSQL</subtitle>
-  <updated>2026-12-10T00:00:00+00:00</updated>
+  <updated>2026-12-14T00:00:00+00:00</updated>
   <id>urn:github:multani:gcp-changelog:alloydb-for-postgresql</id>
   <link rel="self" href="https://raw.githubusercontent.com/multani/gcp-changelog/refs/heads/main/content/alloydb-for-postgresql/"/>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:alloydb-for-postgresql:2026-12-14:feature:0</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Incremental refresh for Hierarchical Navigable Small World (HNSW) vector indexes
+in the AlloyDB for PostgreSQL columnar engine is generally available
+(<a href="https://cloud.google.com/products#product-launch-stages">GA</a>) for PostgreSQL
+17 and later. During automatic and manual refreshes, the columnar engine updates
+cached HNSW indexes incrementally in memory instead of performing a full
+rebuild. By updating the index incrementally, the columnar engine avoids
+temporarily using twice the index size in memory.</p>
+<p>For more information about accelerating HNSW vector search and refreshing column
+store data, see
+<a href="https://docs.cloud.google.com/alloydb/docs/ai/accelerate-with-ce">Accelerate vector search with the columnar engine</a>
+and
+<a href="https://docs.cloud.google.com/alloydb/docs/columnar-engine/maintain-content-freshness">Maintain freshness of in-memory column store data</a>.</p>]]></content>
+  </entry>
   <entry>
     <author>
       <name>Google Cloud</name>

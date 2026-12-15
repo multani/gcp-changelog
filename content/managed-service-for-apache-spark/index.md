@@ -101,9 +101,12 @@ following breaking changes and potential breaking changes:
   + View reads (`viewsEnabled`) materialize into temporary tables in the
     view's dataset (or in `materializationDataset`), and require the
     `bigquery.tables.create` permission on that dataset.
-  + Indirect `SaveMode.Append` writes don't update table metadata, such
-    as column descriptions or `bigQueryTableLabels`. Metadata is updated
-    only on `SaveMode.Overwrite`.
+  + Indirect Structured Streaming writes in `append` output mode don't
+    update table metadata, such as column descriptions or
+    `bigQueryTableLabels`. For Structured Streaming, the connector updates
+    table metadata only on `WRITE_TRUNCATE` writes (for example, `complete`
+    output mode). Batch indirect `SaveMode.Append` writes continue to update
+    table metadata.
   + Indirect `SaveMode.Overwrite` writes with
     `spark.sql.sources.partitionOverwriteMode=DYNAMIC` apply dynamic
     partition overwrite only to partitioned BigQuery tables. Writes to
@@ -204,6 +207,18 @@ following component, dependency, and security updates:
 ---
 ## 2026-12-01
 
+### Feature
+
+Managed Service for Apache Spark (formerly Google Cloud Serverless for Apache
+Spark): In
+[runtime version 4.0](https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0),
+batch workloads and interactive sessions that don't specify a subnetwork
+create and use a Google-managed VPC network with an internal
+IPv6-only regional subnetwork. Workloads consume zero IPv4 addresses and don't
+require a `default` VPC network. You can also specify an IPv4-only or internal
+IPv6-only subnetwork. For more information, see
+[Managed Service for Apache Spark network configuration](https://docs.cloud.google.com/managed-spark/docs/concepts/network-serverless).
+
 ### Change
 
 Managed Service for Apache Spark (formerly Google Cloud Serverless for Apache
@@ -300,7 +315,7 @@ install additional
 [optional components](https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-4.0),
 when you create a `4.0` cluster.
 
-**Recommendation**: Use image version `2.3` or later when creating a Managed
+**Recommendation**: Use image version `2.3` and later when creating a Managed
 Service for Apache Spark cluster to meet security compliance requirements.
 
 ---

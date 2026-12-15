@@ -1,5 +1,16 @@
 # Bigtable
 
+## 2026-12-14
+
+### Feature
+
+You can view query plan graphs and runtime statistics for your GoogleSQL for
+Bigtable queries in the Bigtable Studio query editor. Query plans help you
+analyze how Bigtable processes your SQL queries and identify potential
+performance issues. For more information, see
+[View SQL query plans](https://docs.cloud.google.com/bigtable/docs/manage-data-using-console#query-plans).
+
+---
 ## 2026-12-11
 
 ### Feature

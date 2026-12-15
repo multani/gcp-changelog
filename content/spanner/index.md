@@ -1,5 +1,19 @@
 # Spanner
 
+## 2026-12-14
+
+### Feature
+
+The Spanner hotspots insights dashboard provides a latency impact correlation
+score. This score indicates whether a split is likely saturating server
+resources and affecting latency, helping you prioritize unsplittable hot splits
+during troubleshooting.
+
+For more information, see
+[Split statistics](https://docs.cloud.google.com/spanner/docs/introspection/hot-split-statistics) and
+[Find hotspots in your database](https://docs.cloud.google.com/spanner/docs/find-hotspots-in-database).
+
+---
 ## 2026-12-09
 
 ### Feature

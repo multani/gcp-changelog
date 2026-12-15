@@ -1,5 +1,24 @@
 # Gemini Enterprise Agent Platform
 
+## 2026-12-14
+
+### Fixed
+
+**CodeMender updates (v0.28.0)**
+
+This release introduces updates to CodeMender:
+
+* **Enhanced reporting and HTML dashboard**: Upgraded `cm report` with filtering, grouping, run views, `--first-seen-since`, `--project` attribution, and a refreshed HTML dashboard.
+* **Import filtering**: Added `--exclude`, `--ignore-file`, and `--use-cmignore` flags to `cm report import` for excluding paths during report ingestion.
+* **Security**: Hardened execution sandbox and workspace path protections during scanning, verification, and remediation. We recommend upgrading to v0.28.0.
+* **Bug fixes**:
+  + Respected server retry backoff (`RetryInfo`) across CLI commands and session polling.
+  + Added validation for `scan.extensions.include` entries in project configuration files.
+  + Fixed an issue where unexpected client disconnections during process termination or memory exhaustion caused uncaught socket connection errors.
+
+For more information, see the [CodeMender documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender).
+
+---
 ## 2026-12-11
 
 ### Feature

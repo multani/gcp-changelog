@@ -1,5 +1,14 @@
 # Firestore with MongoDB compatibility
 
+## 2026-12-14
+
+### Feature
+
+Firestore Enterprise edition databases can now enable both the Firestore API
+and the MongoDB compatibility API. For more information, see
+[Update database configuration](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/create-databases#update_database_configuration).
+
+---
 ## 2026-12-09
 
 ### Feature

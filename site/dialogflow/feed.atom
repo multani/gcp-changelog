@@ -9,10 +9,100 @@
     <author>
       <name>Google Cloud</name>
     </author>
-    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:breaking:0</id>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:change:0</id>
     <published>2026-12-14T00:00:00+00:00</published>
     <updated>2026-12-14T00:00:00+00:00</updated>
-    <content type="html"><![CDATA[<p>Starting December 14, 2026, Dialogflow CX no longer includes raw value
+    <content type="html"><![CDATA[<p>In Dialogflow CX, the <code>Execution Sequence</code> list in
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/QueryResult#FIELDS.diagnostic_info"><code>QueryResult.diagnostic_info</code></a>
+limits response size for large responses: individual top-level parameter values
+larger than 64 KiB are replaced with a byte-size omission note (full
+final-turn values remain in <code>QueryResult.parameters</code>), and if the sequence still
+exceeds 1 MiB, it retains the initial state step and as many of the most recent
+steps as fit with an omission summary marker in between.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:deprecated:1</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The legacy Dialogflow ES <a href="https://docs.cloud.google.com/dialogflow/es/docs/integrations/slack">Slack</a>
+test-bot integration (<strong>Test In Slack</strong> / <code>@dialogflow-bot</code>) is deprecated and
+no longer processes webhook events or starts new test-bot sessions (start
+requests fail with <code>FAILED_PRECONDITION</code>). Customer-owned Slack apps
+configured through the Slack Developer Console are unaffected.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:feature:2</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Dialogflow CX virtual-agent sessions using
+<a href="https://docs.cloud.google.com/dialogflow/es/docs/reference/rpc/google.cloud.dialogflow.v2#google.cloud.dialogflow.v2.Participants.BidiStreamingAnalyzeContent"><code>Participants.BidiStreamingAnalyzeContent</code></a>
+support bidirectional streaming connections of up to 30 minutes, increased
+from 15 minutes.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:breaking:3</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>In Dialogflow CX, the
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-substitute"><code>$sys.func.SUBSTITUTE</code></a>,
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-join"><code>$sys.func.JOIN</code></a>,
+and
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-concatenate"><code>$sys.func.CONCATENATE</code></a>
+system functions enforce a maximum output length of 1,000,000 characters and
+fail with an error when exceeded. <code>$sys.func.SUBSTITUTE</code> also fails if a
+replacement string's <code>$</code> character count multiplied by a match length exceeds
+1,000,000 characters, even if the expanded output would fit.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:security:4</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>The Dialogflow ES
+<a href="https://docs.cloud.google.com/dialogflow/es/docs/integrations/dialogflow-messenger">Dialogflow Messenger</a>
+webhook strips caller-supplied <code>session</code> fields and non-public request and
+response fields. It also restricts
+incoming <code>DetectIntentRequest</code> payloads to the fields sent by the Dialogflow
+Messenger widget (<code>queryInput.text</code> with <code>text</code> and <code>languageCode</code>,
+<code>queryInput.event</code> with <code>name</code>, <code>parameters</code>, and <code>languageCode</code>, and
+<code>queryParams.timeZone</code>, <code>queryParams.geoLocation</code>, and <code>queryParams.payload</code>),
+dropping other fields such as <code>queryParams.contexts</code> and rejecting requests missing
+<code>text</code> or <code>event</code> input with HTTP <code>400 Bad Request</code>.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:feature:5</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>In Dialogflow CX, you can enable
+<a href="https://docs.cloud.google.com/dialogflow/cx/docs/concept/advanced-speech#advanced-end-of-speech-sensitivity">advanced timeout-based end of speech sensitivity</a>
+(<code>use_timeout_based_endpointing</code>) independently at the flow, page, parameter
+(API), playbook, and playbook handler fulfillment levels without enabling it at
+the agent level first. In the console, clicking <strong>Customize</strong> on a lower-level
+resource initializes its speech settings from the inherited upper level and
+lets you enable or disable timeout-based endpointing per level.</p>]]></content>
+  </entry>
+  <entry>
+    <author>
+      <name>Google Cloud</name>
+    </author>
+    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:breaking:6</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html"><![CDATA[<p>Dialogflow CX no longer includes raw value
 authentication credentials (API keys, OAuth client secrets, bearer tokens,
 username/password, and static HTTP <code>Authorization</code> headers) when exporting
 agents, flows, playbooks, or tools. Migrate affected
@@ -30,35 +120,6 @@ Manager references and pure <code>$session.params.&lt;path&gt;</code> or
 end-user authentication. For imported OAuth tools, <code>client_id</code> is also cleared
 and must be re-entered after import, even when <code>client_secret</code> uses Secret
 Manager.</p>]]></content>
-  </entry>
-  <entry>
-    <author>
-      <name>Google Cloud</name>
-    </author>
-    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:feature:1</id>
-    <published>2026-12-14T00:00:00+00:00</published>
-    <updated>2026-12-14T00:00:00+00:00</updated>
-    <content type="html"><![CDATA[<p>Dialogflow CX virtual-agent sessions using
-<a href="https://docs.cloud.google.com/dialogflow/es/docs/reference/rpc/google.cloud.dialogflow.v2#google.cloud.dialogflow.v2.Participants.BidiStreamingAnalyzeContent"><code>Participants.BidiStreamingAnalyzeContent</code></a>
-support bidirectional streaming connections of up to 30 minutes, increased
-from 15 minutes.</p>]]></content>
-  </entry>
-  <entry>
-    <author>
-      <name>Google Cloud</name>
-    </author>
-    <id>urn:github:multani:gcp-changelog:dialogflow:2026-12-14:breaking:2</id>
-    <published>2026-12-14T00:00:00+00:00</published>
-    <updated>2026-12-14T00:00:00+00:00</updated>
-    <content type="html"><![CDATA[<p>In Dialogflow CX, the
-<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-substitute"><code>$sys.func.SUBSTITUTE</code></a>,
-<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-join"><code>$sys.func.JOIN</code></a>,
-and
-<a href="https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-concatenate"><code>$sys.func.CONCATENATE</code></a>
-system functions enforce a maximum output length of 1,000,000 characters and
-fail with an error when exceeded. <code>$sys.func.SUBSTITUTE</code> also fails if a
-replacement string's <code>$</code> character count multiplied by a match length exceeds
-1,000,000 characters, even if the expanded output would fit.</p>]]></content>
   </entry>
   <entry>
     <author>

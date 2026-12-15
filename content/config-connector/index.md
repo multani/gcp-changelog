@@ -1,5 +1,161 @@
 # Config Connector
 
+## 2026-12-14
+
+### Announcement
+
+Config Connector version 1.163.0 is now available.
+
+### Feature
+
+New Alpha Resources (Direct Reconciler):
+
+* `AIPlatformNasJob`: [Gemini platform Neural Architecture Search jobs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs) for running Neural Architecture Search (NAS) jobs.
+* `APIHubDependency`: [Apigee API hub dependencies](https://docs.cloud.google.com/apigee/docs/reference/apis/apihub/rest/v1/projects.locations.dependencies) for describing dependencies between API operations, or between an API operation and an external API.
+* `APIHubDeployment`: [Apigee API hub deployments](https://docs.cloud.google.com/apigee/docs/reference/apis/apihub/rest/v1/projects.locations.deployments) for recording details of the deployments where APIs are hosted.
+* `AgentIdentityAuthProvider`: [Agent Identity auth providers](https://docs.cloud.google.com/iam/docs/reference/agentidentity/rest/v1/projects.locations.authProviders) for configuring OAuth and API key authentication for agents.
+* `BigLakeHiveCatalog`: [Lakehouse Hive catalogs](https://docs.cloud.google.com/lakehouse/docs/reference/rest/v1/hive.v1.projects.catalogs) for containing Apache Spark and Apache Hive databases and tables.
+* `BigLakeHiveDatabase`: [Lakehouse Hive databases](https://docs.cloud.google.com/lakehouse/docs/reference/rest/v1/hive.v1.projects.catalogs.databases) for storing Hive database information such as the description, location, and properties.
+* `BigLakeHiveTable`: [Lakehouse Hive tables](https://docs.cloud.google.com/lakehouse/docs/reference/rest/v1/hive.v1.projects.catalogs.databases.tables) for storing Hive table information such as the schema, data location, and storage format.
+* `BigLakeIcebergCatalog`: [Lakehouse Iceberg catalogs](https://docs.cloud.google.com/lakehouse/docs/reference/rest/v1/iceberg.v1.restcatalog.extensions.projects.catalogs) for managing Apache Iceberg REST catalogs.
+* `BigLakeIcebergNamespace`: [Lakehouse Iceberg namespaces](https://docs.cloud.google.com/lakehouse/docs/reference/rest/v1/iceberg.v1.restcatalog.v1.projects.catalogs.namespaces) for organizing tables and views in Iceberg catalogs.
+* `CCInsightsConversation`: [Customer Experience Insights conversations](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rest/v1/projects.locations.conversations) for storing customer conversations for analysis.
+* `CCInsightsQaQuestion`: [Customer Experience Insights QA questions](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rest/v1/projects.locations.qaScorecards.revisions.qaQuestions) for defining the individual questions that are scored during quality analysis.
+* `CCInsightsView`: [Customer Experience Insights views](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rest/v1/projects.locations.views) for saving filters that reduce conversation results to a specific subset.
+* `CESTool`: [CX Agent Studio tools](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/reference/rest/v1/projects.locations.apps.tools) for defining the actions that agents can take to achieve their goals.
+* `CESToolset`: [CX Agent Studio toolsets](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/reference/rest/v1/projects.locations.apps.toolsets) for grouping dynamically managed tools that agents can use.
+* `CesAgent`: [CX Agent Studio agents](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/reference/rest/v1/projects.locations.apps.agents) for providing instructions to the large language model for executing specific tasks.
+* `CloudBuildBuild`: [Cloud Build builds](https://docs.cloud.google.com/build/docs/api/reference/rest/v1/projects.locations.builds) for running builds.
+* `CloudDeployRelease`: [Cloud Deploy releases](https://docs.cloud.google.com/deploy/docs/api/reference/rest/v1/projects.locations.deliveryPipelines.releases) for creating releases in delivery pipelines.
+* `CloudDeployRollout`: [Cloud Deploy rollouts](https://docs.cloud.google.com/deploy/docs/api/reference/rest/v1/projects.locations.deliveryPipelines.releases.rollouts) for deploying releases to targets.
+* `ComputeCompositeHealthCheck`: [Compute Engine regional composite health checks](https://docs.cloud.google.com/compute/docs/reference/rest/v1/regionCompositeHealthChecks) for delivering the aggregated health result from health sources to a health destination.
+* `ComputeHealthSource`: [Compute Engine regional health sources](https://docs.cloud.google.com/compute/docs/reference/rest/v1/regionHealthSources) for determining the aggregated health status of source resources based on a health aggregation policy.
+* `ComputeLicense`: [Compute Engine licenses](https://docs.cloud.google.com/compute/docs/reference/rest/v1/licenses) for representing billing and aggregate usage data for public and Cloud Marketplace images.
+* `ConnectorsConnection`: [Integration Connectors connections](https://docs.cloud.google.com/integration-connectors/docs/reference/rest/v1/projects.locations.connections) for creating instances of connectors.
+* `DLPConnection`: [Sensitive Data Protection connections](https://docs.cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/projects.locations.connections) for profiling data in locations that require additional configuration.
+* `DataMigrationMappingRule`: [Database Migration Service mapping rules](https://docs.cloud.google.com/database-migration/docs/reference/rest/v1/projects.locations.conversionWorkspaces.mappingRules) for defining transformations that are applied to entities in the source schema.
+* `DatabaseMigrationPrivateConnection`: [Database Migration Service private connections](https://docs.cloud.google.com/database-migration/docs/reference/rest/v1/projects.locations.privateConnections) for establishing private connectivity with your network.
+* `DataformWorkspace`: [Dataform workspaces](https://docs.cloud.google.com/dataform/reference/rest/v1/projects.locations.repositories.workspaces) for creating Git workspaces in Dataform repositories.
+* `DataplexAspectType`: [Knowledge Catalog aspect types](https://docs.cloud.google.com/knowledge-catalog/docs/reference/rest/v1/projects.locations.aspectTypes) for defining templates for the aspects that are attached to entries.
+* `DataplexEntryLink`: [Knowledge Catalog entry links](https://docs.cloud.google.com/knowledge-catalog/docs/reference/rest/v1/projects.locations.entryGroups.entryLinks) for linking two entries.
+* `DataplexMetadataFeed`: [Knowledge Catalog metadata feeds](https://docs.cloud.google.com/knowledge-catalog/docs/reference/rest/v1/projects.locations.metadataFeeds) for publishing metadata changes to Pub/Sub topics.
+* `DesignCenterApplication`: [Application Design Center applications](https://docs.cloud.google.com/application-design-center/docs/reference/rest/v1/projects.locations.spaces.applications) for deploying applications from catalog entries or application templates.
+* `DesignCenterApplicationTemplate`: [Application Design Center application templates](https://docs.cloud.google.com/application-design-center/docs/reference/rest/v1/projects.locations.spaces.applicationTemplates) for designing applications from components and connections.
+* `DesignCenterCatalog`: [Application Design Center catalogs](https://docs.cloud.google.com/application-design-center/docs/reference/rest/v1/projects.locations.spaces.catalogs) for collecting templates.
+* `DesignCenterCatalogTemplate`: [Application Design Center catalog templates](https://docs.cloud.google.com/application-design-center/docs/reference/rest/v1/projects.locations.spaces.catalogs.templates) for adding templates to catalogs.
+* `DesignCenterCatalogTemplateRevision`: [Application Design Center catalog template revisions](https://docs.cloud.google.com/application-design-center/docs/reference/rest/v1/projects.locations.spaces.catalogs.templates.revisions) for managing revisions of templates in catalogs.
+* `DesignCenterComponent`: [Application Design Center components](https://docs.cloud.google.com/application-design-center/docs/reference/rest/v1/projects.locations.spaces.applicationTemplates.components) for adding components to application templates.
+* `DesignCenterConnection`: [Application Design Center connections](https://docs.cloud.google.com/application-design-center/docs/reference/rest/v1/projects.locations.spaces.applicationTemplates.components.connections) for connecting components in application templates.
+* `DesignCenterPolicy`: [Application Design Center policies](https://docs.cloud.google.com/application-design-center/docs/reference/rest/v1/projects.locations.spaces.applicationTemplates.policies) for attaching policies that you author outside of Application Design Center to application templates.
+* `DesignCenterShare`: [Application Design Center catalog shares](https://docs.cloud.google.com/application-design-center/docs/reference/rest/v1/projects.locations.spaces.catalogs.shares) for sharing catalogs between spaces.
+* `DesignCenterSpace`: [Application Design Center spaces](https://docs.cloud.google.com/application-design-center/docs/reference/rest/v1/projects.locations.spaces) for managing teams that build applications.
+* `DevConnectInsightsConfig`: [Developer Connect insights configurations](https://docs.cloud.google.com/developer-connect/docs/api/reference/rest/v1/projects.locations.insightsConfigs) for capturing events from your software development lifecycle.
+* `DialogflowCXGenerator`: [Dialogflow CX generators](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.generators) for defining prompts that are sent to a large language model to generate text.
+* `DialogflowCXTool`: [Dialogflow CX tools](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.tools) for providing actions that playbooks can use to attain their goals.
+* `DialogflowCompanionAgent`: [Dialogflow ES companion agents](https://docs.cloud.google.com/dialogflow/es/docs/reference/rest/v2/projects.locations.companionAgents) for configuring the skills and tools of companion agents.
+* `DialogflowConversationProfile`: [Dialogflow ES conversation profiles](https://docs.cloud.google.com/dialogflow/es/docs/reference/rest/v2/projects.locations.conversationProfiles) for defining the services that connect to incoming conversations.
+* `DialogflowGenerator`: [Dialogflow ES generators](https://docs.cloud.google.com/dialogflow/es/docs/reference/rest/v2/projects.locations.generators) for configuring large language model generators and when they are triggered in conversations.
+* `DialogflowGeneratorEvaluation`: [Dialogflow ES generator evaluations](https://docs.cloud.google.com/dialogflow/es/docs/reference/rest/v2/projects.locations.generators.evaluations) for evaluating the results of generators.
+* `DialogflowSipTrunk`: [Dialogflow ES SIP trunks](https://docs.cloud.google.com/dialogflow/es/docs/reference/rest/v2/projects.locations.sipTrunks) for connecting to the Google Telephony platform SIP trunking service.
+* `DiscoveryEngineConversation`: [Agent Search conversations](https://docs.cloud.google.com/generative-ai-app-builder/docs/reference/rest/v1/projects.locations.collections.dataStores.conversations) for storing the messages of conversations in data stores.
+* `DiscoveryEngineWidgetConfig`: [Agent Search widget configurations](https://docs.cloud.google.com/generative-ai-app-builder/docs/reference/rest/v1/projects.locations.collections.dataStores.widgetConfigs) for configuring widgets.
+* `FTPUser`: [Cloud FTP users](https://docs.cloud.google.com/cloud-ftp/reference/rest/v1/projects.locations.servers.users) for configuring user credentials and storage directory mappings on servers.
+* `GKEHubFleet`: [Fleet management fleets](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/reference/rest/v1/projects.locations.fleets) for configuring fleet-wide metadata and configuration.
+* `GeminiDataAnalyticsConversation`: [Data Agents conversations](https://docs.cloud.google.com/gemini/data-agents/reference/rest/v1/projects.locations.conversations) for creating conversations with data agents.
+* `GeminiDataAnalyticsDataAgent`: [Data Agents data agents](https://docs.cloud.google.com/gemini/data-agents/reference/rest/v1/projects.locations.dataAgents) for configuring data analytics agents and their data sources.
+* `HypercomputeClusterCluster`: [Cluster Director clusters](https://docs.cloud.google.com/cluster-director/docs/reference/rest/v1/projects.locations.clusters) for running large-scale, tightly coupled high-performance computing workloads.
+* `IAPTunnelDestGroup`: [Identity-Aware Proxy tunnel destination groups](https://docs.cloud.google.com/iap/docs/reference/rest/v1/projects.iap_tunnel.locations.destGroups) for grouping the CIDR ranges and FQDNs that tunnels apply to.
+* `LicenseManagerConfiguration`: [License Manager configurations](https://docs.cloud.google.com/compute/docs/licensemanager/rest/v1/projects.locations.configurations) for configuring Google SPLA products.
+* `LustreInstance`: [Google Cloud Managed Lustre instances](https://docs.cloud.google.com/managed-lustre/docs/reference/rest/v1/projects.locations.instances) for creating Managed Lustre file system instances.
+* `ManagedKafkaSchemaRegistry`: [Managed Service for Apache Kafka schema registries](https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/reference/rest/v1/projects.locations.schemaRegistries) for creating schema registry instances.
+* `MemorystoreACLPolicy`: [Memorystore for Valkey ACL policies](https://docs.cloud.google.com/memorystore/docs/valkey/reference/rest/v1/projects.locations.aclPolicies) for defining ACL rules.
+* `MigrationCenterImportDataFile`: [Migration Center import data files](https://docs.cloud.google.com/migration-center/docs/reference/rest/v1/projects.locations.importJobs.importDataFiles) for adding payload files to import jobs.
+* `MigrationCenterImportJob`: [Migration Center import jobs](https://docs.cloud.google.com/migration-center/docs/reference/rest/v1/projects.locations.importJobs) for importing asset frames.
+* `NetAppStoragePool`: [NetApp Volumes storage pools](https://docs.cloud.google.com/netapp/volumes/docs/reference/rest/v1/projects.locations.storagePools) for providing volumes with a service level and capacity.
+* `NetAppVolume`: [NetApp Volumes volumes](https://docs.cloud.google.com/netapp/volumes/docs/reference/rest/v1/projects.locations.volumes) for providing file systems that you can mount.
+* `NetappQuotaRule`: [NetApp Volumes quota rules](https://docs.cloud.google.com/netapp/volumes/docs/reference/rest/v1/projects.locations.volumes.quotaRules) for limiting the disk space that a user or group can use within a volume.
+* `NetappReplication`: [NetApp Volumes replications](https://docs.cloud.google.com/netapp/volumes/docs/reference/rest/v1/projects.locations.volumes.replications) for replicating volumes between regions.
+* `NetworkConnectivityMulticloudDataTransferConfig`: [Network Connectivity multicloud data transfer configurations](https://docs.cloud.google.com/network-connectivity/docs/reference/networkconnectivity/rest/v1/projects.locations.multicloudDataTransferConfigs) for listing the services that you configure for Data Transfer Essentials billing and metering.
+* `NetworkConnectivityPolicyBasedRoute`: [Network Connectivity policy-based routes](https://docs.cloud.google.com/network-connectivity/docs/reference/networkconnectivity/rest/v1/projects.locations.global.policyBasedRoutes) for routing traffic based on the source IP address, protocol, and other criteria in addition to the destination IP address.
+* `NetworkConnectivityServiceConnectionToken`: [Network Connectivity service connection tokens](https://docs.cloud.google.com/network-connectivity/docs/reference/networkconnectivity/rest/v1/projects.locations.serviceConnectionTokens) for generating tokens that are associated with a VPC network.
+* `NetworkManagementVPCFlowLogsConfig`: [Network Intelligence Center VPC Flow Logs configurations](https://docs.cloud.google.com/network-intelligence-center/docs/reference/networkmanagement/rest/v1/projects.locations.vpcFlowLogsConfigs) for generating VPC Flow Logs.
+* `NetworkSecurityMirroringDeploymentGroup`: [Network Security Integration mirroring deployment groups](https://docs.cloud.google.com/network-security-integration/docs/reference/rest/v1/projects.locations.mirroringDeploymentGroups) for aggregating zonal mirroring deployments into a single global mirroring service.
+* `NetworkSecurityURLList`: [Secure Web Proxy URL lists](https://docs.cloud.google.com/secure-web-proxy/docs/reference/network-security/rest/v1/projects.locations.urlLists) for defining reusable lists of hosts, host patterns, URLs, and URL patterns.
+* `NetworkServicesAuthzExtension`: [Service Extensions authorization extensions](https://docs.cloud.google.com/service-extensions/docs/reference/rest/v1/projects.locations.authzExtensions) for forwarding traffic to a callout backend service to make authorization decisions.
+* `ObservabilityLink`: [Google Cloud Observability links](https://docs.cloud.google.com/stackdriver/docs/reference/observability/api/rest/v1/projects.locations.buckets.datasets.links) for making datasets accessible to BigQuery through linked datasets.
+* `RetailCatalog`: [AI Commerce Search catalogs](https://docs.cloud.google.com/gemini-enterprise-cx/ai-commerce-search/reference/rest/v2/projects.locations.catalogs) for configuring catalogs.
+* `SQLAdminBackup`: [Cloud SQL backups](https://docs.cloud.google.com/sql/docs/mysql/admin-api/rest/v1/Backups) for managing backups of instances.
+* `SQLBlueGreenDeployment`: [Cloud SQL blue-green deployments](https://docs.cloud.google.com/sql/docs/mysql/admin-api/rest/v1/blueGreenDeployments) for setting up blue-green deployments of instances.
+* `SecuritycenterEventThreatDetectionCustomModule`: [Security Command Center Event Threat Detection custom modules](https://docs.cloud.google.com/security-command-center/docs/reference/rest/v1/organizations.eventThreatDetectionSettings.customModules) for creating custom modules at the organization, folder, or project level.
+* `SpannerInstancePartition`: [Spanner instance partitions](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.instancePartitions) for providing isolated sets of resources that databases can define placements on.
+* `StorageInsightsDatasetConfig`: [Storage Insights dataset configurations](https://docs.cloud.google.com/storage/docs/insights/reference/rest/v1/projects.locations.datasetConfigs) for configuring the properties of Storage Insights datasets.
+* `TranscoderJobTemplate`: [Transcoder API job templates](https://docs.cloud.google.com/transcoder/docs/reference/rest/v1/projects.locations.jobTemplates) for defining reusable transcoding job configurations.
+* `TranslateDataset`: [Cloud Translation datasets](https://docs.cloud.google.com/translate/docs/reference/rest/v3/projects.locations.datasets) for hosting the sentence pairs that are used for translation models.
+* `VMMigrationGroup`: [Migrate to Virtual Machines groups](https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/reference/rest/v1/projects.locations.groups) for grouping migrating VMs.
+* `VMMigrationTargetProject`: [Migrate to Virtual Machines target projects](https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/reference/rest/v1/projects.locations.targetProjects) for defining the target Compute Engine project for a migration or a clone.
+* `VectorSearchCollection`: [Agent Retrieval collections](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/reference/rest/v1/projects.locations.collections) for defining the data and vector schemas of collections.
+
+### Feature
+
+New Fields:
+
+* [`ComputeBackendService`](https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/compute/computebackendservice) ([#16211](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/16211))
+
+  + Added support for the `spec.strongSessionAffinityCookie` field.
+* [`ContainerCluster`](https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/container/containercluster) ([#15980](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/15980))
+
+  + Added support for the `spec.addonsConfig.rayOperatorConfig` field.
+* [`FirestoreDatabase`](https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/firestore/firestoredatabase) ([#12446](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/12446))
+
+  + Added support for the `spec.type` field.
+* [`FirestoreIndex`](https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/firestore/firestoreindex) ([#12446](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/12446))
+
+  + Added support for the `spec.apiScope` field.
+* [`MemorystoreInstance`](https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/memorystore/memorystoreinstance) ([#15519](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/15519))
+
+  + Added support for the `spec.zoneDistributionConfig.zones` and `status.observedState.zoneDistributionConfig.activeZones` fields.
+
+### Change
+
+Reconciliation Improvements:
+
+Added support for direct reconciliation to an additional resource, with opt-in behavior. The API is unchanged. To use the direct reconciler, add the `alpha.cnrm.cloud.google.com/reconciler: direct` annotation to the corresponding Config Connector object. The following resource now has direct reconciliation support:
+
+* `AppEngineDomainMapping`
+
+### Feature
+
+New Features:
+
+* [`AlloyDBCluster`](https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/alloydb/alloydbcluster) ([#16892](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/16892))
+
+  + Added support for the `POSTGRES_19` database version in the `spec.databaseVersion` field.
+* Updated the operator to immediately restart the Config Connector manager when the experimental `spec.experiments.multiClusterLease` field changes. In namespaced mode, all namespace managers apply the change immediately instead of waiting for the next periodic reconciliation ([#16345](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/16345)).
+* Raised the default memory request and limit for the experimental multi-cluster `syncer-controller-manager` component from `64Mi`/`128Mi` to `256Mi`/`1Gi` to prevent out-of-memory restarts ([#16574](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/16574)).
+
+### Fixed
+
+Bug Fixes:
+
+* `ComputeBackendBucketSignedURLKey` ([#15069](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/15069))
+
+  + Fixed a reconciliation failure that occurred after the controller restarted.
+* [`ContainerNodePool`](https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/container/containernodepool) ([#16434](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/16434))
+
+  + Fixed an infinite update loop caused by GKE-managed `goog-gke*` labels, such as `goog-gke-node-pool-provisioning-model`, in the `spec.nodeConfig.resourceLabels` field.
+* [`RedisCluster`](https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/redis/rediscluster) ([#15609](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/15609))
+
+  + Fixed an issue where reconciliation cleared cluster endpoints when the `spec.clusterEndpoints` field was unset, which removed user-created Private Service Connect connections and left the resource in the `Ready=False` state.
+* [`SQLInstance`](https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/sql/sqlinstance) ([#15518](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/15518))
+
+  + Fixed an issue where database version upgrades of Cloud SQL instances were skipped.
+* Fixed an issue where `DiscoveryEngine` direct controllers failed with an HTTP 400 `INVALID_ARGUMENT` error when the `spec.location` field was set to a non-global multi-region. Requests route to the appropriate regional API endpoint ([#16814](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/16814)).
+* Fixed an issue in experimental multi-cluster leader election where standby clusters didn't receive the leader's `spec.resourceID` field, which could cause duplicate resources after failover for kinds with service-generated IDs, such as [`MonitoringGroup`](https://docs.cloud.google.com/config-connector/docs/reference/resource-docs/monitoring/monitoringgroup) ([#16432](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/16432)).
+* Fixed crash loops in the experimental standby KRMSyncer controller when it watched resource kinds that weren't installed on the cluster ([#16446](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/16446)).
+* Fixed an issue where direct controllers sent Kubernetes-specific label keys from the `metadata.labels` field to Google Cloud APIs, which could cause the APIs to reject requests ([#15528](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/15528)).
+* Fixed an issue where direct controllers issued redundant Kubernetes status updates when the computed status was unchanged ([#15079](https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/15079)).
+
+---
 ## 2026-11-20
 
 ### Announcement

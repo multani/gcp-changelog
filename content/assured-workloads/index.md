@@ -1,5 +1,76 @@
 # Assured Workloads
 
+## 2026-12-14
+
+### Feature
+
+The [Data Boundary for ITAR](https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/itar)
+supports the following products:
+
+* Agent Gateway
+* Agent Identity
+* Agent Registry
+* API keys
+* Cloud Identity
+* Dataform
+* Flow Analyzer
+* Gemini Enterprise
+* Google Security Operations SIEM
+* Google Security Operations SOAR
+* Secure Web Proxy
+* Service Usage
+* Workload Identity Federation
+
+### Feature
+
+The [US Data Boundary for Healthcare and Life Sciences](https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/us-data-boundary-healthcare-life-sciences)
+and [US Data Boundary for Healthcare and Life Sciences with Support](https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/us-data-boundary-healthcare-life-sciences-support)
+support the following products:
+
+* Artifact Analysis
+* Cloud Trace
+* Data Studio Pro
+* Database Migration Service
+* Datastream
+* Gemini Enterprise
+* Google Kubernetes Engine (GKE) Connect
+* Memorystore for Redis Cluster
+* Memorystore for Valkey
+* Resource Manager
+
+### Feature
+
+The [Data Boundary for NATO](https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/nato)
+supports the following products:
+
+* Access Approval
+* Access Transparency
+* Apigee
+* Assured Workloads
+* Audit Manager
+* Backup for Google Kubernetes Engine (GKE)
+* BigQuery Data Transfer Service
+* Cloud Deploy
+* Cloud OS Login API
+* Cloud Scheduler
+* Cloud Trace
+* Compliance Manager
+* Essential Contacts
+* Firestore
+* Flow Analyzer
+* Gemini Enterprise
+* Google Kubernetes Engine (GKE) Image streaming
+* Infrastructure Manager
+* Integration Connectors
+* Looker (Google Cloud core)
+* Memorystore for Valkey
+* NotebookLM Enterprise
+* Organization Policy Service
+* Privileged Access Manager
+* Secure Source Manager
+* VM Manager
+
+---
 ## 2026-10-12
 
 ### Feature

@@ -1,5 +1,26 @@
 # Firestore
 
+## 2026-12-14
+
+### Feature
+
+The maximum document size for Firestore Enterprise edition databases
+has been increased to 16 MiB.
+
+### Feature
+
+Firestore Enterprise edition databases can now enable both the Firestore API
+and the MongoDB compatibility API. For more information, see
+[Update database configuration](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update_database_configuration).
+
+### Feature
+
+Firestore databases using the Firestore API
+can now enable or disable real-time updates. For more information,
+see
+[Enable or disable real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update-realtime-updates).
+
+---
 ## 2026-12-09
 
 ### Feature

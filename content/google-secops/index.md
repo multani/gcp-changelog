@@ -4,6 +4,23 @@
 
 ### Feature
 
+**Search Queries widget in Investigation Management**
+
+This feature is in public preview. In the enhanced Cases experience in
+Google SecOps, you can add the **Search Queries** widget to
+**New Default Case View** under **Settings > Investigation > Views** and
+configure it with custom or saved YARA-L 2.0 and SQL queries. From a case, you
+can open these queries in **SIEM Search**, scoped to a configurable time window
+around a selected alert or detection.
+
+For more information, see
+[Search Queries widget](https://docs.cloud.google.com/chronicle/docs/secops/investigate/investigation-management/investigation-management-overview#search-queries-widget).
+
+This feature is rolling out in waves starting Monday, December 14 through
+Thursday, December 17, 2026.
+
+### Feature
+
 **Delete unused ontology records**
 
 You can now delete unused ontology records from the **Ontology Status** page in

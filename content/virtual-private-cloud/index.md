@@ -1,5 +1,14 @@
 # Virtual Private Cloud
 
+## 2026-12-14
+
+### Feature
+
+**General Availability**: VPC Flow Logs adds the `encryption_details` field
+to report the encryption state of traffic flows. For more information, see
+[EncryptionDetails field format](https://docs.cloud.google.com/vpc/docs/about-flow-logs-records#encryption-details).
+
+---
 ## 2026-12-10
 
 ### Feature

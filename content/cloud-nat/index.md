@@ -1,5 +1,14 @@
 # Cloud NAT
 
+## 2026-12-14
+
+### Feature
+
+**Preview**: Cloud NAT gateways for Private NAT support
+[destination-based NAT rules](https://docs.cloud.google.com/nat/docs/nat-rules-overview#private-nat-rules)
+for IPv4 addresses.
+
+---
 ## 2026-10-02
 
 ### Feature

@@ -1,6 +1,1798 @@
 {
   "name": "Container Optimized OS",
   "entries": {
+    "2026-12-09": [
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "cos-beta-138-20346-0-61",
+        "content": "|  |  |  |  |\n| --- | --- | --- | --- |\n| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |\n| [COS-6.18.67](https://cos.googlesource.com/third_party/kernel/+/7d33e8d97a5d88945a7b72f7752b4993fa6100d9 ) | v29.9.3 | v2.4.2 | [See List](https://storage.googleapis.com/cos-tools/20346.0.61/lakitu/gpu_driver_versions.textproto) |",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Added 64k page size support for iRDMA.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Added a splash screen which is displayed at login.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Added support for NVIDIA VR200 devices.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Added support for R620 NVIDIA drivers.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Added support for net-fs/lustre-client-drivers v2.14.0\\_p256.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Added support for the `swiotlb=any` kernel command line parameter.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Enabled JSON support in net-firewall/nftables.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Enabled automatic loading of RDMA kernel modules when CX-9 devices are detected.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Enabled kernel configs CONFIG\\_I2C\\_TEGRA=m, CONFIG\\_IOMMU\\_DEFAULT\\_DMA\\_LAZY=y and CONFIG\\_RTC\\_DRV\\_NCT3018Y=m.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Ensured time sync prior to TLS handshake.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated nvidia-container-toolkit to v1.18.2.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated the Linux kernel to v6.18.67.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Upgraded dev-libs/jansson to 2.15.1.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Upgraded net-firewall/nftables to v1.1.7.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Upgraded net-libs/libnftnl to v1.3.2.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Upgraded sys-apps/casfs to v0.1.24.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Added KVM virtualization support for AMD CPUID faulting.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Added RTC support in A4X-Max images.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Added TPUDirect support.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Added nvidia-container-toolkit to ARM images.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Added support for installing the Vast 4.5.8 NFS client drivers with cos-dkms.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Added support for loading the CephFS kernel driver.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Added support for net-fs/lustre-client-driver v2.16.0\\_p60.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Added support for zswap in the Linux kernel.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Enabled CONFIG\\_ARM\\_CCA\\_GUEST in the Linux kernel for ARM64 to support guest attestation on Arm CCA Confidential VMs.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Enabled CONFIG\\_MEMORY\\_FAILURE in the Linux kernel for ARM64. This should improve memory errors handling when running CUDA workloads.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Enabled PCI peer-to-peer direct memory access for 64k kernels.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "The ext4 journal of the stateful partition is now resized appropriately with the rest of the stateful partition.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added kernel patch to reduce bcache garbage collection sleep interval to prevent I/O stalls.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for NVIDIA GRID driver version 580.159.03.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for NVIDIA driver v580.178.04.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for NVIDIA driver v580.196.07.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for NVIDIA driver v580.196.11.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for NVIDIA driver v595.112.07.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for NVIDIA driver v595.112.13.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for NVIDIA driver v595.91.07.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for bare metal TPUs.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for net-fs/lustre-client-drivers v2.14.0\\_p259.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for net-fs/lustre-client-drivers v2.14.0\\_p262-r1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added the \"watchdog\\_timeout\" module parameter to the idpf driver.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Changed google-guest-agent's plugin installation path to /var/lib/google/guest-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Enabled periodic fstrim.timer to reclaim unused disk blocks on thin-provisioned storage.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed a bug which could cause DOCA workloads to fail to initialize.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed a segmentation fault in `nvme list` when NVMe firmware revision is blank (for example, on GCE PD Offload / Diorite virtual NVMe disks).",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed an issue where temporary efivarfs mounts under /tmp could persist after boot.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Masked nftables-restore.service to address a time-to-SSH regression.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Updated udev rule for protected\\_stateful\\_partition.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Updated app-admin/node-problem-detector to v0.8.25.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Updated toolbox to v20261020.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Updated dev-cpp/abseil-cpp to v20230802.0; dev-libs/flatbuffers to v24.3.25; sys-devel/autofdo to v0.30-r12; media-libs/cros-camera-hal-fake to v0.0.1-r616; chromeos-base/chromeos-installer to v0.1.0-r4432; chromeos-base/hardware\\_verifier\\_proto to v0.0.1-r819; chromeos-base/imageloader to v0.0.1-r2064; chromeos-base/libbrillo to v0.0.1-r2547; chromeos-base/libchrome to v0.0.1-r1242; chromeos-base/libhwsec-foundation to v0.0.1-r826; chromeos-base/libstorage to v0.0.1-r162; chromeos-base/metrics to v0.0.2-r3890; chromeos-base/perfetto to v48.1-r69; chromeos-base/quipper to v0.0.1-r3050; chromeos-base/system\\_api to v0.0.1-r5972; chromeos-base/update\\_engine to v0.0.3-r5184; chromeos-base/vboot\\_reference to v1.0-r2986; dev-rust/vboot\\_reference-sys to v1.0.0-r36; chromeos-base/verity to v0.0.1-r583; chromeos-base/vpd to v0.0.1-r339.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Updated dev-lang/rust, dev-lang/rust-host, dev-lang/rust-bootstrap to v1.84.1; dev-rust/protobuf-codegen to v2.28.0; dev-rust/system\\_api to v0.24.53-r1596; dev-rust/third-party-crates-src to v0.0.1-r288.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Removed packages dev-util/bazel, dev-util/iwyu, dev-util/cvise, and\nchromeos-base/crash-reporter.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Updated dev-libs/isa-l to v2.32.1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Updated google-guest-agent to v20261113.00.\nAdded opt-in support for the ManagedWorkloadIdentity and GuestTelemetry extensions.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Updated sys-devel/binutils to v2.40.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Updated sys-devel/gdb to v15.1; sys-apps/flashrom to v0.9.9-r1758; and dev-python/pyopenssl to v24.2.1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Updated sys-devel/llvm to v20.0\\_pre547379; sys-libs/compiler-rt to v20.0\\_pre547379; sys-libs/libcxx to v20.0\\_pre547379; sys-libs/llvm-libunwind to v20.0\\_pre547379.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded Kubernetes to 1.36.1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-admin/fluent-bit to v4.2.8.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-admin/google-guest-configs to v20261114.03.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-admin/oslogin to v20261021.00.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-admin/sosreport to v4.12.0.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-arch/bzip2 to v1.0.8-r5.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-arch/gzip to v1.15.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-arch/lz4 to v1.11.1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-arch/unzip to v6.0\\_p31.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-arch/xz-utils to v5.8.4.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-arch/zstd to v1.5.7-r1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-containers/docker, app-containers/docker-cli, and app-containers/docker-test to v29.9.3.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-containers/docker-credential-helpers to v0.9.13.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-containers/docker-registry-test to v2.8.3.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-containers/runc and app-containers/runc-test to v1.5.2.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-crypt/sbsigntools to v0.42.0 and net-misc/m2crypto to v0.42.0.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-editors/nano to v9.2.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-editors/vim and app-editors/vim-core to v9.2.1229.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-misc/ca-certificates to v20260816.3.131.1-r1. This removes the certificates affected by the eMudhra intermediate certificate compromise.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-misc/jq to v1.8.2.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-shells/dash to v0.5.13.6.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded chromeos-base/chromeos-common-script to v0.0.1-r675.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded chromeos-base/chromeos-dbus-bindings to v0.0.1-r2802.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded chromeos-base/debugd-client to v0.0.1-r2742.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded chromeos-base/google-breakpad to v2026.10.15.232609-r285.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded chromeos-base/minijail to v18-r200.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded chromeos-base/power\\_manager-client to v0.0.1-r2976.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded chromeos-base/session\\_manager-client to v0.0.1-r2838.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-db/sqlite to v3.54.1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-lang/luajit to v2.1.1787165859.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/expat to v2.11.0.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/gmp to v6.3.0-r2.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/inih to v62.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/json-c to v0.19-r3.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/libaio to v0.3.113\\_p8.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/libffi to v3.1-r9.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/libgcrypt to v1.12.4.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/libgpg-error to v1.61.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/libltdl to v2.6.2.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/libpcre2 to v10.49.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/libverto to v0.3.2-r1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/libxml2 to v2.15.4.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/nspr to v4.40.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/nss to v3.134. This removes the certificates affected by the eMudhra intermediate certificate compromise.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/openssl from v3.5.6 to v3.5.9.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/popt to v1.19-r1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/re2 to v0.2024.07.02-r1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/userspace-rcu to v0.15.7.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/xxhash to v0.8.4.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-python/cryptography to 48.0.1 to fix GHSA-537c.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-python/pyjwt to v2.15.1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded net-dns/c-ares to v1.34.9.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded net-fs/cifs-utils to v7.8 and sys-libs/talloc to v2.5.0.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for net-fs/lustre-client-drivers v2.16.0\\_p64.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded net-libs/gnutls to v3.8.13.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded net-libs/nghttp2 to v1.70.0.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded net-misc/chrony to v4.8-r2.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded net-misc/openssh to v10.6\\_p2.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded net-misc/socat to v1.8.1.3.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/acl to v2.4.0-r2.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/attr to v2.6.0.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/ethtool to v7.0.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/hwdata to v0.413.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/less to v710.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/pciutils to v3.15.0.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/pv to v1.12.7.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/rootdev to v0.0.1-r52.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/xemu to v0.0.11.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-auth/passwdqc to v2.1.0-r1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-devel/binutils-config to v5.6.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-fs/e2fsprogs to v1.47.4.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-fs/mdadm to v4.6-r1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-libs/glibc to v2.41-r5.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-libs/libcap-ng to v0.9.6.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-libs/libxcrypt to v4.5.2-r1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-libs/zlib to v1.4.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-process/lsof to v4.99.7.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded virtual/pkgconfig to v3.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Added 32-bit syscall auditing for socket creation in cloud-audit-config.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2024-25621, CVE-2026-53488 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2024-41110 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2024-45339 in kubernetes.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2024-4741 in dev-libs/openssl.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2025-15367 in dev-lang/python.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2025-31133 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2025-52565 in nvidia-container-toolkit.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2025-65637, CVE-2026-84445 in node-problem-detector.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2025-8869 in dev-python/ensurepip-pip.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2025-9230 in dev-libs/openssl.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-0864 in dev-lang/python.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-103111 in dev-libs/libpcre.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-116587 in containerd.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-116587 in cos-extensions.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-116587 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-14456 in dev-libs/openssl.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-15146 in net-misc/wget.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-18220 in sys-libs/binutils-libs.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-19499, CVE-2026-18374 in sys-libs/glibc.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-25645 in dev-python/requests.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-26007 in dev-python/cryptography.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-29111 in sys-apps/systemd.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-29181 in guest-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-3219 in dev-python/ensurepip-pip.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-33186 in cni-plugins.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-33186 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-33186 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-33814 in auth-provider-gcp.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-35469 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-35535 in app-admin/sudo.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-39821 in containerd.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-39827, CVE-2026-39828, CVE-2026-39829, CVE-2026-39830, CVE-2026-39831, CVE-2026-39832, CVE-2026-39833, CVE-2026-39834, CVE-2026-39835, CVE-2026-42508, CVE-2026-46595, CVE-2026-46597, and CVE-2026-46598 in dev-go/crypto.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-39831 in node-problem-detector.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-39831, CVE-2026-46595 in docker.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-39832, CVE-2026-46595 in kubernetes.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-39833 in nvidia-container-toolkit.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-39833, CVE-2026-39832, CVE-2026-39834, CVE-2026-39830, CVE-2026-42508 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-40225 in sys-apps/systemd.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-40355 and CVE-2026-40356 in app-crypt/mit-krb5.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-4046 in sys-libs/glibc.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-41567 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-42250 in app-arch/bzip2.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-42508, CVE-2026-39830, CVE-2026-39834 in google-guest-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-4438 in sys-libs/glibc.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-46595, CVE-2026-39831 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-46595, CVE-2026-39832 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-53489 in docker.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-5435 in sys-libs/glibc.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-5450 in sys-libs/glibc.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-56391 in sys-apps/coreutils.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-58469, CVE-2026-58471, CVE-2026-58472 in net-misc/wget.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-58470 in net-misc/wget.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-59890 in dev-python/setuptools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-63209 in node-problem-detector.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-63209, CVE-2025-65637, CVE-2026-71556 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-6368 in sys-libs/glibc.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-69247 in dev-python/cryptography.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-69249 in dev-python/cryptography.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-77214 in dev-libs/expat.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in containerd.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in cos-extensions.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in docker.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in google-guest-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in kubernetes.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in node-problem-detector.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-82474 in app-admin/sudo.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84304 in cni-plugins.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84304 in containerd.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84304 in kubernetes.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84304, CVE-2026-29181 in node-problem-detector.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84304, CVE-2026-32285 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84304, CVE-2026-34986 in google-guest-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84304, CVE-2026-45022, CVE-2026-84445 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84445 in containerd.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84445 in kubernetes.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84445, CVE-2025-52881 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84445, CVE-2026-24051, CVE-2026-84304, CVE-2026-39831, CVE-2026-39829, CVE-2026-39834, CVE-2026-34986, CVE-2026-39835, CVE-2026-39832, CVE-2026-39827, CVE-2026-81870, CVE-2026-46598, CVE-2026-29181, CVE-2026-39830, CVE-2026-46595, CVE-2026-39828, CVE-2026-25680, CVE-2026-39833, CVE-2026-39883, CVE-2026-84303, CVE-2026-46597, CVE-2026-42508 in cos-extensions.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84445, CVE-2026-32285 in cni-plugins.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-8643, CVE-2026-13346, CVE-2026-6357 in dev-python/ensurepip-pip.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-86805 in sys-libs/glibc.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-89092 in sys-libs/glibc.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-90054 in the Linux kernel.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-98432 in the Linux kernel.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-99999 in the Linux kernel.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed GHSA-hrxh-6v49-42gf in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed KCTF-8173f7e in the Linux kernel.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Restricted kdump report permission.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Updated dev-go/net to v0.55.0 to fix CVE-2026-25680.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Updated app-arch/brotli to 1.0.10. This resolves CVE-2026-111497.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-46680, CVE-2026-50195, CVE-2026-53488, and CVE-2026-53492 in containerd.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Updated cos-gpu-installer to v2.8.1. It installs microcode firmware for VR200 and for R615 and newer GPU driver versions.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-18924, CVE-2026-13608, CVE-2026-80229, CVE-2026-80255, and CVE-2026-19931 in net-misc/curl.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Updated dev-libs/libusb to 1.0.30 to fix CVE-2026-23679 and CVE-2026-47104.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Updated dev-python/urllib3 to 2.8.0. This resolves CVE-2026-97687 and CVE-2026-97689.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Updated glib and gdbus-codegen to v2.89.1. This resolves CVE-2026-58013, CVE-2026-58014, CVE-2026-58015, and CVE-2026-58016.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-101918 and CVE-2026-102275 in dev-python/pyjwt.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded app-containers/containerd to v2.4.2. This fixes CVE-2026-95839.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-111943 in dev-lang/go.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-39822 in dev-lang/go.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-94447 in dev-lang/go.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded dev-lang/go to v1.27.4. This fixes CVE-2026-97043, CVE-2026-97040, CVE-2026-97034, CVE-2026-97033.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-15308 in dev-lang/python.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-19445 in dev-lang/python.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded dev-lang/python to v3.13.18. This fixes CVE-2026-12345.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-102633 in dev-libs/expat.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-0989, CVE-2026-0990, and CVE-2026-0992 in dev-libs/libxml2.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded dev-python/oauthlib to v4.0.1. This fixes CVE-2026-49272.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded dev-python/pyasn1 to v0.6.5. This fixes CVE-2026-59884, CVE-2026-119196, CVE-2026-59885, CVE-2026-59886.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded github.com/prometheus/prometheus to v0.305.3 in node-problem-detector to fix CVE-2026-42154.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded net-libs/libpcap to v1.10.7. This fixes CVE-2026-0799.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-58055 in net-libs/nghttp2.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded net-misc/curl to v8.23.0. This fixes CVE-2026-92392.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-35387 and CVE-2026-35388 in net-misc/openssh.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded net-misc/rsync to v3.5.2. This fixes CVE-2026-119741.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-53791, CVE-2026-53784, CVE-2026-53786, CVE-2026-53789, CVE-2026-53795, CVE-2026-53797, CVE-2026-53798, CVE-2026-53799, CVE-2026-53800, CVE-2026-53801, CVE-2026-53802, CVE-2026-53803, CVE-2026-70455, CVE-2026-70457, CVE-2026-70459, CVE-2026-70461, and CVE-2026-70463 in net-misc/rsync.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-35177 in app-editors/vim and app-editors/vim-core.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Runtime sysctl changes:\n\n* Changed: fs.epoll.max\\_user\\_watches: 1808094 -> 1807627\n* Changed: fs.fanotify.max\\_user\\_marks: 68395 -> 68378\n* Changed: fs.inotify.max\\_user\\_watches: 64173 -> 64158\n* Changed: kernel.threads-max: 63460 -> 63443\n* Changed: user.max\\_cgroup\\_namespaces: 31730 -> 31721\n* Changed: user.max\\_fanotify\\_marks: 68395 -> 68378\n* Changed: user.max\\_inotify\\_watches: 64173 -> 64158\n* Changed: user.max\\_ipc\\_namespaces: 31730 -> 31721\n* Changed: user.max\\_mnt\\_namespaces: 31730 -> 31721\n* Changed: user.max\\_net\\_namespaces: 31730 -> 31721\n* Changed: user.max\\_pid\\_namespaces: 31730 -> 31721\n* Changed: user.max\\_time\\_namespaces: 31730 -> 31721\n* Changed: user.max\\_user\\_namespaces: 31730 -> 31721\n* Changed: user.max\\_uts\\_namespaces: 31730 -> 31721\n* Changed: vm.lowmem\\_reserve\\_ratio: 256 256 32 0 -> 256 256 32 0 0",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "",
+        "summary": null
+      },
+      {
+        "kind": "cos-dev-139-20408-0-0",
+        "content": "|  |  |  |  |\n| --- | --- | --- | --- |\n| Kernel | Docker | Containerd | [GPU Drivers](https://cloud.google.com/container-optimized-os/docs/how-to/run-gpus) |\n| [COS-6.18.65](https://cos.googlesource.com/third_party/kernel/+/f4f8b27d0febd2e728ff68ac1cbbfac252a7baa7 ) | v29.9.3 | v2.4.2 | [See List](https://storage.googleapis.com/cos-tools/20408.0.0/lakitu/gpu_driver_versions.textproto) |",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Added support for NVIDIA VR200 devices.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Added support for R620 Nvidia drivers.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Enabled JSON support in net-firewall/nftables.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated dev-lang/rust, dev-lang/rust-host and dev-lang/rust-bootstrap to v1.98.1.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated dev-libs/libbpf to v1.4.5.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated dev-rust/bindgen to v0.72.1.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated dev-util/pahole to v1.27.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated sys-devel/binutils to v2.47.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Updated the Linux kernel to v6.18.65.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Upgraded dev-libs/jansson to 2.15.1.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Upgraded net-firewall/nftables to v1.1.7.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Upgraded net-libs/libnftnl to v1.3.2.",
+        "summary": null
+      },
+      {
+        "kind": "Change",
+        "content": "Upgraded vim and vim-core to 9.2.1373.",
+        "summary": null
+      },
+      {
+        "kind": "Feature",
+        "content": "Enabled CONFIG\\_SWIOTLB\\_DYNAMIC in the arm64 kernel.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Added support for NVIDIA driver v580.196.11.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed a TCP stream corruption issue that occurred on N4 VMs.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed a kernel deadlock in \\_\\_mm\\_cid\\_try\\_get() that could cause softlockup panics or node freezes under dynamic cpuset/CPU affinity changes.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed a segmentation fault in `nvme list` when NVMe firmware revision is blank (e.g., on GCE PD Offload / Diorite virtual NVMe disks).",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed an integer overflow issue in TCP congestion control.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Fixed an issue in the GVE driver that sometimes resulted in incorrect packet checksums",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Updated google-guest-agent to v20261113.00.\nAdded opt-in support for the ManagedWorkloadIdentity and GuestTelemetry extensions.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-admin/google-guest-configs to v20261114.03.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-admin/oslogin to v20261114.00.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-arch/lz4 to v1.11.1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-containers/docker, app-containers/docker-cli, and app-containers/docker-test to v29.9.3.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-editors/nano to v9.3.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-misc/ca-certificates to v20260816.3.131.1-r1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded app-shells/dash to v0.5.13.6.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded chromeos-base/chromeos-common-script to v0.0.1-r676.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded chromeos-base/debugd-client to v0.0.1-r2743.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded chromeos-base/google-breakpad to v2026.11.20.162838-r289.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded chromeos-base/session\\_manager-client to v0.0.1-r2841.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/expat to v2.11.0.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/nspr to v4.41.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/nss to v3.134.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/userspace-rcu to v0.15.7.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-libs/xxhash to v0.8.4.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-python/cryptography to 48.0.1 to fix GHSA-537c.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded dev-python/pyjwt to v2.15.1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded net-libs/gnutls to v3.8.14.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded net-libs/nghttp2 to v1.71.0.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded net-misc/openssh to v10.6\\_p2.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/ethtool to v7.2.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/hwdata to v0.413.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/makedumpfile to v1.8.0.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-apps/pv to v1.12.7.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-libs/libxcrypt to v4.5.2-r1.",
+        "summary": null
+      },
+      {
+        "kind": "Fixed",
+        "content": "Upgraded sys-libs/zlib to v1.4.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Added 32-bit syscall auditing for socket creation in cloud-audit-config.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2024-45339 in kubernetes.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2025-11065 in nvidia-container-toolkit.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2025-15367 in dev-lang/python.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2025-31133 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2025-65637, CVE-2026-84445 in node-problem-detector.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-15146 in net-misc/wget.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-19499, CVE-2026-18374 in sys-libs/glibc.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-26007 in dev-python/cryptography.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-3219, CVE-2026-6357 in dev-python/ensurepip-pip.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-32285 in cni-plugins.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-33814 in auth-provider-gcp.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-35535 in app-admin/sudo.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-39821 in containerd.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-4046 in sys-libs/glibc.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-53493 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-6409 in dev-libs/protobuf.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-69248 in dev-python/cryptography.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-69249, CVE-2026-69247 in dev-python/cryptography.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-71556, CVE-2026-116587, CVE-2025-65637 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in containerd.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in cos-extensions.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in docker.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in google-guest-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in kubernetes.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-78663 in node-problem-detector.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84304 in kubernetes.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-84445, CVE-2025-52881 in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-86805 in sys-libs/glibc.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-95838 in google-osconfig-agent.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed GHSA-hrxh-6v49-42gf in cri-tools.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Restricted kdump report permission.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Updated cos-gpu-installer to v2.8.1.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Updated dev-libs/libusb to 1.0.30 to fix CVE-2026-23679 and CVE-2026-47104.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Updated dev-python/urllib3 to 2.8.0. This resolves CVE-2026-97687 and CVE-2026-97689.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-101918 and CVE-2026-102275 in dev-python/pyjwt.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded app-containers/containerd to v2.4.2. This fixes CVE-2026-95839.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded dev-lang/go to v1.27.4. This fixes CVE-2026-97037, CVE-2026-97035, CVE-2026-97033, CVE-2026-97043, CVE-2026-97040.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded dev-lang/python to v3.13.18. This fixes CVE-2026-12345.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Fixed CVE-2026-102633 in dev-libs/expat",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded dev-python/idna to 3.20. This fixes CVE-2026-45409 and CVE-2024-3651.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded dev-python/oauthlib to v4.0.1. This fixes CVE-2026-49272.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded dev-python/pyasn1 to v0.6.5. This fixes CVE-2026-59884, CVE-2026-119196, CVE-2026-59885, CVE-2026-59886.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded github.com/prometheus/prometheus to v0.305.3 in node-problem-detector to fix CVE-2026-42154.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded net-analyzer/tcpdump to 4.99.4-r1 (fixes CVE-2018-16301).",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded net-libs/libpcap to v1.10.7. This fixes CVE-2026-0799.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded net-misc/curl to v8.23.0. This fixes CVE-2026-92392.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded net-misc/rsync to v3.5.2. This fixes CVE-2026-119741.",
+        "summary": null
+      },
+      {
+        "kind": "Security",
+        "content": "Upgraded x11-libs/libX11 and x11-misc/compose-tables to 1.8.13 (fixes CVE-2023-43787, CVE-2023-43786, CVE-2023-43785, CVE-2023-3138).",
+        "summary": null
+      }
+    ],
     "2026-12-07": [
       {
         "kind": "Change",

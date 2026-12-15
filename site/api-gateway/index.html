@@ -3072,8 +3072,32 @@
 
 
 <h1 id="api-gateway">API Gateway</h1>
-<h2 id="2026-12-02">2026-12-02</h2>
+<h2 id="2026-12-14">2026-12-14</h2>
 <h3 id="feature">Feature</h3>
+<p><strong>Post-quantum key exchange for connections to backends</strong></p>
+<p>API Gateway is rolling out hybrid post-quantum key exchange
+(<code>X25519MLKEM768</code>) on TLS 1.3 connections from gateways to backend
+services. It protects backend traffic against "store now, decrypt later"
+attacks, in which an attacker records encrypted traffic now and decrypts it
+later with a quantum computer.</p>
+<p>New gateways offer post-quantum key exchange first, followed by existing
+gateways in phases. Backends that don't support post-quantum key exchange
+continue to use a classical key exchange. No configuration is required.</p>
+<p>If a backend, or a device in front of it, can't handle the larger TLS
+handshake, see
+<a href="https://docs.cloud.google.com/api-gateway/docs/troubleshoot#backend-tls">API request to a backend fails with a TLS error</a>.</p>
+<h3 id="feature_1">Feature</h3>
+<p><strong>TLS version and key exchange group in request logs</strong></p>
+<p>API Gateway request logs include the TLS version and the key exchange group of
+the connection to your backend, in the
+<code>jsonPayload.backendRequest.tlsVersion</code> and
+<code>jsonPayload.backendRequest.tlsGroup</code> fields. You can use these
+fields to see which TLS version and key exchange group your backend negotiates.</p>
+<p>For more information, see
+<a href="https://docs.cloud.google.com/api-gateway/docs/platform-logging#backend-tls-fields">Request logs</a>.</p>
+<hr />
+<h2 id="2026-12-02">2026-12-02</h2>
+<h3 id="feature_2">Feature</h3>
 <p><strong>API Gateway agent skills</strong></p>
 <p>API Gateway agent skills are available in the public
 <a href="https://github.com/google/skills"><code>google/skills</code></a> repository:
@@ -3086,7 +3110,7 @@ you write OpenAPI documents for API Gateway, require API keys or JSON Web Tokens
 <a href="https://docs.cloud.google.com/api-gateway/docs/agent-skills-overview">API Gateway agent skills</a>.</p>
 <hr />
 <h2 id="2026-11-18">2026-11-18</h2>
-<h3 id="feature_1">Feature</h3>
+<h3 id="feature_3">Feature</h3>
 <p><strong>Model routers can route to Google API endpoints on different hosts</strong></p>
 <p>A model router can now reference Google API backends on different hosts, for
 example the global <code>aiplatform.googleapis.com</code> endpoint and a
@@ -3099,7 +3123,7 @@ fails; existing deployed gateways aren't affected.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/api-gateway/docs/model-routing-configure#backend-hosts-and-schemes">Configure model routing</a>.</p>
 <hr />
 <h2 id="2026-11-10">2026-11-10</h2>
-<h3 id="feature_2">Feature</h3>
+<h3 id="feature_4">Feature</h3>
 <p><strong>MCP method and tool name in request logs</strong></p>
 <p>API Gateway request logs now include the Model Context Protocol (MCP) method of
 each MCP request, and the tool name of each <code>tools/call</code> request, in
@@ -3107,7 +3131,7 @@ the <code>jsonPayload.mcp</code> field. You can use this field to find MCP
 traffic and the calls to a specific tool.</p>
 <p>For more information, see
 <a href="https://docs.cloud.google.com/api-gateway/docs/mcp-configure#observability">Configure Model Context Protocol</a>.</p>
-<h3 id="feature_3">Feature</h3>
+<h3 id="feature_5">Feature</h3>
 <p><strong>TLS 1.3 for connections to backends</strong></p>
 <p>API Gateway is rolling out support for TLS 1.3 on connections to backend
 services. Once the rollout reaches a gateway, it uses TLS 1.3 with backends
@@ -3124,7 +3148,7 @@ OpenAPI 3.x backends still reject a negative deadline.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/api-gateway/docs/oasv2-extensions#deadline">OpenAPI 2.0 extensions</a> and <a href="https://docs.cloud.google.com/api-gateway/docs/oasv3-extensions#backends_object">OpenAPI 3.x extensions</a>.</p>
 <hr />
 <h2 id="2026-11-03">2026-11-03</h2>
-<h3 id="feature_4">Feature</h3>
+<h3 id="feature_6">Feature</h3>
 <p><strong>Call Google Cloud APIs from streaming gateways</strong></p>
 <p>Streaming gateways can now call Google Cloud APIs such as <code>aiplatform.googleapis.com</code>. A gateway with an <code>effectiveStreamingMode</code> of <code>EFFECTIVE_STREAMING_MODE_ENABLED</code> authenticates to backends whose host ends in <code>.googleapis.com</code> or <code>.vertexai.goog</code> with an access token for the gateway's service account. Other backends still receive an ID token. An existing streaming gateway switches when API Gateway next rolls out a gateway update, or immediately when you update it to a new API config.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/api-gateway/docs/securing-backend-services#other-gcp-apis">Securing backend services</a>.</p>
@@ -3154,20 +3178,20 @@ to <code>0</code>.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/api-gateway/docs/oasv2-extensions#deadline">OpenAPI 2.0 extensions</a> and <a href="https://docs.cloud.google.com/api-gateway/docs/oasv3-extensions">OpenAPI 3.x extensions</a>.</p>
 <hr />
 <h2 id="2026-09-30">2026-09-30</h2>
-<h3 id="feature_5">Feature</h3>
+<h3 id="feature_7">Feature</h3>
 <p><strong>Authenticate MCP tool discovery with an API key</strong></p>
 <p>API key authentication is now supported for the Model Context Protocol (MCP) <code>tools/list</code> method. You can name an API key security scheme in <code>tools-list.security</code>, in addition to a JWT security scheme.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/api-gateway/docs/mcp-configure">Configure Model Context Protocol</a>.</p>
 <hr />
 <h2 id="2026-09-29">2026-09-29</h2>
-<h3 id="feature_6">Feature</h3>
+<h3 id="feature_8">Feature</h3>
 <p><strong>Configure streaming for LLM responses and other traffic</strong></p>
 <p>You can now create API Gateway gateways that stream requests and responses instead of buffering them. This Public Preview feature supports incremental response delivery over HTTP/2 or HTTP/1.1 chunked transfer encoding, Server-Sent Events (SSE), WebSockets, and gRPC bidirectional streaming. A common use is streaming token-by-token responses from a large language model (LLM).</p>
 <p>To enable streaming, create a gateway with the <code>--enable-streaming</code> flag. The streaming mode is fixed when you create the gateway and can't be changed later.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/api-gateway/docs/streaming-configure">Configure streaming for LLM responses and other traffic</a>.</p>
 <hr />
 <h2 id="2026-09-11">2026-09-11</h2>
-<h3 id="feature_7">Feature</h3>
+<h3 id="feature_9">Feature</h3>
 <p><strong>Enable Model Context Protocol (MCP)</strong></p>
 <p>You can now configure API Gateway to act as a remote Model Context Protocol (MCP) server. This Public Preview feature allows you to expose your existing REST APIs to AI agents as tools, without requiring changes to your backend services. You can enable MCP by annotating your OpenAPI 3.x specification using custom Google extensions.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/api-gateway/docs/mcp-overview">Model Context Protocol overview</a> and <a href="https://docs.cloud.google.com/api-gateway/docs/mcp-configure">Configure Model Context Protocol</a>.</p>
@@ -3182,7 +3206,7 @@ form <code>https://GATEWAY_ID-PROJECT_NUMBER.REGION.gateway.dev</code> — for e
 <p>For more information, see <a href="https://docs.cloud.google.com/api-gateway/docs/deploying-api">Deploy an API to a gateway</a>.</p>
 <hr />
 <h2 id="2026-08-03">2026-08-03</h2>
-<h3 id="feature_8">Feature</h3>
+<h3 id="feature_10">Feature</h3>
 <p><strong>Route LLM requests with model routing</strong></p>
 <p>You can now use model routing in API Gateway as a managed traffic management layer to accept OpenAI-compatible prompt requests, transcode them in-flight, and route them to specific foundation models in Gemini Enterprise Agent Platform Model Garden (including Gemini, Anthropic Claude, and OpenAI GPT models).</p>
 <p>Key benefits and capabilities include:</p>
@@ -3251,7 +3275,7 @@ across all Google Cloud zones. Your instances might not be updated until the rol
 <p>API Gateway can now be <a href="https://docs.cloud.google.com/api-gateway/docs/api-hub-connect">connected to Apigee API hub</a> instances that use <a href="https://docs.cloud.google.com/apigee/docs/api-platform/security/vpc-sc">VPC Service Controls</a>.</p>
 <hr />
 <h2 id="2026-01-12">2026-01-12</h2>
-<h3 id="feature_9">Feature</h3>
+<h3 id="feature_11">Feature</h3>
 <p><strong>Centralize API Gateway API management using Apigee API hub</strong></p>
 <p>Connect API Gateway to Apigee API hub to enable seamless publishing of API metadata
 from your API Gateway project to API hub. This integration provides a
@@ -3271,7 +3295,7 @@ available until the rollout is complete.</p>
 <h2 id="2025-11-12">2025-11-12</h2>
 <h3 id="announcement_1">Announcement</h3>
 <p>On November 12, 2025, we released a new version of API Gateway.</p>
-<h3 id="feature_10">Feature</h3>
+<h3 id="feature_12">Feature</h3>
 <p><strong>API Gateway now supports OpenAPI version 3.0.</strong></p>
 <p>With this release, API Gateway now supports OpenAPI version 3.0, including all patch versions (3.0.x).</p>
 <p>Key Benefits:</p>
@@ -3291,7 +3315,7 @@ available until the rollout is complete.</p>
 <h2 id="2025-06-09">2025-06-09</h2>
 <h3 id="announcement_3">Announcement</h3>
 <p>On June 9, 2025, we released an updated version of API Gateway.</p>
-<h3 id="feature_11">Feature</h3>
+<h3 id="feature_13">Feature</h3>
 <p>With this release, the limit on the number of API gateways that can be created per region is increased to <strong>50</strong>.</p>
 <p>For more information, see <a href="https://cloud.google.com/api-gateway/docs/quotas">Quotas and limits</a></p>
 <hr /></div>
@@ -3305,6 +3329,9 @@ available until the rollout is complete.</p>
   <div id="toc-collapse" class="navbar-collapse collapse card">
     <ul class="nav flex-column bs-sidenav">
         <li class="nav-item main"><a class="nav-link" href="#api-gateway">API Gateway</a></li>
+          <li class="nav-item">
+            <a href="#2026-12-14" class="nav-link">2026-12-14</a>
+          </li>
           <li class="nav-item">
             <a href="#2026-12-02" class="nav-link">2026-12-02</a>
           </li>
